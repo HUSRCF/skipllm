@@ -1,0 +1,15 @@
+--- a/native_reader_web_vocab.py
++++ b/native_reader_web_vocab.py
+@@ -71,7 +71,11 @@
+                 stop = min(offset + chunk, count)
+                 backward_rows = slice(start + offset, start + stop)
+                 gradient = logits[offset:stop]
+-                hidden_gradient[backward_rows].copy_(gradient @ cast_weight)
++                destination = hidden_gradient[backward_rows]
++                if destination.dtype == cast_weight.dtype and destination.is_contiguous():
++                    torch.mm(gradient, cast_weight, out=destination)
++                else:
++                    destination.copy_(gradient @ cast_weight)
+                 dw = gradient.T @ source[backward_rows]
+                 if weight_gradient is None:
+                     weight_gradient = dw.float()

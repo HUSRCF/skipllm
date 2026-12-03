@@ -1,0 +1,54 @@
+[
+  {
+    "batch": 32,
+    "reference_projection_us": 322.6403594017029,
+    "head_batched_projection_us": 932.000994682312,
+    "projection_bitwise": false,
+    "projection_relative_l2": 3.209224814781919e-05,
+    "reference_backward_us": 2321.4824199676514,
+    "head_major_backward_us": 2303.962469100952,
+    "explicit_copy_and_backward_us": 2417.482852935791,
+    "head_batched_backward_us": 2332.4828147888184,
+    "fused_reference_us": 2649.78289604187,
+    "fused_head_batched_us": 3267.263412475586,
+    "reference_strides": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "head_batched_strides": [
+      65536,
+      2097152,
+      64,
+      1
+    ],
+    "copy_preserved_gradients": true
+  },
+  {
+    "batch": 48,
+    "reference_projection_us": 475.76048970222473,
+    "head_batched_projection_us": 1411.7416143417358,
+    "projection_bitwise": false,
+    "projection_relative_l2": 3.0292279916466214e-05,
+    "reference_backward_us": 3499.2640018463135,
+    "head_major_backward_us": 3530.463933944702,
+    "explicit_copy_and_backward_us": 3675.9040355682373,
+    "head_batched_backward_us": 3527.143955230713,
+    "fused_reference_us": 3977.564573287964,
+    "fused_head_batched_us": 4921.785354614258,
+    "reference_strides": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "head_batched_strides": [
+      65536,
+      3145728,
+      64,
+      1
+    ],
+    "copy_preserved_gradients": true
+  }
+]

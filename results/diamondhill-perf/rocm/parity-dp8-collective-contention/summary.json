@@ -1,0 +1,339 @@
+{
+  "hip": "7.14.60850",
+  "rccl": "2.30.4",
+  "hip_gcds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "benchmark": {
+    "compatible": {
+      "shape": {
+        "width": 768,
+        "heads": 12,
+        "kv_heads": 3,
+        "vocab": 50257,
+        "max_seq": 1024,
+        "layers": 36,
+        "split": 18,
+        "keep_tail": 3,
+        "ffn_hidden": 2048
+      },
+      "dynamic": true,
+      "data": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+      "batch_rows": 512,
+      "world": 8,
+      "micro": 32,
+      "seed": 379,
+      "deep_rate": 0.3,
+      "deep_only_steps": 0,
+      "lr": 0.0006,
+      "warmup": 4,
+      "compile_head": true,
+      "router_group_rows": 8
+    },
+    "steps": 14,
+    "stable": 12,
+    "batch_tokens": 524288,
+    "parameters": 256790529,
+    "pytorch": "2.12.0a0+git78258b9",
+    "compile_blocks": false,
+    "compile_projections": true,
+    "tuning_table": "runs/parity-vocab-lt-scan-gcd2/tuning.csv",
+    "device": "AMD Instinct MI250X / MI250",
+    "attention": "AOTriton sequence-major output and split backward",
+    "router_target": "top positive detached CE gain per row group, ties in token order",
+    "ffn_activation": "Wave64 SwiGLU"
+  },
+  "warmup_updates_for_timing": 4,
+  "timed_updates": 10,
+  "fp32_default_mean_wall_tps": 295249.472381411,
+  "fp32_avg_mean_wall_tps": 296325.3651426118,
+  "fp32_avg_wall_tps_relative_change": 0.0036440124770515947,
+  "trials": {
+    "default-a": {
+      "steady_wall_tps": 295891.2041927879,
+      "steady_active_tps": 296270.78157865733,
+      "median_timed_step_ms": 1758.9284210043843,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": 16,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "step_2_gradient_sample_relative_l2": 0.0,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.0,
+        "short_ce": 0.0,
+        "router_bce": 0.0,
+        "grad_norm": 0.0
+      }
+    },
+    "channels4-a": {
+      "steady_wall_tps": 294389.6387453453,
+      "steady_active_tps": 294742.853018997,
+      "median_timed_step_ms": 1781.4356660019257,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": 4,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": false,
+        "before_sha256": false,
+        "after_sha256": false,
+        "moment_sha256": false
+      },
+      "step_2_gradient_sample_relative_l2": 0.0001269295746771525,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.012664794921875,
+        "short_ce": 0.018207550048828125,
+        "router_bce": 0.8892157077789307,
+        "grad_norm": 1.243378758430481
+      }
+    },
+    "channels8-a": {
+      "steady_wall_tps": 295862.07682419743,
+      "steady_active_tps": 296173.98759259743,
+      "median_timed_step_ms": 1768.534646005719,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": 8,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": false,
+        "before_sha256": false,
+        "after_sha256": false,
+        "moment_sha256": false
+      },
+      "step_2_gradient_sample_relative_l2": 0.0002259542562166679,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.012294769287109375,
+        "short_ce": 0.012682914733886719,
+        "router_bce": 0.8915836811065674,
+        "grad_norm": 0.35053563117980957
+      }
+    },
+    "channels32": {
+      "steady_wall_tps": 294059.39084824146,
+      "steady_active_tps": 294404.13824646553,
+      "median_timed_step_ms": 1770.7937805025722,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": 32,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": false,
+        "before_sha256": false,
+        "after_sha256": false,
+        "moment_sha256": false
+      },
+      "step_2_gradient_sample_relative_l2": 0.00024425247830460326,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.006268501281738281,
+        "short_ce": 0.006049156188964844,
+        "router_bce": 0.727057933807373,
+        "grad_norm": 0.39879322052001953
+      }
+    },
+    "channels8-b": {
+      "steady_wall_tps": 293988.1782407599,
+      "steady_active_tps": 295441.2014466221,
+      "median_timed_step_ms": 1765.1267690016539,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": 8,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": false,
+        "before_sha256": false,
+        "after_sha256": false,
+        "moment_sha256": false
+      },
+      "step_2_gradient_sample_relative_l2": 0.0002259542562166679,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.012294769287109375,
+        "short_ce": 0.012682914733886719,
+        "router_bce": 0.8915836811065674,
+        "grad_norm": 0.35053563117980957
+      }
+    },
+    "channels4-b": {
+      "steady_wall_tps": 290583.43669068906,
+      "steady_active_tps": 290932.6247892763,
+      "median_timed_step_ms": 1788.1230385028175,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": 4,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": false,
+        "before_sha256": false,
+        "after_sha256": false,
+        "moment_sha256": false
+      },
+      "step_2_gradient_sample_relative_l2": 0.0001269295746771525,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.012664794921875,
+        "short_ce": 0.018207550048828125,
+        "router_bce": 0.8892157077789307,
+        "grad_norm": 1.243378758430481
+      }
+    },
+    "default-b": {
+      "steady_wall_tps": 292823.10584770405,
+      "steady_active_tps": 293137.3883060758,
+      "median_timed_step_ms": 1772.6520639989758,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": 16,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "step_2_gradient_sample_relative_l2": 0.0,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.0,
+        "short_ce": 0.0,
+        "router_bce": 0.0,
+        "grad_norm": 0.0
+      }
+    },
+    "average-a": {
+      "steady_wall_tps": 295498.8158542404,
+      "steady_active_tps": 295823.61363838025,
+      "median_timed_step_ms": 1776.778451509017,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": null,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "step_2_gradient_sample_relative_l2": 0.0,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.0,
+        "short_ce": 0.0,
+        "router_bce": 0.0,
+        "grad_norm": 0.0
+      }
+    },
+    "default-c": {
+      "steady_wall_tps": 297034.10710374103,
+      "steady_active_tps": 297315.2782990458,
+      "median_timed_step_ms": 1735.747522492602,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": null,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "step_2_gradient_sample_relative_l2": 0.0,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.0,
+        "short_ce": 0.0,
+        "router_bce": 0.0,
+        "grad_norm": 0.0
+      }
+    },
+    "average-b": {
+      "steady_wall_tps": 297151.9144309832,
+      "steady_active_tps": 298593.59713922424,
+      "median_timed_step_ms": 1738.2220690051327,
+      "peak_allocated_gib": 38.842918395996094,
+      "logged_channels": null,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "step_2_gradient_sample_relative_l2": 0.0,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.0,
+        "short_ce": 0.0,
+        "router_bce": 0.0,
+        "grad_norm": 0.0
+      }
+    },
+    "average-reuse": {
+      "steady_wall_tps": 293102.76650966215,
+      "steady_active_tps": 293335.80335164885,
+      "median_timed_step_ms": 1785.283408498799,
+      "peak_allocated_gib": 37.864437103271484,
+      "logged_channels": null,
+      "step_2_hash_matches_reference": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "step_2_gradient_sample_relative_l2": 0.0,
+      "maximum_logged_difference_from_reference": {
+        "deep_ce": 0.0,
+        "short_ce": 0.0,
+        "router_bce": 0.0,
+        "grad_norm": 0.0
+      }
+    }
+  },
+  "profiled_update": 7,
+  "trace": {
+    "trace-default": {
+      "rank_ready_skew_ms": 10.108917,
+      "after_last_rank_ready_ms": 2.202407,
+      "step_ms_min_max": [
+        1740.685816,
+        1741.002289
+      ],
+      "overlap_fraction_min_max": [
+        0.9537772042580015,
+        0.9762036553649881
+      ],
+      "gradient_communication_ms_min_max": [
+        54.096975,
+        269.045842
+      ],
+      "last_gradient_to_collective_end_ms_min_max": [
+        2.202407,
+        12.308688
+      ],
+      "last_backward_fp32_scalar_multiply_kernels_min_max": [
+        244,
+        244
+      ],
+      "last_backward_fp32_scalar_multiply_ms_min_max": [
+        2.165627,
+        2.228485
+      ]
+    },
+    "trace-average": {
+      "rank_ready_skew_ms": 0.507255,
+      "after_last_rank_ready_ms": 2.253588,
+      "step_ms_min_max": [
+        1739.27312,
+        1739.701525
+      ],
+      "overlap_fraction_min_max": [
+        0.31998268173972166,
+        0.5864940676776579
+      ],
+      "gradient_communication_ms_min_max": [
+        26.85879,
+        74.182971
+      ],
+      "last_gradient_to_collective_end_ms_min_max": [
+        2.252806,
+        2.758889
+      ],
+      "last_backward_fp32_scalar_multiply_kernels_min_max": [
+        3,
+        3
+      ],
+      "last_backward_fp32_scalar_multiply_ms_min_max": [
+        0.01312,
+        0.0136
+      ]
+    }
+  }
+}

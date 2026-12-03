@@ -1,0 +1,148 @@
+[
+  {
+    "tokens": 8192,
+    "baseline_us": 385.3344917297363,
+    "baseline_fp32_relative_l2": [
+      0.00166030612308532,
+      0.0016559547511860728
+    ],
+    "tuned_fp32_relative_l2": [
+      0.002420058473944664,
+      0.0023781040217727423
+    ],
+    "tuned_vs_compiled_relative_l2": [
+      0.0028841798193752766,
+      0.002854029182344675
+    ],
+    "tuned": {
+      "tile": 2048,
+      "waves": 8,
+      "microseconds": 223.39686751365662
+    },
+    "candidates": [
+      {
+        "tile": 256,
+        "waves": 4,
+        "microseconds": 306.0756325721741
+      },
+      {
+        "tile": 256,
+        "waves": 8,
+        "microseconds": 540.2523875236511
+      },
+      {
+        "tile": 512,
+        "waves": 4,
+        "microseconds": 236.456498503685
+      },
+      {
+        "tile": 512,
+        "waves": 8,
+        "microseconds": 310.2155029773712
+      },
+      {
+        "tile": 1024,
+        "waves": 4,
+        "microseconds": 225.81662237644196
+      },
+      {
+        "tile": 1024,
+        "waves": 8,
+        "microseconds": 235.15662550926208
+      },
+      {
+        "tile": 2048,
+        "waves": 4,
+        "microseconds": 228.55675220489502
+      },
+      {
+        "tile": 2048,
+        "waves": 8,
+        "microseconds": 223.39686751365662
+      },
+      {
+        "tile": 4096,
+        "waves": 4,
+        "microseconds": 235.97662150859833
+      },
+      {
+        "tile": 4096,
+        "waves": 8,
+        "microseconds": 230.15663027763367
+      }
+    ]
+  },
+  {
+    "tokens": 32768,
+    "baseline_us": 1428.0396699905396,
+    "baseline_fp32_relative_l2": [
+      0.0016617681831121445,
+      0.0016525808023288846
+    ],
+    "tuned_fp32_relative_l2": [
+      0.002403703983873129,
+      0.002382698468863964
+    ],
+    "tuned_vs_compiled_relative_l2": [
+      0.002886817790567875,
+      0.00285914889536798
+    ],
+    "tuned": {
+      "tile": 2048,
+      "waves": 8,
+      "microseconds": 879.7673583030701
+    },
+    "candidates": [
+      {
+        "tile": 256,
+        "waves": 4,
+        "microseconds": 1189.5029544830322
+      },
+      {
+        "tile": 256,
+        "waves": 8,
+        "microseconds": 2150.3491401672363
+      },
+      {
+        "tile": 512,
+        "waves": 4,
+        "microseconds": 924.986720085144
+      },
+      {
+        "tile": 512,
+        "waves": 8,
+        "microseconds": 1209.6025943756104
+      },
+      {
+        "tile": 1024,
+        "waves": 4,
+        "microseconds": 883.1473588943481
+      },
+      {
+        "tile": 1024,
+        "waves": 8,
+        "microseconds": 935.8863830566406
+      },
+      {
+        "tile": 2048,
+        "waves": 4,
+        "microseconds": 884.4872713088989
+      },
+      {
+        "tile": 2048,
+        "waves": 8,
+        "microseconds": 879.7673583030701
+      },
+      {
+        "tile": 4096,
+        "waves": 4,
+        "microseconds": 910.0068807601929
+      },
+      {
+        "tile": 4096,
+        "waves": 8,
+        "microseconds": 882.3473453521729
+      }
+    ]
+  }
+]

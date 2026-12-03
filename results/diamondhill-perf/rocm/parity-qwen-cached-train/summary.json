@@ -1,0 +1,109 @@
+{
+  "gradient_audit": [
+    {
+      "dual": false,
+      "rank_counts": [
+        520,
+        775
+      ],
+      "global_count": 1295,
+      "max_abs_gradient_difference": 0.0,
+      "per_parameter_relative_l2": {
+        "reader.embed.weight": 0.0,
+        "deep.weight": 0.0,
+        "deep.bias": 0.0
+      }
+    },
+    {
+      "dual": true,
+      "rank_counts": [
+        520,
+        775
+      ],
+      "global_count": 1295,
+      "max_abs_gradient_difference": 1.862645149230957e-09,
+      "per_parameter_relative_l2": {
+        "reader.embed.weight": 1.2309008923239162e-08,
+        "deep.weight": 0.0,
+        "deep.bias": 0.0,
+        "short.weight": 0.0,
+        "short.bias": 0.0,
+        "route.weight": 0.0,
+        "route.bias": 0.0
+      }
+    }
+  ],
+  "smoke_runs": {
+    "dynamic": {
+      "world": 1,
+      "updates": 4,
+      "supervised_tokens": 4380,
+      "retained_route_metrics": true
+    },
+    "static18": {
+      "world": 1,
+      "updates": 6,
+      "supervised_tokens": 2190,
+      "retained_route_metrics": false
+    },
+    "dynamic-dp2": {
+      "world": 2,
+      "updates": 4,
+      "supervised_tokens": 8760,
+      "retained_route_metrics": true
+    }
+  },
+  "resume_equivalence": {
+    "resumed_step": 6,
+    "continuous_step": 6,
+    "model_equal": true,
+    "optimizer_equal": true,
+    "design_equal": true
+  },
+  "online_smoke": {
+    "steps": 1,
+    "teacher_ce": 3.350510835647583
+  },
+  "timing_pairs": [
+    {
+      "reference": "dynamic-512",
+      "candidate": "dynamic-joined",
+      "warmup_steps": 8,
+      "timed_steps": 16,
+      "baseline": {
+        "context_tokens_per_second": 12124.16645170412,
+        "supervised_tokens_per_second": 3241.2017247597687,
+        "peak_reserved_gib": 22.28515625,
+        "supervised_tokens": 17520
+      },
+      "joined": {
+        "context_tokens_per_second": 12892.08661353266,
+        "supervised_tokens_per_second": 3446.4928813032866,
+        "peak_reserved_gib": 22.1640625,
+        "supervised_tokens": 17520
+      },
+      "speedup_pct": 6.3337975842504335,
+      "initial_loss_delta": 9.5367431640625e-07
+    },
+    {
+      "reference": "dynamic-512-r2",
+      "candidate": "dynamic-joined-r2",
+      "warmup_steps": 8,
+      "timed_steps": 16,
+      "baseline": {
+        "context_tokens_per_second": 12080.864938816087,
+        "supervised_tokens_per_second": 3229.625758789945,
+        "peak_reserved_gib": 22.28515625,
+        "supervised_tokens": 17520
+      },
+      "joined": {
+        "context_tokens_per_second": 12905.270730780849,
+        "supervised_tokens_per_second": 3450.017443897712,
+        "peak_reserved_gib": 22.1640625,
+        "supervised_tokens": 17520
+      },
+      "speedup_pct": 6.824062648990692,
+      "initial_loss_delta": 9.5367431640625e-07
+    }
+  ]
+}

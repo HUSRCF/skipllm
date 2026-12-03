@@ -1,0 +1,594 @@
+[
+  {
+    "direction": "gate-up-forward",
+    "rows": 49152,
+    "width": 768,
+    "channels": 4096,
+    "bf16_us": [
+      2378.767490386963,
+      2373.427391052246
+    ],
+    "activation_quant_us": 128.42150032520294,
+    "weight_quant_us": 25.240249931812286,
+    "best": {
+      "config": [
+        64,
+        128,
+        64,
+        4,
+        2,
+        8
+      ],
+      "gemm_us": 2603.369951248169,
+      "activation_quant_and_gemm_us": 2734.4915866851807
+    },
+    "bf16_relative_l2": 0.011118391528725624,
+    "bf16_max_absolute_error": 0.04296875,
+    "candidates": [
+      {
+        "config": [
+          64,
+          128,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 2603.369951248169,
+        "activation_quant_and_gemm_us": 2734.4915866851807
+      },
+      {
+        "config": [
+          64,
+          128,
+          128,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 2985.9344959259033,
+        "activation_quant_and_gemm_us": 3112.2360229492188
+      },
+      {
+        "config": [
+          64,
+          256,
+          64,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 2869.673013687134,
+        "activation_quant_and_gemm_us": 2993.73459815979
+      },
+      {
+        "config": [
+          64,
+          256,
+          128,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 3437.5994205474854,
+        "activation_quant_and_gemm_us": 3567.440986633301
+      },
+      {
+        "config": [
+          128,
+          64,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 2888.95320892334,
+        "activation_quant_and_gemm_us": 3012.774705886841
+      },
+      {
+        "config": [
+          128,
+          128,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 2860.7330322265625,
+        "activation_quant_and_gemm_us": 2987.774610519409
+      },
+      {
+        "config": [
+          128,
+          128,
+          128,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 2994.574546813965,
+        "activation_quant_and_gemm_us": 3121.095895767212
+      },
+      {
+        "config": [
+          128,
+          128,
+          128,
+          4,
+          2,
+          1
+        ],
+        "gemm_us": 3014.3744945526123,
+        "activation_quant_and_gemm_us": 3139.4760608673096
+      },
+      {
+        "config": [
+          128,
+          256,
+          64,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 3314.677953720093,
+        "activation_quant_and_gemm_us": 3439.6395683288574
+      },
+      {
+        "config": [
+          128,
+          256,
+          128,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 3261.7573738098145,
+        "activation_quant_and_gemm_us": 3395.3590393066406
+      }
+    ]
+  },
+  {
+    "direction": "down-forward",
+    "rows": 49152,
+    "width": 2048,
+    "channels": 768,
+    "bf16_us": [
+      1174.933671951294,
+      1175.9735345840454
+    ],
+    "activation_quant_us": 268.1429982185364,
+    "weight_quant_us": 24.62024986743927,
+    "best": {
+      "config": [
+        64,
+        128,
+        64,
+        4,
+        2,
+        8
+      ],
+      "gemm_us": 1189.833641052246,
+      "activation_quant_and_gemm_us": 1451.216697692871
+    },
+    "bf16_relative_l2": 0.011960320174694061,
+    "bf16_max_absolute_error": 0.0703125,
+    "candidates": [
+      {
+        "config": [
+          64,
+          128,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1189.833641052246,
+        "activation_quant_and_gemm_us": 1451.216697692871
+      },
+      {
+        "config": [
+          64,
+          128,
+          128,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1322.8952884674072,
+        "activation_quant_and_gemm_us": 1585.4582786560059
+      },
+      {
+        "config": [
+          64,
+          256,
+          64,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 1314.155101776123,
+        "activation_quant_and_gemm_us": 1576.3981342315674
+      },
+      {
+        "config": [
+          64,
+          256,
+          128,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 1498.6572265625,
+        "activation_quant_and_gemm_us": 1770.720362663269
+      },
+      {
+        "config": [
+          128,
+          64,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1249.5144605636597,
+        "activation_quant_and_gemm_us": 1508.777379989624
+      },
+      {
+        "config": [
+          128,
+          128,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1268.7945365905762,
+        "activation_quant_and_gemm_us": 1529.6776294708252
+      },
+      {
+        "config": [
+          128,
+          128,
+          128,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1305.1151037216187,
+        "activation_quant_and_gemm_us": 1568.3181285858154
+      },
+      {
+        "config": [
+          128,
+          128,
+          128,
+          4,
+          2,
+          1
+        ],
+        "gemm_us": 1299.5150089263916,
+        "activation_quant_and_gemm_us": 1563.7179613113403
+      },
+      {
+        "config": [
+          128,
+          256,
+          64,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 1402.616262435913,
+        "activation_quant_and_gemm_us": 1676.039218902588
+      },
+      {
+        "config": [
+          128,
+          256,
+          128,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 1394.055962562561,
+        "activation_quant_and_gemm_us": 1657.3189496994019
+      }
+    ]
+  },
+  {
+    "direction": "gate-up-forward",
+    "rows": 32768,
+    "width": 768,
+    "channels": 4096,
+    "bf16_us": [
+      1616.2185668945312,
+      1613.4185791015625
+    ],
+    "activation_quant_us": 87.74100244045258,
+    "weight_quant_us": 24.580249562859535,
+    "best": {
+      "config": [
+        64,
+        128,
+        64,
+        4,
+        2,
+        8
+      ],
+      "gemm_us": 1742.0800924301147,
+      "activation_quant_and_gemm_us": 1827.4811506271362
+    },
+    "bf16_relative_l2": 0.011134146712720394,
+    "bf16_max_absolute_error": 0.046875,
+    "candidates": [
+      {
+        "config": [
+          64,
+          128,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1742.0800924301147,
+        "activation_quant_and_gemm_us": 1827.4811506271362
+      },
+      {
+        "config": [
+          64,
+          128,
+          128,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1999.183177947998,
+        "activation_quant_and_gemm_us": 2082.2842121124268
+      },
+      {
+        "config": [
+          64,
+          256,
+          64,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 1904.9220085144043,
+        "activation_quant_and_gemm_us": 1990.4029369354248
+      },
+      {
+        "config": [
+          64,
+          256,
+          128,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 2296.8266010284424,
+        "activation_quant_and_gemm_us": 2384.8674297332764
+      },
+      {
+        "config": [
+          128,
+          64,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1931.1823844909668,
+        "activation_quant_and_gemm_us": 2014.923334121704
+      },
+      {
+        "config": [
+          128,
+          128,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 1917.4221754074097,
+        "activation_quant_and_gemm_us": 2004.1232109069824
+      },
+      {
+        "config": [
+          128,
+          128,
+          128,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 2003.183126449585,
+        "activation_quant_and_gemm_us": 2090.424060821533
+      },
+      {
+        "config": [
+          128,
+          128,
+          128,
+          4,
+          2,
+          1
+        ],
+        "gemm_us": 2010.0233554840088,
+        "activation_quant_and_gemm_us": 2093.5840606689453
+      },
+      {
+        "config": [
+          128,
+          256,
+          64,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 2214.6453857421875,
+        "activation_quant_and_gemm_us": 2302.046537399292
+      },
+      {
+        "config": [
+          128,
+          256,
+          128,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 2193.4452056884766,
+        "activation_quant_and_gemm_us": 2274.9462127685547
+      }
+    ]
+  },
+  {
+    "direction": "down-forward",
+    "rows": 32768,
+    "width": 2048,
+    "channels": 768,
+    "bf16_us": [
+      789.0891432762146,
+      790.2292609214783
+    ],
+    "activation_quant_us": 182.6821267604828,
+    "weight_quant_us": 24.940250441432,
+    "best": {
+      "config": [
+        64,
+        128,
+        64,
+        4,
+        2,
+        8
+      ],
+      "gemm_us": 808.2093596458435,
+      "activation_quant_and_gemm_us": 986.0115051269531
+    },
+    "bf16_relative_l2": 0.011950761079788208,
+    "bf16_max_absolute_error": 0.0625,
+    "candidates": [
+      {
+        "config": [
+          64,
+          128,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 808.2093596458435,
+        "activation_quant_and_gemm_us": 986.0115051269531
+      },
+      {
+        "config": [
+          64,
+          128,
+          128,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 890.7703757286072,
+        "activation_quant_and_gemm_us": 1068.272352218628
+      },
+      {
+        "config": [
+          64,
+          256,
+          64,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 870.4501390457153,
+        "activation_quant_and_gemm_us": 1049.0721464157104
+      },
+      {
+        "config": [
+          64,
+          256,
+          128,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 990.4313683509827,
+        "activation_quant_and_gemm_us": 1168.2734489440918
+      },
+      {
+        "config": [
+          128,
+          64,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 840.4097557067871,
+        "activation_quant_and_gemm_us": 1016.751766204834
+      },
+      {
+        "config": [
+          128,
+          128,
+          64,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 839.1097187995911,
+        "activation_quant_and_gemm_us": 1015.831708908081
+      },
+      {
+        "config": [
+          128,
+          128,
+          128,
+          4,
+          2,
+          8
+        ],
+        "gemm_us": 862.6700043678284,
+        "activation_quant_and_gemm_us": 1040.6320095062256
+      },
+      {
+        "config": [
+          128,
+          128,
+          128,
+          4,
+          2,
+          1
+        ],
+        "gemm_us": 860.0500226020813,
+        "activation_quant_and_gemm_us": 1037.2920036315918
+      },
+      {
+        "config": [
+          128,
+          256,
+          64,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 942.8110122680664,
+        "activation_quant_and_gemm_us": 1122.552990913391
+      },
+      {
+        "config": [
+          128,
+          256,
+          128,
+          8,
+          2,
+          8
+        ],
+        "gemm_us": 933.390736579895,
+        "activation_quant_and_gemm_us": 1111.1328601837158
+      }
+    ]
+  }
+]

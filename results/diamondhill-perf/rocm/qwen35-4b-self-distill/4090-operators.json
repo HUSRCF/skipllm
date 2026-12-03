@@ -1,0 +1,176 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.11.0+cu130",
+  "hip": null,
+  "convolution": {
+    "channels": 8192,
+    "sequence_lengths": [
+      97,
+      178,
+      237
+    ],
+    "torch_ms": 0.8913919925689697,
+    "fla_split": {
+      "ms": 0.9434719979763031,
+      "exact": [
+        true,
+        false,
+        false
+      ],
+      "relative_l2": [
+        0.0,
+        5.3516892251082027e-08,
+        0.0032692423555999994
+      ]
+    },
+    "fla_fused": {
+      "ms": 0.7454719841480255,
+      "exact": [
+        false,
+        false,
+        false
+      ],
+      "relative_l2": [
+        0.003074594074860215,
+        0.0027125985361635685,
+        0.0036784850526601076
+      ]
+    }
+  },
+  "gdn": {
+    "shape": [
+      1,
+      8192,
+      32,
+      128
+    ],
+    "baseline_ms": 5.726224184036255,
+    "candidates": [
+      {
+        "tile": {
+          "BK": 32,
+          "BV": 32
+        },
+        "warps": 4,
+        "stages": 3,
+        "ms": 5.71289587020874,
+        "exact": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "relative_l2": [
+          1.1433993677201215e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kernels": [
+          {
+            "spills": 0,
+            "lds": 20480
+          }
+        ]
+      },
+      {
+        "tile": {
+          "BK": 32,
+          "BV": 32
+        },
+        "warps": 8,
+        "stages": 3,
+        "ms": 5.711871862411499,
+        "exact": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "relative_l2": [
+          1.1433993677201215e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kernels": [
+          {
+            "spills": 0,
+            "lds": 20480
+          }
+        ]
+      },
+      {
+        "tile": {
+          "BK": 32,
+          "BV": 64
+        },
+        "warps": 4,
+        "stages": 3,
+        "ms": 5.714432001113892,
+        "exact": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "relative_l2": [
+          1.1433993677201215e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kernels": [
+          {
+            "spills": 0,
+            "lds": 24576
+          }
+        ]
+      },
+      {
+        "tile": {
+          "BK": 32,
+          "BV": 64
+        },
+        "warps": 8,
+        "stages": 3,
+        "ms": 5.702143907546997,
+        "exact": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "relative_l2": [
+          1.1433993677201215e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "kernels": [
+          {
+            "spills": 0,
+            "lds": 24576
+          }
+        ]
+      }
+    ],
+    "baseline_repeat_ms": 5.725696086883545
+  }
+}

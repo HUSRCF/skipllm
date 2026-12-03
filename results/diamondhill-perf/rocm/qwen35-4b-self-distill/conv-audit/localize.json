@@ -1,0 +1,786 @@
+{
+  "batch_index": 37,
+  "rank": 2,
+  "shape": [
+    2,
+    512
+  ],
+  "active_per_row": [
+    218,
+    176
+  ],
+  "matrix": {
+    "torch_separate": {
+      "loss": 1.364349126815796,
+      "deep_ce": 0.4067324101924896,
+      "deep_kl": 0.0003405842580832541,
+      "teacher_ce": 0.404967337846756,
+      "teacher_topk_mass": 0.9995877742767334,
+      "short_ce": 2.9741742610931396,
+      "short_kl": 2.658947229385376,
+      "inter_ce": 1.9959790706634521,
+      "inter_kl": 1.6413695812225342,
+      "route_loss": 0.6931021809577942
+    },
+    "student_both": {
+      "loss": 1.3655362129211426,
+      "deep_ce": 0.4061201214790344,
+      "deep_kl": 0.00031284434953704476,
+      "teacher_ce": 0.404967337846756,
+      "teacher_topk_mass": 0.9995877742767334,
+      "short_ce": 2.97627592086792,
+      "short_kl": 2.661025047302246,
+      "inter_ce": 1.9964367151260376,
+      "inter_kl": 1.6438688039779663,
+      "route_loss": 0.693145751953125,
+      "gradient": {
+        "relative_l2": 0.5574293732643127,
+        "max_abs": 0.4267578125
+      },
+      "largest_gradient_errors": [
+        [
+          "writer.0.linear_attn.out_proj.weight",
+          0.43558990955352783
+        ],
+        [
+          "writer.1.input_layernorm.weight",
+          0.19091796875
+        ],
+        [
+          "writer.0.linear_attn.conv1d.weight",
+          0.13975889980793
+        ],
+        [
+          "writer.4.mlp.up_proj.weight",
+          0.10461612045764923
+        ],
+        [
+          "writer.0.mlp.down_proj.weight",
+          0.08959212899208069
+        ],
+        [
+          "writer.3.self_attn.v_proj.weight",
+          0.08932439237833023
+        ],
+        [
+          "embed_tokens.weight",
+          0.08653105050325394
+        ],
+        [
+          "writer.0.mlp.up_proj.weight",
+          0.08448822051286697
+        ]
+      ]
+    },
+    "student_forward": {
+      "loss": 1.3655362129211426,
+      "deep_ce": 0.4061201214790344,
+      "deep_kl": 0.00031284434953704476,
+      "teacher_ce": 0.404967337846756,
+      "teacher_topk_mass": 0.9995877742767334,
+      "short_ce": 2.97627592086792,
+      "short_kl": 2.661025047302246,
+      "inter_ce": 1.9964367151260376,
+      "inter_kl": 1.6438688039779663,
+      "route_loss": 0.693145751953125,
+      "gradient": {
+        "relative_l2": 0.5613789558410645,
+        "max_abs": 0.431640625
+      },
+      "largest_gradient_errors": [
+        [
+          "writer.0.linear_attn.out_proj.weight",
+          0.44044995307922363
+        ],
+        [
+          "writer.1.input_layernorm.weight",
+          0.19140625
+        ],
+        [
+          "writer.0.linear_attn.conv1d.weight",
+          0.1407388150691986
+        ],
+        [
+          "writer.4.mlp.up_proj.weight",
+          0.10460063815116882
+        ],
+        [
+          "writer.3.self_attn.v_proj.weight",
+          0.0901290774345398
+        ],
+        [
+          "writer.0.mlp.down_proj.weight",
+          0.08992438018321991
+        ],
+        [
+          "embed_tokens.weight",
+          0.08718577027320862
+        ],
+        [
+          "writer.0.mlp.up_proj.weight",
+          0.08475944399833679
+        ]
+      ]
+    },
+    "student_backward": {
+      "loss": 1.364349126815796,
+      "deep_ce": 0.4067324101924896,
+      "deep_kl": 0.0003405842580832541,
+      "teacher_ce": 0.404967337846756,
+      "teacher_topk_mass": 0.9995877742767334,
+      "short_ce": 2.9741742610931396,
+      "short_kl": 2.658947229385376,
+      "inter_ce": 1.9959790706634521,
+      "inter_kl": 1.6413695812225342,
+      "route_loss": 0.6931021809577942,
+      "gradient": {
+        "relative_l2": 0.00684760557487607,
+        "max_abs": 0.0029296875
+      },
+      "largest_gradient_errors": [
+        [
+          "writer.5.linear_attn.conv1d.weight",
+          0.002940501319244504
+        ],
+        [
+          "embed_tokens.weight",
+          0.0017053275369107723
+        ],
+        [
+          "writer.2.input_layernorm.weight",
+          0.00164794921875
+        ],
+        [
+          "writer.5.input_layernorm.weight",
+          0.0015869140625
+        ],
+        [
+          "writer.0.linear_attn.out_proj.weight",
+          0.0014123620931059122
+        ],
+        [
+          "writer.7.self_attn.k_proj.weight",
+          0.0013576510827988386
+        ],
+        [
+          "writer.3.input_layernorm.weight",
+          0.0013427734375
+        ],
+        [
+          "writer.0.mlp.down_proj.weight",
+          0.0012138317106291652
+        ]
+      ]
+    },
+    "writer_both": {
+      "loss": 1.3651241064071655,
+      "deep_ce": 0.40534302592277527,
+      "deep_kl": 0.00028387364000082016,
+      "teacher_ce": 0.404967337846756,
+      "teacher_topk_mass": 0.9995877742767334,
+      "short_ce": 2.9759609699249268,
+      "short_kl": 2.6602654457092285,
+      "inter_ce": 1.9963386058807373,
+      "inter_kl": 1.6432547569274902,
+      "route_loss": 0.6931462287902832,
+      "gradient": {
+        "relative_l2": 0.5734696984291077,
+        "max_abs": 0.44140625
+      },
+      "largest_gradient_errors": [
+        [
+          "writer.0.linear_attn.out_proj.weight",
+          0.45041191577911377
+        ],
+        [
+          "writer.1.input_layernorm.weight",
+          0.19482421875
+        ],
+        [
+          "writer.0.linear_attn.conv1d.weight",
+          0.14296770095825195
+        ],
+        [
+          "writer.4.mlp.up_proj.weight",
+          0.10861615836620331
+        ],
+        [
+          "writer.3.self_attn.v_proj.weight",
+          0.09206120669841766
+        ],
+        [
+          "writer.0.mlp.down_proj.weight",
+          0.09199090301990509
+        ],
+        [
+          "embed_tokens.weight",
+          0.0886358693242073
+        ],
+        [
+          "writer.0.mlp.up_proj.weight",
+          0.08677501976490021
+        ]
+      ]
+    },
+    "middle_both": {
+      "loss": 1.36475670337677,
+      "deep_ce": 0.4067324101924896,
+      "deep_kl": 0.00034058094024658203,
+      "teacher_ce": 0.404967337846756,
+      "teacher_topk_mass": 0.9995877742767334,
+      "short_ce": 2.9741742610931396,
+      "short_kl": 2.658947229385376,
+      "inter_ce": 1.9963737726211548,
+      "inter_kl": 1.6423652172088623,
+      "route_loss": 0.6931021809577942,
+      "gradient": {
+        "relative_l2": 0.033319029957056046,
+        "max_abs": 0.02734375
+      },
+      "largest_gradient_errors": [
+        [
+          "writer.0.linear_attn.out_proj.weight",
+          0.027764175087213516
+        ],
+        [
+          "writer.1.input_layernorm.weight",
+          0.0107421875
+        ],
+        [
+          "writer.0.linear_attn.conv1d.weight",
+          0.006959790363907814
+        ],
+        [
+          "embed_tokens.weight",
+          0.006233719643205404
+        ],
+        [
+          "writer.5.linear_attn.conv1d.weight",
+          0.005877478513866663
+        ],
+        [
+          "writer.3.self_attn.v_proj.weight",
+          0.005283169914036989
+        ],
+        [
+          "writer.1.linear_attn.in_proj_a.weight",
+          0.005133526865392923
+        ],
+        [
+          "writer.0.mlp.down_proj.weight",
+          0.004918758291751146
+        ]
+      ]
+    },
+    "tail_both": {
+      "loss": 1.3644647598266602,
+      "deep_ce": 0.40643319487571716,
+      "deep_kl": 0.00034025695640593767,
+      "teacher_ce": 0.404967337846756,
+      "teacher_topk_mass": 0.9995877742767334,
+      "short_ce": 2.9746108055114746,
+      "short_kl": 2.659170150756836,
+      "inter_ce": 1.995879888534546,
+      "inter_kl": 1.6417099237442017,
+      "route_loss": 0.6931018829345703,
+      "gradient": {
+        "relative_l2": 0.01372423768043518,
+        "max_abs": 0.0078125
+      },
+      "largest_gradient_errors": [
+        [
+          "writer.0.linear_attn.out_proj.weight",
+          0.00811914261430502
+        ],
+        [
+          "writer.0.linear_attn.conv1d.weight",
+          0.004897888749837875
+        ],
+        [
+          "writer.1.input_layernorm.weight",
+          0.0048828125
+        ],
+        [
+          "writer.5.linear_attn.conv1d.weight",
+          0.0034439670853316784
+        ],
+        [
+          "writer.3.self_attn.v_proj.weight",
+          0.0028260841500014067
+        ],
+        [
+          "writer.9.linear_attn.conv1d.weight",
+          0.0027083202730864286
+        ],
+        [
+          "embed_tokens.weight",
+          0.0026448459830135107
+        ],
+        [
+          "writer.1.linear_attn.conv1d.weight",
+          0.0024474812671542168
+        ]
+      ]
+    }
+  },
+  "operators": [
+    {
+      "layer": "L1",
+      "call": 1,
+      "shape": [
+        2,
+        8192,
+        512
+      ],
+      "input_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "dy_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "fla": {
+        "y": [
+          {
+            "relative_l2": 3.647734914125067e-08,
+            "max_abs": 3.0517578125e-05
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 2.6228747174172895e-07,
+            "max_abs": 3.814697265625e-06
+          }
+        ]
+      },
+      "fla_contiguous_dy": {
+        "y": [
+          {
+            "relative_l2": 3.647734914125067e-08,
+            "max_abs": 3.0517578125e-05
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 2.6228747174172895e-07,
+            "max_abs": 3.814697265625e-06
+          }
+        ]
+      }
+    },
+    {
+      "layer": "L17",
+      "call": 1,
+      "shape": [
+        2,
+        8192,
+        512
+      ],
+      "input_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "dy_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "fla": {
+        "y": [
+          {
+            "relative_l2": 2.216648642416885e-09,
+            "max_abs": 4.76837158203125e-07
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 1.3977843082102481e-05,
+            "max_abs": 3.814697265625e-06
+          }
+        ]
+      },
+      "fla_contiguous_dy": {
+        "y": [
+          {
+            "relative_l2": 2.216648642416885e-09,
+            "max_abs": 4.76837158203125e-07
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 1.4400601685338188e-05,
+            "max_abs": 3.814697265625e-06
+          }
+        ]
+      }
+    },
+    {
+      "layer": "L29",
+      "call": 1,
+      "shape": [
+        2,
+        8192,
+        512
+      ],
+      "input_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "dy_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "fla": {
+        "y": [
+          {
+            "relative_l2": 8.604292389691182e-08,
+            "max_abs": 6.103515625e-05
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 2.209375935535718e-07,
+            "max_abs": 1.1641532182693481e-10
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 1.1963185109209462e-08,
+            "max_abs": 9.313225746154785e-10
+          }
+        ]
+      },
+      "fla_contiguous_dy": {
+        "y": [
+          {
+            "relative_l2": 8.604292389691182e-08,
+            "max_abs": 6.103515625e-05
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 2.209375935535718e-07,
+            "max_abs": 1.1641532182693481e-10
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 3.8281899605863146e-07,
+            "max_abs": 2.9802322387695312e-08
+          }
+        ]
+      }
+    },
+    {
+      "layer": "L29",
+      "call": 2,
+      "shape": [
+        2,
+        8192,
+        512
+      ],
+      "input_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "dy_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "fla": {
+        "y": [
+          {
+            "relative_l2": 1.931315329883887e-09,
+            "max_abs": 9.5367431640625e-07
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 1.0269934902495947e-09,
+            "max_abs": 7.275957614183426e-12
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 1.5172674920904683e-06,
+            "max_abs": 1.9073486328125e-06
+          }
+        ]
+      },
+      "fla_contiguous_dy": {
+        "y": [
+          {
+            "relative_l2": 1.931315329883887e-09,
+            "max_abs": 9.5367431640625e-07
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 1.0269934902495947e-09,
+            "max_abs": 7.275957614183426e-12
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 1.8847190119686275e-07,
+            "max_abs": 2.384185791015625e-07
+          }
+        ]
+      }
+    },
+    {
+      "layer": "L17",
+      "call": 2,
+      "shape": [
+        2,
+        8192,
+        218
+      ],
+      "input_stride": [
+        1785856,
+        1,
+        8192
+      ],
+      "dy_stride": [
+        1785856,
+        1,
+        8192
+      ],
+      "fla": {
+        "y": [
+          {
+            "relative_l2": 3.559164296618178e-09,
+            "max_abs": 4.76837158203125e-07
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 9.59023305213691e-10,
+            "max_abs": 9.313225746154785e-10
+          }
+        ]
+      },
+      "fla_contiguous_dy": {
+        "y": [
+          {
+            "relative_l2": 3.559164296618178e-09,
+            "max_abs": 4.76837158203125e-07
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "layer": "L29",
+      "call": 3,
+      "shape": [
+        2,
+        8192,
+        512
+      ],
+      "input_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "dy_stride": [
+        4194304,
+        1,
+        8192
+      ],
+      "fla": {
+        "y": [
+          {
+            "relative_l2": 8.605006200923526e-07,
+            "max_abs": 0.00048828125
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 1.921281551631182e-07,
+            "max_abs": 4.76837158203125e-07
+          }
+        ]
+      },
+      "fla_contiguous_dy": {
+        "y": [
+          {
+            "relative_l2": 8.605006200923526e-07,
+            "max_abs": 0.00048828125
+          }
+        ],
+        "dx": [
+          {
+            "relative_l2": 0.0,
+            "max_abs": 0.0
+          }
+        ],
+        "dw": [
+          {
+            "relative_l2": 1.753881946342517e-07,
+            "max_abs": 4.76837158203125e-07
+          }
+        ]
+      }
+    }
+  ],
+  "tail_shared_weight": {
+    "fla": {
+      "y": [
+        {
+          "relative_l2": 8.604292389691182e-08,
+          "max_abs": 6.103515625e-05
+        },
+        {
+          "relative_l2": 1.931315329883887e-09,
+          "max_abs": 9.5367431640625e-07
+        },
+        {
+          "relative_l2": 8.605006200923526e-07,
+          "max_abs": 0.00048828125
+        }
+      ],
+      "dx": [
+        {
+          "relative_l2": 2.209375935535718e-07,
+          "max_abs": 1.1641532182693481e-10
+        },
+        {
+          "relative_l2": 1.0269934902495947e-09,
+          "max_abs": 7.275957614183426e-12
+        },
+        {
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      ],
+      "dw": [
+        {
+          "relative_l2": 8.812666010271641e-07,
+          "max_abs": 3.814697265625e-06
+        }
+      ]
+    },
+    "fla_contiguous_dy": {
+      "y": [
+        {
+          "relative_l2": 8.604292389691182e-08,
+          "max_abs": 6.103515625e-05
+        },
+        {
+          "relative_l2": 1.931315329883887e-09,
+          "max_abs": 9.5367431640625e-07
+        },
+        {
+          "relative_l2": 8.605006200923526e-07,
+          "max_abs": 0.00048828125
+        }
+      ],
+      "dx": [
+        {
+          "relative_l2": 2.209375935535718e-07,
+          "max_abs": 1.1641532182693481e-10
+        },
+        {
+          "relative_l2": 1.0269934902495947e-09,
+          "max_abs": 7.275957614183426e-12
+        },
+        {
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      ],
+      "dw": [
+        {
+          "relative_l2": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    }
+  },
+  "packed_edges": {
+    "lengths": [
+      1,
+      2,
+      3,
+      4,
+      65,
+      67
+    ],
+    "y": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0
+    },
+    "dx": {
+      "relative_l2": 0.0,
+      "max_abs": 0.0
+    },
+    "dw": {
+      "relative_l2": 0.003931864630430937,
+      "max_abs": 0.125
+    },
+    "nonzero_dx_outside_sequence": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

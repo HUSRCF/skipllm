@@ -1,0 +1,96 @@
+{
+  "gpu": "RTX 4090",
+  "gpu_index": 3,
+  "warm_steps": [
+    17,
+    48
+  ],
+  "code_path": "offline CoT, B8 T512, 512-token vocab chunks and vocab checkpointing",
+  "runs": {
+    "full": {
+      "effective_tokens": 35122,
+      "writer_slots": 131072,
+      "reader_queries_per_path": 131072,
+      "warm_seconds": 8.194830942898989,
+      "effective_tokens_per_second": 4285.872429184647,
+      "peak_reserved_gib": 20.056640625,
+      "training_seconds_including_compile": 26.151841381099075,
+      "first_loss": 2.5555474758148193,
+      "dev": {
+        "deep_ce": 1.5814377069473267,
+        "deep_kl": 1.643144965171814,
+        "teacher_topk_mass": 0.9990033507347107,
+        "short_ce": 1.7271279096603394,
+        "short_kl": 1.771651268005371,
+        "route_loss": 0.684709370136261,
+        "route_spearman": 0.16462900001518152,
+        "route_top25_recall": 0.4559386973180077
+      }
+    },
+    "packed": {
+      "effective_tokens": 35122,
+      "writer_slots": 131072,
+      "reader_queries_per_path": 35122,
+      "warm_seconds": 6.985707403160632,
+      "effective_tokens_per_second": 5027.694115002485,
+      "peak_reserved_gib": 17.828125,
+      "training_seconds_including_compile": 30.50373942311853,
+      "first_loss": 2.5556695461273193,
+      "dev": {
+        "deep_ce": 1.5564069747924805,
+        "deep_kl": 1.624901533126831,
+        "teacher_topk_mass": 0.9990033507347107,
+        "short_ce": 1.698733925819397,
+        "short_kl": 1.7636151313781738,
+        "route_loss": 0.6834576725959778,
+        "route_spearman": 0.17079587168155536,
+        "route_top25_recall": 0.4559386973180077
+      }
+    },
+    "packed-reverse": {
+      "effective_tokens": 35122,
+      "writer_slots": 131072,
+      "reader_queries_per_path": 35122,
+      "warm_seconds": 7.028239886276424,
+      "effective_tokens_per_second": 4997.268244725168,
+      "peak_reserved_gib": 17.828125,
+      "training_seconds_including_compile": 16.7393812648952,
+      "first_loss": 2.5556695461273193,
+      "dev": {
+        "deep_ce": 1.5816929340362549,
+        "deep_kl": 1.673614740371704,
+        "teacher_topk_mass": 0.9990033507347107,
+        "short_ce": 1.722408652305603,
+        "short_kl": 1.8032797574996948,
+        "route_loss": 0.6871054172515869,
+        "route_spearman": 0.1700640947365284,
+        "route_top25_recall": 0.4482758620689655
+      }
+    },
+    "full-reverse": {
+      "effective_tokens": 35122,
+      "writer_slots": 131072,
+      "reader_queries_per_path": 131072,
+      "warm_seconds": 8.199119395110756,
+      "effective_tokens_per_second": 4283.630754412933,
+      "peak_reserved_gib": 20.056640625,
+      "training_seconds_including_compile": 15.42777268588543,
+      "first_loss": 2.5555474758148193,
+      "dev": {
+        "deep_ce": 1.5287116765975952,
+        "deep_kl": 1.5918920040130615,
+        "teacher_topk_mass": 0.9990033507347107,
+        "short_ce": 1.6733174324035645,
+        "short_kl": 1.7449625730514526,
+        "route_loss": 0.6772277355194092,
+        "route_spearman": 0.15879641614593762,
+        "route_top25_recall": 0.4367816091954023
+      }
+    }
+  },
+  "packed_speedup": [
+    1.1730853398170238,
+    1.1665964064659533
+  ],
+  "reader_query_reduction": 0.7320404052734375
+}

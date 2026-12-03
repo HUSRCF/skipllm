@@ -1,0 +1,322 @@
+{
+  "target": "NVIDIA GeForce RTX 4090",
+  "triton": "3.6.0",
+  "cases": [
+    {
+      "batch": 32,
+      "layout": "sequence",
+      "comparison": {
+        "delta": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dq": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dk": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dv": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "timing_us": [
+        {
+          "fused": false,
+          "preprocess_plus_query": 725.2159714698792,
+          "backward": 1617.6639795303345
+        },
+        {
+          "fused": true,
+          "preprocess_plus_query": 621.4159727096558,
+          "backward": 1514.240026473999
+        },
+        {
+          "fused": true,
+          "preprocess_plus_query": 621.0560202598572,
+          "backward": 1512.8320455551147
+        },
+        {
+          "fused": false,
+          "preprocess_plus_query": 722.0479846000671,
+          "backward": 1608.7160110473633
+        }
+      ],
+      "delta_only_us": 113.79200220108032,
+      "signed_zero_and_scale_comparison": {
+        "delta": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dq": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dk": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dv": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "batch": 32,
+      "layout": "head",
+      "comparison": {
+        "delta": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dq": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dk": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dv": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "timing_us": [
+        {
+          "fused": false,
+          "preprocess_plus_query": 714.3999934196472,
+          "backward": 1501.4400482177734
+        },
+        {
+          "fused": true,
+          "preprocess_plus_query": 581.2479853630066,
+          "backward": 1413.7599468231201
+        },
+        {
+          "fused": true,
+          "preprocess_plus_query": 581.4800262451172,
+          "backward": 1412.992000579834
+        },
+        {
+          "fused": false,
+          "preprocess_plus_query": 679.5520186424255,
+          "backward": 1503.2320022583008
+        }
+      ],
+      "delta_only_us": 113.89599740505219,
+      "signed_zero_and_scale_comparison": {
+        "delta": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dq": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dk": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dv": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "batch": 48,
+      "layout": "sequence",
+      "comparison": {
+        "delta": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dq": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dk": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dv": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "timing_us": [
+        {
+          "fused": false,
+          "preprocess_plus_query": 1008.895993232727,
+          "backward": 2310.2641105651855
+        },
+        {
+          "fused": true,
+          "preprocess_plus_query": 862.820029258728,
+          "backward": 2174.976110458374
+        },
+        {
+          "fused": true,
+          "preprocess_plus_query": 862.4640107154846,
+          "backward": 2173.6960411071777
+        },
+        {
+          "fused": false,
+          "preprocess_plus_query": 1009.6640586853027,
+          "backward": 2311.2759590148926
+        }
+      ],
+      "delta_only_us": 168.82799565792084,
+      "signed_zero_and_scale_comparison": {
+        "delta": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dq": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dk": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dv": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "batch": 48,
+      "layout": "head",
+      "comparison": {
+        "delta": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dq": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dk": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dv": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      },
+      "timing_us": [
+        {
+          "fused": false,
+          "preprocess_plus_query": 1000.0640153884888,
+          "backward": 2305.0239086151123
+        },
+        {
+          "fused": true,
+          "preprocess_plus_query": 861.0560297966003,
+          "backward": 2175.8720874786377
+        },
+        {
+          "fused": true,
+          "preprocess_plus_query": 860.9279990196228,
+          "backward": 2179.0719032287598
+        },
+        {
+          "fused": false,
+          "preprocess_plus_query": 999.5520114898682,
+          "backward": 2308.340072631836
+        }
+      ],
+      "delta_only_us": 168.70400309562683,
+      "signed_zero_and_scale_comparison": {
+        "delta": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dq": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dk": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dv": {
+          "bitwise_equal": true,
+          "mismatches": 0,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        }
+      }
+    }
+  ]
+}

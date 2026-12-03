@@ -1,0 +1,134 @@
+{
+  "world": 4,
+  "arm": "static18",
+  "checkpoint_step": 36864,
+  "batch": 8,
+  "accumulate": 1,
+  "chunk": 512,
+  "vocab_checkpoint": false,
+  "compile_vocab": false,
+  "route_objective": "ce",
+  "route_writer_grad": false,
+  "effective_tokens_per_step": 16384,
+  "steps": 8,
+  "ms_per_step": 697.0229845001086,
+  "tokens_per_second": 23505.681109999965,
+  "max_reserved_gib": 27.681640625,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 5.576183876000869,
+      "memory_gib": 27.681640625,
+      "grad_norm": 0.8507100343704224,
+      "loss": 1.3553543090820312,
+      "deep_ce": 3.553926944732666,
+      "parity": {
+        "reference": {
+          "loss": 1.3835620880126953,
+          "grad_norm": 1.8316125869750977,
+          "deep_ce": 3.615790843963623,
+          "deep_kl": 0.4268925189971924,
+          "teacher_ce": 3.0309534072875977,
+          "teacher_topk_mass": 0.915387749671936
+        },
+        "candidate": {
+          "loss": 1.3835625648498535,
+          "grad_norm": 1.8308448791503906,
+          "deep_ce": 3.615790843963623,
+          "deep_kl": 0.42689332365989685,
+          "teacher_ce": 3.0309557914733887,
+          "teacher_topk_mass": 0.915388286113739
+        },
+        "auxiliary": null,
+        "sampled_gradient_relative_l2": 0.006080692168325186
+      }
+    },
+    {
+      "rank": 1,
+      "elapsed": 5.575079900998389,
+      "memory_gib": 27.681640625,
+      "grad_norm": 0.8507100343704224,
+      "loss": 1.208876371383667,
+      "deep_ce": 3.158966302871704,
+      "parity": {
+        "reference": {
+          "loss": 1.3495464324951172,
+          "grad_norm": 1.638487696647644,
+          "deep_ce": 3.4227890968322754,
+          "deep_kl": 0.46101391315460205,
+          "teacher_ce": 2.8181991577148438,
+          "teacher_topk_mass": 0.9299602508544922
+        },
+        "candidate": {
+          "loss": 1.3495328426361084,
+          "grad_norm": 1.638375997543335,
+          "deep_ce": 3.422788619995117,
+          "deep_kl": 0.4609946012496948,
+          "teacher_ce": 2.818207025527954,
+          "teacher_topk_mass": 0.9299605488777161
+        },
+        "auxiliary": null,
+        "sampled_gradient_relative_l2": 0.00548994354903698
+      }
+    },
+    {
+      "rank": 2,
+      "elapsed": 5.5759265439992305,
+      "memory_gib": 27.681640625,
+      "grad_norm": 0.8507100343704224,
+      "loss": 1.3366904258728027,
+      "deep_ce": 3.42118501663208,
+      "parity": {
+        "reference": {
+          "loss": 1.3524717092514038,
+          "grad_norm": 1.785970687866211,
+          "deep_ce": 3.5216970443725586,
+          "deep_kl": 0.4228036403656006,
+          "teacher_ce": 2.954082489013672,
+          "teacher_topk_mass": 0.9206182360649109
+        },
+        "candidate": {
+          "loss": 1.352473258972168,
+          "grad_norm": 1.7864091396331787,
+          "deep_ce": 3.521697998046875,
+          "deep_kl": 0.4228053092956543,
+          "teacher_ce": 2.954082489013672,
+          "teacher_topk_mass": 0.9206185340881348
+        },
+        "auxiliary": null,
+        "sampled_gradient_relative_l2": 0.0046304636634886265
+      }
+    },
+    {
+      "rank": 3,
+      "elapsed": 5.575928353999188,
+      "memory_gib": 27.681640625,
+      "grad_norm": 0.8507100343704224,
+      "loss": 1.2112493515014648,
+      "deep_ce": 3.1252241134643555,
+      "parity": {
+        "reference": {
+          "loss": 1.2507785558700562,
+          "grad_norm": 1.529874563217163,
+          "deep_ce": 3.114987373352051,
+          "deep_kl": 0.4518319368362427,
+          "teacher_ce": 2.495878219604492,
+          "teacher_topk_mass": 0.933059811592102
+        },
+        "candidate": {
+          "loss": 1.250777244567871,
+          "grad_norm": 1.5300321578979492,
+          "deep_ce": 3.1149868965148926,
+          "deep_kl": 0.45183029770851135,
+          "teacher_ce": 2.495870590209961,
+          "teacher_topk_mass": 0.9330596327781677
+        },
+        "auxiliary": null,
+        "sampled_gradient_relative_l2": 0.007012347225099802
+      }
+    }
+  ]
+}

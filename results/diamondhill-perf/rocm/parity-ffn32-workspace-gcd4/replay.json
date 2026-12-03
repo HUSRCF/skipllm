@@ -1,0 +1,63 @@
+{
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "tuning": "runs/native26-tuned32-gcd4/tuning.csv",
+  "rows": [
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        32768,
+        768,
+        4096
+      ],
+      "direction": "dw",
+      "baseline_us": 1598.852515220642,
+      "tuned_us": 1582.5306177139282,
+      "relative_l2": 6.394110823748633e-05,
+      "baseline_fp32_relative_l2": 0.00176199187990278,
+      "tuned_fp32_relative_l2": 0.00176199187990278
+    },
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        32768,
+        768,
+        4096
+      ],
+      "direction": "dx",
+      "baseline_us": 1579.770565032959,
+      "tuned_us": 1539.469838142395,
+      "relative_l2": 3.7218611396383494e-05,
+      "baseline_fp32_relative_l2": 0.0015937791904434562,
+      "tuned_fp32_relative_l2": 0.0015937791904434562
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        32768,
+        2048,
+        768
+      ],
+      "direction": "dw",
+      "baseline_us": 806.29563331604,
+      "tuned_us": 804.9954771995544,
+      "relative_l2": 4.8756020987639204e-05,
+      "baseline_fp32_relative_l2": 0.0016785699408501387,
+      "tuned_fp32_relative_l2": 0.0016785699408501387
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        32768,
+        2048,
+        768
+      ],
+      "direction": "dx",
+      "baseline_us": 886.8971467018127,
+      "tuned_us": 815.7358765602112,
+      "relative_l2": 2.729974039539229e-05,
+      "baseline_fp32_relative_l2": 0.0016651959158480167,
+      "tuned_fp32_relative_l2": 0.0016651959158480167
+    }
+  ]
+}

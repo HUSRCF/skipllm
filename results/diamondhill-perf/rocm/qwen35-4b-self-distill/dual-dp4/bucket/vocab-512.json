@@ -1,0 +1,303 @@
+{
+  "world": 4,
+  "arm": "dynamic",
+  "native_mode": "dyn20_32",
+  "checkpoint_step": 0,
+  "writer_layers": 16,
+  "layers": 32,
+  "parameters": 4209030657,
+  "zero_optimizer": true,
+  "zero_bucket_params": true,
+  "grad_reduce": "bf16",
+  "batch": 2,
+  "accumulate": 2,
+  "chunk": 512,
+  "vocab_checkpoint": false,
+  "compile_vocab": false,
+  "fla_conv": false,
+  "joint_vocab": true,
+  "compile_writer": false,
+  "teacher_topk_bf16": false,
+  "student_loss": "reference",
+  "delta_transform": null,
+  "compile_teacher": false,
+  "compile_reader": false,
+  "blas": "_BlasBackend.Cublaslt",
+  "tuning": null,
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "route_deep_rate": 0.3,
+  "route_group_rows": 2,
+  "effective_tokens_per_step": 8192,
+  "steps": 10,
+  "dev_batch": 2,
+  "eager_dev": false,
+  "ms_per_step": 1869.355265700142,
+  "tokens_per_second": 4382.259568478438,
+  "max_reserved_gib": 58.39453125,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 18.693551817001207,
+      "memory_gib": 58.39453125,
+      "grad_norm": 3.2228593826293945,
+      "loss": 1.4185429811477661,
+      "deep_ce": 2.252960205078125,
+      "parity": {
+        "reference": {
+          "loss": 1.546735405921936,
+          "grad_norm": 9.75,
+          "deep_ce": 2.5497748851776123,
+          "deep_kl": 0.0005502604180946946,
+          "teacher_ce": 2.550274610519409,
+          "teacher_topk_mass": 0.9443548917770386,
+          "short_ce": 4.783492088317871,
+          "short_kl": 2.2179222106933594,
+          "route_loss": 0.6903886198997498
+        },
+        "candidate": {
+          "loss": 1.5467352867126465,
+          "grad_norm": 9.75,
+          "deep_ce": 2.549774646759033,
+          "deep_kl": 0.0005502545973286033,
+          "teacher_ce": 2.550274133682251,
+          "teacher_topk_mass": 0.9443551301956177,
+          "short_ce": 4.7834906578063965,
+          "short_kl": 2.2179226875305176,
+          "route_loss": 0.690388560295105
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.0167236328125,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.006700776517391205
+      },
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.4922831058502197,
+        "grad_norm": 6.221776008605957,
+        "deep_ce": 2.068267822265625,
+        "deep_kl": 0.0005534263327717781,
+        "teacher_ce": 2.069070816040039,
+        "teacher_topk_mass": 0.9588935375213623,
+        "short_ce": 4.802731990814209,
+        "short_kl": 2.723229169845581,
+        "route_loss": 0.6929060220718384
+      },
+      "sample_sha256": {
+        "params": "89e7841153beabef860353675da8f994393abff77d099739af1c97ceca6d3f1c",
+        "gradients": "8da1e68d57c754037bb59efb4bb6d4a1147fb4ef361def64d7a89410b4c04d6c",
+        "adamw": "e1d2e19d40ad83662127ae568d5e9a20fc681e2e5988f8faa86c1b87f59d9051"
+      },
+      "dev": {
+        "deep_ce": 2.9575695395469666,
+        "deep_kl": 0.5181218236684799,
+        "teacher_ce": 2.475556194782257,
+        "teacher_topk_mass": 0.937155157327652,
+        "short_ce": 3.9086105823516846,
+        "short_kl": 1.4213378131389618,
+        "route_loss": 0.5836602002382278,
+        "route_spearman": 0.38994354406411647,
+        "route_top25_recall": 0.4951171875
+      }
+    },
+    {
+      "rank": 1,
+      "elapsed": 18.69355265700142,
+      "memory_gib": 58.373046875,
+      "grad_norm": 3.2228593826293945,
+      "loss": 1.5849180221557617,
+      "deep_ce": 2.436893939971924,
+      "parity": {
+        "reference": {
+          "loss": 1.5251610279083252,
+          "grad_norm": 9.625,
+          "deep_ce": 2.3956432342529297,
+          "deep_kl": 0.00058584293583408,
+          "teacher_ce": 2.396423816680908,
+          "teacher_topk_mass": 0.9462539553642273,
+          "short_ce": 4.799992561340332,
+          "short_kl": 2.3518569469451904,
+          "route_loss": 0.689670205116272
+        },
+        "candidate": {
+          "loss": 1.5251647233963013,
+          "grad_norm": 9.625,
+          "deep_ce": 2.395648717880249,
+          "deep_kl": 0.0005853544571436942,
+          "teacher_ce": 2.396418571472168,
+          "teacher_topk_mass": 0.9462540745735168,
+          "short_ce": 4.7999982833862305,
+          "short_kl": 2.35186767578125,
+          "route_loss": 0.6896704435348511
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.0172119140625,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.007955732755362988
+      },
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.5658038854599,
+        "grad_norm": 6.221776008605957,
+        "deep_ce": 2.592881202697754,
+        "deep_kl": 0.000611013500019908,
+        "teacher_ce": 2.594082832336426,
+        "teacher_topk_mass": 0.9408191442489624,
+        "short_ce": 4.839460849761963,
+        "short_kl": 2.2287144660949707,
+        "route_loss": 0.6905444264411926
+      },
+      "sample_sha256": {
+        "params": "89e7841153beabef860353675da8f994393abff77d099739af1c97ceca6d3f1c",
+        "gradients": "8da1e68d57c754037bb59efb4bb6d4a1147fb4ef361def64d7a89410b4c04d6c",
+        "adamw": "7e4197a93d03f9d0e2ac27ff8b0dc22a1cc2d9c030180bb52d5339e5912e45cf"
+      },
+      "dev": {
+        "deep_ce": 2.9575695395469666,
+        "deep_kl": 0.5181218236684799,
+        "teacher_ce": 2.475556194782257,
+        "teacher_topk_mass": 0.937155157327652,
+        "short_ce": 3.9086105823516846,
+        "short_kl": 1.4213378131389618,
+        "route_loss": 0.5836602002382278,
+        "route_spearman": 0.38994354406411647,
+        "route_top25_recall": 0.4951171875
+      }
+    },
+    {
+      "rank": 2,
+      "elapsed": 18.693526046999978,
+      "memory_gib": 58.380859375,
+      "grad_norm": 3.2228593826293945,
+      "loss": 1.8728474378585815,
+      "deep_ce": 3.400744915008545,
+      "parity": {
+        "reference": {
+          "loss": 1.6464252471923828,
+          "grad_norm": 9.1875,
+          "deep_ce": 2.5830612182617188,
+          "deep_kl": 0.0005628222716040909,
+          "teacher_ce": 2.583815097808838,
+          "teacher_topk_mass": 0.9182752370834351,
+          "short_ce": 5.283502578735352,
+          "short_kl": 2.515655994415283,
+          "route_loss": 0.692206859588623
+        },
+        "candidate": {
+          "loss": 1.6464248895645142,
+          "grad_norm": 9.1875,
+          "deep_ce": 2.5830612182617188,
+          "deep_kl": 0.000562847126275301,
+          "teacher_ce": 2.583815574645996,
+          "teacher_topk_mass": 0.9182755947113037,
+          "short_ce": 5.283501625061035,
+          "short_kl": 2.5156540870666504,
+          "route_loss": 0.6922067403793335
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.0159912109375,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.00706855021417141
+      },
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.5675495862960815,
+        "grad_norm": 6.221776008605957,
+        "deep_ce": 2.49002742767334,
+        "deep_kl": 0.0005243801278993487,
+        "teacher_ce": 2.4883992671966553,
+        "teacher_topk_mass": 0.9321167469024658,
+        "short_ce": 4.943764686584473,
+        "short_kl": 2.3702738285064697,
+        "route_loss": 0.6918798685073853
+      },
+      "sample_sha256": {
+        "params": "89e7841153beabef860353675da8f994393abff77d099739af1c97ceca6d3f1c",
+        "gradients": "8da1e68d57c754037bb59efb4bb6d4a1147fb4ef361def64d7a89410b4c04d6c",
+        "adamw": "f11d31d4abeb90c8d0e5c1ceb11e9f3ae8ddb243a63fefea58cb93efcdd2f5ad"
+      },
+      "dev": {
+        "deep_ce": 2.9575695395469666,
+        "deep_kl": 0.5181218236684799,
+        "teacher_ce": 2.475556194782257,
+        "teacher_topk_mass": 0.937155157327652,
+        "short_ce": 3.9086105823516846,
+        "short_kl": 1.4213378131389618,
+        "route_loss": 0.5836602002382278,
+        "route_spearman": 0.38994354406411647,
+        "route_top25_recall": 0.4951171875
+      }
+    },
+    {
+      "rank": 3,
+      "elapsed": 18.69247003900091,
+      "memory_gib": 58.380859375,
+      "grad_norm": 3.2228593826293945,
+      "loss": 1.722278118133545,
+      "deep_ce": 2.666937828063965,
+      "parity": {
+        "reference": {
+          "loss": 1.4421195983886719,
+          "grad_norm": 9.625,
+          "deep_ce": 2.1581249237060547,
+          "deep_kl": 0.0005289976252242923,
+          "teacher_ce": 2.1591272354125977,
+          "teacher_topk_mass": 0.944369912147522,
+          "short_ce": 4.574759483337402,
+          "short_kl": 2.380779266357422,
+          "route_loss": 0.6913692355155945
+        },
+        "candidate": {
+          "loss": 1.4421206712722778,
+          "grad_norm": 9.5625,
+          "deep_ce": 2.1581249237060547,
+          "deep_kl": 0.0005289829568937421,
+          "teacher_ce": 2.1591272354125977,
+          "teacher_topk_mass": 0.9443702697753906,
+          "short_ce": 4.574761867523193,
+          "short_kl": 2.380784034729004,
+          "route_loss": 0.6913692951202393
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.018310546875,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.007841563783586025
+      },
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.5377705097198486,
+        "grad_norm": 6.221776008605957,
+        "deep_ce": 2.2340378761291504,
+        "deep_kl": 0.0005296794697642326,
+        "teacher_ce": 2.2348570823669434,
+        "teacher_topk_mass": 0.9437730312347412,
+        "short_ce": 4.862491130828857,
+        "short_kl": 2.674166440963745,
+        "route_loss": 0.6904466152191162
+      },
+      "sample_sha256": {
+        "params": "89e7841153beabef860353675da8f994393abff77d099739af1c97ceca6d3f1c",
+        "gradients": "8da1e68d57c754037bb59efb4bb6d4a1147fb4ef361def64d7a89410b4c04d6c",
+        "adamw": "042aa92f214637724cec28ed424ec2c4c0b81d6a68363aabe4b51f2d1172b9ef"
+      },
+      "dev": {
+        "deep_ce": 2.9575695395469666,
+        "deep_kl": 0.5181218236684799,
+        "teacher_ce": 2.475556194782257,
+        "teacher_topk_mass": 0.937155157327652,
+        "short_ce": 3.9086105823516846,
+        "short_kl": 1.4213378131389618,
+        "route_loss": 0.5836602002382278,
+        "route_spearman": 0.38994354406411647,
+        "route_top25_recall": 0.4951171875
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "device": {
+    "host": "DiamondHill",
+    "hip": 0,
+    "oam_uuids": [
+      "0e00740c-0000-1000-80cf-54daf70a58aa",
+      "d400740c-0000-1000-8015-759b395bdf0d"
+    ],
+    "runner_sha256": "4c7fb96e11c0bf1da2a5d74679870b5fb45558d51f444ebfbb5049fc1689005d",
+    "overlay": {
+      "/media/PM4500/skipllm/diamondhill-perf/runs/parity-packed-gqa-forward/screen-20261203t133847760z-r2a-delta/code": {
+        "aotriton_shared_query_probe.py": "8c3f4f1de3a42dfd57f50506a599cd910a6cd677cc3b702e84f622f859128f63",
+        "attention_delta_probe.py": "5c07a4de36c396a308ad7b53024b46d410aa73203b694aa69915121459599d49",
+        "attention_delta_train_probe.py": "eb75064c1ba9da8d517054bb9d5120708a547eeed54f75d5ca512b885b02a184",
+        "attention_gluon_kv_probe.py": "b0f3303c9f3172db068b806513975db2940a1f19788ded8912cb5c3e58d473c8",
+        "attention_kv_pair_probe.py": "337ad4d172a52465830a13dfc87e2bcb393443b02b5d7184529b9a5aa2f833f2",
+        "attention_kv_pair_train_probe.py": "c932c1986fd3a116ef444701999c53a97f704efb6b92ca1f9c3e7022dcab5509",
+        "attention_kv_persistent_pair.py": "56806a6868d707a6c4e2c1ace376b59b0413610ad1d8c35cfcc5de1f065261dc",
+        "ddp_probe.py": "7c211b01892d1ed8bb44ae9ad879795eb763b00afc7dd888d0fddd031e768398",
+        "ffn_stride_probe.py": "57d09b4dbe195f564d32e6e4e21e22da951a4a441a5041a11da1f265d11befb7",
+        "gate_up_paired_mfma_probe.py": "73715d5363ba3bb17346e9d3789577707fef982ec50e3e4c3f8c7715d51a5244",
+        "gate_up_paired_train_probe.py": "d337f307da38a770b3eb5af759d09fe79a67e5a2507547b605aa20b3e44498f5",
+        "gemm_probe.py": "0baa0b21737270af97134f0d2bce279b3b04480bfad608dc9955ee15a4af001c",
+        "gluon_gate_up_forward_probe.py": "24a69186ce7fff67fb4919f6b5ee3a7810e76e6b7714bbb8a28c2c36af9a2535",
+        "gqa_query_split_probe.py": "dbab4bc7631929020586bd9794736676f8906ea6d9ff7d1f223877b9ef7f4d9c",
+        "native_reader_aotriton.py": "b3aec7a1573294920c26b075883cf8ceb6c178bd75c1eff73efaa3fc1364b474",
+        "native_reader_gpu_availability.py": "e2773ea4fc416f65577c43e9213be08a280e067914dd73adf34084ef93cd5863",
+        "native_reader_model.py": "7cb41e80abc0a223ceb692452ccc5413e9bd307f39e79e40092ec4e5f0f627d1",
+        "native_reader_rope_attention.py": "89a9ecabcfcc89a8432d3837ec08a88965c48e2857c4ca226a0ae9359d2de04b",
+        "native_reader_shared_gqa.py": "83a9c6d1c3ebe8655b5bc1fff28665bc9c0f01995810ab33195d6a2b0fe790c5",
+        "native_reader_training_bench.py": "76ebb89b34264cccad171256cd66dfda692e48c774ee0a28acae621b3373eeb6",
+        "native_reader_wave64_attention.py": "8904deea248a9a44341b4945d187a7425e39a00d7583eae574182f9497128638",
+        "native_reader_wave64_ffn.py": "13d1f05d6912d754e1a4403d213d4b85eabd5c3e5b63a7f2d5f16842f1312492",
+        "native_reader_wave64_swiglu.py": "10fb0badd158980db1f466a4066730b8b7cfc1b8f2ffe767309bf0fa8aee17d3",
+        "native_reader_web_train.py": "2becb0968d1b89a513962b8c11b60e6610963a7ef13371f1d32137bd839cde4f",
+        "native_reader_web_vocab.py": "d3e743b2082a67c462f3db788233e44616685d0eafc3a5b3f305e46309c699c4",
+        "packed_gqa_forward_probe.py": "b562e40cee2b74d34bde09c198c30cb41d8af6eaa68af7ef03bfe9974cc07912",
+        "packed_gqa_forward_train_probe.py": "30e7dafc885777949178c65a57e9312c183f39c1a1f53d1c768fac54f28c20ab",
+        "residual_next_norm_train_probe.py": "7e04441db007087b423afb3eb320be70f04e03e91b27a3887fb1667136192988",
+        "rocblas_gemm_scan.py": "a67baa5edf17c88165afa84ec78f1ff0ba180b415c850ca6bc9faa73863acfc8",
+        "sharded_adam_probe.py": "b290fea9095e05036ca0129796c5bc914508a3f467af70ca4bc39283150dee78",
+        "shared_scores_attention_probe.py": "48b422705292185f230c61d0e9624f30cc1bf766e0335df579f3a13f74daac1f",
+        "streamed_vocab_probe.py": "cebea954362c431b60033e8627abf81b44c3f81526d2cfdbf178911690ffae17",
+        "swiglu_vector_layout_probe.py": "d50609e62341b1cacb3a0770a962dfd8fd72e2750b36117fe25beb228f276cc6",
+        "topology_reduce_probe.py": "77a3edae0b965c0c814566a3f1a05a090961cd0fe20dfca00732d9a5e33f5d17",
+        "vocab_column_algorithms_probe.py": "96c5bd66f9caf1e3765992bf4fa2a862a447c12a687eacf7aad2af084b195806",
+        "vocab_layout_scan.py": "11c8baaec853945b7e4156f0ece963eb444496f7c2b901e1673e9a11fced907d",
+        "vocab_lt_scan.py": "9cb41bd96140f10e2f9e8e84215210f0ecd84154eea850719c5e9dbf21d6ecd9",
+        "vocab_transpose_probe.py": "e7a185d3165a5c0b820da668b4884cee0e5f18f3e4291eb1e65ac858a8a44848",
+        "web_vocab_gemm_probe.py": "b7e739a9a398795db7dd3c04ba301ef1db1b9e5b8c3d8cee2444a21a3ddf9bde"
+      }
+    }
+  },
+  "design": {
+    "compatible": {
+      "shape": {
+        "width": 768,
+        "heads": 12,
+        "kv_heads": 3,
+        "vocab": 50257,
+        "max_seq": 1024,
+        "layers": 36,
+        "split": 18,
+        "keep_tail": 3,
+        "ffn_hidden": 2048
+      },
+      "dynamic": true,
+      "data": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+      "batch_rows": 512,
+      "world": 1,
+      "micro": 48,
+      "seed": 379,
+      "deep_rate": 0.3,
+      "deep_only_steps": 0,
+      "lr": 0.0006,
+      "warmup": 2,
+      "compile_head": true,
+      "router_group_rows": 8
+    },
+    "steps": 4,
+    "stable": 3,
+    "batch_tokens": 524288,
+    "parameters": 256790529,
+    "pytorch": "2.12.0a0+git78258b9",
+    "device": "AMD Instinct MI250X / MI250"
+  },
+  "pairs": [
+    {
+      "control": "screen-20261203t133847760z-r2a-delta-hip0-1-4-379-hip0-native-aot-shared-query",
+      "candidate": "screen-20261203t133847760z-r2a-delta-hip0-2-4-379-hip0-native-aot-query-delta-scheduled",
+      "audited_update": 1,
+      "fingerprints": {
+        "before_sha256": true,
+        "gradient_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "training_equal": true,
+      "evaluation_equal": true,
+      "exact": true,
+      "timed_steps": 2,
+      "tps": [
+        46066.44859705184,
+        45809.11530415459
+      ],
+      "speedup_pct": -0.5586132656940301,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "candidate_dispatches": {
+        "scheduled_query_delta_dispatches": {
+          "48": 1560,
+          "32": 156
+        }
+      }
+    },
+    {
+      "control": "screen-20261203t133847760z-r2a-delta-hip0-4-4-379-hip0-native-aot-shared-query",
+      "candidate": "screen-20261203t133847760z-r2a-delta-hip0-3-4-379-hip0-native-aot-query-delta-scheduled",
+      "audited_update": 1,
+      "fingerprints": {
+        "before_sha256": true,
+        "gradient_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "training_equal": true,
+      "evaluation_equal": true,
+      "exact": true,
+      "timed_steps": 2,
+      "tps": [
+        46011.09659340625,
+        45820.09650966345
+      ],
+      "speedup_pct": -0.4151174344542041,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "candidate_dispatches": {
+        "scheduled_query_delta_dispatches": {
+          "48": 1560,
+          "32": 156
+        }
+      }
+    }
+  ],
+  "repeats": {
+    "control": {
+      "control": "screen-20261203t133847760z-r2a-delta-hip0-1-4-379-hip0-native-aot-shared-query",
+      "candidate": "screen-20261203t133847760z-r2a-delta-hip0-4-4-379-hip0-native-aot-shared-query",
+      "audited_update": 1,
+      "fingerprints": {
+        "before_sha256": true,
+        "gradient_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "training_equal": true,
+      "evaluation_equal": true,
+      "exact": true,
+      "timed_steps": 2,
+      "tps": [
+        46066.44859705184,
+        46011.09659340625
+      ],
+      "speedup_pct": -0.1201568719346402,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "candidate_dispatches": {}
+    },
+    "candidate": {
+      "control": "screen-20261203t133847760z-r2a-delta-hip0-2-4-379-hip0-native-aot-query-delta-scheduled",
+      "candidate": "screen-20261203t133847760z-r2a-delta-hip0-3-4-379-hip0-native-aot-query-delta-scheduled",
+      "audited_update": 1,
+      "fingerprints": {
+        "before_sha256": true,
+        "gradient_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "training_equal": true,
+      "evaluation_equal": true,
+      "exact": true,
+      "timed_steps": 2,
+      "tps": [
+        45809.11530415459,
+        45820.09650966345
+      ],
+      "speedup_pct": 0.023971660303745423,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "candidate_dispatches": {
+        "scheduled_query_delta_dispatches": {
+          "48": 1560,
+          "32": 156
+        }
+      }
+    }
+  },
+  "exact_in_all_pairs": true,
+  "faster_in_all_pairs": false
+}

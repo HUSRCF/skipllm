@@ -1,0 +1,446 @@
+{
+  "world": 1,
+  "arm": "dynamic",
+  "checkpoint_step": 36864,
+  "batch": 8,
+  "accumulate": 1,
+  "chunk": 1024,
+  "vocab_checkpoint": true,
+  "compile_vocab": true,
+  "compile_reader": true,
+  "blas": "_BlasBackend.Cublas",
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "effective_tokens_per_step": 4096,
+  "steps": 20,
+  "ms_per_step": 591.595275956206,
+  "tokens_per_second": 6923.652311759187,
+  "max_reserved_gib": 22.7109375,
+  "torch": "2.11.0+cu130",
+  "hip": null,
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 11.83190551912412,
+      "memory_gib": 22.7109375,
+      "grad_norm": 3.1257541179656982,
+      "loss": 1.6197896003723145,
+      "deep_ce": 3.098512649536133,
+      "parity": null,
+      "first_update": {
+        "loss": 1.818776249885559,
+        "grad_norm": 1.8883333206176758,
+        "deep_ce": 3.5725221633911133,
+        "deep_kl": 0.4891258180141449,
+        "teacher_ce": 2.8840487003326416,
+        "teacher_topk_mass": 0.9207772612571716,
+        "short_ce": 3.68214750289917,
+        "short_kl": 0.5382850170135498,
+        "route_loss": 0.6854104399681091
+      },
+      "profile": [
+        {
+          "operator": "aten::mm",
+          "count": 730,
+          "self_gpu_ms": 253.82537400000007
+        },
+        {
+          "operator": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_tn",
+          "count": 167,
+          "self_gpu_ms": 117.9353390000003
+        },
+        {
+          "operator": "aten::copy_",
+          "count": 932,
+          "self_gpu_ms": 39.5777479999996
+        },
+        {
+          "operator": "aten::add_",
+          "count": 211,
+          "self_gpu_ms": 30.765615999999106
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+          "count": 176,
+          "self_gpu_ms": 29.9767439999996
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_add_exp_mul_squeeze_sub_unsqueeze_3",
+          "count": 8,
+          "self_gpu_ms": 26.27367500000022
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_add_exp_mul_squeeze_sub_unsqueeze_3",
+          "count": 8,
+          "self_gpu_ms": 26.27367500000022
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_t_1",
+          "count": 31,
+          "self_gpu_ms": 26.13847500000012
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_t_1",
+          "count": 31,
+          "self_gpu_ms": 26.13847500000012
+        },
+        {
+          "operator": "ampere_bf16_s1688gemm_bf16_128x64_sliced1x2_ldg8_f2f_nn",
+          "count": 8,
+          "self_gpu_ms": 25.23718700000009
+        },
+        {
+          "operator": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1})",
+          "count": 199,
+          "self_gpu_ms": 24.978366000000083
+        },
+        {
+          "operator": "ampere_bf16_s1688gemm_bf16_64x128_sliced1x2_ldg8_f2f_tn",
+          "count": 126,
+          "self_gpu_ms": 24.523680999999907
+        },
+        {
+          "operator": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_nt",
+          "count": 8,
+          "self_gpu_ms": 24.07842599999998
+        },
+        {
+          "operator": "aten::topk",
+          "count": 4,
+          "self_gpu_ms": 22.729798999999883
+        },
+        {
+          "operator": "Optimizer.step#AdamW.step",
+          "count": 1,
+          "self_gpu_ms": 22.43441000000003
+        },
+        {
+          "operator": "aten::_fused_adamw_",
+          "count": 1,
+          "self_gpu_ms": 22.248391000000062
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::FusedOptimizerTensorListMetadata<4>, at::native::(anonymous namespace)::FusedAdamMathFunctor<float, 4, (at::native::ADAM_MODE)1, false>, float const*, double, double, double, double, double, bool, float const*, float const*>(at::native::(anonymous namespace)::FusedOptimizerTensorListMetadata<4>, at::native::(anonymous namespace)::FusedAdamMathFunctor<float, 4, (at::native::ADAM_MODE)1, false>, float const*, double, double, double, double, double, bool, float const*, float const*)",
+          "count": 35,
+          "self_gpu_ms": 22.248391000000062
+        },
+        {
+          "operator": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nt_align8::Params)",
+          "count": 90,
+          "self_gpu_ms": 19.65064100000012
+        },
+        {
+          "operator": "void at::native::mbtopk::computeBlockDigitCounts<float, unsigned int, unsigned int, 2>(at::cuda::detail::TensorInfo<float const, unsigned int>, unsigned int, unsigned int*, unsigned int, unsigned int, int, int, unsigned int, unsigned int, unsigned int*, short*)",
+          "count": 16,
+          "self_gpu_ms": 17.67436400000003
+        },
+        {
+          "operator": "triton_red_fused__to_copy_gather_logsumexp_squeeze_sub_unsqueeze_2",
+          "count": 16,
+          "self_gpu_ms": 17.314525000000053
+        },
+        {
+          "operator": "triton_red_fused__to_copy_gather_logsumexp_squeeze_sub_unsqueeze_2",
+          "count": 16,
+          "self_gpu_ms": 17.314525000000053
+        },
+        {
+          "operator": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn",
+          "count": 133,
+          "self_gpu_ms": 17.096122000000147
+        },
+        {
+          "operator": "triton_poi_fused_neg_new_zeros_scatter_add_unsqueeze_0",
+          "count": 16,
+          "self_gpu_ms": 16.60712800000014
+        },
+        {
+          "operator": "triton_poi_fused_neg_new_zeros_scatter_add_unsqueeze_0",
+          "count": 16,
+          "self_gpu_ms": 16.60712800000014
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_5",
+          "count": 38,
+          "self_gpu_ms": 13.473791000000055
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_5",
+          "count": 38,
+          "self_gpu_ms": 13.473791000000055
+        },
+        {
+          "operator": "aten::mul",
+          "count": 640,
+          "self_gpu_ms": 11.828946999999607
+        },
+        {
+          "operator": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+          "count": 358,
+          "self_gpu_ms": 9.698784999999708
+        },
+        {
+          "operator": "ChunkGatedDeltaRuleFunction",
+          "count": 27,
+          "self_gpu_ms": 9.094392999999956
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::exp_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+          "count": 35,
+          "self_gpu_ms": 8.851694000000029
+        },
+        {
+          "operator": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1})",
+          "count": 30,
+          "self_gpu_ms": 8.840301999999864
+        },
+        {
+          "operator": "aten::exp_",
+          "count": 4,
+          "self_gpu_ms": 8.812559999999998
+        },
+        {
+          "operator": "aten::sub",
+          "count": 17,
+          "self_gpu_ms": 8.568492999999911
+        },
+        {
+          "operator": "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_tn",
+          "count": 27,
+          "self_gpu_ms": 8.441966000000022
+        },
+        {
+          "operator": "aten::_conv_depthwise2d",
+          "count": 27,
+          "self_gpu_ms": 8.413647000000015
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<c10::BFloat16, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16 const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16 const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16 const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16 const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16 const, 0ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<1ul, int>, c10::BFloat16 const, 1ul, torch::headeronly::DefaultPtrTraits, int>, bool, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+          "count": 27,
+          "self_gpu_ms": 8.413647000000015
+        },
+        {
+          "operator": "ChunkGatedDeltaRuleFunctionBackward",
+          "count": 9,
+          "self_gpu_ms": 7.644514000000025
+        },
+        {
+          "operator": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nt",
+          "count": 54,
+          "self_gpu_ms": 7.342146999999764
+        },
+        {
+          "operator": "aten::sum",
+          "count": 161,
+          "self_gpu_ms": 6.658845999999903
+        },
+        {
+          "operator": "Command Buffer Full",
+          "count": 314,
+          "self_gpu_ms": 6.345753000000142
+        },
+        {
+          "operator": "aten::_foreach_mul_",
+          "count": 1,
+          "self_gpu_ms": 6.345753000000142
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::(anonymous namespace)::BinaryOpScalarTensorFunctor<float, 1, 1, 0>, std::multiplies<float>, float*, float>(at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::(anonymous namespace)::BinaryOpScalarTensorFunctor<float, 1, 1, 0>, std::multiplies<float>, float*, float)",
+          "count": 35,
+          "self_gpu_ms": 6.345753000000142
+        },
+        {
+          "operator": "aten::_flash_attention_backward",
+          "count": 18,
+          "self_gpu_ms": 5.763188999999838
+        },
+        {
+          "operator": "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_32x6_nn_align8::Params)",
+          "count": 27,
+          "self_gpu_ms": 5.5855239999999755
+        },
+        {
+          "operator": "aten::silu",
+          "count": 64,
+          "self_gpu_ms": 4.8711749999999725
+        },
+        {
+          "operator": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+          "count": 40,
+          "self_gpu_ms": 4.863242000000377
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+          "count": 75,
+          "self_gpu_ms": 4.826895000000117
+        },
+        {
+          "operator": "void pytorch_flash::flash_bwd_dq_dk_dv_loop_seqk_parallel_kernel<Flash_bwd_kernel_traits<256, 64, 32, 8, 4, 1, 2, true, true, cutlass::bfloat16_t, Flash_kernel_traits<256, 64, 32, 8, cutlass::bfloat16_t> >, false, true, false, false, false, true, false>(pytorch_flash::Flash_bwd_params)",
+          "count": 18,
+          "self_gpu_ms": 4.725450999999943
+        },
+        {
+          "operator": "void at::native::mbtopk::gatherTopK<float, unsigned int, 2>(at::cuda::detail::TensorInfo<float const, unsigned int>, unsigned int, unsigned int, bool, unsigned int, unsigned int, at::cuda::detail::TensorInfo<float, unsigned int>, unsigned int, at::cuda::detail::TensorInfo<long, unsigned int>, unsigned int, unsigned int, unsigned int, float*, unsigned int*, unsigned int*, unsigned int)",
+          "count": 4,
+          "self_gpu_ms": 4.382023000000015
+        },
+        {
+          "operator": "aten::amax",
+          "count": 4,
+          "self_gpu_ms": 4.231973999999988
+        },
+        {
+          "operator": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::MaxNanFunctor<float> >, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::MaxNanFunctor<float> >, unsigned int, float, 4, 4>)",
+          "count": 4,
+          "self_gpu_ms": 4.231973999999988
+        },
+        {
+          "operator": "aten::silu_backward",
+          "count": 22,
+          "self_gpu_ms": 4.02416200000007
+        },
+        {
+          "operator": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+          "count": 310,
+          "self_gpu_ms": 3.877320999999748
+        },
+        {
+          "operator": "aten::convolution_backward",
+          "count": 9,
+          "self_gpu_ms": 3.607677000000258
+        },
+        {
+          "operator": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+          "count": 36,
+          "self_gpu_ms": 3.4880330000000312
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+          "count": 303,
+          "self_gpu_ms": 3.387041999999861
+        },
+        {
+          "operator": "aten::_foreach_norm",
+          "count": 1,
+          "self_gpu_ms": 3.114847000000067
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::LpNormFunctor<float, (at::native::NormType)1, float, 1, 1, 0>, float*, int>(at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::LpNormFunctor<float, (at::native::NormType)1, float, 1, 1, 0>, float*, int)",
+          "count": 35,
+          "self_gpu_ms": 3.108447000000044
+        },
+        {
+          "operator": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1})",
+          "count": 27,
+          "self_gpu_ms": 3.0504259999999666
+        },
+        {
+          "operator": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::silu_backward_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16, c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::silu_backward_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16, c10::BFloat16)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::silu_backward_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16, c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::silu_backward_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16, c10::BFloat16)#1} const&)::{lambda(int)#1})",
+          "count": 9,
+          "self_gpu_ms": 2.9042810000000174
+        },
+        {
+          "operator": "ampere_bf16_s1688gemm_bf16_64x128_sliced1x2_ldg8_f2f_nn",
+          "count": 9,
+          "self_gpu_ms": 2.8366039999999337
+        },
+        {
+          "operator": "chunk_fwd_kernel_o",
+          "count": 27,
+          "self_gpu_ms": 2.725115999999972
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+          "count": 138,
+          "self_gpu_ms": 2.436276000000129
+        },
+        {
+          "operator": "aten::_flash_attention_forward",
+          "count": 24,
+          "self_gpu_ms": 2.2388030000000434
+        },
+        {
+          "operator": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<256, 64, 64, 4, false, false, cutlass::bfloat16_t, Flash_kernel_traits<256, 64, 64, 4, cutlass::bfloat16_t> >, false, true, false, false, false, true, false, false>(pytorch_flash::Flash_fwd_params)",
+          "count": 24,
+          "self_gpu_ms": 2.2388030000000434
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::conv_depthwise2d_backward_kernel<0, 1, c10::BFloat16, int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16 const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16 const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16 const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16 const, 4ul, torch::headeronly::DefaultPtrTraits, int>, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+          "count": 9,
+          "self_gpu_ms": 2.206226000000141
+        },
+        {
+          "operator": "aten::add",
+          "count": 310,
+          "self_gpu_ms": 2.19412500000015
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_silu_backward_view_2",
+          "count": 15,
+          "self_gpu_ms": 2.1707399999999906
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_silu_backward_view_2",
+          "count": 15,
+          "self_gpu_ms": 2.1707399999999906
+        },
+        {
+          "operator": "chunk_bwd_kernel_dqkwg",
+          "count": 9,
+          "self_gpu_ms": 2.032178000000131
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul> >(int, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul>)",
+          "count": 37,
+          "self_gpu_ms": 1.8207490000000062
+        },
+        {
+          "operator": "recompute_w_u_fwd_kernel",
+          "count": 36,
+          "self_gpu_ms": 1.8054879999999103
+        },
+        {
+          "operator": "aten::fill_",
+          "count": 73,
+          "self_gpu_ms": 1.5849110000002493
+        },
+        {
+          "operator": "l2norm_fwd_kernel",
+          "count": 54,
+          "self_gpu_ms": 1.5669889999999813
+        },
+        {
+          "operator": "aten::cat",
+          "count": 64,
+          "self_gpu_ms": 1.541033000000034
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+          "count": 90,
+          "self_gpu_ms": 1.4900959999996275
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::conv_depthwise2d_grad_weight_kernel<c10::BFloat16, unsigned int>(torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16 const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16 const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16 const, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16 const, 4ul, torch::headeronly::DefaultPtrTraits, int>, torch::headeronly::detail::GenericPackedTensorAccessor<torch::headeronly::detail::TensorAccessor<c10::ArrayRef<long>, c10::BFloat16, 3ul, torch::headeronly::DefaultPtrTraits, int>, at::detail::IndexBoundsCheck<4ul, int>, c10::BFloat16, 4ul, torch::headeronly::DefaultPtrTraits, int>, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)",
+          "count": 9,
+          "self_gpu_ms": 1.4014510000001172
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_9",
+          "count": 15,
+          "self_gpu_ms": 1.3435330000000103
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_9",
+          "count": 15,
+          "self_gpu_ms": 1.3435330000000103
+        },
+        {
+          "operator": "chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64",
+          "count": 9,
+          "self_gpu_ms": 1.3360439999999945
+        }
+      ]
+    }
+  ]
+}

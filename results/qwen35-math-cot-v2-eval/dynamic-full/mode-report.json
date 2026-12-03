@@ -1,0 +1,192 @@
+{
+  "count": 400,
+  "accuracy": 0.07,
+  "correct": 28,
+  "status_counts": {
+    "wrong_answer": 336,
+    "truncated": 30,
+    "answer_verified": 28,
+    "review_final_answer": 6
+  },
+  "truncation_rate": 0.075,
+  "completion_tokens": {
+    "n": 400,
+    "sum": 59110,
+    "p50": 126,
+    "p90": 262,
+    "p99": 384,
+    "max": 384,
+    "mean": 147.78
+  },
+  "slices": {
+    "all": {
+      "count": 400,
+      "correct": 28,
+      "accuracy": 0.07
+    },
+    "math": {
+      "count": 200,
+      "correct": 13,
+      "accuracy": 0.065
+    },
+    "mathqa": {
+      "count": 200,
+      "correct": 15,
+      "accuracy": 0.075
+    },
+    "math/Level 1": {
+      "count": 30,
+      "correct": 6,
+      "accuracy": 0.2
+    },
+    "math/Level 2": {
+      "count": 71,
+      "correct": 5,
+      "accuracy": 0.0704
+    },
+    "math/Level 3": {
+      "count": 99,
+      "correct": 2,
+      "accuracy": 0.0202
+    },
+    "math/algebra": {
+      "count": 140,
+      "correct": 7,
+      "accuracy": 0.05
+    },
+    "math/geometry": {
+      "count": 60,
+      "correct": 6,
+      "accuracy": 0.1
+    },
+    "mathqa/geometry": {
+      "count": 81,
+      "correct": 7,
+      "accuracy": 0.0864
+    },
+    "mathqa/physics": {
+      "count": 21,
+      "correct": 2,
+      "accuracy": 0.0952
+    },
+    "mathqa/general": {
+      "count": 60,
+      "correct": 3,
+      "accuracy": 0.05
+    },
+    "mathqa/gain": {
+      "count": 30,
+      "correct": 2,
+      "accuracy": 0.0667
+    },
+    "all_geometry": {
+      "count": 141,
+      "correct": 13,
+      "accuracy": 0.0922
+    }
+  },
+  "routing": {
+    "total_tokens": 59110,
+    "total_deep_tokens": 59110,
+    "overall_deep_rate": 1.0,
+    "overall_skip_rate": 0.0,
+    "mean_layers": 24.0,
+    "rollups": {
+      "rhs_and_final_value": {
+        "tokens": 15462,
+        "deep_tokens": 15462,
+        "deep_rate": 1.0
+      },
+      "all_math_eval_and_formula": {
+        "tokens": 27708,
+        "deep_tokens": 27708,
+        "deep_rate": 1.0
+      },
+      "structural_and_template": {
+        "tokens": 19674,
+        "deep_tokens": 19674,
+        "deep_rate": 1.0
+      },
+      "prose_words": {
+        "tokens": 11728,
+        "deep_tokens": 11728,
+        "deep_rate": 1.0
+      },
+      "deep_rate_ratio_rhs_vs_structural": 1.0
+    },
+    "by_category": {
+      "final_answer_value": {
+        "tokens": 985,
+        "deep_tokens": 985,
+        "deep_rate": 1.0
+      },
+      "lhs_number_or_formula": {
+        "tokens": 12246,
+        "deep_tokens": 12246,
+        "deep_rate": 1.0
+      },
+      "newline_or_ws": {
+        "tokens": 7418,
+        "deep_tokens": 7418,
+        "deep_rate": 1.0
+      },
+      "operator_or_punct": {
+        "tokens": 11516,
+        "deep_tokens": 11516,
+        "deep_rate": 1.0
+      },
+      "prose_word": {
+        "tokens": 11728,
+        "deep_tokens": 11728,
+        "deep_rate": 1.0
+      },
+      "rhs_result_value": {
+        "tokens": 14477,
+        "deep_tokens": 14477,
+        "deep_rate": 1.0
+      },
+      "stop_or_marker": {
+        "tokens": 740,
+        "deep_tokens": 740,
+        "deep_rate": 1.0
+      }
+    }
+  },
+  "pilot_head_thresholds": {
+    "joint": {
+      "deep_25": 1.5703125,
+      "deep_28": 1.3046875,
+      "deep_30": 1.1328125,
+      "deep_32": 0.9609375,
+      "deep_35": 0.71484375
+    },
+    "refit_cold_bce": {
+      "deep_25": 1.8671875,
+      "deep_28": 1.5546875,
+      "deep_30": 1.34375,
+      "deep_32": 1.15625,
+      "deep_35": 0.86328125
+    },
+    "refit_cold_ce_bce": {
+      "deep_25": 2.515625,
+      "deep_28": 2.296875,
+      "deep_30": 2.15625,
+      "deep_32": 2.015625,
+      "deep_35": 1.8125
+    },
+    "refit_warm_bce": {
+      "deep_25": 1.703125,
+      "deep_28": 1.40625,
+      "deep_30": 1.21875,
+      "deep_32": 1.0234375,
+      "deep_35": 0.74609375
+    },
+    "refit_warm_l1": {
+      "deep_25": 0.283203125,
+      "deep_28": 0.2578125,
+      "deep_30": 0.2412109375,
+      "deep_32": 0.2255859375,
+      "deep_35": 0.203125
+    }
+  }
+}

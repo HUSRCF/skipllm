@@ -1,0 +1,83 @@
+[
+  {
+    "name": "forward",
+    "rows": 16384,
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_50257_16384_768_ld_768_768_50304"
+    ],
+    "production_us": 11355.050086975098,
+    "candidates": [
+      {
+        "backend": "default",
+        "us": 11368.550300598145,
+        "fp32_error": 0.0016602006508037448,
+        "bitwise": true
+      },
+      {
+        "backend": "cublaslt",
+        "us": 11376.049995422363,
+        "fp32_error": 0.0016602006508037448,
+        "bitwise": true
+      },
+      {
+        "backend": "ck",
+        "error": "wrong! device_gemm with the specified compilation parameters does not support this GEMM problem"
+      }
+    ]
+  },
+  {
+    "name": "dh",
+    "rows": 16384,
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_768_16384_50257_ld_768_50304_768"
+    ],
+    "production_us": 9253.265380859375,
+    "candidates": [
+      {
+        "backend": "default",
+        "us": 9659.765243530273,
+        "fp32_error": 0.0016938229091465473,
+        "bitwise": true
+      },
+      {
+        "backend": "cublaslt",
+        "us": 9658.405303955078,
+        "fp32_error": 0.0016938229091465473,
+        "bitwise": true
+      },
+      {
+        "backend": "ck",
+        "error": "wrong! device_gemm with the specified compilation parameters does not support this GEMM problem"
+      }
+    ]
+  },
+  {
+    "name": "dw",
+    "rows": 16384,
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_768_50257_16384_ld_768_50304_768"
+    ],
+    "production_us": 9590.524673461914,
+    "candidates": [
+      {
+        "backend": "default",
+        "us": 9601.6845703125,
+        "fp32_error": 0.0016407195944339037,
+        "bitwise": true
+      },
+      {
+        "backend": "cublaslt",
+        "us": 9599.525451660156,
+        "fp32_error": 0.0016407195944339037,
+        "bitwise": true
+      },
+      {
+        "backend": "ck",
+        "error": "wrong! device_gemm with the specified compilation parameters does not support this GEMM problem"
+      }
+    ]
+  }
+]

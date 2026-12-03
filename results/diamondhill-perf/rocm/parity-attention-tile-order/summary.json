@@ -1,0 +1,121 @@
+{
+  "paired_aotriton_211": {
+    "reference": "rocm/parity-attention-two-seeds/211-base",
+    "candidate": "rocm/parity-attention-tile-order/entry-grouped-wave64-211",
+    "training_tokens": 16777216,
+    "reference_tokens_per_second": 41691.4574529841,
+    "candidate_tokens_per_second": 44348.89916797625,
+    "relative_throughput_change": 0.06374067680385065,
+    "deep_bpb_change": 0.0010071855131084106,
+    "short_bpb_change": 0.000356858016159034,
+    "first_update_hash_matches": {
+      "gradient_sha256": false,
+      "before_sha256": true,
+      "after_sha256": false,
+      "moment_sha256": false
+    },
+    "first_gradient_sample_relative_l2": 0.0007237893795982331,
+    "train_metrics_match": false,
+    "dev_records_match": false
+  },
+  "paired_aotriton_379": {
+    "reference": "rocm/parity-tail-micro-16m/b48-joint-gcd4",
+    "candidate": "rocm/parity-attention-tile-order/entry-grouped-wave64-379",
+    "training_tokens": 16777216,
+    "reference_tokens_per_second": 41344.337865155,
+    "candidate_tokens_per_second": 44078.1531958594,
+    "relative_throughput_change": 0.06612308896131713,
+    "deep_bpb_change": 0.026494193218906226,
+    "short_bpb_change": 0.01740446777147886,
+    "first_update_hash_matches": {
+      "gradient_sha256": false,
+      "before_sha256": true,
+      "after_sha256": false,
+      "moment_sha256": false
+    },
+    "first_gradient_sample_relative_l2": 0.0006440733245380595,
+    "train_metrics_match": false,
+    "dev_records_match": false
+  },
+  "matched_211_grouping_effect": {
+    "reference": "rocm/parity-attention-factorial-211/wave64-backward",
+    "candidate": "rocm/parity-attention-tile-order/entry-grouped-wave64-211",
+    "training_tokens": 16777216,
+    "reference_tokens_per_second": 43790.41084713937,
+    "candidate_tokens_per_second": 44348.89916797625,
+    "relative_throughput_change": 0.012753667070775077,
+    "deep_bpb_change": 0.0,
+    "short_bpb_change": 0.0,
+    "first_update_hash_matches": {
+      "gradient_sha256": true,
+      "before_sha256": true,
+      "after_sha256": true,
+      "moment_sha256": true
+    },
+    "first_gradient_sample_relative_l2": 0.0,
+    "train_metrics_match": true,
+    "dev_records_match": true
+  },
+  "same_gcd_short_order_comparison": {
+    "reference": "rocm/parity-attention-tile-order/original-order",
+    "candidate": "rocm/parity-attention-tile-order/grouped-order",
+    "training_tokens": 4194304,
+    "reference_tokens_per_second": 43675.95184322774,
+    "candidate_tokens_per_second": 43913.638407203725,
+    "relative_throughput_change": 0.005442046571283665,
+    "deep_bpb_change": 0.0,
+    "short_bpb_change": 0.0,
+    "first_update_hash_matches": {
+      "gradient_sha256": true,
+      "before_sha256": true,
+      "after_sha256": true,
+      "moment_sha256": true
+    },
+    "first_gradient_sample_relative_l2": 0.0,
+    "train_metrics_match": true,
+    "dev_records_match": true
+  },
+  "amd_379_fraction_of_4090_379": 0.889860903945591,
+  "nvidia_4090_379_tokens_per_second": 49533.75634373805,
+  "factorial_211": {
+    "rank": 1,
+    "gcd": {
+      "ck_forward": 0,
+      "other": 2
+    },
+    "aotriton": {
+      "directory": "rocm/parity-attention-two-seeds/211-base",
+      "tokens_per_second": 41691.4574529841,
+      "deep_short_bpb": [
+        2.348105028264936,
+        2.3478734144491273
+      ]
+    },
+    "ck_only": {
+      "directory": "rocm/parity-attention-factorial-211/ck-forward",
+      "tokens_per_second": 41796.7158698693,
+      "deep_short_bpb": [
+        2.3563708164509443,
+        2.3648183298200656
+      ]
+    },
+    "wave64_only": {
+      "directory": "rocm/parity-attention-factorial-211/wave64-backward",
+      "tokens_per_second": 43790.41084713937,
+      "deep_short_bpb": [
+        2.3491122137780445,
+        2.3482302724652864
+      ]
+    },
+    "ck_wave64": {
+      "directory": "rocm/parity-attention-two-seeds/211-pipeline-ck",
+      "tokens_per_second": 44189.59401399035,
+      "deep_short_bpb": [
+        2.368069244307452,
+        2.3664649839273237
+      ]
+    }
+  },
+  "training_layout_microbenchmark": "rocm/parity-attention-tile-order/training-layout.json",
+  "first_32_step_attempt": "rocm/parity-attention-tile-order/excluded-inline-kernel-211/provenance.json"
+}

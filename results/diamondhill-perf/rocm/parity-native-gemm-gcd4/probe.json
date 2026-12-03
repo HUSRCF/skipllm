@@ -1,0 +1,115 @@
+{
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "tuning": "runs/native26-tunable16-gcd6/tuning.csv",
+  "rows": [
+    {
+      "shape": "query",
+      "dimensions": [
+        16384,
+        768,
+        768
+      ],
+      "direction": "forward",
+      "baseline_us": 178.00524830818176,
+      "tuned_us": 173.4251230955124,
+      "relative_l2": 2.7592228434514254e-05
+    },
+    {
+      "shape": "query",
+      "dimensions": [
+        16384,
+        768,
+        768
+      ],
+      "direction": "dx",
+      "baseline_us": 197.7657526731491,
+      "tuned_us": 175.505131483078,
+      "relative_l2": 2.9446975531755015e-05
+    },
+    {
+      "shape": "query",
+      "dimensions": [
+        16384,
+        768,
+        768
+      ],
+      "direction": "dw",
+      "baseline_us": 210.58624982833862,
+      "tuned_us": 189.90549445152283,
+      "relative_l2": 6.0016227507730946e-05
+    },
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        16384,
+        768,
+        4096
+      ],
+      "direction": "forward",
+      "baseline_us": 977.1084785461426,
+      "tuned_us": 868.7852621078491,
+      "relative_l2": 2.8427566576283425e-05
+    },
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        16384,
+        768,
+        4096
+      ],
+      "direction": "dx",
+      "baseline_us": 838.0443453788757,
+      "tuned_us": 792.7631139755249,
+      "relative_l2": 4.6672845201101154e-05
+    },
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        16384,
+        768,
+        4096
+      ],
+      "direction": "dw",
+      "baseline_us": 807.8436255455017,
+      "tuned_us": 799.7033596038818,
+      "relative_l2": 5.792491356260143e-05
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        16384,
+        2048,
+        768
+      ],
+      "direction": "forward",
+      "baseline_us": 454.1732370853424,
+      "tuned_us": 414.0320122241974,
+      "relative_l2": 3.2480984373250976e-05
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        16384,
+        2048,
+        768
+      ],
+      "direction": "dx",
+      "baseline_us": 459.5133662223816,
+      "tuned_us": 420.3122556209564,
+      "relative_l2": 2.7068430426879786e-05
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        16384,
+        2048,
+        768
+      ],
+      "direction": "dw",
+      "baseline_us": 411.1120104789734,
+      "tuned_us": 426.19237303733826,
+      "relative_l2": 4.766424171975814e-05
+    }
+  ]
+}

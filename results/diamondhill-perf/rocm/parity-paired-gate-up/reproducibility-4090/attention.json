@@ -1,0 +1,25 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.11.0+cu130",
+  "attention_backend": "flash",
+  "replays_per_mode": 4,
+  "batch": 16,
+  "context": 1024,
+  "query_heads": 12,
+  "kv_heads": 3,
+  "head_dim": 64,
+  "distinct_hash_counts": {
+    "false": {
+      "output": 1,
+      "dQ": 4,
+      "dK": 1,
+      "dV": 1
+    },
+    "true": {
+      "output": 1,
+      "dQ": 1,
+      "dK": 1,
+      "dV": 1
+    }
+  }
+}

@@ -1,0 +1,58 @@
+--- a/native_reader_web_train.py
++++ b/native_reader_web_train.py
+@@ -335,6 +335,8 @@
+         design["packed_vocab_gradient_abi"] = 1
+     if args.packed_vocab_forward_chunk is not None:
+         design["packed_vocab_forward_chunk"] = args.packed_vocab_forward_chunk
++    if args.stage_step_inputs:
++        design["stage_step_inputs"] = True
+     if router_group_rows is not None:
+         compatible["router_group_rows"] = router_group_rows
+         design["router_target"] = "top positive detached CE gain per row group, ties in token order"
+@@ -371,6 +373,14 @@
+         print(f"Starting after step {completed} with {design['parameters']:,} parameters", flush=True)
+ 
+     stats = torch.zeros(3, device=device)
++    microbatches = []
++    for offset in range(0, rows_per_rank, args.micro):
++        count = min(args.micro, rows_per_rank - offset)
++        microbatches.append((offset, count, offset * world + rank * count))
++    staged_host = staged_rows = None
++    if args.stage_step_inputs:
++        staged_host = torch.empty((rows_per_rank, data.width), dtype=torch.long, pin_memory=True)
++        staged_rows = staged_host.numpy()
+     pause = torch.zeros(1, device=device, dtype=torch.uint8) if args.pause_file is not None else None
+     evaluate = not args.benchmark or args.benchmark_eval
+     timed_steps, timed_seconds = 0, 0.0
+@@ -386,10 +396,18 @@
+             group["lr"] = args.lr * scale
+         optimizer.zero_grad(set_to_none=True)
+         stats.zero_()
+-        for offset in range(0, rows_per_rank, args.micro):
+-            count = min(args.micro, rows_per_rank - offset)
+-            first = (step - 1) * args.batch_rows + offset * world + rank * count
+-            batch = torch.from_numpy(data.rows(first, count).astype(np.int64)).to(device)
++        step_first = (step - 1) * args.batch_rows
++        step_batch = None
++        if staged_rows is not None:
++            for offset, count, local_first in microbatches:
++                np.copyto(staged_rows[offset:offset + count], data.rows(step_first + local_first, count))
++            # The end-of-update device synchronization protects the pinned buffer before reuse.
++            step_batch = staged_host.to(device, non_blocking=True)
++        for offset, count, local_first in microbatches:
++            if step_batch is None:
++                batch = torch.from_numpy(data.rows(step_first + local_first, count).astype(np.int64)).to(device)
++            else:
++                batch = step_batch[offset:offset + count]
+             micro_fraction = count / rows_per_rank
+             head_options = {"head_gradient_scale": micro_fraction} if args.stream_vocab_head else {}
+             sync = wrapped.no_sync() if offset + count < rows_per_rank else nullcontext()
+@@ -493,6 +511,8 @@
+     parser.add_argument("--gfx90a-attention", choices=("wave64", "ck-wave64", "wave64-serial-kv"),
+                         help="Select Wave64 backward, CK forward, or AOTriton-ordered KV accumulation")
+     parser.add_argument("--benchmark", action="store_true")
++    parser.add_argument("--stage-step-inputs", action="store_true",
++                        help="Gather a rank's update into pinned memory and enqueue one asynchronous copy")
+     parser.add_argument("--benchmark-eval", action="store_true",
+                         help="Run held-out validation during a benchmark without saving checkpoints")
+     for name, default in (("layers", 26), ("steps", 20), ("micro", 4), ("batch-rows", 512), ("seed", 379),

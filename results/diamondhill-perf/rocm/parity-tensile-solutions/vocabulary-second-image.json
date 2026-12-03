@@ -1,0 +1,215 @@
+[
+  {
+    "name": "forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_50257_16384_768_ld_768_768_50304"
+    ],
+    "dimensions": [
+      50257,
+      16384,
+      768,
+      true,
+      false,
+      768,
+      768,
+      50304
+    ],
+    "baseline_us": 11350.9521484375,
+    "reported": 188,
+    "successful": 188,
+    "failures": {},
+    "best": [
+      {
+        "index": -606610598,
+        "us": 10577.190399169922,
+        "reference_fp32_relative_l2": 0.0016602006508037448,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606602864,
+        "us": 10598.489761352539,
+        "reference_fp32_relative_l2": 0.0016602006508037448,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606610338,
+        "us": 10824.668884277344,
+        "reference_fp32_relative_l2": 0.0016602006508037448,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606610564,
+        "us": 10888.467788696289,
+        "reference_fp32_relative_l2": 0.0016602006508037448,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606603079,
+        "us": 10898.907661437988,
+        "reference_fp32_relative_l2": 0.0016602006508037448,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606610592,
+        "us": 10914.908409118652,
+        "reference_fp32_relative_l2": 0.0016602006508037448,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606603107,
+        "us": 10915.887832641602,
+        "reference_fp32_relative_l2": 0.0016602006508037448,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606610518,
+        "us": 10984.188079833984,
+        "reference_fp32_relative_l2": 0.0016602006508037448,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "dh",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_768_16384_50257_ld_768_50304_768"
+    ],
+    "dimensions": [
+      768,
+      16384,
+      50257,
+      false,
+      false,
+      768,
+      50304,
+      768
+    ],
+    "baseline_us": 9182.143211364746,
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606615116,
+        "us": 9325.617790222168,
+        "reference_fp32_relative_l2": 0.002546811243519187,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606615163,
+        "us": 9693.056106567383,
+        "reference_fp32_relative_l2": 0.002546811243519187,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604872,
+        "us": 9694.616317749023,
+        "reference_fp32_relative_l2": 0.002546811243519187,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606615207,
+        "us": 9736.995697021484,
+        "reference_fp32_relative_l2": 0.0025468082167208195,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605129,
+        "us": 9849.015235900879,
+        "reference_fp32_relative_l2": 0.0025468082167208195,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606615417,
+        "us": 9849.234580993652,
+        "reference_fp32_relative_l2": 0.0025468082167208195,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604962,
+        "us": 10273.371696472168,
+        "reference_fp32_relative_l2": 0.0025468082167208195,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606615256,
+        "us": 10288.291931152344,
+        "reference_fp32_relative_l2": 0.0025468082167208195,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_768_50257_16384_ld_768_50304_768"
+    ],
+    "dimensions": [
+      768,
+      50257,
+      16384,
+      false,
+      true,
+      768,
+      50304,
+      768
+    ],
+    "baseline_us": 9534.196853637695,
+    "reported": 325,
+    "successful": 325,
+    "failures": {},
+    "best": [
+      {
+        "index": -606607446,
+        "us": 10300.037384033203,
+        "reference_fp32_relative_l2": 0.0016407195944339037,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606601867,
+        "us": 10300.577163696289,
+        "reference_fp32_relative_l2": 0.0016407195944339037,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606601819,
+        "us": 10303.537368774414,
+        "reference_fp32_relative_l2": 0.0016407195944339037,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606607397,
+        "us": 10308.276176452637,
+        "reference_fp32_relative_l2": 0.0016407195944339037,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606607311,
+        "us": 10316.515922546387,
+        "reference_fp32_relative_l2": 0.0016407195944339037,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606601733,
+        "us": 10321.475982666016,
+        "reference_fp32_relative_l2": 0.0016407195944339037,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606607395,
+        "us": 10330.395698547363,
+        "reference_fp32_relative_l2": 0.0016407195944339037,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606607328,
+        "us": 10551.074981689453,
+        "reference_fp32_relative_l2": 0.0016407195944339037,
+        "bitwise_equal": false
+      }
+    ]
+  }
+]

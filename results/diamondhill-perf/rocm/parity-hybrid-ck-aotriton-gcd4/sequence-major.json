@@ -1,0 +1,86 @@
+[
+  {
+    "batch": 32,
+    "forward_impl": "aotriton",
+    "backward_impl": "aotriton-split",
+    "forward_us": 988.8520240783691,
+    "forward_backward_us": 4636.236190795898,
+    "lse_max_abs_difference": 0.0,
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "aotriton_output_relative_l2": 0.0,
+    "fp32_relative_l2": {
+      "out": 0.0020010308362543583,
+      "dq": 0.0024925803299993277,
+      "dk": 0.002458656672388315,
+      "dv": 0.0023018706124275923
+    }
+  },
+  {
+    "batch": 32,
+    "forward_impl": "ck",
+    "backward_impl": "aotriton-split",
+    "forward_us": 779.8893451690674,
+    "forward_backward_us": 4386.312961578369,
+    "lse_max_abs_difference": 2.384185791015625e-06,
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "aotriton_output_relative_l2": 0.0007125327829271555,
+    "fp32_relative_l2": {
+      "out": 0.0020632792729884386,
+      "dq": 0.002503385301679373,
+      "dk": 0.002472224645316601,
+      "dv": 0.002301958855241537
+    }
+  },
+  {
+    "batch": 8,
+    "forward_impl": "aotriton",
+    "backward_impl": "aotriton-split",
+    "forward_us": 298.96363615989685,
+    "forward_backward_us": 1416.6370630264282,
+    "lse_max_abs_difference": 0.0,
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "aotriton_output_relative_l2": 0.0,
+    "fp32_relative_l2": {
+      "out": 0.0019960440695285797,
+      "dq": 0.002496656496077776,
+      "dk": 0.002468436723574996,
+      "dv": 0.0022914607543498278
+    }
+  },
+  {
+    "batch": 8,
+    "forward_impl": "ck",
+    "backward_impl": "aotriton-split",
+    "forward_us": 230.1027476787567,
+    "forward_backward_us": 1324.7358798980713,
+    "lse_max_abs_difference": 2.384185791015625e-06,
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "aotriton_output_relative_l2": 0.0007139459485188127,
+    "fp32_relative_l2": {
+      "out": 0.0020592892542481422,
+      "dq": 0.0025087438989430666,
+      "dk": 0.0024758586660027504,
+      "dv": 0.002291344804689288
+    }
+  }
+]

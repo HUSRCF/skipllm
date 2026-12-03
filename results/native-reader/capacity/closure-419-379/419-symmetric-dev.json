@@ -1,0 +1,43 @@
+{
+  "seed": 419,
+  "split": "held-out dev",
+  "test_rescored": false,
+  "arms": {
+    "fixed26": {
+      "candidates": {
+        "e1040": 53,
+        "3e-5": 56,
+        "1e-4": 43
+      },
+      "pick": "3e-5",
+      "new_run": "results/native-reader/capacity/d192-n40000-s419/report-dynamic-fmt-mixrep/fixed26-from-e1040-lr0.0001-s12000-graph"
+    },
+    "fixed36": {
+      "candidates": {
+        "e1040": 170,
+        "3e-5": 197,
+        "1e-4": 193
+      },
+      "pick": "3e-5",
+      "new_run": "results/native-reader/capacity/d192-n40000-s419/report-dynamic-fmt-mixrep/fixed36-from-e1040-lr0.0001-s12000-srcsplit-graph"
+    },
+    "dynamic": {
+      "template": {
+        "e1040": 0,
+        "3e-5": 1,
+        "1e-4": 161
+      },
+      "online": {
+        "3e-5": 1,
+        "1e-4": 161
+      },
+      "pick": "1e-4"
+    }
+  },
+  "seed211_existing_test": {
+    "lr": 3e-05,
+    "run": "results/native-reader/capacity/d192-n40000-s211/report-dynamic-fmt-mixrep/dynamic-from-e1040-lr3e-05-s12000-srcsplit-graph",
+    "dynamic": 91,
+    "fixed36": 116
+  }
+}

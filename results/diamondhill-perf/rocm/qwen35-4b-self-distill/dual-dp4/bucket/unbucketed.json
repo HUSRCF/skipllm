@@ -1,0 +1,191 @@
+{
+  "world": 4,
+  "arm": "dynamic",
+  "native_mode": "dyn20_32",
+  "checkpoint_step": 0,
+  "writer_layers": 16,
+  "layers": 32,
+  "parameters": 4209030657,
+  "zero_optimizer": true,
+  "zero_bucket_params": false,
+  "grad_reduce": "bf16",
+  "batch": 2,
+  "accumulate": 2,
+  "chunk": 256,
+  "vocab_checkpoint": true,
+  "compile_vocab": false,
+  "fla_conv": false,
+  "joint_vocab": false,
+  "compile_writer": false,
+  "teacher_topk_bf16": false,
+  "student_loss": "reference",
+  "delta_transform": null,
+  "compile_teacher": false,
+  "compile_reader": false,
+  "blas": "_BlasBackend.Cublaslt",
+  "tuning": null,
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "route_deep_rate": 0.3,
+  "route_group_rows": 2,
+  "effective_tokens_per_step": 8192,
+  "steps": 10,
+  "dev_batch": 2,
+  "eager_dev": false,
+  "ms_per_step": 2154.029848999926,
+  "tokens_per_second": 3803.104215943612,
+  "max_reserved_gib": 55.65234375,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 21.54029848999926,
+      "memory_gib": 55.6484375,
+      "grad_norm": 4.884270668029785,
+      "loss": 1.433465838432312,
+      "deep_ce": 2.2668559551239014,
+      "parity": null,
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.4922831058502197,
+        "grad_norm": 6.220134258270264,
+        "deep_ce": 2.068268299102783,
+        "deep_kl": 0.0005534181836992502,
+        "teacher_ce": 2.069071054458618,
+        "teacher_topk_mass": 0.9588932991027832,
+        "short_ce": 4.802732467651367,
+        "short_kl": 2.7232279777526855,
+        "route_loss": 0.6929060816764832
+      },
+      "sample_sha256": {
+        "params": "6c32ac3293a54c038471043197b7252b3d4553e63b7babc26fc8bcb80ff4df16",
+        "gradients": "86991b345d8d5b55df300c4e62738688b04f951bcbe3f612fc0c9a63506e0953",
+        "adamw": "fa35d3b213cfc2ae6d50fa40c59cccbef5fe7cba070fdd54425fe3cf89ea17e9"
+      },
+      "dev": {
+        "deep_ce": 2.987255275249481,
+        "deep_kl": 0.5492100417613983,
+        "teacher_ce": 2.4755553603172302,
+        "teacher_topk_mass": 0.9371548146009445,
+        "short_ce": 3.9467161297798157,
+        "short_kl": 1.4616821110248566,
+        "route_loss": 0.5822554528713226,
+        "route_spearman": 0.3900768534353953,
+        "route_top25_recall": 0.4951171875
+      }
+    },
+    {
+      "rank": 1,
+      "elapsed": 21.539876779001133,
+      "memory_gib": 55.64453125,
+      "grad_norm": 4.884270668029785,
+      "loss": 1.6028252840042114,
+      "deep_ce": 2.4572501182556152,
+      "parity": null,
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.565804362297058,
+        "grad_norm": 6.220134258270264,
+        "deep_ce": 2.592881679534912,
+        "deep_kl": 0.0006110063986852765,
+        "teacher_ce": 2.594083309173584,
+        "teacher_topk_mass": 0.9408188462257385,
+        "short_ce": 4.839463233947754,
+        "short_kl": 2.228715419769287,
+        "route_loss": 0.6905444860458374
+      },
+      "sample_sha256": {
+        "params": "6c32ac3293a54c038471043197b7252b3d4553e63b7babc26fc8bcb80ff4df16",
+        "gradients": "86991b345d8d5b55df300c4e62738688b04f951bcbe3f612fc0c9a63506e0953",
+        "adamw": "e08e23a43a8489bece16f683356b4dac618f87b3e812824011cf957d43e88e4c"
+      },
+      "dev": {
+        "deep_ce": 2.987255275249481,
+        "deep_kl": 0.5492100417613983,
+        "teacher_ce": 2.4755553603172302,
+        "teacher_topk_mass": 0.9371548146009445,
+        "short_ce": 3.9467161297798157,
+        "short_kl": 1.4616821110248566,
+        "route_loss": 0.5822554528713226,
+        "route_spearman": 0.3900768534353953,
+        "route_top25_recall": 0.4951171875
+      }
+    },
+    {
+      "rank": 2,
+      "elapsed": 21.540077839999867,
+      "memory_gib": 55.65234375,
+      "grad_norm": 4.884270668029785,
+      "loss": 1.894731044769287,
+      "deep_ce": 3.4241907596588135,
+      "parity": null,
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.5675463676452637,
+        "grad_norm": 6.220134258270264,
+        "deep_ce": 2.4900317192077637,
+        "deep_kl": 0.0005255081923678517,
+        "teacher_ce": 2.4884192943573,
+        "teacher_topk_mass": 0.9321164488792419,
+        "short_ce": 4.943765640258789,
+        "short_kl": 2.3702433109283447,
+        "route_loss": 0.6918796300888062
+      },
+      "sample_sha256": {
+        "params": "6c32ac3293a54c038471043197b7252b3d4553e63b7babc26fc8bcb80ff4df16",
+        "gradients": "86991b345d8d5b55df300c4e62738688b04f951bcbe3f612fc0c9a63506e0953",
+        "adamw": "e8cd639ce9e2ee25d38f0a5ae1bfb00e36165118c7c74e182af6c161f20eb700"
+      },
+      "dev": {
+        "deep_ce": 2.987255275249481,
+        "deep_kl": 0.5492100417613983,
+        "teacher_ce": 2.4755553603172302,
+        "teacher_topk_mass": 0.9371548146009445,
+        "short_ce": 3.9467161297798157,
+        "short_kl": 1.4616821110248566,
+        "route_loss": 0.5822554528713226,
+        "route_spearman": 0.3900768534353953,
+        "route_top25_recall": 0.4951171875
+      }
+    },
+    {
+      "rank": 3,
+      "elapsed": 21.539432634999685,
+      "memory_gib": 55.65234375,
+      "grad_norm": 4.884270668029785,
+      "loss": 1.7342267036437988,
+      "deep_ce": 2.6821718215942383,
+      "parity": null,
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.5377707481384277,
+        "grad_norm": 6.220134258270264,
+        "deep_ce": 2.2340383529663086,
+        "deep_kl": 0.0005296884337440133,
+        "teacher_ce": 2.2348575592041016,
+        "teacher_topk_mass": 0.9437727928161621,
+        "short_ce": 4.862493515014648,
+        "short_kl": 2.674166440963745,
+        "route_loss": 0.690446674823761
+      },
+      "sample_sha256": {
+        "params": "6c32ac3293a54c038471043197b7252b3d4553e63b7babc26fc8bcb80ff4df16",
+        "gradients": "86991b345d8d5b55df300c4e62738688b04f951bcbe3f612fc0c9a63506e0953",
+        "adamw": "e14db94446921172198d2bfff2880c2a4d2b77c569724fd14c23bc05e83d4db5"
+      },
+      "dev": {
+        "deep_ce": 2.987255275249481,
+        "deep_kl": 0.5492100417613983,
+        "teacher_ce": 2.4755553603172302,
+        "teacher_topk_mass": 0.9371548146009445,
+        "short_ce": 3.9467161297798157,
+        "short_kl": 1.4616821110248566,
+        "route_loss": 0.5822554528713226,
+        "route_spearman": 0.3900768534353953,
+        "route_top25_recall": 0.4951171875
+      }
+    }
+  ]
+}

@@ -1,0 +1,516 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.11.0+cu130",
+  "hip": null,
+  "cuda": "13.0",
+  "compact_head": true,
+  "operators": [
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "query-forward",
+      "us": 130.048006772995,
+      "tflops": 148.61706312605634,
+      "fp32_sample_relative_l2": 0.0016468865796923637,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "query-dx",
+      "us": 127.74400413036346,
+      "tflops": 151.29753418623335,
+      "fp32_sample_relative_l2": 0.0016776053234934807,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "query-dw",
+      "us": 141.78399741649628,
+      "tflops": 136.31547413087185,
+      "fp32_sample_relative_l2": 0.0031730281189084053,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "kv-forward",
+      "us": 68.0679976940155,
+      "tflops": 141.9709223626777,
+      "fp32_sample_relative_l2": 0.0015805045841261744,
+      "leading_dimensions": [
+        768,
+        768,
+        384
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "kv-dx",
+      "us": 70.39999961853027,
+      "tflops": 137.26813165289255,
+      "fp32_sample_relative_l2": 0.0016297622350975871,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "kv-dw",
+      "us": 72.95999675989151,
+      "tflops": 132.4517111452565,
+      "fp32_sample_relative_l2": 0.0022066861856728792,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "gate-up-forward",
+      "us": 658.30397605896,
+      "tflops": 156.58300550013368,
+      "fp32_sample_relative_l2": 0.0016748362686485052,
+      "leading_dimensions": [
+        768,
+        768,
+        4096
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "gate-up-dx",
+      "us": 703.8440108299255,
+      "tflops": 146.4517897686675,
+      "fp32_sample_relative_l2": 0.001565191661939025,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "gate-up-dw",
+      "us": 703.4479975700378,
+      "tflops": 146.53423630470573,
+      "fp32_sample_relative_l2": 0.002728882012888789,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "down-forward",
+      "us": 340.86400270462036,
+      "tflops": 151.20284671614985,
+      "fp32_sample_relative_l2": 0.0016882003983482718,
+      "leading_dimensions": [
+        2048,
+        2048,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "down-dx",
+      "us": 341.37600660324097,
+      "tflops": 150.9760690706688,
+      "fp32_sample_relative_l2": 0.0015439888229593635,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "down-dw",
+      "us": 363.62800002098083,
+      "tflops": 141.7371807149786,
+      "fp32_sample_relative_l2": 0.0033867070451378822,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "query-forward",
+      "us": 259.86799597740173,
+      "tflops": 148.747465106713,
+      "fp32_sample_relative_l2": 0.0015685595571994781,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "query-dx",
+      "us": 255.48800826072693,
+      "tflops": 151.29753418623335,
+      "fp32_sample_relative_l2": 0.0015929637011140585,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "query-dw",
+      "us": 275.9679853916168,
+      "tflops": 140.06952875039622,
+      "fp32_sample_relative_l2": 0.0033468566834926605,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "kv-forward",
+      "us": 131.54399394989014,
+      "tflops": 146.92691206686706,
+      "fp32_sample_relative_l2": 0.0018056560074910522,
+      "leading_dimensions": [
+        768,
+        768,
+        384
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "kv-dx",
+      "us": 132.86399841308594,
+      "tflops": 145.46719248889042,
+      "fp32_sample_relative_l2": 0.0016052547143772244,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "kv-dw",
+      "us": 147.8399932384491,
+      "tflops": 130.7315592258394,
+      "fp32_sample_relative_l2": 0.004322143737226725,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "gate-up-forward",
+      "us": 1285.248041152954,
+      "tflops": 160.40361362703342,
+      "fp32_sample_relative_l2": 0.0016669125761836767,
+      "leading_dimensions": [
+        768,
+        768,
+        4096
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "gate-up-dx",
+      "us": 1272.3480463027954,
+      "tflops": 162.02990275110471,
+      "fp32_sample_relative_l2": 0.0016872931737452745,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "gate-up-dw",
+      "us": 1397.6199626922607,
+      "tflops": 147.50678704593864,
+      "fp32_sample_relative_l2": 0.0032122074626386166,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "down-forward",
+      "us": 665.7080054283142,
+      "tflops": 154.84148344840645,
+      "fp32_sample_relative_l2": 0.0016293191583827138,
+      "leading_dimensions": [
+        2048,
+        2048,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "down-dx",
+      "us": 664.4480228424072,
+      "tflops": 155.13510697652893,
+      "fp32_sample_relative_l2": 0.0016617102082818747,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "down-dw",
+      "us": 705.5079936981201,
+      "tflops": 146.10637444897128,
+      "fp32_sample_relative_l2": 0.003260162193328142,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "query-forward",
+      "us": 382.07998871803284,
+      "tflops": 151.75371704376164,
+      "fp32_sample_relative_l2": 0.0016039448091760278,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "query-dx",
+      "us": 376.8320083618164,
+      "tflops": 153.86712702050605,
+      "fp32_sample_relative_l2": 0.0016493161674588919,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "query-dw",
+      "us": 396.5440094470978,
+      "tflops": 146.21847037065197,
+      "fp32_sample_relative_l2": 0.003250566776841879,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "kv-forward",
+      "us": 202.2400051355362,
+      "tflops": 143.34962673963017,
+      "fp32_sample_relative_l2": 0.0015954406699165702,
+      "leading_dimensions": [
+        768,
+        768,
+        384
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "kv-dx",
+      "us": 198.7839937210083,
+      "tflops": 145.84186938455755,
+      "fp32_sample_relative_l2": 0.0016171648167073727,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "kv-dw",
+      "us": 222.46399521827698,
+      "tflops": 130.3178486008696,
+      "fp32_sample_relative_l2": 0.004212251398712397,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "gate-up-forward",
+      "us": 1917.6959991455078,
+      "tflops": 161.25477940705457,
+      "fp32_sample_relative_l2": 0.001570109510794282,
+      "leading_dimensions": [
+        768,
+        768,
+        4096
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "gate-up-dx",
+      "us": 1919.2320108413696,
+      "tflops": 161.12572297938786,
+      "fp32_sample_relative_l2": 0.001667793607339263,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "gate-up-dw",
+      "us": 2100.480079650879,
+      "tflops": 147.2223651668234,
+      "fp32_sample_relative_l2": 0.00334409368224442,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "down-forward",
+      "us": 996.7359900474548,
+      "tflops": 155.1251526982973,
+      "fp32_sample_relative_l2": 0.0016162709798663855,
+      "leading_dimensions": [
+        2048,
+        2048,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "down-dx",
+      "us": 992.6400184631348,
+      "tflops": 155.76525203506324,
+      "fp32_sample_relative_l2": 0.0016451984411105514,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "down-dw",
+      "us": 1052.3920059204102,
+      "tflops": 146.92131998928681,
+      "fp32_sample_relative_l2": 0.0032658367417752743,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "vocabulary",
+      "direction": "forward",
+      "us": 11789.183616638184,
+      "tflops": 107.28128917960308,
+      "fp32_sample_relative_l2": 0.0016268470790237188,
+      "leading_dimensions": [
+        768,
+        768,
+        50257
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "vocabulary",
+      "direction": "dh",
+      "us": 9385.727882385254,
+      "tflops": 134.75340779287316,
+      "fp32_sample_relative_l2": 0.0016352679813280702,
+      "leading_dimensions": [
+        768,
+        50257,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "vocabulary",
+      "direction": "dw",
+      "us": 8503.416061401367,
+      "tflops": 148.73537971509853,
+      "fp32_sample_relative_l2": 0.002142437966540456,
+      "leading_dimensions": [
+        768,
+        50257,
+        768
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "world": 4,
+  "arm": "dynamic",
+  "checkpoint_step": 36864,
+  "batch": 8,
+  "accumulate": 1,
+  "chunk": 4096,
+  "vocab_checkpoint": false,
+  "compile_vocab": true,
+  "fla_conv": true,
+  "joint_vocab": true,
+  "compile_writer": true,
+  "compile_teacher": true,
+  "compile_reader": true,
+  "blas": "_BlasBackend.Cublaslt",
+  "tuning": null,
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "effective_tokens_per_step": 16384,
+  "steps": 40,
+  "ms_per_step": 599.0140665751824,
+  "tokens_per_second": 27351.611446579678,
+  "max_reserved_gib": 47.2109375,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 23.960307732995716,
+      "memory_gib": 47.2109375,
+      "grad_norm": 1.5190470218658447,
+      "loss": 1.7624707221984863,
+      "deep_ce": 3.534938335418701,
+      "parity": null,
+      "first_update": {
+        "loss": 1.8184826374053955,
+        "grad_norm": 1.1270005702972412,
+        "deep_ce": 3.5727949142456055,
+        "deep_kl": 0.48869431018829346,
+        "teacher_ce": 2.883403778076172,
+        "teacher_topk_mass": 0.9207784533500671,
+        "short_ce": 3.6823978424072266,
+        "short_kl": 0.5378681421279907,
+        "route_loss": 0.6850296854972839
+      },
+      "state_sha256": {
+        "weights": "845cafd44cd931287e59b85a6791e8b408aa07a52fc9d7382a34f5380db48508",
+        "gradients": "720da5fe4d4cb28777e9939dd1ed2d17e1c7aa08ac922d1850e34cedacd02143",
+        "moments": "9bbc7adc5546a20cae3832c587eaf79c35be1daa828894897ee3c27e6151222a"
+      }
+    },
+    {
+      "rank": 1,
+      "elapsed": 23.95992746000411,
+      "memory_gib": 47.2109375,
+      "grad_norm": 1.5190470218658447,
+      "loss": 1.6040011644363403,
+      "deep_ce": 3.194148063659668,
+      "parity": null,
+      "first_update": {
+        "loss": 1.613433599472046,
+        "grad_norm": 1.1270005702972412,
+        "deep_ce": 3.226355791091919,
+        "deep_kl": 0.40508902072906494,
+        "teacher_ce": 2.7991654872894287,
+        "teacher_topk_mass": 0.9291319847106934,
+        "short_ce": 3.322223663330078,
+        "short_kl": 0.4514368176460266,
+        "route_loss": 0.6759258508682251
+      },
+      "state_sha256": {
+        "weights": "845cafd44cd931287e59b85a6791e8b408aa07a52fc9d7382a34f5380db48508",
+        "gradients": "720da5fe4d4cb28777e9939dd1ed2d17e1c7aa08ac922d1850e34cedacd02143",
+        "moments": "9bbc7adc5546a20cae3832c587eaf79c35be1daa828894897ee3c27e6151222a"
+      }
+    },
+    {
+      "rank": 2,
+      "elapsed": 23.959372721001273,
+      "memory_gib": 47.2109375,
+      "grad_norm": 1.5190470218658447,
+      "loss": 1.6390306949615479,
+      "deep_ce": 3.353322982788086,
+      "parity": null,
+      "first_update": {
+        "loss": 1.7439424991607666,
+        "grad_norm": 1.1270005702972412,
+        "deep_ce": 3.5135657787323,
+        "deep_kl": 0.43114450573921204,
+        "teacher_ce": 2.951923370361328,
+        "teacher_topk_mass": 0.9257804155349731,
+        "short_ce": 3.6134791374206543,
+        "short_kl": 0.47400563955307007,
+        "route_loss": 0.682191014289856
+      },
+      "state_sha256": {
+        "weights": "845cafd44cd931287e59b85a6791e8b408aa07a52fc9d7382a34f5380db48508",
+        "gradients": "720da5fe4d4cb28777e9939dd1ed2d17e1c7aa08ac922d1850e34cedacd02143",
+        "moments": "9bbc7adc5546a20cae3832c587eaf79c35be1daa828894897ee3c27e6151222a"
+      }
+    },
+    {
+      "rank": 3,
+      "elapsed": 23.960562663007295,
+      "memory_gib": 47.2109375,
+      "grad_norm": 1.5190470218658447,
+      "loss": 1.8786444664001465,
+      "deep_ce": 3.559826374053955,
+      "parity": null,
+      "first_update": {
+        "loss": 1.9246948957443237,
+        "grad_norm": 1.1270005702972412,
+        "deep_ce": 3.8073549270629883,
+        "deep_kl": 0.5076231956481934,
+        "teacher_ce": 2.9843664169311523,
+        "teacher_topk_mass": 0.9175443649291992,
+        "short_ce": 3.9300642013549805,
+        "short_kl": 0.5619741678237915,
+        "route_loss": 0.6810365915298462
+      },
+      "state_sha256": {
+        "weights": "845cafd44cd931287e59b85a6791e8b408aa07a52fc9d7382a34f5380db48508",
+        "gradients": "720da5fe4d4cb28777e9939dd1ed2d17e1c7aa08ac922d1850e34cedacd02143",
+        "moments": "9bbc7adc5546a20cae3832c587eaf79c35be1daa828894897ee3c27e6151222a"
+      }
+    }
+  ]
+}

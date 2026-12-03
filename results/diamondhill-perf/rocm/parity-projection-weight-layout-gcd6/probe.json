@@ -1,0 +1,294 @@
+{
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "rows": [
+    {
+      "shape": "q-or-out",
+      "direction": "forward",
+      "dimensions": [
+        32768,
+        768,
+        768
+      ],
+      "calls_per_update": 52,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 326.59998536109924,
+          "fp32_relative_l2": 0.0016732626827433705
+        },
+        "column_default": {
+          "us": 325.080007314682,
+          "fp32_relative_l2": 0.0016732626827433705
+        },
+        "column_cublaslt": {
+          "us": 325.08012652397156,
+          "fp32_relative_l2": 0.0016732626827433705
+        }
+      }
+    },
+    {
+      "shape": "q-or-out",
+      "direction": "dx",
+      "dimensions": [
+        32768,
+        768,
+        768
+      ],
+      "calls_per_update": 52,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 322.07998633384705,
+          "fp32_relative_l2": 0.0015910088550299406
+        },
+        "column_default": {
+          "us": 337.4600112438202,
+          "fp32_relative_l2": 0.0015910088550299406
+        },
+        "column_cublaslt": {
+          "us": 334.8599970340729,
+          "fp32_relative_l2": 0.0015910088550299406
+        }
+      }
+    },
+    {
+      "shape": "q-or-out",
+      "direction": "dw",
+      "dimensions": [
+        32768,
+        768,
+        768
+      ],
+      "calls_per_update": 52,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 351.9200086593628,
+          "fp32_relative_l2": 0.0016547482227906585
+        },
+        "column_default": {
+          "us": 384.1399848461151,
+          "fp32_relative_l2": 0.001654750551097095
+        },
+        "column_cublaslt": {
+          "us": 383.98000597953796,
+          "fp32_relative_l2": 0.001654750551097095
+        }
+      }
+    },
+    {
+      "shape": "kv",
+      "direction": "forward",
+      "dimensions": [
+        32768,
+        768,
+        384
+      ],
+      "calls_per_update": 19,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 181.26000463962555,
+          "fp32_relative_l2": 0.001657237415201962
+        },
+        "column_default": {
+          "us": 191.33999943733215,
+          "fp32_relative_l2": 0.001657237415201962
+        },
+        "column_cublaslt": {
+          "us": 191.56000018119812,
+          "fp32_relative_l2": 0.001657237415201962
+        }
+      }
+    },
+    {
+      "shape": "kv",
+      "direction": "dx",
+      "dimensions": [
+        32768,
+        768,
+        384
+      ],
+      "calls_per_update": 19,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 173.77999424934387,
+          "fp32_relative_l2": 0.0017150976927950978
+        },
+        "column_default": {
+          "us": 223.56000542640686,
+          "fp32_relative_l2": 0.0017150976927950978
+        },
+        "column_cublaslt": {
+          "us": 222.96012938022614,
+          "fp32_relative_l2": 0.0017150976927950978
+        }
+      }
+    },
+    {
+      "shape": "kv",
+      "direction": "dw",
+      "dimensions": [
+        32768,
+        768,
+        384
+      ],
+      "calls_per_update": 19,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 187.04000115394592,
+          "fp32_relative_l2": 0.0016251011984422803
+        },
+        "column_default": {
+          "us": 183.62000584602356,
+          "fp32_relative_l2": 0.0016251003835350275
+        },
+        "column_cublaslt": {
+          "us": 185.2799952030182,
+          "fp32_relative_l2": 0.0016251003835350275
+        }
+      }
+    },
+    {
+      "shape": "gate-up",
+      "direction": "forward",
+      "dimensions": [
+        32768,
+        768,
+        4096
+      ],
+      "calls_per_update": 26,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 1733.8801622390747,
+          "fp32_relative_l2": 0.0016957109328359365
+        },
+        "column_default": {
+          "us": 1751.060128211975,
+          "fp32_relative_l2": 0.0016957109328359365
+        },
+        "column_cublaslt": {
+          "us": 1752.7000904083252,
+          "fp32_relative_l2": 0.0016957109328359365
+        }
+      }
+    },
+    {
+      "shape": "gate-up",
+      "direction": "dx",
+      "dimensions": [
+        32768,
+        768,
+        4096
+      ],
+      "calls_per_update": 26,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 1537.019968032837,
+          "fp32_relative_l2": 0.001620078575797379
+        },
+        "column_default": {
+          "us": 1571.160078048706,
+          "fp32_relative_l2": 0.001620078575797379
+        },
+        "column_cublaslt": {
+          "us": 1570.1799392700195,
+          "fp32_relative_l2": 0.001620078575797379
+        }
+      }
+    },
+    {
+      "shape": "gate-up",
+      "direction": "dw",
+      "dimensions": [
+        32768,
+        768,
+        4096
+      ],
+      "calls_per_update": 26,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 1565.48011302948,
+          "fp32_relative_l2": 0.0016541032819077373
+        },
+        "column_default": {
+          "us": 1590.6201601028442,
+          "fp32_relative_l2": 0.0016541032819077373
+        },
+        "column_cublaslt": {
+          "us": 1595.960021018982,
+          "fp32_relative_l2": 0.0016541032819077373
+        }
+      }
+    },
+    {
+      "shape": "down",
+      "direction": "forward",
+      "dimensions": [
+        32768,
+        2048,
+        768
+      ],
+      "calls_per_update": 26,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 802.9999732971191,
+          "fp32_relative_l2": 0.0016142321983352304
+        },
+        "column_default": {
+          "us": 845.6401228904724,
+          "fp32_relative_l2": 0.0016142321983352304
+        },
+        "column_cublaslt": {
+          "us": 845.7801342010498,
+          "fp32_relative_l2": 0.0016142321983352304
+        }
+      }
+    },
+    {
+      "shape": "down",
+      "direction": "dx",
+      "dimensions": [
+        32768,
+        2048,
+        768
+      ],
+      "calls_per_update": 26,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 818.2200193405151,
+          "fp32_relative_l2": 0.001565195037983358
+        },
+        "column_default": {
+          "us": 959.9599838256836,
+          "fp32_relative_l2": 0.001565195037983358
+        },
+        "column_cublaslt": {
+          "us": 962.580144405365,
+          "fp32_relative_l2": 0.001565195037983358
+        }
+      }
+    },
+    {
+      "shape": "down",
+      "direction": "dw",
+      "dimensions": [
+        32768,
+        2048,
+        768
+      ],
+      "calls_per_update": 26,
+      "measurements": {
+        "row_tuned_default": {
+          "us": 801.4401197433472,
+          "fp32_relative_l2": 0.0017352754948660731
+        },
+        "column_default": {
+          "us": 800.8400201797485,
+          "fp32_relative_l2": 0.0017352754948660731
+        },
+        "column_cublaslt": {
+          "us": 801.5199899673462,
+          "fp32_relative_l2": 0.0017352754948660731
+        }
+      }
+    }
+  ]
+}

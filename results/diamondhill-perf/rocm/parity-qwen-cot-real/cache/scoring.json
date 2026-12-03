@@ -1,0 +1,36 @@
+{
+  "teacher": "/media/PM4500/skipllm/models/Qwen3.5-9B",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "model_load_seconds": 21.44770756800426,
+  "splits": {
+    "train": {
+      "overlength_rows": 0,
+      "shards": [
+        {
+          "rows": 128,
+          "targets": 16574,
+          "prefill_tokens": 43424,
+          "seconds": 32.3565428610018
+        },
+        {
+          "rows": 128,
+          "targets": 17153,
+          "prefill_tokens": 44064,
+          "seconds": 13.50410343700787
+        }
+      ]
+    },
+    "dev": {
+      "overlength_rows": 0,
+      "shards": [
+        {
+          "rows": 64,
+          "targets": 8486,
+          "prefill_tokens": 21344,
+          "seconds": 3.423274061991833
+        }
+      ]
+    }
+  },
+  "peak_reserved_gib": 21.16796875
+}

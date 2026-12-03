@@ -1,0 +1,92 @@
+{
+  "collected_at": "2026-12-01T19:52:40-06:00",
+  "steps_target": 34816,
+  "matched_step": 17408,
+  "matched_tokens": 71303168,
+  "matched_development": {
+    "short-warmup": {
+      "deep_ce": 3.6017302870750427,
+      "deep_kl": 0.5606066919863224,
+      "teacher_ce": 2.7773042023181915,
+      "teacher_topk_mass": 0.9280294179916382,
+      "short_ce": 3.704256594181061,
+      "short_kl": 0.6128895282745361,
+      "route_loss": 0.06048231991007924,
+      "route_spearman": 0.23038749699642241,
+      "route_top25_recall": 0.4111328125
+    },
+    "long-warmup": {
+      "deep_ce": 3.6047448217868805,
+      "deep_kl": 0.5470341369509697,
+      "teacher_ce": 2.7773042023181915,
+      "teacher_topk_mass": 0.9280294179916382,
+      "short_ce": 3.716985374689102,
+      "short_kl": 0.6011464782059193,
+      "route_loss": 0.06650630850344896,
+      "route_spearman": 0.2273521307475276,
+      "route_top25_recall": 0.4150390625
+    }
+  },
+  "last_eight_shared_steps": [
+    13824,
+    14336,
+    14848,
+    15360,
+    15872,
+    16384,
+    16896,
+    17408
+  ],
+  "mean_last_eight_long_minus_short": {
+    "deep_ce": 0.0013033300638198853,
+    "short_ce": 0.014408022165298462,
+    "route_spearman": 0.0050896334998465735,
+    "route_top25_recall": 0.00927734375
+  },
+  "arms": {
+    "short-warmup": {
+      "running": true,
+      "last_training_sample": {
+        "step": 17632,
+        "wall": 22793.930772217922,
+        "short_weight": 0.25,
+        "loss": 2.1164488792419434,
+        "grad_norm": 2.56330943107605,
+        "tokens": 72220672,
+        "tokens_per_second": 3168.416747497768,
+        "memory_gib": 18.349609375,
+        "deep_ce": 4.204057693481445,
+        "deep_kl": 0.5998451709747314,
+        "teacher_ce": 3.1830997467041016,
+        "teacher_topk_mass": 0.8963620066642761,
+        "short_ce": 4.294580936431885,
+        "short_kl": 0.6307950019836426,
+        "route_loss": 0.0571439228951931
+      },
+      "recent_tokens_per_second": 3179.3668422790693,
+      "projected_remaining_hours": 6.149517908200287
+    },
+    "long-warmup": {
+      "running": true,
+      "last_training_sample": {
+        "step": 19008,
+        "wall": 22787.756982991938,
+        "short_weight": 0.25,
+        "loss": 1.8059629201889038,
+        "grad_norm": 2.3089563846588135,
+        "tokens": 77856768,
+        "tokens_per_second": 3416.605155922535,
+        "memory_gib": 18.349609375,
+        "deep_ce": 3.701570510864258,
+        "deep_kl": 0.45223432779312134,
+        "teacher_ce": 3.1079747676849365,
+        "teacher_topk_mass": 0.9014798998832703,
+        "short_ce": 3.815377712249756,
+        "short_kl": 0.5125418901443481,
+        "route_loss": 0.061588238924741745
+      },
+      "recent_tokens_per_second": 3177.030034158381,
+      "projected_remaining_hours": 5.661259389345287
+    }
+  }
+}

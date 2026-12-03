@@ -1,0 +1,635 @@
+{
+  "compilation_only": false,
+  "target": "NVIDIA GeForce RTX 4090",
+  "triton": "3.6.0",
+  "measurements": [
+    {
+      "rows": 32768,
+      "baseline_us": [
+        1743.7440156936646,
+        1698.4319686889648
+      ],
+      "weight_repack_us": 24.191999807953835,
+      "candidates": [
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1348.3519554138184,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1321.5999603271484,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1342.3360586166382,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1307.3920011520386,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1385.472059249878,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1283.9679718017578,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1429.1119575500488,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 2078.7200927734375,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1322.8800296783447,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1273.4559774398804,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1295.7439422607422,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1291.3919687271118,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1372.8200197219849,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1285.248041152954,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1449.9839544296265,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 2085.376024246216,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016569315921515226,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        }
+      ]
+    },
+    {
+      "rows": 49152,
+      "baseline_us": [
+        2521.087884902954,
+        2531.820058822632
+      ],
+      "weight_repack_us": 53.12399938702583,
+      "candidates": [
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1962.3680114746094,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1902.9760360717773,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1932.1759939193726,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1925.76003074646,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 2033.7920188903809,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1919.4879531860352,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 2211.8399143218994,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 3135.744094848633,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1996.0319995880127,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1995.6480264663696,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1934.0800046920776,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1932.4159622192383,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 2055.039882659912,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1971.951961517334,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 2174.463987350464,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 3119.868040084839,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016640081303194165,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "batch": 32,
+  "baseline_us": 982.7907681465149,
+  "baseline_repeat_us": 981.767475605011,
+  "baseline_fp32_relative_l2": 0.0019949653651565313,
+  "fastest": {
+    "config": [
+      16,
+      64,
+      4,
+      2,
+      32,
+      1,
+      true,
+      1
+    ],
+    "reference_epilogue": true,
+    "fusion": false,
+    "us": 787.5139713287354,
+    "output_relative_l2": 1.0002429917221889e-05,
+    "float_reference_relative_l2": 0.0019949604757130146,
+    "exact_output": false,
+    "exact_lse": false,
+    "lse_max_abs_delta": 9.5367431640625e-07,
+    "gradients_vs_fp32": [
+      0.0025185609702020884,
+      0.0024342061951756477,
+      0.0023209131322801113
+    ],
+    "gradients_vs_current": [
+      2.1230360289337113e-05,
+      4.0641087252879515e-05,
+      3.9112248487072065e-05
+    ]
+  },
+  "candidates": [
+    {
+      "config": [
+        16,
+        64,
+        4,
+        2,
+        32,
+        1,
+        true,
+        1
+      ],
+      "reference_epilogue": true,
+      "fusion": true,
+      "us": 790.8539772033691,
+      "output_relative_l2": 2.2875909053254873e-05,
+      "float_reference_relative_l2": 0.0019949658308178186,
+      "exact_output": false,
+      "exact_lse": false,
+      "lse_max_abs_delta": 9.5367431640625e-07
+    },
+    {
+      "config": [
+        16,
+        64,
+        4,
+        2,
+        32,
+        1,
+        true,
+        1
+      ],
+      "reference_epilogue": true,
+      "fusion": false,
+      "us": 787.5139713287354,
+      "output_relative_l2": 1.0002429917221889e-05,
+      "float_reference_relative_l2": 0.0019949604757130146,
+      "exact_output": false,
+      "exact_lse": false,
+      "lse_max_abs_delta": 9.5367431640625e-07,
+      "gradients_vs_fp32": [
+        0.0025185609702020884,
+        0.0024342061951756477,
+        0.0023209131322801113
+      ],
+      "gradients_vs_current": [
+        2.1230360289337113e-05,
+        4.0641087252879515e-05,
+        3.9112248487072065e-05
+      ]
+    },
+    {
+      "config": [
+        32,
+        64,
+        4,
+        4,
+        32,
+        1,
+        true,
+        1
+      ],
+      "reference_epilogue": true,
+      "fusion": true,
+      "us": 850.4518866539001,
+      "output_relative_l2": 2.2875909053254873e-05,
+      "float_reference_relative_l2": 0.0019949658308178186,
+      "exact_output": false,
+      "exact_lse": false,
+      "lse_max_abs_delta": 9.5367431640625e-07
+    },
+    {
+      "config": [
+        32,
+        64,
+        4,
+        4,
+        32,
+        1,
+        true,
+        1
+      ],
+      "reference_epilogue": true,
+      "fusion": false,
+      "us": 844.1521525382996,
+      "output_relative_l2": 1.0002429917221889e-05,
+      "float_reference_relative_l2": 0.0019949604757130146,
+      "exact_output": false,
+      "exact_lse": false,
+      "lse_max_abs_delta": 9.5367431640625e-07
+    },
+    {
+      "config": [
+        16,
+        64,
+        4,
+        2,
+        16,
+        1,
+        true,
+        1
+      ],
+      "reference_epilogue": true,
+      "fusion": true,
+      "us": 845.5520272254944,
+      "output_relative_l2": 2.372941526118666e-05,
+      "float_reference_relative_l2": 0.001994955586269498,
+      "exact_output": false,
+      "exact_lse": false,
+      "lse_max_abs_delta": 9.5367431640625e-07
+    },
+    {
+      "config": [
+        16,
+        64,
+        4,
+        2,
+        16,
+        1,
+        true,
+        1
+      ],
+      "reference_epilogue": true,
+      "fusion": false,
+      "us": 831.852376461029,
+      "output_relative_l2": 1.0330336408514995e-05,
+      "float_reference_relative_l2": 0.0019949516281485558,
+      "exact_output": false,
+      "exact_lse": false,
+      "lse_max_abs_delta": 9.5367431640625e-07
+    },
+    {
+      "config": [
+        32,
+        64,
+        2,
+        2,
+        32,
+        1,
+        true,
+        1
+      ],
+      "reference_epilogue": true,
+      "fusion": true,
+      "us": 868.5511350631714,
+      "output_relative_l2": 2.2875909053254873e-05,
+      "float_reference_relative_l2": 0.0019949658308178186,
+      "exact_output": false,
+      "exact_lse": false,
+      "lse_max_abs_delta": 9.5367431640625e-07
+    },
+    {
+      "config": [
+        32,
+        64,
+        2,
+        2,
+        32,
+        1,
+        true,
+        1
+      ],
+      "reference_epilogue": true,
+      "fusion": false,
+      "us": 856.8916320800781,
+      "output_relative_l2": 1.0002429917221889e-05,
+      "float_reference_relative_l2": 0.0019949604757130146,
+      "exact_output": false,
+      "exact_lse": false,
+      "lse_max_abs_delta": 9.5367431640625e-07
+    }
+  ]
+}

@@ -1,0 +1,5233 @@
+{
+  "partition": "pilot",
+  "modes": {
+    "native24": {
+      "count": 400,
+      "accuracy": 0.36,
+      "correct": 144,
+      "status_counts": {
+        "wrong_answer": 237,
+        "answer_verified": 144,
+        "truncated": 13,
+        "review_final_answer": 6
+      },
+      "truncation_rate": 0.0325,
+      "completion_tokens": {
+        "n": 400,
+        "sum": 56599,
+        "p50": 129,
+        "p90": 228,
+        "p99": 384,
+        "max": 384,
+        "mean": 141.5
+      },
+      "slices": {
+        "all": {
+          "count": 400,
+          "correct": 144,
+          "accuracy": 0.36
+        },
+        "math": {
+          "count": 200,
+          "correct": 82,
+          "accuracy": 0.41
+        },
+        "mathqa": {
+          "count": 200,
+          "correct": 62,
+          "accuracy": 0.31
+        },
+        "math/Level 1": {
+          "count": 30,
+          "correct": 22,
+          "accuracy": 0.7333
+        },
+        "math/Level 2": {
+          "count": 71,
+          "correct": 26,
+          "accuracy": 0.3662
+        },
+        "math/Level 3": {
+          "count": 99,
+          "correct": 34,
+          "accuracy": 0.3434
+        },
+        "math/algebra": {
+          "count": 140,
+          "correct": 63,
+          "accuracy": 0.45
+        },
+        "math/geometry": {
+          "count": 60,
+          "correct": 19,
+          "accuracy": 0.3167
+        },
+        "mathqa/geometry": {
+          "count": 81,
+          "correct": 24,
+          "accuracy": 0.2963
+        },
+        "mathqa/physics": {
+          "count": 21,
+          "correct": 7,
+          "accuracy": 0.3333
+        },
+        "mathqa/general": {
+          "count": 60,
+          "correct": 20,
+          "accuracy": 0.3333
+        },
+        "mathqa/gain": {
+          "count": 30,
+          "correct": 8,
+          "accuracy": 0.2667
+        },
+        "all_geometry": {
+          "count": 141,
+          "correct": 43,
+          "accuracy": 0.305
+        }
+      },
+      "routing": {
+        "total_tokens": 56599,
+        "total_deep_tokens": 56599,
+        "overall_deep_rate": 1.0,
+        "overall_skip_rate": 0.0,
+        "mean_layers": 24.0,
+        "rollups": {
+          "rhs_and_final_value": {
+            "tokens": 14812,
+            "deep_tokens": 14812,
+            "deep_rate": 1.0
+          },
+          "all_math_eval_and_formula": {
+            "tokens": 25602,
+            "deep_tokens": 25602,
+            "deep_rate": 1.0
+          },
+          "structural_and_template": {
+            "tokens": 17932,
+            "deep_tokens": 17932,
+            "deep_rate": 1.0
+          },
+          "prose_words": {
+            "tokens": 13065,
+            "deep_tokens": 13065,
+            "deep_rate": 1.0
+          },
+          "deep_rate_ratio_rhs_vs_structural": 1.0
+        },
+        "by_category": {
+          "final_answer_value": {
+            "tokens": 1044,
+            "deep_tokens": 1044,
+            "deep_rate": 1.0
+          },
+          "lhs_number_or_formula": {
+            "tokens": 10790,
+            "deep_tokens": 10790,
+            "deep_rate": 1.0
+          },
+          "newline_or_ws": {
+            "tokens": 6596,
+            "deep_tokens": 6596,
+            "deep_rate": 1.0
+          },
+          "operator_or_punct": {
+            "tokens": 10562,
+            "deep_tokens": 10562,
+            "deep_rate": 1.0
+          },
+          "prose_word": {
+            "tokens": 13065,
+            "deep_tokens": 13065,
+            "deep_rate": 1.0
+          },
+          "rhs_result_value": {
+            "tokens": 13768,
+            "deep_tokens": 13768,
+            "deep_rate": 1.0
+          },
+          "stop_or_marker": {
+            "tokens": 774,
+            "deep_tokens": 774,
+            "deep_rate": 1.0
+          }
+        }
+      }
+    },
+    "static18": {
+      "partition": "pilot",
+      "arch_mode": "static18_l1_12_l19_24",
+      "count": 400,
+      "accuracy": 0.155,
+      "correct": 62,
+      "status_counts": {
+        "wrong_answer": 317,
+        "truncated": 14,
+        "answer_verified": 62,
+        "review_final_answer": 7
+      },
+      "truncation_rate": 0.035,
+      "completion_tokens": {
+        "n": 400,
+        "sum": 55345,
+        "p50": 123,
+        "p90": 211,
+        "p99": 384,
+        "max": 384,
+        "mean": 138.36
+      },
+      "slices": {
+        "all": {
+          "count": 400,
+          "correct": 62,
+          "accuracy": 0.155
+        },
+        "math": {
+          "count": 200,
+          "correct": 33,
+          "accuracy": 0.165
+        },
+        "mathqa": {
+          "count": 200,
+          "correct": 29,
+          "accuracy": 0.145
+        },
+        "math/Level 1": {
+          "count": 30,
+          "correct": 12,
+          "accuracy": 0.4
+        },
+        "math/Level 2": {
+          "count": 71,
+          "correct": 10,
+          "accuracy": 0.1408
+        },
+        "math/Level 3": {
+          "count": 99,
+          "correct": 11,
+          "accuracy": 0.1111
+        },
+        "math/algebra": {
+          "count": 140,
+          "correct": 23,
+          "accuracy": 0.1643
+        },
+        "math/geometry": {
+          "count": 60,
+          "correct": 10,
+          "accuracy": 0.1667
+        },
+        "mathqa/geometry": {
+          "count": 81,
+          "correct": 15,
+          "accuracy": 0.1852
+        },
+        "mathqa/physics": {
+          "count": 21,
+          "correct": 2,
+          "accuracy": 0.0952
+        },
+        "mathqa/general": {
+          "count": 60,
+          "correct": 6,
+          "accuracy": 0.1
+        },
+        "mathqa/gain": {
+          "count": 30,
+          "correct": 5,
+          "accuracy": 0.1667
+        },
+        "all_geometry": {
+          "count": 141,
+          "correct": 25,
+          "accuracy": 0.1773
+        }
+      },
+      "routing": {
+        "short_depth": 18,
+        "decode_steps": 54945,
+        "decode_deep_steps": 0,
+        "decode_deep_rate": 0.0,
+        "decode_skip_rate": 1.0,
+        "decode_mean_layers": 18.0,
+        "rollups": {
+          "rhs_and_final_value": {
+            "tokens": 13747,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "all_math_eval_and_formula": {
+            "tokens": 24870,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "structural_and_template": {
+            "tokens": 17805,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "prose_words": {
+            "tokens": 12270,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "rhs_vs_final_copy_ratio": 0.0
+        },
+        "by_category": {
+          "final_answer_value": {
+            "tokens": 1099,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "lhs_number_or_formula": {
+            "tokens": 11123,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "newline_or_ws": {
+            "tokens": 6615,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "operator_or_punct": {
+            "tokens": 10418,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "prose_word": {
+            "tokens": 12270,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "rhs_result_value": {
+            "tokens": 12648,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "stop_or_marker": {
+            "tokens": 772,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          }
+        }
+      }
+    },
+    "dynamic-short": {
+      "partition": "pilot",
+      "arch_mode": "dyn15_24",
+      "count": 400,
+      "accuracy": 0.0375,
+      "correct": 15,
+      "status_counts": {
+        "wrong_answer": 331,
+        "truncated": 46,
+        "answer_verified": 15,
+        "review_final_answer": 8
+      },
+      "truncation_rate": 0.115,
+      "completion_tokens": {
+        "n": 400,
+        "sum": 62724,
+        "p50": 123,
+        "p90": 384,
+        "p99": 384,
+        "max": 384,
+        "mean": 156.81
+      },
+      "slices": {
+        "all": {
+          "count": 400,
+          "correct": 15,
+          "accuracy": 0.0375
+        },
+        "math": {
+          "count": 200,
+          "correct": 12,
+          "accuracy": 0.06
+        },
+        "mathqa": {
+          "count": 200,
+          "correct": 3,
+          "accuracy": 0.015
+        },
+        "math/Level 1": {
+          "count": 30,
+          "correct": 2,
+          "accuracy": 0.0667
+        },
+        "math/Level 2": {
+          "count": 71,
+          "correct": 5,
+          "accuracy": 0.0704
+        },
+        "math/Level 3": {
+          "count": 99,
+          "correct": 5,
+          "accuracy": 0.0505
+        },
+        "math/algebra": {
+          "count": 140,
+          "correct": 8,
+          "accuracy": 0.0571
+        },
+        "math/geometry": {
+          "count": 60,
+          "correct": 4,
+          "accuracy": 0.0667
+        },
+        "mathqa/geometry": {
+          "count": 81,
+          "correct": 2,
+          "accuracy": 0.0247
+        },
+        "mathqa/physics": {
+          "count": 21,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "mathqa/general": {
+          "count": 60,
+          "correct": 1,
+          "accuracy": 0.0167
+        },
+        "mathqa/gain": {
+          "count": 30,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "all_geometry": {
+          "count": 141,
+          "correct": 6,
+          "accuracy": 0.0426
+        }
+      },
+      "routing": {
+        "short_depth": 15,
+        "decode_steps": 62324,
+        "decode_deep_steps": 0,
+        "decode_deep_rate": 0.0,
+        "decode_skip_rate": 1.0,
+        "decode_mean_layers": 15.0,
+        "rollups": {
+          "rhs_and_final_value": {
+            "tokens": 16976,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "all_math_eval_and_formula": {
+            "tokens": 28332,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "structural_and_template": {
+            "tokens": 20229,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "prose_words": {
+            "tokens": 13763,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "rhs_vs_final_copy_ratio": 0.0
+        },
+        "by_category": {
+          "final_answer_value": {
+            "tokens": 1010,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "lhs_number_or_formula": {
+            "tokens": 11356,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "newline_or_ws": {
+            "tokens": 7746,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "operator_or_punct": {
+            "tokens": 11775,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "prose_word": {
+            "tokens": 13763,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "rhs_result_value": {
+            "tokens": 15966,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          },
+          "stop_or_marker": {
+            "tokens": 708,
+            "deep_tokens": 0,
+            "deep_rate": 0.0
+          }
+        }
+      }
+    },
+    "dynamic-full": {
+      "partition": "pilot",
+      "arch_mode": "dyn15_24",
+      "count": 400,
+      "accuracy": 0.3675,
+      "correct": 147,
+      "status_counts": {
+        "wrong_answer": 241,
+        "answer_verified": 147,
+        "review_final_answer": 4,
+        "truncated": 8
+      },
+      "truncation_rate": 0.02,
+      "completion_tokens": {
+        "n": 400,
+        "sum": 55888,
+        "p50": 124,
+        "p90": 215,
+        "p99": 384,
+        "max": 384,
+        "mean": 139.72
+      },
+      "slices": {
+        "all": {
+          "count": 400,
+          "correct": 147,
+          "accuracy": 0.3675
+        },
+        "math": {
+          "count": 200,
+          "correct": 86,
+          "accuracy": 0.43
+        },
+        "mathqa": {
+          "count": 200,
+          "correct": 61,
+          "accuracy": 0.305
+        },
+        "math/Level 1": {
+          "count": 30,
+          "correct": 21,
+          "accuracy": 0.7
+        },
+        "math/Level 2": {
+          "count": 71,
+          "correct": 30,
+          "accuracy": 0.4225
+        },
+        "math/Level 3": {
+          "count": 99,
+          "correct": 35,
+          "accuracy": 0.3535
+        },
+        "math/algebra": {
+          "count": 140,
+          "correct": 68,
+          "accuracy": 0.4857
+        },
+        "math/geometry": {
+          "count": 60,
+          "correct": 18,
+          "accuracy": 0.3
+        },
+        "mathqa/geometry": {
+          "count": 81,
+          "correct": 29,
+          "accuracy": 0.358
+        },
+        "mathqa/physics": {
+          "count": 21,
+          "correct": 6,
+          "accuracy": 0.2857
+        },
+        "mathqa/general": {
+          "count": 60,
+          "correct": 15,
+          "accuracy": 0.25
+        },
+        "mathqa/gain": {
+          "count": 30,
+          "correct": 7,
+          "accuracy": 0.2333
+        },
+        "all_geometry": {
+          "count": 141,
+          "correct": 47,
+          "accuracy": 0.3333
+        }
+      },
+      "routing": {
+        "short_depth": 15,
+        "decode_steps": 55488,
+        "decode_deep_steps": 55488,
+        "decode_deep_rate": 1.0,
+        "decode_skip_rate": 0.0,
+        "decode_mean_layers": 24.0,
+        "rollups": {
+          "rhs_and_final_value": {
+            "tokens": 13913,
+            "deep_tokens": 13913,
+            "deep_rate": 1.0
+          },
+          "all_math_eval_and_formula": {
+            "tokens": 24916,
+            "deep_tokens": 24916,
+            "deep_rate": 1.0
+          },
+          "structural_and_template": {
+            "tokens": 17874,
+            "deep_tokens": 17874,
+            "deep_rate": 1.0
+          },
+          "prose_words": {
+            "tokens": 12698,
+            "deep_tokens": 12698,
+            "deep_rate": 1.0
+          },
+          "rhs_vs_final_copy_ratio": 1.0
+        },
+        "by_category": {
+          "final_answer_value": {
+            "tokens": 1067,
+            "deep_tokens": 1067,
+            "deep_rate": 1.0
+          },
+          "lhs_number_or_formula": {
+            "tokens": 11003,
+            "deep_tokens": 11003,
+            "deep_rate": 1.0
+          },
+          "newline_or_ws": {
+            "tokens": 6424,
+            "deep_tokens": 6424,
+            "deep_rate": 1.0
+          },
+          "operator_or_punct": {
+            "tokens": 10666,
+            "deep_tokens": 10666,
+            "deep_rate": 1.0
+          },
+          "prose_word": {
+            "tokens": 12698,
+            "deep_tokens": 12698,
+            "deep_rate": 1.0
+          },
+          "rhs_result_value": {
+            "tokens": 12846,
+            "deep_tokens": 12846,
+            "deep_rate": 1.0
+          },
+          "stop_or_marker": {
+            "tokens": 784,
+            "deep_tokens": 784,
+            "deep_rate": 1.0
+          }
+        }
+      },
+      "pilot_head_thresholds": {
+        "joint": {
+          "deep_20": 2.453125,
+          "deep_22": 2.296875,
+          "deep_25": 2.0625,
+          "deep_28": 1.84375,
+          "deep_30": 1.703125,
+          "deep_32": 1.5546875,
+          "deep_35": 1.34375
+        },
+        "refit_cold_bce": {
+          "deep_20": 3.0625,
+          "deep_22": 2.84375,
+          "deep_25": 2.5625,
+          "deep_28": 2.28125,
+          "deep_30": 2.09375,
+          "deep_32": 1.9140625,
+          "deep_35": 1.640625
+        },
+        "refit_cold_ce_bce": {
+          "deep_20": 3.484375,
+          "deep_22": 3.328125,
+          "deep_25": 3.0625,
+          "deep_28": 2.84375,
+          "deep_30": 2.671875,
+          "deep_32": 2.515625,
+          "deep_35": 2.296875
+        },
+        "refit_warm_bce": {
+          "deep_20": 2.921875,
+          "deep_22": 2.734375,
+          "deep_25": 2.453125,
+          "deep_28": 2.1875,
+          "deep_30": 2.015625,
+          "deep_32": 1.84375,
+          "deep_35": 1.6015625
+        },
+        "refit_warm_l1": {
+          "deep_20": 0.6953125,
+          "deep_22": 0.65625,
+          "deep_25": 0.60546875,
+          "deep_28": 0.5546875,
+          "deep_30": 0.5234375,
+          "deep_32": 0.494140625,
+          "deep_35": 0.44921875
+        }
+      }
+    },
+    "dynamic-online": {
+      "partition": "pilot",
+      "arch_mode": "dyn15_24",
+      "count": 400,
+      "accuracy": 0.2075,
+      "correct": 83,
+      "status_counts": {
+        "wrong_answer": 299,
+        "answer_verified": 83,
+        "truncated": 11,
+        "review_final_answer": 7
+      },
+      "truncation_rate": 0.0275,
+      "completion_tokens": {
+        "n": 400,
+        "sum": 53648,
+        "p50": 125,
+        "p90": 201,
+        "p99": 384,
+        "max": 384,
+        "mean": 134.12
+      },
+      "slices": {
+        "all": {
+          "count": 400,
+          "correct": 83,
+          "accuracy": 0.2075
+        },
+        "math": {
+          "count": 200,
+          "correct": 45,
+          "accuracy": 0.225
+        },
+        "mathqa": {
+          "count": 200,
+          "correct": 38,
+          "accuracy": 0.19
+        },
+        "math/Level 1": {
+          "count": 30,
+          "correct": 14,
+          "accuracy": 0.4667
+        },
+        "math/Level 2": {
+          "count": 71,
+          "correct": 16,
+          "accuracy": 0.2254
+        },
+        "math/Level 3": {
+          "count": 99,
+          "correct": 15,
+          "accuracy": 0.1515
+        },
+        "math/algebra": {
+          "count": 140,
+          "correct": 31,
+          "accuracy": 0.2214
+        },
+        "math/geometry": {
+          "count": 60,
+          "correct": 14,
+          "accuracy": 0.2333
+        },
+        "mathqa/geometry": {
+          "count": 81,
+          "correct": 18,
+          "accuracy": 0.2222
+        },
+        "mathqa/physics": {
+          "count": 21,
+          "correct": 3,
+          "accuracy": 0.1429
+        },
+        "mathqa/general": {
+          "count": 60,
+          "correct": 11,
+          "accuracy": 0.1833
+        },
+        "mathqa/gain": {
+          "count": 30,
+          "correct": 5,
+          "accuracy": 0.1667
+        },
+        "all_geometry": {
+          "count": 141,
+          "correct": 32,
+          "accuracy": 0.227
+        }
+      },
+      "routing": {
+        "short_depth": 15,
+        "decode_steps": 53248,
+        "decode_deep_steps": 15696,
+        "decode_deep_rate": 0.2948,
+        "decode_skip_rate": 0.7052,
+        "decode_mean_layers": 17.653,
+        "rollups": {
+          "rhs_and_final_value": {
+            "tokens": 13508,
+            "deep_tokens": 4416,
+            "deep_rate": 0.3269
+          },
+          "all_math_eval_and_formula": {
+            "tokens": 24103,
+            "deep_tokens": 7724,
+            "deep_rate": 0.3205
+          },
+          "structural_and_template": {
+            "tokens": 17056,
+            "deep_tokens": 2609,
+            "deep_rate": 0.153
+          },
+          "prose_words": {
+            "tokens": 12089,
+            "deep_tokens": 5363,
+            "deep_rate": 0.4436
+          },
+          "rhs_vs_final_copy_ratio": 7.15
+        },
+        "by_category": {
+          "final_answer_value": {
+            "tokens": 1118,
+            "deep_tokens": 55,
+            "deep_rate": 0.0492
+          },
+          "lhs_number_or_formula": {
+            "tokens": 10595,
+            "deep_tokens": 3308,
+            "deep_rate": 0.3122
+          },
+          "newline_or_ws": {
+            "tokens": 6259,
+            "deep_tokens": 526,
+            "deep_rate": 0.084
+          },
+          "operator_or_punct": {
+            "tokens": 10019,
+            "deep_tokens": 2022,
+            "deep_rate": 0.2018
+          },
+          "prose_word": {
+            "tokens": 12089,
+            "deep_tokens": 5363,
+            "deep_rate": 0.4436
+          },
+          "rhs_result_value": {
+            "tokens": 12390,
+            "deep_tokens": 4361,
+            "deep_rate": 0.352
+          },
+          "stop_or_marker": {
+            "tokens": 778,
+            "deep_tokens": 61,
+            "deep_rate": 0.0784
+          }
+        }
+      },
+      "fraction_of_full_depth_retained": 0.5646,
+      "gap_recovered_over_short": 0.5152
+    },
+    "dynamic-online-joint": {
+      "partition": "pilot",
+      "arch_mode": "dyn15_24",
+      "count": 400,
+      "accuracy": 0.2175,
+      "correct": 87,
+      "status_counts": {
+        "wrong_answer": 298,
+        "answer_verified": 87,
+        "truncated": 8,
+        "review_final_answer": 7
+      },
+      "truncation_rate": 0.02,
+      "completion_tokens": {
+        "n": 400,
+        "sum": 53585,
+        "p50": 125,
+        "p90": 215,
+        "p99": 384,
+        "max": 384,
+        "mean": 133.96
+      },
+      "slices": {
+        "all": {
+          "count": 400,
+          "correct": 87,
+          "accuracy": 0.2175
+        },
+        "math": {
+          "count": 200,
+          "correct": 45,
+          "accuracy": 0.225
+        },
+        "mathqa": {
+          "count": 200,
+          "correct": 42,
+          "accuracy": 0.21
+        },
+        "math/Level 1": {
+          "count": 30,
+          "correct": 13,
+          "accuracy": 0.4333
+        },
+        "math/Level 2": {
+          "count": 71,
+          "correct": 16,
+          "accuracy": 0.2254
+        },
+        "math/Level 3": {
+          "count": 99,
+          "correct": 16,
+          "accuracy": 0.1616
+        },
+        "math/algebra": {
+          "count": 140,
+          "correct": 29,
+          "accuracy": 0.2071
+        },
+        "math/geometry": {
+          "count": 60,
+          "correct": 16,
+          "accuracy": 0.2667
+        },
+        "mathqa/geometry": {
+          "count": 81,
+          "correct": 20,
+          "accuracy": 0.2469
+        },
+        "mathqa/physics": {
+          "count": 21,
+          "correct": 5,
+          "accuracy": 0.2381
+        },
+        "mathqa/general": {
+          "count": 60,
+          "correct": 11,
+          "accuracy": 0.1833
+        },
+        "mathqa/gain": {
+          "count": 30,
+          "correct": 4,
+          "accuracy": 0.1333
+        },
+        "all_geometry": {
+          "count": 141,
+          "correct": 36,
+          "accuracy": 0.2553
+        }
+      },
+      "routing": {
+        "short_depth": 15,
+        "decode_steps": 53185,
+        "decode_deep_steps": 15819,
+        "decode_deep_rate": 0.2974,
+        "decode_skip_rate": 0.7026,
+        "decode_mean_layers": 17.677,
+        "rollups": {
+          "rhs_and_final_value": {
+            "tokens": 13673,
+            "deep_tokens": 4606,
+            "deep_rate": 0.3369
+          },
+          "all_math_eval_and_formula": {
+            "tokens": 24189,
+            "deep_tokens": 7859,
+            "deep_rate": 0.3249
+          },
+          "structural_and_template": {
+            "tokens": 17289,
+            "deep_tokens": 2512,
+            "deep_rate": 0.1453
+          },
+          "prose_words": {
+            "tokens": 11707,
+            "deep_tokens": 5448,
+            "deep_rate": 0.4654
+          },
+          "rhs_vs_final_copy_ratio": 5.5
+        },
+        "by_category": {
+          "final_answer_value": {
+            "tokens": 1112,
+            "deep_tokens": 73,
+            "deep_rate": 0.0656
+          },
+          "lhs_number_or_formula": {
+            "tokens": 10516,
+            "deep_tokens": 3253,
+            "deep_rate": 0.3093
+          },
+          "newline_or_ws": {
+            "tokens": 6414,
+            "deep_tokens": 468,
+            "deep_rate": 0.073
+          },
+          "operator_or_punct": {
+            "tokens": 10091,
+            "deep_tokens": 1981,
+            "deep_rate": 0.1963
+          },
+          "prose_word": {
+            "tokens": 11707,
+            "deep_tokens": 5448,
+            "deep_rate": 0.4654
+          },
+          "rhs_result_value": {
+            "tokens": 12561,
+            "deep_tokens": 4533,
+            "deep_rate": 0.3609
+          },
+          "stop_or_marker": {
+            "tokens": 784,
+            "deep_tokens": 63,
+            "deep_rate": 0.0804
+          }
+        }
+      },
+      "fraction_of_full_depth_retained": 0.5918,
+      "gap_recovered_over_short": 0.5455
+    }
+  },
+  "paired_comparisons": {
+    "dynamic_full_vs_static18": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.155,
+        "arm_b_acc": 0.3675,
+        "diff_b_minus_a": 0.2125,
+        "paired_ci95": [
+          0.1625,
+          0.26
+        ],
+        "b_only_wins": 99,
+        "a_only_wins": 14,
+        "mcnemar_exact_p": 0.0
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.165,
+        "arm_b_acc": 0.43,
+        "diff_b_minus_a": 0.265,
+        "paired_ci95": [
+          0.195,
+          0.335
+        ],
+        "b_only_wins": 61,
+        "a_only_wins": 8,
+        "mcnemar_exact_p": 0.0
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.145,
+        "arm_b_acc": 0.305,
+        "diff_b_minus_a": 0.16,
+        "paired_ci95": [
+          0.1,
+          0.2231
+        ],
+        "b_only_wins": 38,
+        "a_only_wins": 6,
+        "mcnemar_exact_p": 1e-06
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.1111,
+        "arm_b_acc": 0.3535,
+        "diff_b_minus_a": 0.2424,
+        "paired_ci95": [
+          0.1414,
+          0.3434
+        ],
+        "b_only_wins": 27,
+        "a_only_wins": 3,
+        "mcnemar_exact_p": 8e-06
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.1773,
+        "arm_b_acc": 0.3333,
+        "diff_b_minus_a": 0.156,
+        "paired_ci95": [
+          0.078,
+          0.2411
+        ],
+        "b_only_wins": 29,
+        "a_only_wins": 7,
+        "mcnemar_exact_p": 0.000313
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.0952,
+        "arm_b_acc": 0.2857,
+        "diff_b_minus_a": 0.1905,
+        "paired_ci95": [
+          0.0476,
+          0.381
+        ],
+        "b_only_wins": 4,
+        "a_only_wins": 0,
+        "mcnemar_exact_p": 0.125
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.1,
+        "arm_b_acc": 0.25,
+        "diff_b_minus_a": 0.15,
+        "paired_ci95": [
+          0.05,
+          0.25
+        ],
+        "b_only_wins": 10,
+        "a_only_wins": 1,
+        "mcnemar_exact_p": 0.011719
+      }
+    },
+    "dynamic_full_vs_native24": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.36,
+        "arm_b_acc": 0.3675,
+        "diff_b_minus_a": 0.0075,
+        "paired_ci95": [
+          -0.04,
+          0.0525
+        ],
+        "b_only_wins": 46,
+        "a_only_wins": 43,
+        "mcnemar_exact_p": 0.832258
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.41,
+        "arm_b_acc": 0.43,
+        "diff_b_minus_a": 0.02,
+        "paired_ci95": [
+          -0.05,
+          0.09
+        ],
+        "b_only_wins": 28,
+        "a_only_wins": 24,
+        "mcnemar_exact_p": 0.677809
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.31,
+        "arm_b_acc": 0.305,
+        "diff_b_minus_a": -0.005,
+        "paired_ci95": [
+          -0.065,
+          0.055
+        ],
+        "b_only_wins": 18,
+        "a_only_wins": 19,
+        "mcnemar_exact_p": 1.0
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.3434,
+        "arm_b_acc": 0.3535,
+        "diff_b_minus_a": 0.0101,
+        "paired_ci95": [
+          -0.0909,
+          0.1212
+        ],
+        "b_only_wins": 14,
+        "a_only_wins": 13,
+        "mcnemar_exact_p": 1.0
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.305,
+        "arm_b_acc": 0.3333,
+        "diff_b_minus_a": 0.0284,
+        "paired_ci95": [
+          -0.0496,
+          0.1064
+        ],
+        "b_only_wins": 19,
+        "a_only_wins": 15,
+        "mcnemar_exact_p": 0.607591
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.2857,
+        "diff_b_minus_a": -0.0476,
+        "paired_ci95": [
+          -0.1429,
+          0.0
+        ],
+        "b_only_wins": 0,
+        "a_only_wins": 1,
+        "mcnemar_exact_p": 1.0
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.25,
+        "diff_b_minus_a": -0.0833,
+        "paired_ci95": [
+          -0.2104,
+          0.0333
+        ],
+        "b_only_wins": 5,
+        "a_only_wins": 10,
+        "mcnemar_exact_p": 0.301758
+      }
+    },
+    "static18_vs_native24": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.36,
+        "arm_b_acc": 0.155,
+        "diff_b_minus_a": -0.205,
+        "paired_ci95": [
+          -0.2525,
+          -0.1575
+        ],
+        "b_only_wins": 16,
+        "a_only_wins": 98,
+        "mcnemar_exact_p": 0.0
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.41,
+        "arm_b_acc": 0.165,
+        "diff_b_minus_a": -0.245,
+        "paired_ci95": [
+          -0.315,
+          -0.175
+        ],
+        "b_only_wins": 8,
+        "a_only_wins": 57,
+        "mcnemar_exact_p": 0.0
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.31,
+        "arm_b_acc": 0.145,
+        "diff_b_minus_a": -0.165,
+        "paired_ci95": [
+          -0.23,
+          -0.1
+        ],
+        "b_only_wins": 8,
+        "a_only_wins": 41,
+        "mcnemar_exact_p": 2e-06
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.3434,
+        "arm_b_acc": 0.1111,
+        "diff_b_minus_a": -0.2323,
+        "paired_ci95": [
+          -0.3333,
+          -0.1414
+        ],
+        "b_only_wins": 3,
+        "a_only_wins": 26,
+        "mcnemar_exact_p": 1.5e-05
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.305,
+        "arm_b_acc": 0.1773,
+        "diff_b_minus_a": -0.1277,
+        "paired_ci95": [
+          -0.2128,
+          -0.0496
+        ],
+        "b_only_wins": 9,
+        "a_only_wins": 27,
+        "mcnemar_exact_p": 0.003933
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.0952,
+        "diff_b_minus_a": -0.2381,
+        "paired_ci95": [
+          -0.4286,
+          -0.0655
+        ],
+        "b_only_wins": 0,
+        "a_only_wins": 5,
+        "mcnemar_exact_p": 0.0625
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.1,
+        "diff_b_minus_a": -0.2333,
+        "paired_ci95": [
+          -0.35,
+          -0.1333
+        ],
+        "b_only_wins": 0,
+        "a_only_wins": 14,
+        "mcnemar_exact_p": 0.000122
+      }
+    },
+    "dynamic-online_vs_static18": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.155,
+        "arm_b_acc": 0.2075,
+        "diff_b_minus_a": 0.0525,
+        "paired_ci95": [
+          0.01,
+          0.095
+        ],
+        "b_only_wins": 51,
+        "a_only_wins": 30,
+        "mcnemar_exact_p": 0.025654
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.165,
+        "arm_b_acc": 0.225,
+        "diff_b_minus_a": 0.06,
+        "paired_ci95": [
+          -0.005,
+          0.125
+        ],
+        "b_only_wins": 28,
+        "a_only_wins": 16,
+        "mcnemar_exact_p": 0.096142
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.145,
+        "arm_b_acc": 0.19,
+        "diff_b_minus_a": 0.045,
+        "paired_ci95": [
+          -0.015,
+          0.105
+        ],
+        "b_only_wins": 23,
+        "a_only_wins": 14,
+        "mcnemar_exact_p": 0.187742
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.1111,
+        "arm_b_acc": 0.1515,
+        "diff_b_minus_a": 0.0404,
+        "paired_ci95": [
+          -0.0404,
+          0.1313
+        ],
+        "b_only_wins": 11,
+        "a_only_wins": 7,
+        "mcnemar_exact_p": 0.480682
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.1773,
+        "arm_b_acc": 0.227,
+        "diff_b_minus_a": 0.0496,
+        "paired_ci95": [
+          -0.0284,
+          0.1277
+        ],
+        "b_only_wins": 18,
+        "a_only_wins": 11,
+        "mcnemar_exact_p": 0.264931
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.0952,
+        "arm_b_acc": 0.1429,
+        "diff_b_minus_a": 0.0476,
+        "paired_ci95": [
+          -0.0952,
+          0.1905
+        ],
+        "b_only_wins": 2,
+        "a_only_wins": 1,
+        "mcnemar_exact_p": 1.0
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.1,
+        "arm_b_acc": 0.1833,
+        "diff_b_minus_a": 0.0833,
+        "paired_ci95": [
+          -0.0167,
+          0.2
+        ],
+        "b_only_wins": 8,
+        "a_only_wins": 3,
+        "mcnemar_exact_p": 0.226562
+      }
+    },
+    "dynamic-online_vs_dynamic_full": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.3675,
+        "arm_b_acc": 0.2075,
+        "diff_b_minus_a": -0.16,
+        "paired_ci95": [
+          -0.2075,
+          -0.11
+        ],
+        "b_only_wins": 21,
+        "a_only_wins": 85,
+        "mcnemar_exact_p": 0.0
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.43,
+        "arm_b_acc": 0.225,
+        "diff_b_minus_a": -0.205,
+        "paired_ci95": [
+          -0.2731,
+          -0.135
+        ],
+        "b_only_wins": 10,
+        "a_only_wins": 51,
+        "mcnemar_exact_p": 0.0
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.305,
+        "arm_b_acc": 0.19,
+        "diff_b_minus_a": -0.115,
+        "paired_ci95": [
+          -0.18,
+          -0.05
+        ],
+        "b_only_wins": 11,
+        "a_only_wins": 34,
+        "mcnemar_exact_p": 0.000824
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.3535,
+        "arm_b_acc": 0.1515,
+        "diff_b_minus_a": -0.202,
+        "paired_ci95": [
+          -0.2929,
+          -0.1111
+        ],
+        "b_only_wins": 3,
+        "a_only_wins": 23,
+        "mcnemar_exact_p": 8.8e-05
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.227,
+        "diff_b_minus_a": -0.1064,
+        "paired_ci95": [
+          -0.1844,
+          -0.0284
+        ],
+        "b_only_wins": 9,
+        "a_only_wins": 24,
+        "mcnemar_exact_p": 0.013531
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.2857,
+        "arm_b_acc": 0.1429,
+        "diff_b_minus_a": -0.1429,
+        "paired_ci95": [
+          -0.3333,
+          0.0476
+        ],
+        "b_only_wins": 1,
+        "a_only_wins": 4,
+        "mcnemar_exact_p": 0.375
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.25,
+        "arm_b_acc": 0.1833,
+        "diff_b_minus_a": -0.0667,
+        "paired_ci95": [
+          -0.1667,
+          0.0333
+        ],
+        "b_only_wins": 3,
+        "a_only_wins": 7,
+        "mcnemar_exact_p": 0.34375
+      }
+    },
+    "dynamic-online_vs_native24": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.36,
+        "arm_b_acc": 0.2075,
+        "diff_b_minus_a": -0.1525,
+        "paired_ci95": [
+          -0.205,
+          -0.1
+        ],
+        "b_only_wins": 32,
+        "a_only_wins": 93,
+        "mcnemar_exact_p": 0.0
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.41,
+        "arm_b_acc": 0.225,
+        "diff_b_minus_a": -0.185,
+        "paired_ci95": [
+          -0.26,
+          -0.11
+        ],
+        "b_only_wins": 16,
+        "a_only_wins": 53,
+        "mcnemar_exact_p": 9e-06
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.31,
+        "arm_b_acc": 0.19,
+        "diff_b_minus_a": -0.12,
+        "paired_ci95": [
+          -0.19,
+          -0.045
+        ],
+        "b_only_wins": 16,
+        "a_only_wins": 40,
+        "mcnemar_exact_p": 0.001842
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.3434,
+        "arm_b_acc": 0.1515,
+        "diff_b_minus_a": -0.1919,
+        "paired_ci95": [
+          -0.2929,
+          -0.0909
+        ],
+        "b_only_wins": 5,
+        "a_only_wins": 24,
+        "mcnemar_exact_p": 0.000546
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.305,
+        "arm_b_acc": 0.227,
+        "diff_b_minus_a": -0.078,
+        "paired_ci95": [
+          -0.1702,
+          0.0142
+        ],
+        "b_only_wins": 17,
+        "a_only_wins": 28,
+        "mcnemar_exact_p": 0.135156
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.1429,
+        "diff_b_minus_a": -0.1905,
+        "paired_ci95": [
+          -0.4286,
+          0.0
+        ],
+        "b_only_wins": 1,
+        "a_only_wins": 5,
+        "mcnemar_exact_p": 0.21875
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.1833,
+        "diff_b_minus_a": -0.15,
+        "paired_ci95": [
+          -0.2667,
+          -0.05
+        ],
+        "b_only_wins": 2,
+        "a_only_wins": 11,
+        "mcnemar_exact_p": 0.022461
+      }
+    },
+    "dynamic-online-joint_vs_static18": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.155,
+        "arm_b_acc": 0.2175,
+        "diff_b_minus_a": 0.0625,
+        "paired_ci95": [
+          0.0175,
+          0.1075
+        ],
+        "b_only_wins": 55,
+        "a_only_wins": 30,
+        "mcnemar_exact_p": 0.008836
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.165,
+        "arm_b_acc": 0.225,
+        "diff_b_minus_a": 0.06,
+        "paired_ci95": [
+          -0.005,
+          0.125
+        ],
+        "b_only_wins": 28,
+        "a_only_wins": 16,
+        "mcnemar_exact_p": 0.096142
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.145,
+        "arm_b_acc": 0.21,
+        "diff_b_minus_a": 0.065,
+        "paired_ci95": [
+          0.005,
+          0.125
+        ],
+        "b_only_wins": 27,
+        "a_only_wins": 14,
+        "mcnemar_exact_p": 0.059584
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.1111,
+        "arm_b_acc": 0.1616,
+        "diff_b_minus_a": 0.0505,
+        "paired_ci95": [
+          -0.0303,
+          0.1313
+        ],
+        "b_only_wins": 11,
+        "a_only_wins": 6,
+        "mcnemar_exact_p": 0.332306
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.1773,
+        "arm_b_acc": 0.2553,
+        "diff_b_minus_a": 0.078,
+        "paired_ci95": [
+          0.0,
+          0.1631
+        ],
+        "b_only_wins": 22,
+        "a_only_wins": 11,
+        "mcnemar_exact_p": 0.080143
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.0952,
+        "arm_b_acc": 0.2381,
+        "diff_b_minus_a": 0.1429,
+        "paired_ci95": [
+          0.0,
+          0.2857
+        ],
+        "b_only_wins": 3,
+        "a_only_wins": 0,
+        "mcnemar_exact_p": 0.25
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.1,
+        "arm_b_acc": 0.1833,
+        "diff_b_minus_a": 0.0833,
+        "paired_ci95": [
+          -0.0167,
+          0.1833
+        ],
+        "b_only_wins": 8,
+        "a_only_wins": 3,
+        "mcnemar_exact_p": 0.226562
+      }
+    },
+    "dynamic-online-joint_vs_dynamic_full": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.3675,
+        "arm_b_acc": 0.2175,
+        "diff_b_minus_a": -0.15,
+        "paired_ci95": [
+          -0.1975,
+          -0.1
+        ],
+        "b_only_wins": 23,
+        "a_only_wins": 83,
+        "mcnemar_exact_p": 0.0
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.43,
+        "arm_b_acc": 0.225,
+        "diff_b_minus_a": -0.205,
+        "paired_ci95": [
+          -0.275,
+          -0.13
+        ],
+        "b_only_wins": 11,
+        "a_only_wins": 52,
+        "mcnemar_exact_p": 0.0
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.305,
+        "arm_b_acc": 0.21,
+        "diff_b_minus_a": -0.095,
+        "paired_ci95": [
+          -0.16,
+          -0.035
+        ],
+        "b_only_wins": 12,
+        "a_only_wins": 31,
+        "mcnemar_exact_p": 0.005402
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.3535,
+        "arm_b_acc": 0.1616,
+        "diff_b_minus_a": -0.1919,
+        "paired_ci95": [
+          -0.2828,
+          -0.101
+        ],
+        "b_only_wins": 3,
+        "a_only_wins": 22,
+        "mcnemar_exact_p": 0.000157
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.2553,
+        "diff_b_minus_a": -0.078,
+        "paired_ci95": [
+          -0.156,
+          0.0071
+        ],
+        "b_only_wins": 12,
+        "a_only_wins": 23,
+        "mcnemar_exact_p": 0.089531
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.2857,
+        "arm_b_acc": 0.2381,
+        "diff_b_minus_a": -0.0476,
+        "paired_ci95": [
+          -0.1905,
+          0.0952
+        ],
+        "b_only_wins": 1,
+        "a_only_wins": 2,
+        "mcnemar_exact_p": 1.0
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.25,
+        "arm_b_acc": 0.1833,
+        "diff_b_minus_a": -0.0667,
+        "paired_ci95": [
+          -0.1667,
+          0.0333
+        ],
+        "b_only_wins": 3,
+        "a_only_wins": 7,
+        "mcnemar_exact_p": 0.34375
+      }
+    },
+    "dynamic-online-joint_vs_native24": {
+      "all": {
+        "count": 400,
+        "arm_a_acc": 0.36,
+        "arm_b_acc": 0.2175,
+        "diff_b_minus_a": -0.1425,
+        "paired_ci95": [
+          -0.1925,
+          -0.09
+        ],
+        "b_only_wins": 34,
+        "a_only_wins": 91,
+        "mcnemar_exact_p": 0.0
+      },
+      "math": {
+        "count": 200,
+        "arm_a_acc": 0.41,
+        "arm_b_acc": 0.225,
+        "diff_b_minus_a": -0.185,
+        "paired_ci95": [
+          -0.265,
+          -0.1069
+        ],
+        "b_only_wins": 16,
+        "a_only_wins": 53,
+        "mcnemar_exact_p": 9e-06
+      },
+      "mathqa": {
+        "count": 200,
+        "arm_a_acc": 0.31,
+        "arm_b_acc": 0.21,
+        "diff_b_minus_a": -0.1,
+        "paired_ci95": [
+          -0.175,
+          -0.03
+        ],
+        "b_only_wins": 18,
+        "a_only_wins": 38,
+        "mcnemar_exact_p": 0.010455
+      },
+      "math/Level 3": {
+        "count": 99,
+        "arm_a_acc": 0.3434,
+        "arm_b_acc": 0.1616,
+        "diff_b_minus_a": -0.1818,
+        "paired_ci95": [
+          -0.2828,
+          -0.0808
+        ],
+        "b_only_wins": 5,
+        "a_only_wins": 23,
+        "mcnemar_exact_p": 0.000912
+      },
+      "all_geometry": {
+        "count": 141,
+        "arm_a_acc": 0.305,
+        "arm_b_acc": 0.2553,
+        "diff_b_minus_a": -0.0496,
+        "paired_ci95": [
+          -0.1463,
+          0.0496
+        ],
+        "b_only_wins": 21,
+        "a_only_wins": 28,
+        "mcnemar_exact_p": 0.391603
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.2381,
+        "diff_b_minus_a": -0.0952,
+        "paired_ci95": [
+          -0.2857,
+          0.0952
+        ],
+        "b_only_wins": 1,
+        "a_only_wins": 3,
+        "mcnemar_exact_p": 0.625
+      },
+      "mathqa/general": {
+        "count": 60,
+        "arm_a_acc": 0.3333,
+        "arm_b_acc": 0.1833,
+        "diff_b_minus_a": -0.15,
+        "paired_ci95": [
+          -0.2667,
+          -0.0396
+        ],
+        "b_only_wins": 2,
+        "a_only_wins": 11,
+        "mcnemar_exact_p": 0.022461
+      }
+    }
+  },
+  "timing_4090_batch1": {
+    "gpu_index": 0,
+    "gpu_uuid": "GPU-243d044f-1fa5-4efc-55ef-e456a11bde7e",
+    "device_name": "NVIDIA GeForce RTX 4090",
+    "gdn_kernel": "fla.ops.gated_delta_rule.chunk",
+    "dynamic_arch": "dyn15_24",
+    "static18_arch": "static18_l1_12_l19_24",
+    "batch_size": 1,
+    "max_new_tokens": 384,
+    "threshold": 1.703125,
+    "probe_file": "joint",
+    "num_problems": 48,
+    "arms": {
+      "static18": {
+        "problems": 48,
+        "mean_ms_per_problem": 3100.83,
+        "median_ms_per_problem": 2747.05,
+        "mean_prefill_ms": 40.85,
+        "mean_decode_ms": 3059.98,
+        "overall_ms_per_token": 23.795,
+        "decode_only_ms_per_token": 23.663,
+        "mean_generated_tokens": 130.31,
+        "generated_tokens_stats": {
+          "n": 48,
+          "sum": 6255,
+          "p50": 116,
+          "p90": 203,
+          "p99": 380,
+          "max": 380
+        },
+        "truncation_rate": 0.0,
+        "realized_decode_deep_rate": null,
+        "decode_mean_layers": 18.0
+      },
+      "dynamic-online": {
+        "problems": 48,
+        "mean_ms_per_problem": 2888.61,
+        "median_ms_per_problem": 2498.59,
+        "mean_prefill_ms": 51.46,
+        "mean_decode_ms": 2837.14,
+        "overall_ms_per_token": 23.811,
+        "decode_only_ms_per_token": 23.581,
+        "mean_generated_tokens": 121.31,
+        "generated_tokens_stats": {
+          "n": 48,
+          "sum": 5823,
+          "p50": 108,
+          "p90": 173,
+          "p99": 362,
+          "max": 362
+        },
+        "truncation_rate": 0.0,
+        "realized_decode_deep_rate": 0.3041,
+        "decode_mean_layers": 17.737
+      },
+      "dynamic-full": {
+        "problems": 48,
+        "mean_ms_per_problem": 3899.45,
+        "median_ms_per_problem": 3436.08,
+        "mean_prefill_ms": 48.96,
+        "mean_decode_ms": 3850.49,
+        "overall_ms_per_token": 30.877,
+        "decode_only_ms_per_token": 30.732,
+        "mean_generated_tokens": 126.29,
+        "generated_tokens_stats": {
+          "n": 48,
+          "sum": 6062,
+          "p50": 112,
+          "p90": 188,
+          "p99": 300,
+          "max": 300
+        },
+        "truncation_rate": 0.0,
+        "realized_decode_deep_rate": 1.0,
+        "decode_mean_layers": 24.0
+      },
+      "native24": {
+        "problems": 48,
+        "mean_ms_per_problem": 4191.35,
+        "median_ms_per_problem": 3829.54,
+        "mean_prefill_ms": 51.95,
+        "mean_decode_ms": 4139.4,
+        "overall_ms_per_token": 30.876,
+        "decode_only_ms_per_token": 30.719,
+        "mean_generated_tokens": 135.75,
+        "generated_tokens_stats": {
+          "n": 48,
+          "sum": 6516,
+          "p50": 126,
+          "p90": 214,
+          "p99": 384,
+          "max": 384
+        },
+        "truncation_rate": 0.0208,
+        "realized_decode_deep_rate": null,
+        "decode_mean_layers": 24.0
+      }
+    },
+    "speedups": {
+      "dynamic_online_vs_static18": {
+        "per_token_speedup_x": 0.9993,
+        "decode_per_token_speedup_x": 1.0035,
+        "per_problem_speedup_x": 1.0735,
+        "per_problem_delta_ms": -212.22
+      },
+      "dynamic_online_vs_dynamic-full": {
+        "per_token_speedup_x": 1.2968,
+        "decode_per_token_speedup_x": 1.3033,
+        "per_problem_speedup_x": 1.3499,
+        "per_problem_delta_ms": -1010.84
+      },
+      "dynamic_online_vs_native24": {
+        "per_token_speedup_x": 1.2967,
+        "decode_per_token_speedup_x": 1.3027,
+        "per_problem_speedup_x": 1.451,
+        "per_problem_delta_ms": -1302.74
+      }
+    },
+    "per_problem_trials": {
+      "static18": [
+        {
+          "id": "math:train:algebra:66",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 116,
+          "generated_tokens": 164,
+          "truncated": false,
+          "decode_steps": 163,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 35.888,
+          "decode_ms": 3864.187,
+          "total_ms": 3900.076,
+          "ms_per_token": 23.781,
+          "decode_ms_per_token": 23.707
+        },
+        {
+          "id": "mathqa:dev:3439",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 114,
+          "truncated": false,
+          "decode_steps": 113,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 53.414,
+          "decode_ms": 2680.348,
+          "total_ms": 2733.762,
+          "ms_per_token": 23.98,
+          "decode_ms_per_token": 23.72
+        },
+        {
+          "id": "mathqa:dev:55",
+          "dataset": "mathqa",
+          "category": "physics",
+          "level": null,
+          "prompt_tokens": 95,
+          "generated_tokens": 107,
+          "truncated": false,
+          "decode_steps": 106,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 55.474,
+          "decode_ms": 2486.546,
+          "total_ms": 2542.02,
+          "ms_per_token": 23.757,
+          "decode_ms_per_token": 23.458
+        },
+        {
+          "id": "mathqa:dev:988",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 100,
+          "generated_tokens": 211,
+          "truncated": false,
+          "decode_steps": 210,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 35.445,
+          "decode_ms": 4957.256,
+          "total_ms": 4992.702,
+          "ms_per_token": 23.662,
+          "decode_ms_per_token": 23.606
+        },
+        {
+          "id": "mathqa:dev:1754",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 76,
+          "generated_tokens": 111,
+          "truncated": false,
+          "decode_steps": 110,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.496,
+          "decode_ms": 2599.892,
+          "total_ms": 2634.388,
+          "ms_per_token": 23.733,
+          "decode_ms_per_token": 23.635
+        },
+        {
+          "id": "mathqa:dev:1150",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 84,
+          "generated_tokens": 174,
+          "truncated": false,
+          "decode_steps": 173,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 36.734,
+          "decode_ms": 4097.866,
+          "total_ms": 4134.6,
+          "ms_per_token": 23.762,
+          "decode_ms_per_token": 23.687
+        },
+        {
+          "id": "math:train:algebra:25348",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 67,
+          "generated_tokens": 155,
+          "truncated": false,
+          "decode_steps": 154,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 36.008,
+          "decode_ms": 3634.867,
+          "total_ms": 3670.874,
+          "ms_per_token": 23.683,
+          "decode_ms_per_token": 23.603
+        },
+        {
+          "id": "mathqa:dev:1267",
+          "dataset": "mathqa",
+          "category": "physics",
+          "level": null,
+          "prompt_tokens": 75,
+          "generated_tokens": 134,
+          "truncated": false,
+          "decode_steps": 133,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 38.175,
+          "decode_ms": 3129.163,
+          "total_ms": 3167.338,
+          "ms_per_token": 23.637,
+          "decode_ms_per_token": 23.528
+        },
+        {
+          "id": "math:train:algebra:1484",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 80,
+          "generated_tokens": 116,
+          "truncated": false,
+          "decode_steps": 115,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 36.149,
+          "decode_ms": 2724.19,
+          "total_ms": 2760.339,
+          "ms_per_token": 23.796,
+          "decode_ms_per_token": 23.689
+        },
+        {
+          "id": "math:train:algebra:1565",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 88,
+          "generated_tokens": 139,
+          "truncated": false,
+          "decode_steps": 138,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 36.319,
+          "decode_ms": 3256.48,
+          "total_ms": 3292.799,
+          "ms_per_token": 23.689,
+          "decode_ms_per_token": 23.598
+        },
+        {
+          "id": "mathqa:dev:452",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 74,
+          "generated_tokens": 148,
+          "truncated": false,
+          "decode_steps": 147,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 36.018,
+          "decode_ms": 3476.888,
+          "total_ms": 3512.906,
+          "ms_per_token": 23.736,
+          "decode_ms_per_token": 23.652
+        },
+        {
+          "id": "math:train:algebra:1881",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 86,
+          "generated_tokens": 57,
+          "truncated": false,
+          "decode_steps": 56,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.668,
+          "decode_ms": 1321.455,
+          "total_ms": 1356.123,
+          "ms_per_token": 23.792,
+          "decode_ms_per_token": 23.597
+        },
+        {
+          "id": "mathqa:dev:927",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 120,
+          "truncated": false,
+          "decode_steps": 119,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 52.586,
+          "decode_ms": 2834.766,
+          "total_ms": 2887.352,
+          "ms_per_token": 24.061,
+          "decode_ms_per_token": 23.822
+        },
+        {
+          "id": "mathqa:dev:3161",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 79,
+          "truncated": false,
+          "decode_steps": 78,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 36.878,
+          "decode_ms": 1826.962,
+          "total_ms": 1863.84,
+          "ms_per_token": 23.593,
+          "decode_ms_per_token": 23.423
+        },
+        {
+          "id": "mathqa:dev:461",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 108,
+          "generated_tokens": 277,
+          "truncated": false,
+          "decode_steps": 276,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.905,
+          "decode_ms": 6541.492,
+          "total_ms": 6576.397,
+          "ms_per_token": 23.742,
+          "decode_ms_per_token": 23.701
+        },
+        {
+          "id": "math:train:algebra:420",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 64,
+          "generated_tokens": 91,
+          "truncated": false,
+          "decode_steps": 90,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 35.96,
+          "decode_ms": 2141.097,
+          "total_ms": 2177.057,
+          "ms_per_token": 23.924,
+          "decode_ms_per_token": 23.79
+        },
+        {
+          "id": "mathqa:dev:3347",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 86,
+          "generated_tokens": 170,
+          "truncated": false,
+          "decode_steps": 169,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.969,
+          "decode_ms": 3976.561,
+          "total_ms": 4011.529,
+          "ms_per_token": 23.597,
+          "decode_ms_per_token": 23.53
+        },
+        {
+          "id": "mathqa:dev:4199",
+          "dataset": "mathqa",
+          "category": "other",
+          "level": null,
+          "prompt_tokens": 84,
+          "generated_tokens": 122,
+          "truncated": false,
+          "decode_steps": 121,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.367,
+          "decode_ms": 2832.608,
+          "total_ms": 2866.975,
+          "ms_per_token": 23.5,
+          "decode_ms_per_token": 23.41
+        },
+        {
+          "id": "math:train:algebra:191",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 75,
+          "generated_tokens": 203,
+          "truncated": false,
+          "decode_steps": 202,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 35.259,
+          "decode_ms": 4777.555,
+          "total_ms": 4812.814,
+          "ms_per_token": 23.708,
+          "decode_ms_per_token": 23.651
+        },
+        {
+          "id": "math:train:algebra:553",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 105,
+          "generated_tokens": 95,
+          "truncated": false,
+          "decode_steps": 94,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.306,
+          "decode_ms": 2217.695,
+          "total_ms": 2252.002,
+          "ms_per_token": 23.705,
+          "decode_ms_per_token": 23.593
+        },
+        {
+          "id": "mathqa:dev:2292",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 103,
+          "generated_tokens": 94,
+          "truncated": false,
+          "decode_steps": 93,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 36.35,
+          "decode_ms": 2216.045,
+          "total_ms": 2252.394,
+          "ms_per_token": 23.962,
+          "decode_ms_per_token": 23.828
+        },
+        {
+          "id": "math:train:algebra:891",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 63,
+          "generated_tokens": 72,
+          "truncated": false,
+          "decode_steps": 71,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 54.049,
+          "decode_ms": 1687.143,
+          "total_ms": 1741.193,
+          "ms_per_token": 24.183,
+          "decode_ms_per_token": 23.763
+        },
+        {
+          "id": "math:train:geometry:225",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 3",
+          "prompt_tokens": 116,
+          "generated_tokens": 164,
+          "truncated": false,
+          "decode_steps": 163,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.484,
+          "decode_ms": 3871.991,
+          "total_ms": 3906.475,
+          "ms_per_token": 23.82,
+          "decode_ms_per_token": 23.755
+        },
+        {
+          "id": "mathqa:dev:887",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 100,
+          "generated_tokens": 213,
+          "truncated": false,
+          "decode_steps": 212,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 55.658,
+          "decode_ms": 5027.621,
+          "total_ms": 5083.279,
+          "ms_per_token": 23.865,
+          "decode_ms_per_token": 23.715
+        },
+        {
+          "id": "math:train:geometry:522",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 92,
+          "generated_tokens": 98,
+          "truncated": false,
+          "decode_steps": 97,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 52.424,
+          "decode_ms": 2323.706,
+          "total_ms": 2376.13,
+          "ms_per_token": 24.246,
+          "decode_ms_per_token": 23.956
+        },
+        {
+          "id": "mathqa:dev:4110",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 96,
+          "generated_tokens": 279,
+          "truncated": false,
+          "decode_steps": 278,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 35.339,
+          "decode_ms": 6567.184,
+          "total_ms": 6602.523,
+          "ms_per_token": 23.665,
+          "decode_ms_per_token": 23.623
+        },
+        {
+          "id": "math:train:algebra:1056",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 78,
+          "generated_tokens": 110,
+          "truncated": false,
+          "decode_steps": 109,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 54.47,
+          "decode_ms": 2577.969,
+          "total_ms": 2632.438,
+          "ms_per_token": 23.931,
+          "decode_ms_per_token": 23.651
+        },
+        {
+          "id": "math:train:algebra:228",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 81,
+          "generated_tokens": 129,
+          "truncated": false,
+          "decode_steps": 128,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.78,
+          "decode_ms": 3035.628,
+          "total_ms": 3070.408,
+          "ms_per_token": 23.802,
+          "decode_ms_per_token": 23.716
+        },
+        {
+          "id": "mathqa:dev:1524",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 65,
+          "generated_tokens": 152,
+          "truncated": false,
+          "decode_steps": 151,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 54.077,
+          "decode_ms": 3608.963,
+          "total_ms": 3663.04,
+          "ms_per_token": 24.099,
+          "decode_ms_per_token": 23.9
+        },
+        {
+          "id": "mathqa:dev:372",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 120,
+          "generated_tokens": 158,
+          "truncated": false,
+          "decode_steps": 157,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.855,
+          "decode_ms": 3719.127,
+          "total_ms": 3753.982,
+          "ms_per_token": 23.759,
+          "decode_ms_per_token": 23.689
+        },
+        {
+          "id": "math:train:algebra:2569",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 87,
+          "generated_tokens": 103,
+          "truncated": false,
+          "decode_steps": 102,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.755,
+          "decode_ms": 2404.372,
+          "total_ms": 2439.127,
+          "ms_per_token": 23.681,
+          "decode_ms_per_token": 23.572
+        },
+        {
+          "id": "math:train:geometry:834",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 91,
+          "generated_tokens": 75,
+          "truncated": false,
+          "decode_steps": 74,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.805,
+          "decode_ms": 1755.88,
+          "total_ms": 1790.685,
+          "ms_per_token": 23.876,
+          "decode_ms_per_token": 23.728
+        },
+        {
+          "id": "mathqa:dev:4147",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 106,
+          "generated_tokens": 85,
+          "truncated": false,
+          "decode_steps": 84,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 37.033,
+          "decode_ms": 1990.793,
+          "total_ms": 2027.826,
+          "ms_per_token": 23.857,
+          "decode_ms_per_token": 23.7
+        },
+        {
+          "id": "math:train:algebra:806",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 71,
+          "generated_tokens": 105,
+          "truncated": false,
+          "decode_steps": 104,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.539,
+          "decode_ms": 2462.253,
+          "total_ms": 2496.791,
+          "ms_per_token": 23.779,
+          "decode_ms_per_token": 23.676
+        },
+        {
+          "id": "mathqa:dev:3494",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 95,
+          "generated_tokens": 108,
+          "truncated": false,
+          "decode_steps": 107,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.832,
+          "decode_ms": 2539.52,
+          "total_ms": 2574.353,
+          "ms_per_token": 23.837,
+          "decode_ms_per_token": 23.734
+        },
+        {
+          "id": "mathqa:dev:611",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 79,
+          "generated_tokens": 73,
+          "truncated": false,
+          "decode_steps": 72,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.462,
+          "decode_ms": 1698.309,
+          "total_ms": 1732.771,
+          "ms_per_token": 23.737,
+          "decode_ms_per_token": 23.588
+        },
+        {
+          "id": "math:train:algebra:2350",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 124,
+          "generated_tokens": 132,
+          "truncated": false,
+          "decode_steps": 131,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.734,
+          "decode_ms": 3077.218,
+          "total_ms": 3111.952,
+          "ms_per_token": 23.575,
+          "decode_ms_per_token": 23.49
+        },
+        {
+          "id": "math:train:algebra:53",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 97,
+          "generated_tokens": 74,
+          "truncated": false,
+          "decode_steps": 73,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 34.499,
+          "decode_ms": 1727.37,
+          "total_ms": 1761.869,
+          "ms_per_token": 23.809,
+          "decode_ms_per_token": 23.663
+        },
+        {
+          "id": "mathqa:dev:99",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 131,
+          "generated_tokens": 72,
+          "truncated": false,
+          "decode_steps": 71,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 52.099,
+          "decode_ms": 1671.101,
+          "total_ms": 1723.2,
+          "ms_per_token": 23.933,
+          "decode_ms_per_token": 23.537
+        },
+        {
+          "id": "math:train:geometry:427",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 86,
+          "generated_tokens": 71,
+          "truncated": false,
+          "decode_steps": 70,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 36.329,
+          "decode_ms": 1650.249,
+          "total_ms": 1686.578,
+          "ms_per_token": 23.755,
+          "decode_ms_per_token": 23.575
+        },
+        {
+          "id": "math:train:algebra:1276",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 106,
+          "generated_tokens": 121,
+          "truncated": false,
+          "decode_steps": 120,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 52.984,
+          "decode_ms": 2847.386,
+          "total_ms": 2900.371,
+          "ms_per_token": 23.97,
+          "decode_ms_per_token": 23.728
+        },
+        {
+          "id": "math:train:algebra:690",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 74,
+          "generated_tokens": 380,
+          "truncated": false,
+          "decode_steps": 379,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 54.985,
+          "decode_ms": 8972.945,
+          "total_ms": 9027.93,
+          "ms_per_token": 23.758,
+          "decode_ms_per_token": 23.675
+        },
+        {
+          "id": "math:train:geometry:1095",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 1",
+          "prompt_tokens": 77,
+          "generated_tokens": 122,
+          "truncated": false,
+          "decode_steps": 121,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 35.599,
+          "decode_ms": 2863.988,
+          "total_ms": 2899.587,
+          "ms_per_token": 23.767,
+          "decode_ms_per_token": 23.669
+        },
+        {
+          "id": "mathqa:dev:3053",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 71,
+          "generated_tokens": 174,
+          "truncated": false,
+          "decode_steps": 173,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 54.133,
+          "decode_ms": 4091.6,
+          "total_ms": 4145.733,
+          "ms_per_token": 23.826,
+          "decode_ms_per_token": 23.651
+        },
+        {
+          "id": "math:train:algebra:2172",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 94,
+          "generated_tokens": 79,
+          "truncated": false,
+          "decode_steps": 78,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 37.536,
+          "decode_ms": 1844.15,
+          "total_ms": 1881.686,
+          "ms_per_token": 23.819,
+          "decode_ms_per_token": 23.643
+        },
+        {
+          "id": "math:train:geometry:52",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 101,
+          "generated_tokens": 79,
+          "truncated": false,
+          "decode_steps": 78,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 53.698,
+          "decode_ms": 1859.559,
+          "total_ms": 1913.257,
+          "ms_per_token": 24.218,
+          "decode_ms_per_token": 23.84
+        },
+        {
+          "id": "mathqa:dev:3352",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 90,
+          "generated_tokens": 74,
+          "truncated": false,
+          "decode_steps": 73,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 35.762,
+          "decode_ms": 1734.294,
+          "total_ms": 1770.056,
+          "ms_per_token": 23.92,
+          "decode_ms_per_token": 23.757
+        },
+        {
+          "id": "mathqa:dev:3857",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 98,
+          "generated_tokens": 72,
+          "truncated": false,
+          "decode_steps": 71,
+          "decode_deep_steps": 0,
+          "decode_mean_layers": 18.0,
+          "prefill_ms": 53.605,
+          "decode_ms": 1674.743,
+          "total_ms": 1728.348,
+          "ms_per_token": 24.005,
+          "decode_ms_per_token": 23.588
+        }
+      ],
+      "dynamic-online": [
+        {
+          "id": "math:train:algebra:66",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 116,
+          "generated_tokens": 194,
+          "truncated": false,
+          "decode_steps": 193,
+          "decode_deep_steps": 53,
+          "decode_mean_layers": 17.472,
+          "prefill_ms": 66.483,
+          "decode_ms": 4509.958,
+          "total_ms": 4576.441,
+          "ms_per_token": 23.59,
+          "decode_ms_per_token": 23.368
+        },
+        {
+          "id": "mathqa:dev:3439",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 170,
+          "truncated": false,
+          "decode_steps": 169,
+          "decode_deep_steps": 54,
+          "decode_mean_layers": 17.876,
+          "prefill_ms": 45.886,
+          "decode_ms": 4015.321,
+          "total_ms": 4061.207,
+          "ms_per_token": 23.889,
+          "decode_ms_per_token": 23.759
+        },
+        {
+          "id": "mathqa:dev:55",
+          "dataset": "mathqa",
+          "category": "physics",
+          "level": null,
+          "prompt_tokens": 95,
+          "generated_tokens": 116,
+          "truncated": false,
+          "decode_steps": 115,
+          "decode_deep_steps": 25,
+          "decode_mean_layers": 16.957,
+          "prefill_ms": 46.048,
+          "decode_ms": 2616.095,
+          "total_ms": 2662.143,
+          "ms_per_token": 22.95,
+          "decode_ms_per_token": 22.749
+        },
+        {
+          "id": "mathqa:dev:988",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 100,
+          "generated_tokens": 156,
+          "truncated": false,
+          "decode_steps": 155,
+          "decode_deep_steps": 41,
+          "decode_mean_layers": 17.381,
+          "prefill_ms": 46.517,
+          "decode_ms": 3575.034,
+          "total_ms": 3621.551,
+          "ms_per_token": 23.215,
+          "decode_ms_per_token": 23.065
+        },
+        {
+          "id": "mathqa:dev:1754",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 76,
+          "generated_tokens": 75,
+          "truncated": false,
+          "decode_steps": 74,
+          "decode_deep_steps": 21,
+          "decode_mean_layers": 17.554,
+          "prefill_ms": 45.33,
+          "decode_ms": 1736.865,
+          "total_ms": 1782.195,
+          "ms_per_token": 23.763,
+          "decode_ms_per_token": 23.471
+        },
+        {
+          "id": "mathqa:dev:1150",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 84,
+          "generated_tokens": 133,
+          "truncated": false,
+          "decode_steps": 132,
+          "decode_deep_steps": 39,
+          "decode_mean_layers": 17.659,
+          "prefill_ms": 48.961,
+          "decode_ms": 3115.715,
+          "total_ms": 3164.676,
+          "ms_per_token": 23.795,
+          "decode_ms_per_token": 23.604
+        },
+        {
+          "id": "math:train:algebra:25348",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 67,
+          "generated_tokens": 49,
+          "truncated": false,
+          "decode_steps": 48,
+          "decode_deep_steps": 20,
+          "decode_mean_layers": 18.75,
+          "prefill_ms": 47.781,
+          "decode_ms": 1192.921,
+          "total_ms": 1240.702,
+          "ms_per_token": 25.32,
+          "decode_ms_per_token": 24.853
+        },
+        {
+          "id": "mathqa:dev:1267",
+          "dataset": "mathqa",
+          "category": "physics",
+          "level": null,
+          "prompt_tokens": 75,
+          "generated_tokens": 110,
+          "truncated": false,
+          "decode_steps": 109,
+          "decode_deep_steps": 41,
+          "decode_mean_layers": 18.385,
+          "prefill_ms": 46.704,
+          "decode_ms": 2662.357,
+          "total_ms": 2709.061,
+          "ms_per_token": 24.628,
+          "decode_ms_per_token": 24.425
+        },
+        {
+          "id": "math:train:algebra:1484",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 80,
+          "generated_tokens": 129,
+          "truncated": false,
+          "decode_steps": 128,
+          "decode_deep_steps": 38,
+          "decode_mean_layers": 17.672,
+          "prefill_ms": 65.085,
+          "decode_ms": 3023.746,
+          "total_ms": 3088.831,
+          "ms_per_token": 23.944,
+          "decode_ms_per_token": 23.623
+        },
+        {
+          "id": "math:train:algebra:1565",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 88,
+          "generated_tokens": 131,
+          "truncated": false,
+          "decode_steps": 130,
+          "decode_deep_steps": 44,
+          "decode_mean_layers": 18.046,
+          "prefill_ms": 45.25,
+          "decode_ms": 3103.505,
+          "total_ms": 3148.755,
+          "ms_per_token": 24.036,
+          "decode_ms_per_token": 23.873
+        },
+        {
+          "id": "mathqa:dev:452",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 74,
+          "generated_tokens": 136,
+          "truncated": false,
+          "decode_steps": 135,
+          "decode_deep_steps": 40,
+          "decode_mean_layers": 17.667,
+          "prefill_ms": 46.764,
+          "decode_ms": 3171.405,
+          "total_ms": 3218.17,
+          "ms_per_token": 23.663,
+          "decode_ms_per_token": 23.492
+        },
+        {
+          "id": "math:train:algebra:1881",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 86,
+          "generated_tokens": 45,
+          "truncated": false,
+          "decode_steps": 44,
+          "decode_deep_steps": 17,
+          "decode_mean_layers": 18.477,
+          "prefill_ms": 46.353,
+          "decode_ms": 1075.008,
+          "total_ms": 1121.361,
+          "ms_per_token": 24.919,
+          "decode_ms_per_token": 24.432
+        },
+        {
+          "id": "mathqa:dev:927",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 166,
+          "truncated": false,
+          "decode_steps": 165,
+          "decode_deep_steps": 54,
+          "decode_mean_layers": 17.945,
+          "prefill_ms": 45.719,
+          "decode_ms": 3919.544,
+          "total_ms": 3965.263,
+          "ms_per_token": 23.887,
+          "decode_ms_per_token": 23.755
+        },
+        {
+          "id": "mathqa:dev:3161",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 92,
+          "truncated": false,
+          "decode_steps": 91,
+          "decode_deep_steps": 23,
+          "decode_mean_layers": 17.275,
+          "prefill_ms": 45.133,
+          "decode_ms": 2084.39,
+          "total_ms": 2129.523,
+          "ms_per_token": 23.147,
+          "decode_ms_per_token": 22.905
+        },
+        {
+          "id": "mathqa:dev:461",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 108,
+          "generated_tokens": 226,
+          "truncated": false,
+          "decode_steps": 225,
+          "decode_deep_steps": 81,
+          "decode_mean_layers": 18.24,
+          "prefill_ms": 45.355,
+          "decode_ms": 5456.076,
+          "total_ms": 5501.432,
+          "ms_per_token": 24.343,
+          "decode_ms_per_token": 24.249
+        },
+        {
+          "id": "math:train:algebra:420",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 64,
+          "generated_tokens": 91,
+          "truncated": false,
+          "decode_steps": 90,
+          "decode_deep_steps": 43,
+          "decode_mean_layers": 19.3,
+          "prefill_ms": 79.581,
+          "decode_ms": 2276.136,
+          "total_ms": 2355.717,
+          "ms_per_token": 25.887,
+          "decode_ms_per_token": 25.29
+        },
+        {
+          "id": "mathqa:dev:3347",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 86,
+          "generated_tokens": 251,
+          "truncated": false,
+          "decode_steps": 250,
+          "decode_deep_steps": 53,
+          "decode_mean_layers": 16.908,
+          "prefill_ms": 46.044,
+          "decode_ms": 5637.735,
+          "total_ms": 5683.78,
+          "ms_per_token": 22.645,
+          "decode_ms_per_token": 22.551
+        },
+        {
+          "id": "mathqa:dev:4199",
+          "dataset": "mathqa",
+          "category": "other",
+          "level": null,
+          "prompt_tokens": 84,
+          "generated_tokens": 116,
+          "truncated": false,
+          "decode_steps": 115,
+          "decode_deep_steps": 29,
+          "decode_mean_layers": 17.27,
+          "prefill_ms": 62.755,
+          "decode_ms": 2623.655,
+          "total_ms": 2686.41,
+          "ms_per_token": 23.159,
+          "decode_ms_per_token": 22.814
+        },
+        {
+          "id": "math:train:algebra:191",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 75,
+          "generated_tokens": 164,
+          "truncated": false,
+          "decode_steps": 163,
+          "decode_deep_steps": 44,
+          "decode_mean_layers": 17.429,
+          "prefill_ms": 67.546,
+          "decode_ms": 3801.432,
+          "total_ms": 3868.978,
+          "ms_per_token": 23.591,
+          "decode_ms_per_token": 23.322
+        },
+        {
+          "id": "math:train:algebra:553",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 105,
+          "generated_tokens": 95,
+          "truncated": false,
+          "decode_steps": 94,
+          "decode_deep_steps": 18,
+          "decode_mean_layers": 16.723,
+          "prefill_ms": 65.155,
+          "decode_ms": 2109.356,
+          "total_ms": 2174.511,
+          "ms_per_token": 22.89,
+          "decode_ms_per_token": 22.44
+        },
+        {
+          "id": "mathqa:dev:2292",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 103,
+          "generated_tokens": 96,
+          "truncated": false,
+          "decode_steps": 95,
+          "decode_deep_steps": 26,
+          "decode_mean_layers": 17.463,
+          "prefill_ms": 45.738,
+          "decode_ms": 2199.5,
+          "total_ms": 2245.238,
+          "ms_per_token": 23.388,
+          "decode_ms_per_token": 23.153
+        },
+        {
+          "id": "math:train:algebra:891",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 63,
+          "generated_tokens": 60,
+          "truncated": false,
+          "decode_steps": 59,
+          "decode_deep_steps": 21,
+          "decode_mean_layers": 18.203,
+          "prefill_ms": 46.221,
+          "decode_ms": 1411.868,
+          "total_ms": 1458.088,
+          "ms_per_token": 24.301,
+          "decode_ms_per_token": 23.93
+        },
+        {
+          "id": "math:train:geometry:225",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 3",
+          "prompt_tokens": 116,
+          "generated_tokens": 104,
+          "truncated": false,
+          "decode_steps": 103,
+          "decode_deep_steps": 23,
+          "decode_mean_layers": 17.01,
+          "prefill_ms": 45.01,
+          "decode_ms": 2331.869,
+          "total_ms": 2376.878,
+          "ms_per_token": 22.855,
+          "decode_ms_per_token": 22.64
+        },
+        {
+          "id": "mathqa:dev:887",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 100,
+          "generated_tokens": 132,
+          "truncated": false,
+          "decode_steps": 131,
+          "decode_deep_steps": 45,
+          "decode_mean_layers": 18.092,
+          "prefill_ms": 47.729,
+          "decode_ms": 3169.306,
+          "total_ms": 3217.036,
+          "ms_per_token": 24.371,
+          "decode_ms_per_token": 24.193
+        },
+        {
+          "id": "math:train:geometry:522",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 92,
+          "generated_tokens": 148,
+          "truncated": false,
+          "decode_steps": 147,
+          "decode_deep_steps": 44,
+          "decode_mean_layers": 17.694,
+          "prefill_ms": 47.769,
+          "decode_ms": 3467.934,
+          "total_ms": 3515.703,
+          "ms_per_token": 23.755,
+          "decode_ms_per_token": 23.591
+        },
+        {
+          "id": "mathqa:dev:4110",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 96,
+          "generated_tokens": 362,
+          "truncated": false,
+          "decode_steps": 361,
+          "decode_deep_steps": 117,
+          "decode_mean_layers": 17.917,
+          "prefill_ms": 62.109,
+          "decode_ms": 8553.687,
+          "total_ms": 8615.796,
+          "ms_per_token": 23.801,
+          "decode_ms_per_token": 23.694
+        },
+        {
+          "id": "math:train:algebra:1056",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 78,
+          "generated_tokens": 109,
+          "truncated": false,
+          "decode_steps": 108,
+          "decode_deep_steps": 22,
+          "decode_mean_layers": 16.833,
+          "prefill_ms": 46.207,
+          "decode_ms": 2431.068,
+          "total_ms": 2477.274,
+          "ms_per_token": 22.727,
+          "decode_ms_per_token": 22.51
+        },
+        {
+          "id": "math:train:algebra:228",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 81,
+          "generated_tokens": 70,
+          "truncated": false,
+          "decode_steps": 69,
+          "decode_deep_steps": 19,
+          "decode_mean_layers": 17.478,
+          "prefill_ms": 63.986,
+          "decode_ms": 1605.935,
+          "total_ms": 1669.921,
+          "ms_per_token": 23.856,
+          "decode_ms_per_token": 23.274
+        },
+        {
+          "id": "mathqa:dev:1524",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 65,
+          "generated_tokens": 130,
+          "truncated": false,
+          "decode_steps": 129,
+          "decode_deep_steps": 51,
+          "decode_mean_layers": 18.558,
+          "prefill_ms": 45.923,
+          "decode_ms": 3152.306,
+          "total_ms": 3198.229,
+          "ms_per_token": 24.602,
+          "decode_ms_per_token": 24.436
+        },
+        {
+          "id": "mathqa:dev:372",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 120,
+          "generated_tokens": 106,
+          "truncated": false,
+          "decode_steps": 105,
+          "decode_deep_steps": 32,
+          "decode_mean_layers": 17.743,
+          "prefill_ms": 46.376,
+          "decode_ms": 2473.523,
+          "total_ms": 2519.899,
+          "ms_per_token": 23.773,
+          "decode_ms_per_token": 23.557
+        },
+        {
+          "id": "math:train:algebra:2569",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 87,
+          "generated_tokens": 77,
+          "truncated": false,
+          "decode_steps": 76,
+          "decode_deep_steps": 25,
+          "decode_mean_layers": 17.961,
+          "prefill_ms": 45.644,
+          "decode_ms": 1826.275,
+          "total_ms": 1871.919,
+          "ms_per_token": 24.311,
+          "decode_ms_per_token": 24.03
+        },
+        {
+          "id": "math:train:geometry:834",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 91,
+          "generated_tokens": 96,
+          "truncated": false,
+          "decode_steps": 95,
+          "decode_deep_steps": 36,
+          "decode_mean_layers": 18.411,
+          "prefill_ms": 63.193,
+          "decode_ms": 2311.072,
+          "total_ms": 2374.265,
+          "ms_per_token": 24.732,
+          "decode_ms_per_token": 24.327
+        },
+        {
+          "id": "mathqa:dev:4147",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 106,
+          "generated_tokens": 77,
+          "truncated": false,
+          "decode_steps": 76,
+          "decode_deep_steps": 16,
+          "decode_mean_layers": 16.895,
+          "prefill_ms": 64.296,
+          "decode_ms": 1729.39,
+          "total_ms": 1793.686,
+          "ms_per_token": 23.295,
+          "decode_ms_per_token": 22.755
+        },
+        {
+          "id": "math:train:algebra:806",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 71,
+          "generated_tokens": 103,
+          "truncated": false,
+          "decode_steps": 102,
+          "decode_deep_steps": 15,
+          "decode_mean_layers": 16.324,
+          "prefill_ms": 45.018,
+          "decode_ms": 2222.352,
+          "total_ms": 2267.37,
+          "ms_per_token": 22.013,
+          "decode_ms_per_token": 21.788
+        },
+        {
+          "id": "mathqa:dev:3494",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 95,
+          "generated_tokens": 82,
+          "truncated": false,
+          "decode_steps": 81,
+          "decode_deep_steps": 21,
+          "decode_mean_layers": 17.333,
+          "prefill_ms": 50.495,
+          "decode_ms": 1893.729,
+          "total_ms": 1944.225,
+          "ms_per_token": 23.71,
+          "decode_ms_per_token": 23.379
+        },
+        {
+          "id": "mathqa:dev:611",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 79,
+          "generated_tokens": 108,
+          "truncated": false,
+          "decode_steps": 107,
+          "decode_deep_steps": 47,
+          "decode_mean_layers": 18.953,
+          "prefill_ms": 45.204,
+          "decode_ms": 2663.676,
+          "total_ms": 2708.879,
+          "ms_per_token": 25.082,
+          "decode_ms_per_token": 24.894
+        },
+        {
+          "id": "math:train:algebra:2350",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 124,
+          "generated_tokens": 85,
+          "truncated": false,
+          "decode_steps": 84,
+          "decode_deep_steps": 38,
+          "decode_mean_layers": 19.071,
+          "prefill_ms": 45.658,
+          "decode_ms": 2110.134,
+          "total_ms": 2155.792,
+          "ms_per_token": 25.362,
+          "decode_ms_per_token": 25.121
+        },
+        {
+          "id": "math:train:algebra:53",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 97,
+          "generated_tokens": 80,
+          "truncated": false,
+          "decode_steps": 79,
+          "decode_deep_steps": 35,
+          "decode_mean_layers": 18.987,
+          "prefill_ms": 45.211,
+          "decode_ms": 1963.04,
+          "total_ms": 2008.25,
+          "ms_per_token": 25.103,
+          "decode_ms_per_token": 24.849
+        },
+        {
+          "id": "mathqa:dev:99",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 131,
+          "generated_tokens": 105,
+          "truncated": false,
+          "decode_steps": 104,
+          "decode_deep_steps": 29,
+          "decode_mean_layers": 17.51,
+          "prefill_ms": 46.599,
+          "decode_ms": 2430.045,
+          "total_ms": 2476.644,
+          "ms_per_token": 23.587,
+          "decode_ms_per_token": 23.366
+        },
+        {
+          "id": "math:train:geometry:427",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 86,
+          "generated_tokens": 111,
+          "truncated": false,
+          "decode_steps": 110,
+          "decode_deep_steps": 31,
+          "decode_mean_layers": 17.536,
+          "prefill_ms": 64.233,
+          "decode_ms": 2578.067,
+          "total_ms": 2642.3,
+          "ms_per_token": 23.805,
+          "decode_ms_per_token": 23.437
+        },
+        {
+          "id": "math:train:algebra:1276",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 106,
+          "generated_tokens": 132,
+          "truncated": false,
+          "decode_steps": 131,
+          "decode_deep_steps": 36,
+          "decode_mean_layers": 17.473,
+          "prefill_ms": 46.372,
+          "decode_ms": 3069.811,
+          "total_ms": 3116.183,
+          "ms_per_token": 23.607,
+          "decode_ms_per_token": 23.434
+        },
+        {
+          "id": "math:train:algebra:690",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 74,
+          "generated_tokens": 216,
+          "truncated": false,
+          "decode_steps": 215,
+          "decode_deep_steps": 78,
+          "decode_mean_layers": 18.265,
+          "prefill_ms": 46.226,
+          "decode_ms": 5190.855,
+          "total_ms": 5237.081,
+          "ms_per_token": 24.246,
+          "decode_ms_per_token": 24.144
+        },
+        {
+          "id": "math:train:geometry:1095",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 1",
+          "prompt_tokens": 77,
+          "generated_tokens": 104,
+          "truncated": false,
+          "decode_steps": 103,
+          "decode_deep_steps": 22,
+          "decode_mean_layers": 16.922,
+          "prefill_ms": 64.855,
+          "decode_ms": 2307.523,
+          "total_ms": 2372.378,
+          "ms_per_token": 22.811,
+          "decode_ms_per_token": 22.403
+        },
+        {
+          "id": "mathqa:dev:3053",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 71,
+          "generated_tokens": 68,
+          "truncated": false,
+          "decode_steps": 67,
+          "decode_deep_steps": 30,
+          "decode_mean_layers": 19.03,
+          "prefill_ms": 45.743,
+          "decode_ms": 1685.203,
+          "total_ms": 1730.946,
+          "ms_per_token": 25.455,
+          "decode_ms_per_token": 25.152
+        },
+        {
+          "id": "math:train:algebra:2172",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 94,
+          "generated_tokens": 97,
+          "truncated": false,
+          "decode_steps": 96,
+          "decode_deep_steps": 21,
+          "decode_mean_layers": 16.969,
+          "prefill_ms": 45.422,
+          "decode_ms": 2168.996,
+          "total_ms": 2214.418,
+          "ms_per_token": 22.829,
+          "decode_ms_per_token": 22.594
+        },
+        {
+          "id": "math:train:geometry:52",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 101,
+          "generated_tokens": 84,
+          "truncated": false,
+          "decode_steps": 83,
+          "decode_deep_steps": 33,
+          "decode_mean_layers": 18.578,
+          "prefill_ms": 45.183,
+          "decode_ms": 2054.636,
+          "total_ms": 2099.819,
+          "ms_per_token": 24.998,
+          "decode_ms_per_token": 24.755
+        },
+        {
+          "id": "mathqa:dev:3352",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 90,
+          "generated_tokens": 63,
+          "truncated": false,
+          "decode_steps": 62,
+          "decode_deep_steps": 18,
+          "decode_mean_layers": 17.613,
+          "prefill_ms": 63.614,
+          "decode_ms": 1477.248,
+          "total_ms": 1540.862,
+          "ms_per_token": 24.458,
+          "decode_ms_per_token": 23.827
+        },
+        {
+          "id": "mathqa:dev:3857",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 98,
+          "generated_tokens": 173,
+          "truncated": false,
+          "decode_steps": 172,
+          "decode_deep_steps": 47,
+          "decode_mean_layers": 17.459,
+          "prefill_ms": 45.675,
+          "decode_ms": 3997.615,
+          "total_ms": 4043.29,
+          "ms_per_token": 23.372,
+          "decode_ms_per_token": 23.242
+        }
+      ],
+      "dynamic-full": [
+        {
+          "id": "math:train:algebra:66",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 116,
+          "generated_tokens": 167,
+          "truncated": false,
+          "decode_steps": 166,
+          "decode_deep_steps": 166,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.534,
+          "decode_ms": 5100.032,
+          "total_ms": 5145.566,
+          "ms_per_token": 30.812,
+          "decode_ms_per_token": 30.723
+        },
+        {
+          "id": "mathqa:dev:3439",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 222,
+          "truncated": false,
+          "decode_steps": 221,
+          "decode_deep_steps": 221,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.443,
+          "decode_ms": 6796.541,
+          "total_ms": 6842.984,
+          "ms_per_token": 30.824,
+          "decode_ms_per_token": 30.754
+        },
+        {
+          "id": "mathqa:dev:55",
+          "dataset": "mathqa",
+          "category": "physics",
+          "level": null,
+          "prompt_tokens": 95,
+          "generated_tokens": 78,
+          "truncated": false,
+          "decode_steps": 77,
+          "decode_deep_steps": 77,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.424,
+          "decode_ms": 2357.9,
+          "total_ms": 2403.324,
+          "ms_per_token": 30.812,
+          "decode_ms_per_token": 30.622
+        },
+        {
+          "id": "mathqa:dev:988",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 100,
+          "generated_tokens": 166,
+          "truncated": false,
+          "decode_steps": 165,
+          "decode_deep_steps": 165,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.214,
+          "decode_ms": 5084.773,
+          "total_ms": 5130.987,
+          "ms_per_token": 30.91,
+          "decode_ms_per_token": 30.817
+        },
+        {
+          "id": "mathqa:dev:1754",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 76,
+          "generated_tokens": 55,
+          "truncated": false,
+          "decode_steps": 54,
+          "decode_deep_steps": 54,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.609,
+          "decode_ms": 1660.976,
+          "total_ms": 1706.586,
+          "ms_per_token": 31.029,
+          "decode_ms_per_token": 30.759
+        },
+        {
+          "id": "mathqa:dev:1150",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 84,
+          "generated_tokens": 111,
+          "truncated": false,
+          "decode_steps": 110,
+          "decode_deep_steps": 110,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.217,
+          "decode_ms": 3362.945,
+          "total_ms": 3409.162,
+          "ms_per_token": 30.713,
+          "decode_ms_per_token": 30.572
+        },
+        {
+          "id": "math:train:algebra:25348",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 67,
+          "generated_tokens": 51,
+          "truncated": false,
+          "decode_steps": 50,
+          "decode_deep_steps": 50,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.082,
+          "decode_ms": 1525.94,
+          "total_ms": 1572.021,
+          "ms_per_token": 30.824,
+          "decode_ms_per_token": 30.519
+        },
+        {
+          "id": "mathqa:dev:1267",
+          "dataset": "mathqa",
+          "category": "physics",
+          "level": null,
+          "prompt_tokens": 75,
+          "generated_tokens": 116,
+          "truncated": false,
+          "decode_steps": 115,
+          "decode_deep_steps": 115,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 65.006,
+          "decode_ms": 3525.067,
+          "total_ms": 3590.073,
+          "ms_per_token": 30.949,
+          "decode_ms_per_token": 30.653
+        },
+        {
+          "id": "math:train:algebra:1484",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 80,
+          "generated_tokens": 98,
+          "truncated": false,
+          "decode_steps": 97,
+          "decode_deep_steps": 97,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.1,
+          "decode_ms": 2974.843,
+          "total_ms": 3021.943,
+          "ms_per_token": 30.836,
+          "decode_ms_per_token": 30.668
+        },
+        {
+          "id": "math:train:algebra:1565",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 88,
+          "generated_tokens": 119,
+          "truncated": false,
+          "decode_steps": 118,
+          "decode_deep_steps": 118,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 63.397,
+          "decode_ms": 3605.849,
+          "total_ms": 3669.246,
+          "ms_per_token": 30.834,
+          "decode_ms_per_token": 30.558
+        },
+        {
+          "id": "mathqa:dev:452",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 74,
+          "generated_tokens": 113,
+          "truncated": false,
+          "decode_steps": 112,
+          "decode_deep_steps": 112,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 64.265,
+          "decode_ms": 3459.155,
+          "total_ms": 3523.42,
+          "ms_per_token": 31.181,
+          "decode_ms_per_token": 30.885
+        },
+        {
+          "id": "math:train:algebra:1881",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 86,
+          "generated_tokens": 54,
+          "truncated": false,
+          "decode_steps": 53,
+          "decode_deep_steps": 53,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.214,
+          "decode_ms": 1620.479,
+          "total_ms": 1665.693,
+          "ms_per_token": 30.846,
+          "decode_ms_per_token": 30.575
+        },
+        {
+          "id": "mathqa:dev:927",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 185,
+          "truncated": false,
+          "decode_steps": 184,
+          "decode_deep_steps": 184,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.322,
+          "decode_ms": 5653.725,
+          "total_ms": 5701.047,
+          "ms_per_token": 30.816,
+          "decode_ms_per_token": 30.727
+        },
+        {
+          "id": "mathqa:dev:3161",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 93,
+          "truncated": false,
+          "decode_steps": 92,
+          "decode_deep_steps": 92,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.794,
+          "decode_ms": 2804.375,
+          "total_ms": 2850.169,
+          "ms_per_token": 30.647,
+          "decode_ms_per_token": 30.482
+        },
+        {
+          "id": "mathqa:dev:461",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 108,
+          "generated_tokens": 230,
+          "truncated": false,
+          "decode_steps": 229,
+          "decode_deep_steps": 229,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.613,
+          "decode_ms": 7065.54,
+          "total_ms": 7111.153,
+          "ms_per_token": 30.918,
+          "decode_ms_per_token": 30.854
+        },
+        {
+          "id": "math:train:algebra:420",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 64,
+          "generated_tokens": 120,
+          "truncated": false,
+          "decode_steps": 119,
+          "decode_deep_steps": 119,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.754,
+          "decode_ms": 3663.275,
+          "total_ms": 3711.029,
+          "ms_per_token": 30.925,
+          "decode_ms_per_token": 30.784
+        },
+        {
+          "id": "mathqa:dev:3347",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 86,
+          "generated_tokens": 141,
+          "truncated": false,
+          "decode_steps": 140,
+          "decode_deep_steps": 140,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.969,
+          "decode_ms": 4284.787,
+          "total_ms": 4330.756,
+          "ms_per_token": 30.715,
+          "decode_ms_per_token": 30.606
+        },
+        {
+          "id": "mathqa:dev:4199",
+          "dataset": "mathqa",
+          "category": "other",
+          "level": null,
+          "prompt_tokens": 84,
+          "generated_tokens": 161,
+          "truncated": false,
+          "decode_steps": 160,
+          "decode_deep_steps": 160,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.213,
+          "decode_ms": 4901.32,
+          "total_ms": 4946.533,
+          "ms_per_token": 30.724,
+          "decode_ms_per_token": 30.633
+        },
+        {
+          "id": "math:train:algebra:191",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 75,
+          "generated_tokens": 188,
+          "truncated": false,
+          "decode_steps": 187,
+          "decode_deep_steps": 187,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.906,
+          "decode_ms": 5730.85,
+          "total_ms": 5776.756,
+          "ms_per_token": 30.727,
+          "decode_ms_per_token": 30.646
+        },
+        {
+          "id": "math:train:algebra:553",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 105,
+          "generated_tokens": 95,
+          "truncated": false,
+          "decode_steps": 94,
+          "decode_deep_steps": 94,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.287,
+          "decode_ms": 2881.248,
+          "total_ms": 2926.535,
+          "ms_per_token": 30.806,
+          "decode_ms_per_token": 30.652
+        },
+        {
+          "id": "mathqa:dev:2292",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 103,
+          "generated_tokens": 102,
+          "truncated": false,
+          "decode_steps": 101,
+          "decode_deep_steps": 101,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.889,
+          "decode_ms": 3110.636,
+          "total_ms": 3156.524,
+          "ms_per_token": 30.946,
+          "decode_ms_per_token": 30.798
+        },
+        {
+          "id": "math:train:algebra:891",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 63,
+          "generated_tokens": 55,
+          "truncated": false,
+          "decode_steps": 54,
+          "decode_deep_steps": 54,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.423,
+          "decode_ms": 1666.631,
+          "total_ms": 1714.054,
+          "ms_per_token": 31.165,
+          "decode_ms_per_token": 30.864
+        },
+        {
+          "id": "math:train:geometry:225",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 3",
+          "prompt_tokens": 116,
+          "generated_tokens": 129,
+          "truncated": false,
+          "decode_steps": 128,
+          "decode_deep_steps": 128,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.418,
+          "decode_ms": 3921.144,
+          "total_ms": 3966.562,
+          "ms_per_token": 30.749,
+          "decode_ms_per_token": 30.634
+        },
+        {
+          "id": "mathqa:dev:887",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 100,
+          "generated_tokens": 185,
+          "truncated": false,
+          "decode_steps": 184,
+          "decode_deep_steps": 184,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.809,
+          "decode_ms": 5672.672,
+          "total_ms": 5720.48,
+          "ms_per_token": 30.922,
+          "decode_ms_per_token": 30.83
+        },
+        {
+          "id": "math:train:geometry:522",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 92,
+          "generated_tokens": 133,
+          "truncated": false,
+          "decode_steps": 132,
+          "decode_deep_steps": 132,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.723,
+          "decode_ms": 4058.591,
+          "total_ms": 4104.314,
+          "ms_per_token": 30.86,
+          "decode_ms_per_token": 30.747
+        },
+        {
+          "id": "mathqa:dev:4110",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 96,
+          "generated_tokens": 288,
+          "truncated": false,
+          "decode_steps": 287,
+          "decode_deep_steps": 287,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 49.173,
+          "decode_ms": 8809.656,
+          "total_ms": 8858.828,
+          "ms_per_token": 30.76,
+          "decode_ms_per_token": 30.696
+        },
+        {
+          "id": "math:train:algebra:1056",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 78,
+          "generated_tokens": 109,
+          "truncated": false,
+          "decode_steps": 108,
+          "decode_deep_steps": 108,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.811,
+          "decode_ms": 3312.997,
+          "total_ms": 3358.808,
+          "ms_per_token": 30.815,
+          "decode_ms_per_token": 30.676
+        },
+        {
+          "id": "math:train:algebra:228",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 81,
+          "generated_tokens": 70,
+          "truncated": false,
+          "decode_steps": 69,
+          "decode_deep_steps": 69,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.042,
+          "decode_ms": 2130.854,
+          "total_ms": 2176.896,
+          "ms_per_token": 31.099,
+          "decode_ms_per_token": 30.882
+        },
+        {
+          "id": "mathqa:dev:1524",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 65,
+          "generated_tokens": 140,
+          "truncated": false,
+          "decode_steps": 139,
+          "decode_deep_steps": 139,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.616,
+          "decode_ms": 4268.482,
+          "total_ms": 4314.097,
+          "ms_per_token": 30.815,
+          "decode_ms_per_token": 30.709
+        },
+        {
+          "id": "mathqa:dev:372",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 120,
+          "generated_tokens": 143,
+          "truncated": false,
+          "decode_steps": 142,
+          "decode_deep_steps": 142,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 64.962,
+          "decode_ms": 4408.763,
+          "total_ms": 4473.724,
+          "ms_per_token": 31.285,
+          "decode_ms_per_token": 31.048
+        },
+        {
+          "id": "math:train:algebra:2569",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 87,
+          "generated_tokens": 66,
+          "truncated": false,
+          "decode_steps": 65,
+          "decode_deep_steps": 65,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.146,
+          "decode_ms": 1990.365,
+          "total_ms": 2035.511,
+          "ms_per_token": 30.841,
+          "decode_ms_per_token": 30.621
+        },
+        {
+          "id": "math:train:geometry:834",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 91,
+          "generated_tokens": 92,
+          "truncated": false,
+          "decode_steps": 91,
+          "decode_deep_steps": 91,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.093,
+          "decode_ms": 2807.263,
+          "total_ms": 2853.356,
+          "ms_per_token": 31.015,
+          "decode_ms_per_token": 30.849
+        },
+        {
+          "id": "mathqa:dev:4147",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 106,
+          "generated_tokens": 87,
+          "truncated": false,
+          "decode_steps": 86,
+          "decode_deep_steps": 86,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.474,
+          "decode_ms": 2656.499,
+          "total_ms": 2701.973,
+          "ms_per_token": 31.057,
+          "decode_ms_per_token": 30.89
+        },
+        {
+          "id": "math:train:algebra:806",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 71,
+          "generated_tokens": 110,
+          "truncated": false,
+          "decode_steps": 109,
+          "decode_deep_steps": 109,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.932,
+          "decode_ms": 3343.437,
+          "total_ms": 3389.369,
+          "ms_per_token": 30.812,
+          "decode_ms_per_token": 30.674
+        },
+        {
+          "id": "mathqa:dev:3494",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 95,
+          "generated_tokens": 109,
+          "truncated": false,
+          "decode_steps": 108,
+          "decode_deep_steps": 108,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 48.199,
+          "decode_ms": 3330.521,
+          "total_ms": 3378.72,
+          "ms_per_token": 30.997,
+          "decode_ms_per_token": 30.838
+        },
+        {
+          "id": "mathqa:dev:611",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 79,
+          "generated_tokens": 179,
+          "truncated": false,
+          "decode_steps": 178,
+          "decode_deep_steps": 178,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 64.107,
+          "decode_ms": 5452.802,
+          "total_ms": 5516.909,
+          "ms_per_token": 30.821,
+          "decode_ms_per_token": 30.634
+        },
+        {
+          "id": "math:train:algebra:2350",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 124,
+          "generated_tokens": 81,
+          "truncated": false,
+          "decode_steps": 80,
+          "decode_deep_steps": 80,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 65.49,
+          "decode_ms": 2457.527,
+          "total_ms": 2523.017,
+          "ms_per_token": 31.148,
+          "decode_ms_per_token": 30.719
+        },
+        {
+          "id": "math:train:algebra:53",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 97,
+          "generated_tokens": 300,
+          "truncated": false,
+          "decode_steps": 299,
+          "decode_deep_steps": 299,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.344,
+          "decode_ms": 9209.498,
+          "total_ms": 9256.842,
+          "ms_per_token": 30.856,
+          "decode_ms_per_token": 30.801
+        },
+        {
+          "id": "mathqa:dev:99",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 131,
+          "generated_tokens": 112,
+          "truncated": false,
+          "decode_steps": 111,
+          "decode_deep_steps": 111,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.348,
+          "decode_ms": 3416.659,
+          "total_ms": 3463.007,
+          "ms_per_token": 30.92,
+          "decode_ms_per_token": 30.781
+        },
+        {
+          "id": "math:train:geometry:427",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 86,
+          "generated_tokens": 122,
+          "truncated": false,
+          "decode_steps": 121,
+          "decode_deep_steps": 121,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.779,
+          "decode_ms": 3724.692,
+          "total_ms": 3770.471,
+          "ms_per_token": 30.905,
+          "decode_ms_per_token": 30.783
+        },
+        {
+          "id": "math:train:algebra:1276",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 106,
+          "generated_tokens": 119,
+          "truncated": false,
+          "decode_steps": 118,
+          "decode_deep_steps": 118,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.189,
+          "decode_ms": 3642.993,
+          "total_ms": 3690.182,
+          "ms_per_token": 31.01,
+          "decode_ms_per_token": 30.873
+        },
+        {
+          "id": "math:train:algebra:690",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 74,
+          "generated_tokens": 241,
+          "truncated": false,
+          "decode_steps": 240,
+          "decode_deep_steps": 240,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.916,
+          "decode_ms": 7369.916,
+          "total_ms": 7417.832,
+          "ms_per_token": 30.779,
+          "decode_ms_per_token": 30.708
+        },
+        {
+          "id": "math:train:geometry:1095",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 1",
+          "prompt_tokens": 77,
+          "generated_tokens": 102,
+          "truncated": false,
+          "decode_steps": 101,
+          "decode_deep_steps": 101,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.888,
+          "decode_ms": 3111.483,
+          "total_ms": 3158.371,
+          "ms_per_token": 30.964,
+          "decode_ms_per_token": 30.807
+        },
+        {
+          "id": "mathqa:dev:3053",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 71,
+          "generated_tokens": 81,
+          "truncated": false,
+          "decode_steps": 80,
+          "decode_deep_steps": 80,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.775,
+          "decode_ms": 2445.875,
+          "total_ms": 2491.65,
+          "ms_per_token": 30.761,
+          "decode_ms_per_token": 30.573
+        },
+        {
+          "id": "math:train:algebra:2172",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 94,
+          "generated_tokens": 77,
+          "truncated": false,
+          "decode_steps": 76,
+          "decode_deep_steps": 76,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 65.69,
+          "decode_ms": 2334.655,
+          "total_ms": 2400.345,
+          "ms_per_token": 31.173,
+          "decode_ms_per_token": 30.719
+        },
+        {
+          "id": "math:train:geometry:52",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 101,
+          "generated_tokens": 92,
+          "truncated": false,
+          "decode_steps": 91,
+          "decode_deep_steps": 91,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.458,
+          "decode_ms": 2809.938,
+          "total_ms": 2856.395,
+          "ms_per_token": 31.048,
+          "decode_ms_per_token": 30.878
+        },
+        {
+          "id": "mathqa:dev:3352",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 90,
+          "generated_tokens": 67,
+          "truncated": false,
+          "decode_steps": 66,
+          "decode_deep_steps": 66,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.309,
+          "decode_ms": 2023.769,
+          "total_ms": 2069.078,
+          "ms_per_token": 30.882,
+          "decode_ms_per_token": 30.663
+        },
+        {
+          "id": "mathqa:dev:3857",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 98,
+          "generated_tokens": 108,
+          "truncated": false,
+          "decode_steps": 107,
+          "decode_deep_steps": 107,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.862,
+          "decode_ms": 3275.617,
+          "total_ms": 3321.479,
+          "ms_per_token": 30.754,
+          "decode_ms_per_token": 30.613
+        }
+      ],
+      "native24": [
+        {
+          "id": "math:train:algebra:66",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 116,
+          "generated_tokens": 384,
+          "truncated": true,
+          "decode_steps": 383,
+          "decode_deep_steps": 383,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.336,
+          "decode_ms": 11743.637,
+          "total_ms": 11789.973,
+          "ms_per_token": 30.703,
+          "decode_ms_per_token": 30.662
+        },
+        {
+          "id": "mathqa:dev:3439",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 215,
+          "truncated": false,
+          "decode_steps": 214,
+          "decode_deep_steps": 214,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 50.148,
+          "decode_ms": 6547.901,
+          "total_ms": 6598.049,
+          "ms_per_token": 30.689,
+          "decode_ms_per_token": 30.598
+        },
+        {
+          "id": "mathqa:dev:55",
+          "dataset": "mathqa",
+          "category": "physics",
+          "level": null,
+          "prompt_tokens": 95,
+          "generated_tokens": 145,
+          "truncated": false,
+          "decode_steps": 144,
+          "decode_deep_steps": 144,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.442,
+          "decode_ms": 4414.521,
+          "total_ms": 4459.963,
+          "ms_per_token": 30.758,
+          "decode_ms_per_token": 30.656
+        },
+        {
+          "id": "mathqa:dev:988",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 100,
+          "generated_tokens": 197,
+          "truncated": false,
+          "decode_steps": 196,
+          "decode_deep_steps": 196,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 63.778,
+          "decode_ms": 5990.149,
+          "total_ms": 6053.927,
+          "ms_per_token": 30.731,
+          "decode_ms_per_token": 30.562
+        },
+        {
+          "id": "mathqa:dev:1754",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 76,
+          "generated_tokens": 102,
+          "truncated": false,
+          "decode_steps": 101,
+          "decode_deep_steps": 101,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 65.264,
+          "decode_ms": 3088.243,
+          "total_ms": 3153.507,
+          "ms_per_token": 30.917,
+          "decode_ms_per_token": 30.577
+        },
+        {
+          "id": "mathqa:dev:1150",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 84,
+          "generated_tokens": 126,
+          "truncated": false,
+          "decode_steps": 125,
+          "decode_deep_steps": 125,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 63.36,
+          "decode_ms": 3873.564,
+          "total_ms": 3936.923,
+          "ms_per_token": 31.245,
+          "decode_ms_per_token": 30.989
+        },
+        {
+          "id": "math:train:algebra:25348",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 67,
+          "generated_tokens": 57,
+          "truncated": false,
+          "decode_steps": 56,
+          "decode_deep_steps": 56,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 68.357,
+          "decode_ms": 1719.19,
+          "total_ms": 1787.547,
+          "ms_per_token": 31.36,
+          "decode_ms_per_token": 30.7
+        },
+        {
+          "id": "mathqa:dev:1267",
+          "dataset": "mathqa",
+          "category": "physics",
+          "level": null,
+          "prompt_tokens": 75,
+          "generated_tokens": 54,
+          "truncated": false,
+          "decode_steps": 53,
+          "decode_deep_steps": 53,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 48.135,
+          "decode_ms": 1632.59,
+          "total_ms": 1680.726,
+          "ms_per_token": 31.125,
+          "decode_ms_per_token": 30.804
+        },
+        {
+          "id": "math:train:algebra:1484",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 80,
+          "generated_tokens": 83,
+          "truncated": false,
+          "decode_steps": 82,
+          "decode_deep_steps": 82,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.809,
+          "decode_ms": 2521.999,
+          "total_ms": 2568.808,
+          "ms_per_token": 30.949,
+          "decode_ms_per_token": 30.756
+        },
+        {
+          "id": "math:train:algebra:1565",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 88,
+          "generated_tokens": 116,
+          "truncated": false,
+          "decode_steps": 115,
+          "decode_deep_steps": 115,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.47,
+          "decode_ms": 3541.624,
+          "total_ms": 3588.094,
+          "ms_per_token": 30.932,
+          "decode_ms_per_token": 30.797
+        },
+        {
+          "id": "mathqa:dev:452",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 74,
+          "generated_tokens": 227,
+          "truncated": false,
+          "decode_steps": 226,
+          "decode_deep_steps": 226,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.199,
+          "decode_ms": 6971.332,
+          "total_ms": 7017.531,
+          "ms_per_token": 30.914,
+          "decode_ms_per_token": 30.847
+        },
+        {
+          "id": "math:train:algebra:1881",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 86,
+          "generated_tokens": 45,
+          "truncated": false,
+          "decode_steps": 44,
+          "decode_deep_steps": 44,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 65.2,
+          "decode_ms": 1354.531,
+          "total_ms": 1419.731,
+          "ms_per_token": 31.55,
+          "decode_ms_per_token": 30.785
+        },
+        {
+          "id": "mathqa:dev:927",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 176,
+          "truncated": false,
+          "decode_steps": 175,
+          "decode_deep_steps": 175,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.691,
+          "decode_ms": 5371.404,
+          "total_ms": 5418.095,
+          "ms_per_token": 30.785,
+          "decode_ms_per_token": 30.694
+        },
+        {
+          "id": "mathqa:dev:3161",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 101,
+          "generated_tokens": 79,
+          "truncated": false,
+          "decode_steps": 78,
+          "decode_deep_steps": 78,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 64.067,
+          "decode_ms": 2389.287,
+          "total_ms": 2453.355,
+          "ms_per_token": 31.055,
+          "decode_ms_per_token": 30.632
+        },
+        {
+          "id": "mathqa:dev:461",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 108,
+          "generated_tokens": 214,
+          "truncated": false,
+          "decode_steps": 213,
+          "decode_deep_steps": 213,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 64.863,
+          "decode_ms": 6556.167,
+          "total_ms": 6621.031,
+          "ms_per_token": 30.939,
+          "decode_ms_per_token": 30.78
+        },
+        {
+          "id": "math:train:algebra:420",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 64,
+          "generated_tokens": 70,
+          "truncated": false,
+          "decode_steps": 69,
+          "decode_deep_steps": 69,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.27,
+          "decode_ms": 2128.073,
+          "total_ms": 2175.344,
+          "ms_per_token": 31.076,
+          "decode_ms_per_token": 30.842
+        },
+        {
+          "id": "mathqa:dev:3347",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 86,
+          "generated_tokens": 156,
+          "truncated": false,
+          "decode_steps": 155,
+          "decode_deep_steps": 155,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 64.533,
+          "decode_ms": 4757.091,
+          "total_ms": 4821.625,
+          "ms_per_token": 30.908,
+          "decode_ms_per_token": 30.691
+        },
+        {
+          "id": "mathqa:dev:4199",
+          "dataset": "mathqa",
+          "category": "other",
+          "level": null,
+          "prompt_tokens": 84,
+          "generated_tokens": 173,
+          "truncated": false,
+          "decode_steps": 172,
+          "decode_deep_steps": 172,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.538,
+          "decode_ms": 5286.192,
+          "total_ms": 5333.73,
+          "ms_per_token": 30.831,
+          "decode_ms_per_token": 30.734
+        },
+        {
+          "id": "math:train:algebra:191",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 75,
+          "generated_tokens": 237,
+          "truncated": false,
+          "decode_steps": 236,
+          "decode_deep_steps": 236,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.023,
+          "decode_ms": 7229.844,
+          "total_ms": 7275.867,
+          "ms_per_token": 30.7,
+          "decode_ms_per_token": 30.635
+        },
+        {
+          "id": "math:train:algebra:553",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 105,
+          "generated_tokens": 95,
+          "truncated": false,
+          "decode_steps": 94,
+          "decode_deep_steps": 94,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.479,
+          "decode_ms": 2885.478,
+          "total_ms": 2930.957,
+          "ms_per_token": 30.852,
+          "decode_ms_per_token": 30.697
+        },
+        {
+          "id": "mathqa:dev:2292",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 103,
+          "generated_tokens": 104,
+          "truncated": false,
+          "decode_steps": 103,
+          "decode_deep_steps": 103,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 63.817,
+          "decode_ms": 3181.639,
+          "total_ms": 3245.457,
+          "ms_per_token": 31.206,
+          "decode_ms_per_token": 30.89
+        },
+        {
+          "id": "math:train:algebra:891",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 63,
+          "generated_tokens": 55,
+          "truncated": false,
+          "decode_steps": 54,
+          "decode_deep_steps": 54,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.58,
+          "decode_ms": 1648.233,
+          "total_ms": 1694.813,
+          "ms_per_token": 30.815,
+          "decode_ms_per_token": 30.523
+        },
+        {
+          "id": "math:train:geometry:225",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 3",
+          "prompt_tokens": 116,
+          "generated_tokens": 130,
+          "truncated": false,
+          "decode_steps": 129,
+          "decode_deep_steps": 129,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 64.78,
+          "decode_ms": 3966.953,
+          "total_ms": 4031.734,
+          "ms_per_token": 31.013,
+          "decode_ms_per_token": 30.752
+        },
+        {
+          "id": "mathqa:dev:887",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 100,
+          "generated_tokens": 195,
+          "truncated": false,
+          "decode_steps": 194,
+          "decode_deep_steps": 194,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.859,
+          "decode_ms": 5941.703,
+          "total_ms": 5988.562,
+          "ms_per_token": 30.711,
+          "decode_ms_per_token": 30.627
+        },
+        {
+          "id": "math:train:geometry:522",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 92,
+          "generated_tokens": 154,
+          "truncated": false,
+          "decode_steps": 153,
+          "decode_deep_steps": 153,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.344,
+          "decode_ms": 4705.092,
+          "total_ms": 4751.436,
+          "ms_per_token": 30.853,
+          "decode_ms_per_token": 30.752
+        },
+        {
+          "id": "mathqa:dev:4110",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 96,
+          "generated_tokens": 229,
+          "truncated": false,
+          "decode_steps": 228,
+          "decode_deep_steps": 228,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.943,
+          "decode_ms": 7033.17,
+          "total_ms": 7079.112,
+          "ms_per_token": 30.913,
+          "decode_ms_per_token": 30.847
+        },
+        {
+          "id": "math:train:algebra:1056",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 78,
+          "generated_tokens": 108,
+          "truncated": false,
+          "decode_steps": 107,
+          "decode_deep_steps": 107,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.007,
+          "decode_ms": 3274.674,
+          "total_ms": 3321.681,
+          "ms_per_token": 30.756,
+          "decode_ms_per_token": 30.604
+        },
+        {
+          "id": "math:train:algebra:228",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 81,
+          "generated_tokens": 144,
+          "truncated": false,
+          "decode_steps": 143,
+          "decode_deep_steps": 143,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.321,
+          "decode_ms": 4395.367,
+          "total_ms": 4440.689,
+          "ms_per_token": 30.838,
+          "decode_ms_per_token": 30.737
+        },
+        {
+          "id": "mathqa:dev:1524",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 65,
+          "generated_tokens": 145,
+          "truncated": false,
+          "decode_steps": 144,
+          "decode_deep_steps": 144,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.456,
+          "decode_ms": 4425.6,
+          "total_ms": 4472.056,
+          "ms_per_token": 30.842,
+          "decode_ms_per_token": 30.733
+        },
+        {
+          "id": "mathqa:dev:372",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 120,
+          "generated_tokens": 155,
+          "truncated": false,
+          "decode_steps": 154,
+          "decode_deep_steps": 154,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 48.142,
+          "decode_ms": 4753.339,
+          "total_ms": 4801.482,
+          "ms_per_token": 30.977,
+          "decode_ms_per_token": 30.866
+        },
+        {
+          "id": "math:train:algebra:2569",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 87,
+          "generated_tokens": 97,
+          "truncated": false,
+          "decode_steps": 96,
+          "decode_deep_steps": 96,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 66.102,
+          "decode_ms": 2959.871,
+          "total_ms": 3025.973,
+          "ms_per_token": 31.196,
+          "decode_ms_per_token": 30.832
+        },
+        {
+          "id": "math:train:geometry:834",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 91,
+          "generated_tokens": 77,
+          "truncated": false,
+          "decode_steps": 76,
+          "decode_deep_steps": 76,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.447,
+          "decode_ms": 2327.235,
+          "total_ms": 2372.682,
+          "ms_per_token": 30.814,
+          "decode_ms_per_token": 30.622
+        },
+        {
+          "id": "mathqa:dev:4147",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 106,
+          "generated_tokens": 106,
+          "truncated": false,
+          "decode_steps": 105,
+          "decode_deep_steps": 105,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.839,
+          "decode_ms": 3232.389,
+          "total_ms": 3278.228,
+          "ms_per_token": 30.927,
+          "decode_ms_per_token": 30.785
+        },
+        {
+          "id": "math:train:algebra:806",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 71,
+          "generated_tokens": 97,
+          "truncated": false,
+          "decode_steps": 96,
+          "decode_deep_steps": 96,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 63.247,
+          "decode_ms": 2965.23,
+          "total_ms": 3028.477,
+          "ms_per_token": 31.221,
+          "decode_ms_per_token": 30.888
+        },
+        {
+          "id": "mathqa:dev:3494",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 95,
+          "generated_tokens": 113,
+          "truncated": false,
+          "decode_steps": 112,
+          "decode_deep_steps": 112,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 62.803,
+          "decode_ms": 3434.312,
+          "total_ms": 3497.115,
+          "ms_per_token": 30.948,
+          "decode_ms_per_token": 30.664
+        },
+        {
+          "id": "mathqa:dev:611",
+          "dataset": "mathqa",
+          "category": "gain",
+          "level": null,
+          "prompt_tokens": 79,
+          "generated_tokens": 164,
+          "truncated": false,
+          "decode_steps": 163,
+          "decode_deep_steps": 163,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.456,
+          "decode_ms": 5013.328,
+          "total_ms": 5058.784,
+          "ms_per_token": 30.846,
+          "decode_ms_per_token": 30.757
+        },
+        {
+          "id": "math:train:algebra:2350",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 1",
+          "prompt_tokens": 124,
+          "generated_tokens": 101,
+          "truncated": false,
+          "decode_steps": 100,
+          "decode_deep_steps": 100,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.665,
+          "decode_ms": 3059.014,
+          "total_ms": 3104.679,
+          "ms_per_token": 30.739,
+          "decode_ms_per_token": 30.59
+        },
+        {
+          "id": "math:train:algebra:53",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 97,
+          "generated_tokens": 107,
+          "truncated": false,
+          "decode_steps": 106,
+          "decode_deep_steps": 106,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 63.377,
+          "decode_ms": 3250.327,
+          "total_ms": 3313.704,
+          "ms_per_token": 30.969,
+          "decode_ms_per_token": 30.663
+        },
+        {
+          "id": "mathqa:dev:99",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 131,
+          "generated_tokens": 135,
+          "truncated": false,
+          "decode_steps": 134,
+          "decode_deep_steps": 134,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.112,
+          "decode_ms": 4102.218,
+          "total_ms": 4148.331,
+          "ms_per_token": 30.728,
+          "decode_ms_per_token": 30.614
+        },
+        {
+          "id": "math:train:geometry:427",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 86,
+          "generated_tokens": 145,
+          "truncated": false,
+          "decode_steps": 144,
+          "decode_deep_steps": 144,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.822,
+          "decode_ms": 4425.751,
+          "total_ms": 4473.573,
+          "ms_per_token": 30.852,
+          "decode_ms_per_token": 30.734
+        },
+        {
+          "id": "math:train:algebra:1276",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 2",
+          "prompt_tokens": 106,
+          "generated_tokens": 120,
+          "truncated": false,
+          "decode_steps": 119,
+          "decode_deep_steps": 119,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 50.863,
+          "decode_ms": 3671.302,
+          "total_ms": 3722.166,
+          "ms_per_token": 31.018,
+          "decode_ms_per_token": 30.851
+        },
+        {
+          "id": "math:train:algebra:690",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 74,
+          "generated_tokens": 159,
+          "truncated": false,
+          "decode_steps": 158,
+          "decode_deep_steps": 158,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.42,
+          "decode_ms": 4831.751,
+          "total_ms": 4879.171,
+          "ms_per_token": 30.687,
+          "decode_ms_per_token": 30.581
+        },
+        {
+          "id": "math:train:geometry:1095",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 1",
+          "prompt_tokens": 77,
+          "generated_tokens": 102,
+          "truncated": false,
+          "decode_steps": 101,
+          "decode_deep_steps": 101,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.54,
+          "decode_ms": 3086.463,
+          "total_ms": 3133.002,
+          "ms_per_token": 30.716,
+          "decode_ms_per_token": 30.559
+        },
+        {
+          "id": "mathqa:dev:3053",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 71,
+          "generated_tokens": 167,
+          "truncated": false,
+          "decode_steps": 166,
+          "decode_deep_steps": 166,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.123,
+          "decode_ms": 5096.466,
+          "total_ms": 5142.589,
+          "ms_per_token": 30.794,
+          "decode_ms_per_token": 30.702
+        },
+        {
+          "id": "math:train:algebra:2172",
+          "dataset": "math",
+          "category": "algebra",
+          "level": "Level 3",
+          "prompt_tokens": 94,
+          "generated_tokens": 107,
+          "truncated": false,
+          "decode_steps": 106,
+          "decode_deep_steps": 106,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 47.136,
+          "decode_ms": 3260.911,
+          "total_ms": 3308.047,
+          "ms_per_token": 30.916,
+          "decode_ms_per_token": 30.763
+        },
+        {
+          "id": "math:train:geometry:52",
+          "dataset": "math",
+          "category": "geometry",
+          "level": "Level 2",
+          "prompt_tokens": 101,
+          "generated_tokens": 138,
+          "truncated": false,
+          "decode_steps": 137,
+          "decode_deep_steps": 137,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 45.464,
+          "decode_ms": 4233.422,
+          "total_ms": 4278.885,
+          "ms_per_token": 31.006,
+          "decode_ms_per_token": 30.901
+        },
+        {
+          "id": "mathqa:dev:3352",
+          "dataset": "mathqa",
+          "category": "geometry",
+          "level": null,
+          "prompt_tokens": 90,
+          "generated_tokens": 102,
+          "truncated": false,
+          "decode_steps": 101,
+          "decode_deep_steps": 101,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 46.592,
+          "decode_ms": 3089.555,
+          "total_ms": 3136.147,
+          "ms_per_token": 30.747,
+          "decode_ms_per_token": 30.59
+        },
+        {
+          "id": "mathqa:dev:3857",
+          "dataset": "mathqa",
+          "category": "general",
+          "level": null,
+          "prompt_tokens": 98,
+          "generated_tokens": 109,
+          "truncated": false,
+          "decode_steps": 108,
+          "decode_deep_steps": 108,
+          "decode_mean_layers": 24.0,
+          "prefill_ms": 48.539,
+          "decode_ms": 3322.87,
+          "total_ms": 3371.409,
+          "ms_per_token": 30.93,
+          "decode_ms_per_token": 30.767
+        }
+      ]
+    }
+  }
+}

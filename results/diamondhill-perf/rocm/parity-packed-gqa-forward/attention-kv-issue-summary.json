@@ -1,0 +1,2773 @@
+{
+  "archives": [
+    "screen-attention-kv-issue-20261203t153201631z-r2.tar.gz",
+    "screen-attention-kv-output-20261203t153201631z-r2.tar.gz"
+  ],
+  "scope": "Exact BF16 dK/dV replay for production d=64, 1024 tokens, 12Q/3KV. Assembly counts are static counts, not hardware PMC totals.",
+  "physical_gcd": {
+    "issue_order": {
+      "48": "HIP 0",
+      "32": "HIP 4"
+    },
+    "independent_accumulators": {
+      "48": "HIP 2",
+      "32": "HIP 6"
+    }
+  },
+  "measurements": {
+    "issue_order": [
+      {
+        "batch": 32,
+        "mixed_outputs": false,
+        "baseline_us": [
+          1460.1820707321167,
+          1458.442211151123
+        ],
+        "baseline_resources": {
+          "vgpr": 256,
+          "spills": 3,
+          "lds": 8192,
+          "mfma_static": 64,
+          "ds_static": 308
+        },
+        "trials": [
+          {
+            "config": [
+              2,
+              false,
+              4,
+              2,
+              true,
+              0
+            ],
+            "us": 2881.9644451141357,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 230,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 228
+          },
+          {
+            "config": [
+              0,
+              false,
+              4,
+              2,
+              true,
+              0
+            ],
+            "us": 2856.8437099456787,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 238,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 228
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              2,
+              true,
+              0
+            ],
+            "us": 1519.0421342849731,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 234,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 212
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              2,
+              true,
+              0
+            ],
+            "us": 1588.0022048950195,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 250,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 212
+          },
+          {
+            "config": [
+              2,
+              false,
+              1,
+              2,
+              true,
+              0
+            ],
+            "us": 4357.186317443848,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 132,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 312
+          },
+          {
+            "config": [
+              0,
+              false,
+              1,
+              2,
+              true,
+              0
+            ],
+            "us": 4228.546142578125,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 132,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 312
+          },
+          {
+            "config": [
+              3,
+              true,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 8352.03742980957,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 133,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 356
+          },
+          {
+            "config": [
+              3,
+              false,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 3094.184160232544,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 79,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              2,
+              true,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 12678.558349609375,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 205,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 356
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 3246.0246086120605,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 70,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              1,
+              true,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 8856.831550598145,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 143,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 356
+          },
+          {
+            "config": [
+              1,
+              false,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 4683.786392211914,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 74,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              0,
+              true,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 10999.015808105469,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 188,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 356
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 4698.367118835449,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 86,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              3,
+              true,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2129.4028759002686,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 43,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 356
+          },
+          {
+            "config": [
+              3,
+              false,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 1500.662088394165,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 226,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              2,
+              true,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 3751.885414123535,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 97,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 356
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 1442.602038383484,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 226,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              1,
+              true,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2094.743013381958,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 28,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 356
+          },
+          {
+            "config": [
+              1,
+              false,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 1482.9621315002441,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 242,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              0,
+              true,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2377.903461456299,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 51,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 356
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 1473.9221334457397,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 3,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              3,
+              true,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 10676.055908203125,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 168,
+            "spills": 244,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 570
+          },
+          {
+            "config": [
+              3,
+              false,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 11045.195579528809,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 168,
+            "spills": 231,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 520
+          },
+          {
+            "config": [
+              2,
+              true,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 12686.617851257324,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 290,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 530
+          },
+          {
+            "config": [
+              2,
+              false,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 10745.39566040039,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 168,
+            "spills": 217,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 520
+          },
+          {
+            "config": [
+              1,
+              true,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 13366.660118103027,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 168,
+            "spills": 254,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 570
+          },
+          {
+            "config": [
+              1,
+              false,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 11542.357444763184,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 168,
+            "spills": 311,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 520
+          },
+          {
+            "config": [
+              0,
+              true,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 11494.196891784668,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 168,
+            "spills": 272,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 530
+          },
+          {
+            "config": [
+              0,
+              false,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 8259.092330932617,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 168,
+            "spills": 234,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 520
+          },
+          {
+            "config": [
+              3,
+              true,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 4534.946918487549,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 158,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 570
+          },
+          {
+            "config": [
+              3,
+              false,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 4375.486373901367,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 105,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 520
+          },
+          {
+            "config": [
+              2,
+              true,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 7605.771541595459,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 196,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 530
+          },
+          {
+            "config": [
+              2,
+              false,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 3704.845428466797,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 112,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 520
+          },
+          {
+            "config": [
+              1,
+              true,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 7265.511035919189,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 157,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 570
+          },
+          {
+            "config": [
+              1,
+              false,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 3581.9056034088135,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 104,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 520
+          },
+          {
+            "config": [
+              0,
+              true,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 8829.833030700684,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 201,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 530
+          },
+          {
+            "config": [
+              0,
+              false,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 4713.94681930542,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 118,
+            "lds": 8192,
+            "mfma_static": 128,
+            "ds_static": 520
+          }
+        ],
+        "best_exact": {
+          "config": [
+            2,
+            false,
+            2,
+            2,
+            false,
+            0
+          ],
+          "us": 1442.602038383484,
+          "mismatches": [
+            0,
+            0
+          ],
+          "vgpr": 226,
+          "spills": 0,
+          "lds": 8192,
+          "mfma_static": 64,
+          "ds_static": 308
+        },
+        "checks": [
+          {
+            "input": "sharp",
+            "mismatches": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": "signed-zero",
+            "mismatches": [
+              0,
+              0
+            ]
+          }
+        ],
+        "baseline_mean_us": 1459.3121409416199,
+        "best_reduction_pct": 1.1450670551780506,
+        "exact": 22,
+        "fastest_single_wave": {
+          "config": [
+            1,
+            false,
+            1,
+            2,
+            false,
+            0
+          ],
+          "us": 3581.9056034088135,
+          "mismatches": [
+            315,
+            457
+          ],
+          "vgpr": 256,
+          "spills": 104,
+          "lds": 8192,
+          "mfma_static": 128,
+          "ds_static": 520
+        }
+      },
+      {
+        "batch": 48,
+        "mixed_outputs": false,
+        "baseline_us": [
+          2218.940496444702,
+          2218.841075897217
+        ],
+        "baseline_resources": {
+          "vgpr": 236,
+          "spills": 0,
+          "lds": 8192,
+          "mfma_static": 32,
+          "ds_static": 164
+        },
+        "trials": [
+          {
+            "config": [
+              0,
+              false,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 3225.571632385254,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 255,
+            "spills": 39,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 272
+          },
+          {
+            "config": [
+              0,
+              true,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 10303.689002990723,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 255,
+            "spills": 136,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 277
+          },
+          {
+            "config": [
+              1,
+              false,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 3273.8308906555176,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 256,
+            "spills": 42,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 272
+          },
+          {
+            "config": [
+              1,
+              true,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 9955.211639404297,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 256,
+            "spills": 134,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 297
+          },
+          {
+            "config": [
+              2,
+              false,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 3991.0645484924316,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 256,
+            "spills": 52,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 272
+          },
+          {
+            "config": [
+              2,
+              true,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 8370.765686035156,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 102,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 277
+          },
+          {
+            "config": [
+              3,
+              false,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 4027.104377746582,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 256,
+            "spills": 48,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 272
+          },
+          {
+            "config": [
+              3,
+              true,
+              1,
+              2,
+              false,
+              0
+            ],
+            "us": 4902.536869049072,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 256,
+            "spills": 75,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 297
+          },
+          {
+            "config": [
+              0,
+              false,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 13724.879264831543,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 168,
+            "spills": 142,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 272
+          },
+          {
+            "config": [
+              0,
+              true,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 17362.02621459961,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 168,
+            "spills": 228,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 277
+          },
+          {
+            "config": [
+              1,
+              false,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 16534.793853759766,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 168,
+            "spills": 200,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 272
+          },
+          {
+            "config": [
+              1,
+              true,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 19159.591674804688,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 168,
+            "spills": 246,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 297
+          },
+          {
+            "config": [
+              2,
+              false,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 17695.743560791016,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 168,
+            "spills": 205,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 272
+          },
+          {
+            "config": [
+              2,
+              true,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 18117.380142211914,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 250,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 277
+          },
+          {
+            "config": [
+              3,
+              false,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 16631.593704223633,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 168,
+            "spills": 189,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 272
+          },
+          {
+            "config": [
+              3,
+              true,
+              1,
+              3,
+              false,
+              0
+            ],
+            "us": 17112.98942565918,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 168,
+            "spills": 214,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 297
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2222.440481185913,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 236,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 164
+          },
+          {
+            "config": [
+              0,
+              true,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 3251.8715858459473,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 20,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 188
+          },
+          {
+            "config": [
+              1,
+              false,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2239.0005588531494,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 219,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 164
+          },
+          {
+            "config": [
+              1,
+              true,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2984.473943710327,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 244,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 188
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2313.2400512695312,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 219,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 164
+          },
+          {
+            "config": [
+              2,
+              true,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 4677.639007568359,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 35,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 188
+          },
+          {
+            "config": [
+              3,
+              false,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2323.0197429656982,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 219,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 164
+          },
+          {
+            "config": [
+              3,
+              true,
+              2,
+              2,
+              false,
+              0
+            ],
+            "us": 2929.654598236084,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 250,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 188
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 5661.651134490967,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 34,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 164
+          },
+          {
+            "config": [
+              0,
+              true,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 20302.88314819336,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 152,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 188
+          },
+          {
+            "config": [
+              1,
+              false,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 5560.932159423828,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 34,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 164
+          },
+          {
+            "config": [
+              1,
+              true,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 14505.654335021973,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 98,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 188
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 2752.6161670684814,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 21,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 164
+          },
+          {
+            "config": [
+              2,
+              true,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 17745.64552307129,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 97,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 188
+          },
+          {
+            "config": [
+              3,
+              false,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 3035.3736877441406,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 22,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 164
+          },
+          {
+            "config": [
+              3,
+              true,
+              2,
+              3,
+              false,
+              0
+            ],
+            "us": 13602.34260559082,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 168,
+            "spills": 97,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 188
+          },
+          {
+            "config": [
+              0,
+              false,
+              1,
+              2,
+              true,
+              0
+            ],
+            "us": 3018.573999404907,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 256,
+            "spills": 42,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 176
+          },
+          {
+            "config": [
+              2,
+              false,
+              1,
+              2,
+              true,
+              0
+            ],
+            "us": 4842.658519744873,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 256,
+            "spills": 65,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 176
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              2,
+              true,
+              0
+            ],
+            "us": 2356.21976852417,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 230,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 124
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              2,
+              true,
+              0
+            ],
+            "us": 2329.7200202941895,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 234,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 124
+          },
+          {
+            "config": [
+              0,
+              false,
+              4,
+              2,
+              true,
+              0
+            ],
+            "us": 4237.743377685547,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 218,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 136
+          },
+          {
+            "config": [
+              2,
+              false,
+              4,
+              2,
+              true,
+              0
+            ],
+            "us": 4035.2654457092285,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 230,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 136
+          }
+        ],
+        "best_exact": {
+          "config": [
+            0,
+            false,
+            2,
+            2,
+            false,
+            0
+          ],
+          "us": 2222.440481185913,
+          "mismatches": [
+            0,
+            0
+          ],
+          "vgpr": 236,
+          "spills": 0,
+          "lds": 8192,
+          "mfma_static": 32,
+          "ds_static": 164
+        },
+        "checks": [
+          {
+            "input": "sharp",
+            "mismatches": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": "signed-zero",
+            "mismatches": [
+              0,
+              0
+            ]
+          }
+        ],
+        "baseline_mean_us": 2218.8907861709595,
+        "best_reduction_pct": -0.15997610324387512,
+        "exact": 22,
+        "fastest_single_wave": {
+          "config": [
+            0,
+            false,
+            1,
+            2,
+            true,
+            0
+          ],
+          "us": 3018.573999404907,
+          "mismatches": [
+            417,
+            539
+          ],
+          "vgpr": 256,
+          "spills": 42,
+          "lds": 8192,
+          "mfma_static": 64,
+          "ds_static": 176
+        }
+      }
+    ],
+    "independent_accumulators": [
+      {
+        "batch": 32,
+        "mixed_outputs": true,
+        "baseline_us": [
+          1460.0043296813965,
+          1457.8046798706055
+        ],
+        "baseline_resources": {
+          "vgpr": 256,
+          "spills": 3,
+          "lds": 8192,
+          "mfma_static": 64,
+          "ds_static": 308
+        },
+        "trials": [
+          {
+            "config": [
+              3,
+              false,
+              4,
+              2,
+              false,
+              2
+            ],
+            "us": 2766.270637512207,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 232,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              3,
+              false,
+              4,
+              2,
+              false,
+              1
+            ],
+            "us": 3026.707887649536,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 246,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 276
+          },
+          {
+            "config": [
+              3,
+              true,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 2165.5571460723877,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 58,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              3,
+              true,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 1688.2221698760986,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 4,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 284
+          },
+          {
+            "config": [
+              3,
+              false,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 1510.1640224456787,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 238,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              3,
+              false,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 1525.9839296340942,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 238,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              2,
+              false,
+              4,
+              2,
+              false,
+              2
+            ],
+            "us": 2801.910161972046,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 232,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              2,
+              false,
+              4,
+              2,
+              false,
+              1
+            ],
+            "us": 2941.328763961792,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 4,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 276
+          },
+          {
+            "config": [
+              2,
+              true,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 3699.260950088501,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 90,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              2,
+              true,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 1701.282024383545,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 12,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 284
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 1502.6841163635254,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 238,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 1468.9044952392578,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 238,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              1,
+              false,
+              4,
+              2,
+              false,
+              2
+            ],
+            "us": 2812.0100498199463,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 240,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              1,
+              false,
+              4,
+              2,
+              false,
+              1
+            ],
+            "us": 3215.626001358032,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 252,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 276
+          },
+          {
+            "config": [
+              1,
+              true,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 2292.6955223083496,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 47,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              1,
+              true,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 1820.5807209014893,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 20,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 284
+          },
+          {
+            "config": [
+              1,
+              false,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 1540.3437614440918,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 254,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              1,
+              false,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 1583.003282546997,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 254,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              0,
+              false,
+              4,
+              2,
+              false,
+              2
+            ],
+            "us": 2772.4905014038086,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 234,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              0,
+              false,
+              4,
+              2,
+              false,
+              1
+            ],
+            "us": 3020.1680660247803,
+            "mismatches": [
+              315,
+              457
+            ],
+            "vgpr": 256,
+            "spills": 3,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 276
+          },
+          {
+            "config": [
+              0,
+              true,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 3249.8254776000977,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 79,
+            "lds": 8192,
+            "mfma_static": 80,
+            "ds_static": 308
+          },
+          {
+            "config": [
+              0,
+              true,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 1784.3811511993408,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 20,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 284
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 1527.7438163757324,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 254,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 1518.504023551941,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 254,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 64,
+            "ds_static": 260
+          }
+        ],
+        "best_exact": {
+          "config": [
+            2,
+            false,
+            2,
+            2,
+            false,
+            1
+          ],
+          "us": 1468.9044952392578,
+          "mismatches": [
+            0,
+            0
+          ],
+          "vgpr": 238,
+          "spills": 0,
+          "lds": 8192,
+          "mfma_static": 64,
+          "ds_static": 260
+        },
+        "checks": [
+          {
+            "input": "sharp",
+            "mismatches": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": "signed-zero",
+            "mismatches": [
+              0,
+              0
+            ]
+          }
+        ],
+        "baseline_mean_us": 1458.904504776001,
+        "best_reduction_pct": -0.6854451700244901,
+        "exact": 22,
+        "fastest_single_wave": null
+      },
+      {
+        "batch": 48,
+        "mixed_outputs": true,
+        "baseline_us": [
+          2200.4215717315674,
+          2199.4411945343018
+        ],
+        "baseline_resources": {
+          "vgpr": 236,
+          "spills": 0,
+          "lds": 8192,
+          "mfma_static": 32,
+          "ds_static": 164
+        },
+        "trials": [
+          {
+            "config": [
+              0,
+              false,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 2251.140594482422,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 250,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 144
+          },
+          {
+            "config": [
+              0,
+              false,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 2266.3803100585938,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 234,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 144
+          },
+          {
+            "config": [
+              0,
+              true,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 2637.937545776367,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 19,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 156
+          },
+          {
+            "config": [
+              0,
+              true,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 5654.390811920166,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 38,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 168
+          },
+          {
+            "config": [
+              0,
+              false,
+              4,
+              2,
+              false,
+              1
+            ],
+            "us": 4585.180282592773,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 256,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 154
+          },
+          {
+            "config": [
+              0,
+              false,
+              4,
+              2,
+              false,
+              2
+            ],
+            "us": 4055.5453300476074,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 220,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 146
+          },
+          {
+            "config": [
+              1,
+              false,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 2357.3999404907227,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 234,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 144
+          },
+          {
+            "config": [
+              1,
+              false,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 2325.9799480438232,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 230,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 144
+          },
+          {
+            "config": [
+              1,
+              true,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 2627.377510070801,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 254,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 156
+          },
+          {
+            "config": [
+              1,
+              true,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 3063.3137226104736,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 252,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 168
+          },
+          {
+            "config": [
+              1,
+              false,
+              4,
+              2,
+              false,
+              1
+            ],
+            "us": 4562.201023101807,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 222,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 154
+          },
+          {
+            "config": [
+              1,
+              false,
+              4,
+              2,
+              false,
+              2
+            ],
+            "us": 4049.6253967285156,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 216,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 146
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 2223.1810092926025,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 228,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 144
+          },
+          {
+            "config": [
+              2,
+              false,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 2252.6607513427734,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 220,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 144
+          },
+          {
+            "config": [
+              2,
+              true,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 2487.3385429382324,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 240,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 156
+          },
+          {
+            "config": [
+              2,
+              true,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 4103.6248207092285,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 256,
+            "spills": 35,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 168
+          },
+          {
+            "config": [
+              2,
+              false,
+              4,
+              2,
+              false,
+              1
+            ],
+            "us": 4241.364002227783,
+            "mismatches": [
+              417,
+              539
+            ],
+            "vgpr": 240,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 154
+          },
+          {
+            "config": [
+              2,
+              false,
+              4,
+              2,
+              false,
+              2
+            ],
+            "us": 3967.005968093872,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 222,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 146
+          },
+          {
+            "config": [
+              3,
+              false,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 2304.720401763916,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 222,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 144
+          },
+          {
+            "config": [
+              3,
+              false,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 2285.1805686950684,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 220,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 144
+          },
+          {
+            "config": [
+              3,
+              true,
+              2,
+              2,
+              false,
+              1
+            ],
+            "us": 2485.318899154663,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 244,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 156
+          },
+          {
+            "config": [
+              3,
+              true,
+              2,
+              2,
+              false,
+              2
+            ],
+            "us": 2916.4750576019287,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 255,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 40,
+            "ds_static": 168
+          },
+          {
+            "config": [
+              3,
+              false,
+              4,
+              2,
+              false,
+              1
+            ],
+            "us": 4415.362358093262,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 216,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 154
+          },
+          {
+            "config": [
+              3,
+              false,
+              4,
+              2,
+              false,
+              2
+            ],
+            "us": 3853.5871505737305,
+            "mismatches": [
+              0,
+              0
+            ],
+            "vgpr": 222,
+            "spills": 0,
+            "lds": 8192,
+            "mfma_static": 32,
+            "ds_static": 146
+          }
+        ],
+        "best_exact": {
+          "config": [
+            2,
+            false,
+            2,
+            2,
+            false,
+            1
+          ],
+          "us": 2223.1810092926025,
+          "mismatches": [
+            0,
+            0
+          ],
+          "vgpr": 228,
+          "spills": 0,
+          "lds": 8192,
+          "mfma_static": 32,
+          "ds_static": 144
+        },
+        "checks": [
+          {
+            "input": "sharp",
+            "mismatches": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": "signed-zero",
+            "mismatches": [
+              0,
+              0
+            ]
+          }
+        ],
+        "baseline_mean_us": 2199.9313831329346,
+        "best_reduction_pct": -1.056834151188757,
+        "exact": 22,
+        "fastest_single_wave": null
+      }
+    ]
+  },
+  "preflight_archives": [
+    "screen-attention-kv-issue-20261203t153201631z.tar.gz",
+    "screen-attention-kv-output-20261203t153201631z.tar.gz"
+  ]
+}

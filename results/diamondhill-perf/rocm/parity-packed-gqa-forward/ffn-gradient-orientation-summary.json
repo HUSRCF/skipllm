@@ -1,0 +1,212 @@
+{
+  "hardware": {
+    "dx": "HIP 0",
+    "dw": "HIP 4"
+  },
+  "workload": "Synthetic shape-matched BF16 GEMMs with FP32 accumulation, 32768 and 49152 token rows.",
+  "direct_write_notes": "The scan reports successful dispatches. Each replay verifies logical values and checks for writes beyond the logical matrix into an allocated guard region.",
+  "raw_archives": [
+    "screen-ffn-orientation-20261203t145151475z-r2.tar.gz",
+    "screen-ffn-orientation-20261203t145151475z-r2-direct-r2.tar.gz"
+  ],
+  "transposed_with_copy": [
+    {
+      "direction": "dx",
+      "projection": "gate-up",
+      "rows": 49152,
+      "rocblas_supported": 16,
+      "hipblaslt_supported": 2,
+      "baseline_us": 2322.31068611145,
+      "best_raw_us": 2396.7604637145996,
+      "best_delivered_us": 4479.8383712768555,
+      "best_exact_delivered_us": null,
+      "candidates_checked": 15,
+      "exact_candidates": 0
+    },
+    {
+      "direction": "dx",
+      "projection": "down",
+      "rows": 49152,
+      "rocblas_supported": 16,
+      "hipblaslt_supported": 2,
+      "baseline_us": 1211.5813493728638,
+      "best_raw_us": 1552.254319190979,
+      "best_delivered_us": 6133.91637802124,
+      "best_exact_delivered_us": null,
+      "candidates_checked": 15,
+      "exact_candidates": 0
+    },
+    {
+      "direction": "dx",
+      "projection": "gate-up",
+      "rows": 32768,
+      "rocblas_supported": 16,
+      "hipblaslt_supported": 2,
+      "baseline_us": 1542.5447821617126,
+      "best_raw_us": 1646.795630455017,
+      "best_delivered_us": 3461.313009262085,
+      "best_exact_delivered_us": null,
+      "candidates_checked": 15,
+      "exact_candidates": 0
+    },
+    {
+      "direction": "dx",
+      "projection": "down",
+      "rows": 32768,
+      "rocblas_supported": 16,
+      "hipblaslt_supported": 2,
+      "baseline_us": 816.7679905891418,
+      "best_raw_us": 1243.2321310043335,
+      "best_delivered_us": 3719.536542892456,
+      "best_exact_delivered_us": null,
+      "candidates_checked": 15,
+      "exact_candidates": 0
+    },
+    {
+      "direction": "dw",
+      "projection": "gate-up",
+      "rows": 49152,
+      "rocblas_supported": 331,
+      "hipblaslt_supported": 590,
+      "baseline_us": 2337.4844789505005,
+      "best_raw_us": 2346.23486328125,
+      "best_delivered_us": 2444.416736841202,
+      "best_exact_delivered_us": null,
+      "candidates_checked": 25,
+      "exact_candidates": 0
+    },
+    {
+      "direction": "dw",
+      "projection": "down",
+      "rows": 49152,
+      "rocblas_supported": 357,
+      "hipblaslt_supported": 1093,
+      "baseline_us": 1210.1429104804993,
+      "best_raw_us": 1184.0225830078125,
+      "best_delivered_us": 1237.3835816383362,
+      "best_exact_delivered_us": null,
+      "candidates_checked": 25,
+      "exact_candidates": 0
+    },
+    {
+      "direction": "dw",
+      "projection": "gate-up",
+      "rows": 32768,
+      "rocblas_supported": 331,
+      "hipblaslt_supported": 590,
+      "baseline_us": 1580.7399153709412,
+      "best_raw_us": 1578.389892578125,
+      "best_delivered_us": 1676.5917709469795,
+      "best_exact_delivered_us": null,
+      "candidates_checked": 25,
+      "exact_candidates": 0
+    },
+    {
+      "direction": "dw",
+      "projection": "down",
+      "rows": 32768,
+      "rocblas_supported": 357,
+      "hipblaslt_supported": 1093,
+      "baseline_us": 811.3552927970886,
+      "best_raw_us": 796.324951171875,
+      "best_delivered_us": 850.1259512901306,
+      "best_exact_delivered_us": 850.1259512901306,
+      "candidates_checked": 25,
+      "exact_candidates": 16
+    }
+  ],
+  "transposed_direct_write": [
+    {
+      "direction": "dx",
+      "projection": "gate-up",
+      "rows": 49152,
+      "hipblaslt_supported": 2,
+      "candidates_checked": 2,
+      "valid_candidates": 0,
+      "guard_writes": 0,
+      "best_fp32_relative_l2": 1.0284671783447266
+    },
+    {
+      "direction": "dx",
+      "projection": "down",
+      "rows": 49152,
+      "hipblaslt_supported": 2,
+      "candidates_checked": 2,
+      "valid_candidates": 0,
+      "guard_writes": 0,
+      "best_fp32_relative_l2": 1.034424066543579
+    },
+    {
+      "direction": "dx",
+      "projection": "gate-up",
+      "rows": 32768,
+      "hipblaslt_supported": 2,
+      "candidates_checked": 2,
+      "valid_candidates": 0,
+      "guard_writes": 0,
+      "best_fp32_relative_l2": 1.0276702642440796
+    },
+    {
+      "direction": "dx",
+      "projection": "down",
+      "rows": 32768,
+      "hipblaslt_supported": 2,
+      "candidates_checked": 2,
+      "valid_candidates": 0,
+      "guard_writes": 0,
+      "best_fp32_relative_l2": 1.019533395767212
+    },
+    {
+      "direction": "dw",
+      "projection": "gate-up",
+      "rows": 49152,
+      "hipblaslt_supported": 590,
+      "candidates_checked": 12,
+      "valid_candidates": 0,
+      "guard_writes": 0,
+      "best_fp32_relative_l2": 1.0755155086517334
+    },
+    {
+      "direction": "dw",
+      "projection": "down",
+      "rows": 49152,
+      "hipblaslt_supported": 1093,
+      "candidates_checked": 12,
+      "valid_candidates": 0,
+      "guard_writes": 12,
+      "best_fp32_relative_l2": 1.1659594774246216
+    },
+    {
+      "direction": "dw",
+      "projection": "gate-up",
+      "rows": 32768,
+      "hipblaslt_supported": 590,
+      "candidates_checked": 12,
+      "valid_candidates": 0,
+      "guard_writes": 0,
+      "best_fp32_relative_l2": 1.0713504552841187
+    },
+    {
+      "direction": "dw",
+      "projection": "down",
+      "rows": 32768,
+      "hipblaslt_supported": 1093,
+      "candidates_checked": 12,
+      "valid_candidates": 0,
+      "guard_writes": 12,
+      "best_fp32_relative_l2": 1.1586788892745972
+    }
+  ],
+  "cross_platform_ffn_ms_per_update_estimate": {
+    "4090": {
+      "forward": 1246.9616374969482,
+      "dx": 1304.4345817565918,
+      "dw": 1331.7108449935913
+    },
+    "hip4": {
+      "forward": 1546.8870470523834,
+      "dx": 1474.4361174702644,
+      "dw": 1465.594719529152
+    }
+  }
+}

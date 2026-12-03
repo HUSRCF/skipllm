@@ -1,0 +1,187 @@
+{
+  "rtx_4090_tps": 49533.756,
+  "dispatch_timeline": {
+    "kernels": 23832,
+    "gpu_first_to_last_ms": 11504.837354,
+    "busy_ms": 11490.36727,
+    "gaps_ms": 14.470084,
+    "archive": "parity-writer-kv-rope/trace-baseline-379-hip2/kernel-trace.tar.gz"
+  },
+  "pairs": {
+    "211-ffn": {
+      "baseline": "parity-ffn-update-pack/update-8-211-hip4-control",
+      "candidate": "parity-ffn-update-pack/update-8-211-hip4-staged",
+      "baseline_tps": 45328.3273515388,
+      "candidate_tps": 45551.72247168681,
+      "throughput_delta_pct": 0.49283777540585216,
+      "relative_to_rtx_4090_pct": 91.96096995286771,
+      "current_update_seconds": 11.50972941420332,
+      "rtx_4090_update_seconds": 10.584458808251892,
+      "allocated_gib": [
+        48.113285064697266,
+        48.40150833129883
+      ],
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "379-ffn": {
+      "baseline": "parity-ffn-update-pack/update-8-379-hip6-control",
+      "candidate": "parity-ffn-update-pack/update-8-379-hip6-staged",
+      "baseline_tps": 45558.42255929358,
+      "candidate_tps": 45636.68882158605,
+      "throughput_delta_pct": 0.17179317872695332,
+      "relative_to_rtx_4090_pct": 92.13250217000716,
+      "current_update_seconds": 11.488300609399447,
+      "rtx_4090_update_seconds": 10.584458808251892,
+      "allocated_gib": [
+        48.113285064697266,
+        48.40150833129883
+      ],
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "379-all-projections": {
+      "baseline": "parity-ffn-update-pack/update-8-379-hip2-control-clean",
+      "candidate": "parity-ffn-update-pack/update-8-379-hip2-staged-all",
+      "baseline_tps": 45616.12450212894,
+      "candidate_tps": 45752.75412634365,
+      "throughput_delta_pct": 0.29952045621133294,
+      "relative_to_rtx_4090_pct": 92.36681774413321,
+      "current_update_seconds": 11.45915715919982,
+      "rtx_4090_update_seconds": 10.584458808251892,
+      "allocated_gib": [
+        48.113285064697266,
+        48.382450103759766
+      ],
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "211-native": {
+      "baseline": "parity-ffn-update-pack/update-8-211-hip4-control",
+      "candidate": "parity-ffn-update-pack/update-8-211-hip4-native",
+      "baseline_tps": 45328.3273515388,
+      "candidate_tps": 45393.12601355816,
+      "throughput_delta_pct": 0.1429540108921712,
+      "relative_to_rtx_4090_pct": 91.64079141012073,
+      "current_update_seconds": 11.54994260239764,
+      "rtx_4090_update_seconds": 10.584458808251892,
+      "allocated_gib": [
+        48.113285064697266,
+        48.40150833129883
+      ],
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "379-ffn-32": {
+      "baseline": "parity-ffn-strides/train-32-padded-379-hip6",
+      "candidate": "parity-ffn-update-pack/update-32-379-hip6-staged",
+      "baseline_tps": 45422.84499217557,
+      "candidate_tps": 45493.70244728635,
+      "throughput_delta_pct": 0.15599519387874405,
+      "relative_to_rtx_4090_pct": 91.8438376594869,
+      "current_update_seconds": 11.524408254252194,
+      "rtx_4090_update_seconds": 10.584458808251892,
+      "allocated_gib": [
+        48.113285064697266,
+        48.40150833129883
+      ],
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    }
+  }
+}

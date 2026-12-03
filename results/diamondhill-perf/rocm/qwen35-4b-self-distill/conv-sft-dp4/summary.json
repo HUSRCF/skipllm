@@ -1,0 +1,66 @@
+{
+  "benchmarks": {
+    "torch-first": {
+      "timed_steps": 5,
+      "seconds": 36.95951939999941,
+      "input_tokens": 100480,
+      "supervised_tokens": 57926,
+      "input_tokens_per_second": 2718.6500698924565,
+      "supervised_tokens_per_second": 1567.2822845202074,
+      "max_reserved_gib": 53.5703125,
+      "sampled_weights_sha256": "f5e12aac919263e44f4b1f894d78b77444a94acb0dee6de019f90bcb3fd4426c"
+    },
+    "hybrid-first": {
+      "timed_steps": 5,
+      "seconds": 33.56272168899886,
+      "input_tokens": 100480,
+      "supervised_tokens": 57926,
+      "input_tokens_per_second": 2993.7977298466585,
+      "supervised_tokens_per_second": 1725.9029388843305,
+      "max_reserved_gib": 53.58984375,
+      "sampled_weights_sha256": "8a0de96f85365d9ea9dd26ca350e6df5f95f396fad6d889b4d6210eb95df3a88"
+    },
+    "hybrid-last": {
+      "timed_steps": 5,
+      "seconds": 27.469111634,
+      "input_tokens": 100480,
+      "supervised_tokens": 57926,
+      "input_tokens_per_second": 3657.926813899234,
+      "supervised_tokens_per_second": 2108.7685969538916,
+      "max_reserved_gib": 53.58984375,
+      "sampled_weights_sha256": "8a0de96f85365d9ea9dd26ca350e6df5f95f396fad6d889b4d6210eb95df3a88"
+    },
+    "torch-last": {
+      "timed_steps": 5,
+      "seconds": 30.56385512899942,
+      "input_tokens": 100480,
+      "supervised_tokens": 57926,
+      "input_tokens_per_second": 3287.543393197907,
+      "supervised_tokens_per_second": 1895.245208940903,
+      "max_reserved_gib": 53.5703125,
+      "sampled_weights_sha256": "f5e12aac919263e44f4b1f894d78b77444a94acb0dee6de019f90bcb3fd4426c"
+    }
+  },
+  "pairs": {
+    "torch-first_to_hybrid-first": {
+      "input_rate_ratio": 1.101207456965981,
+      "max_absolute_ce_difference": {
+        "math_deep_ce": 0.007860000000000006,
+        "math_inter_ce": 0.011429999999999996,
+        "math_short_ce": 0.008839999999999959,
+        "fineweb_1024_ce": 0.0032000000000000917
+      },
+      "step_one_ce_equal": true
+    },
+    "torch-last_to_hybrid-last": {
+      "input_rate_ratio": 1.112662671302733,
+      "max_absolute_ce_difference": {
+        "math_deep_ce": 0.007860000000000006,
+        "math_inter_ce": 0.011429999999999996,
+        "math_short_ce": 0.008839999999999959,
+        "fineweb_1024_ce": 0.0032000000000000917
+      },
+      "step_one_ce_equal": true
+    }
+  }
+}

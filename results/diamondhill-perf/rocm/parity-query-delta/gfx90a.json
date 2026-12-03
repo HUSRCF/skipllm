@@ -1,0 +1,70 @@
+{
+  "target": "gfx90a offline compiler",
+  "triton": "3.6.0",
+  "cases": [
+    {
+      "upstream_stride": [
+        786432,
+        64,
+        768,
+        1
+      ],
+      "split_query": {
+        "vgprs": 160,
+        "sgprs": 26,
+        "spills": 0,
+        "lds_bytes": 16384,
+        "mfma": 48
+      },
+      "fused_query": {
+        "vgprs": 161,
+        "sgprs": 26,
+        "spills": 0,
+        "lds_bytes": 16384,
+        "mfma": 48,
+        "reduction_layout": "#ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [8, 8], warpsPerCTA = [4, 1], order = [1, 0]}>"
+      },
+      "make_delta": {
+        "vgprs": 21,
+        "sgprs": 22,
+        "spills": 0,
+        "lds_bytes": 128,
+        "mfma": 0,
+        "reduction_layout": "#ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [8, 8], warpsPerCTA = [4, 1], order = [1, 0]}>"
+      },
+      "same_reduction_layout": true
+    },
+    {
+      "upstream_stride": [
+        786432,
+        65536,
+        64,
+        1
+      ],
+      "split_query": {
+        "vgprs": 165,
+        "sgprs": 28,
+        "spills": 0,
+        "lds_bytes": 16384,
+        "mfma": 48
+      },
+      "fused_query": {
+        "vgprs": 161,
+        "sgprs": 28,
+        "spills": 0,
+        "lds_bytes": 16384,
+        "mfma": 48,
+        "reduction_layout": "#ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [8, 8], warpsPerCTA = [4, 1], order = [1, 0]}>"
+      },
+      "make_delta": {
+        "vgprs": 21,
+        "sgprs": 22,
+        "spills": 0,
+        "lds_bytes": 128,
+        "mfma": 0,
+        "reduction_layout": "#ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [8, 8], warpsPerCTA = [4, 1], order = [1, 0]}>"
+      },
+      "same_reduction_layout": true
+    }
+  ]
+}

@@ -1,0 +1,2059 @@
+{
+  "scope": "Synthetic production-shaped BF16 attention. Full backward includes delta, working dQ, Q/dO packing and dK/dV.",
+  "hardware": {
+    "48": "HIP 0",
+    "32": "HIP 4"
+  },
+  "measurements": {
+    "direct_dot_operand": {
+      "archive": "screen-attention-kv-operand-pack-20261203t153842603z.tar.gz",
+      "shapes": [
+        {
+          "batch": 32,
+          "baseline_us": [
+            1464.2868041992188,
+            1460.4464769363403
+          ],
+          "full_baseline_us": [
+            2305.2303791046143,
+            2305.7901859283447
+          ],
+          "candidates": [
+            {
+              "config": [
+                3,
+                4,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 11572.368621826172,
+              "kernel_us": 11031.267166137695,
+              "regs": 220,
+              "spills": 0,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 11225.708961486816,
+              "kernel_us": 10674.86572265625,
+              "regs": 215,
+              "spills": 0,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                2,
+                3,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 6413.2280349731445,
+              "kernel_us": 5898.565292358398,
+              "regs": 168,
+              "spills": 55,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 6606.4887046813965,
+              "kernel_us": 6068.226337432861,
+              "regs": 168,
+              "spills": 66,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                2,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 6076.186656951904,
+              "kernel_us": 5564.3439292907715,
+              "regs": 220,
+              "spills": 0,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5921.405792236328,
+              "kernel_us": 5412.423610687256,
+              "regs": 215,
+              "spills": 0,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                1,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 6477.128028869629,
+              "kernel_us": 5988.66605758667,
+              "regs": 256,
+              "spills": 104,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 9457.24105834961,
+              "kernel_us": 8966.858863830566,
+              "regs": 256,
+              "spills": 165,
+              "lds": 4096
+            },
+            {
+              "config": [
+                2,
+                4,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 6733.089447021484,
+              "kernel_us": 6460.907936096191,
+              "regs": 234,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 6521.188259124756,
+              "kernel_us": 6287.147521972656,
+              "regs": 239,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                2,
+                3,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 10165.304183959961,
+              "kernel_us": 9932.402610778809,
+              "regs": 168,
+              "spills": 109,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 7500.732898712158,
+              "kernel_us": 7273.111343383789,
+              "regs": 168,
+              "spills": 124,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                2,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 3669.095993041992,
+              "kernel_us": 3439.734935760498,
+              "regs": 247,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3554.595470428467,
+              "kernel_us": 3322.5345611572266,
+              "regs": 256,
+              "spills": 5,
+              "lds": 8192,
+              "full_backward_us": 4401.759624481201
+            },
+            {
+              "config": [
+                2,
+                1,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 15240.007400512695,
+              "kernel_us": 15004.68635559082,
+              "regs": 256,
+              "spills": 258,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 10588.545799255371,
+              "kernel_us": 10362.384796142578,
+              "regs": 256,
+              "spills": 195,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                4,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 7217.5116539001465,
+              "kernel_us": 6876.530170440674,
+              "regs": 234,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 6942.470550537109,
+              "kernel_us": 6597.629070281982,
+              "regs": 241,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                2,
+                3,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 6473.928451538086,
+              "kernel_us": 6123.287200927734,
+              "regs": 168,
+              "spills": 86,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 9188.28010559082,
+              "kernel_us": 8829.078674316406,
+              "regs": 168,
+              "spills": 115,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                2,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 3972.5375175476074,
+              "kernel_us": 3632.1558952331543,
+              "regs": 247,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3640.655994415283,
+              "kernel_us": 3298.7143993377686,
+              "regs": 252,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                1,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 12307.374000549316,
+              "kernel_us": 11779.871940612793,
+              "regs": 256,
+              "spills": 230,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 10276.504516601562,
+              "kernel_us": 9839.942932128906,
+              "regs": 256,
+              "spills": 195,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                4,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 2901.0329246520996,
+              "kernel_us": 2903.2928943634033,
+              "regs": 222,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2927.1130561828613,
+              "kernel_us": 2930.1929473876953,
+              "regs": 222,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                2,
+                3,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 6078.707218170166,
+              "kernel_us": 6067.826747894287,
+              "regs": 168,
+              "spills": 82,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 4726.941108703613,
+              "kernel_us": 4722.681045532227,
+              "regs": 168,
+              "spills": 96,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                2,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 1575.6468772888184,
+              "kernel_us": 1577.246904373169,
+              "regs": 252,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 1564.1069412231445,
+              "kernel_us": 1566.706895828247,
+              "regs": 250,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                1,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                2616,
+                3222
+              ],
+              "packed_us": 6086.007118225098,
+              "kernel_us": 6080.727100372314,
+              "regs": 256,
+              "spills": 156,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 7098.931312561035,
+              "kernel_us": 7114.4514083862305,
+              "regs": 256,
+              "spills": 163,
+              "lds": 8192
+            }
+          ],
+          "best_exact_packed": {
+            "config": [
+              2,
+              2,
+              2,
+              true,
+              true
+            ],
+            "mismatches": [
+              0,
+              0
+            ],
+            "packed_us": 3554.595470428467,
+            "kernel_us": 3322.5345611572266,
+            "regs": 256,
+            "spills": 5,
+            "lds": 8192,
+            "full_backward_us": 4401.759624481201
+          },
+          "checks": [
+            {
+              "input": "sharp",
+              "mismatches": [
+                0,
+                0
+              ]
+            },
+            {
+              "input": "signed-zero",
+              "mismatches": [
+                0,
+                0
+              ]
+            }
+          ],
+          "mean_stock_us": 1462.3666405677795,
+          "mean_stock_full_us": 2305.5102825164795,
+          "fastest_exact_packed_kernel": {
+            "config": [
+              1,
+              2,
+              2,
+              true,
+              true
+            ],
+            "mismatches": [
+              0,
+              0
+            ],
+            "packed_us": 3640.655994415283,
+            "kernel_us": 3298.7143993377686,
+            "regs": 252,
+            "spills": 0,
+            "lds": 8192
+          },
+          "checked_exact": 16,
+          "full_change_pct": 90.92344362379731
+        },
+        {
+          "batch": 48,
+          "baseline_us": [
+            2220.6668853759766,
+            2217.707633972168
+          ],
+          "full_baseline_us": [
+            3479.1603088378906,
+            3482.8007221221924
+          ],
+          "candidates": [
+            {
+              "config": [
+                0,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 8192.571640014648,
+              "kernel_us": 8149.8517990112305,
+              "regs": 256,
+              "spills": 100,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                1,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                637,
+                849
+              ],
+              "packed_us": 8736.348152160645,
+              "kernel_us": 8709.688186645508,
+              "regs": 256,
+              "spills": 82,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2353.4460067749023,
+              "kernel_us": 2360.9659671783447,
+              "regs": 222,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                2,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 2441.805601119995,
+              "kernel_us": 2442.725419998169,
+              "regs": 226,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3287.520408630371,
+              "kernel_us": 3292.940378189087,
+              "regs": 168,
+              "spills": 27,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                2,
+                3,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 3589.6990299224854,
+              "kernel_us": 3600.158452987671,
+              "regs": 168,
+              "spills": 29,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 4373.0340003967285,
+              "kernel_us": 4374.0739822387695,
+              "regs": 200,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                0,
+                4,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 4427.134037017822,
+              "kernel_us": 4430.253505706787,
+              "regs": 194,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 15956.746101379395,
+              "kernel_us": 15481.667518615723,
+              "regs": 256,
+              "spills": 130,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                1,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                466,
+                748
+              ],
+              "packed_us": 20785.377502441406,
+              "kernel_us": 20215.579986572266,
+              "regs": 256,
+              "spills": 138,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5590.406894683838,
+              "kernel_us": 5072.770118713379,
+              "regs": 233,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                2,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 5937.745094299316,
+              "kernel_us": 5453.807830810547,
+              "regs": 227,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 14000.377655029297,
+              "kernel_us": 13463.761329650879,
+              "regs": 168,
+              "spills": 55,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                2,
+                3,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 8733.288764953613,
+              "kernel_us": 8215.851783752441,
+              "regs": 168,
+              "spills": 41,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 10190.080642700195,
+              "kernel_us": 9684.103965759277,
+              "regs": 226,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                1,
+                4,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 10518.118858337402,
+              "kernel_us": 10005.782127380371,
+              "regs": 210,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 11362.314224243164,
+              "kernel_us": 11027.396202087402,
+              "regs": 256,
+              "spills": 107,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                1,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                637,
+                849
+              ],
+              "packed_us": 22126.951217651367,
+              "kernel_us": 21717.13638305664,
+              "regs": 256,
+              "spills": 186,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5156.910419464111,
+              "kernel_us": 4804.752349853516,
+              "regs": 255,
+              "spills": 0,
+              "lds": 8192,
+              "full_backward_us": 6408.384323120117
+            },
+            {
+              "config": [
+                2,
+                2,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 5367.849349975586,
+              "kernel_us": 5016.331672668457,
+              "regs": 232,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 6308.144092559814,
+              "kernel_us": 5943.4661865234375,
+              "regs": 168,
+              "spills": 34,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                2,
+                3,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 12541.788101196289,
+              "kernel_us": 12175.57144165039,
+              "regs": 168,
+              "spills": 54,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 10053.182601928711,
+              "kernel_us": 9701.265335083008,
+              "regs": 256,
+              "spills": 4,
+              "lds": 8192
+            },
+            {
+              "config": [
+                2,
+                4,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 10440.080642700195,
+              "kernel_us": 10093.643188476562,
+              "regs": 222,
+              "spills": 0,
+              "lds": 8192
+            },
+            {
+              "config": [
+                3,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 11553.935050964355,
+              "kernel_us": 10806.379318237305,
+              "regs": 256,
+              "spills": 86,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                1,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 12665.188789367676,
+              "kernel_us": 11904.152870178223,
+              "regs": 256,
+              "spills": 81,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 8971.010208129883,
+              "kernel_us": 8211.474418640137,
+              "regs": 207,
+              "spills": 0,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                2,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 9200.088500976562,
+              "kernel_us": 8457.793235778809,
+              "regs": 210,
+              "spills": 0,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 9620.306015014648,
+              "kernel_us": 8848.73104095459,
+              "regs": 168,
+              "spills": 22,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                2,
+                3,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 9616.167068481445,
+              "kernel_us": 8824.991226196289,
+              "regs": 168,
+              "spills": 17,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 16774.32632446289,
+              "kernel_us": 16015.11001586914,
+              "regs": 208,
+              "spills": 0,
+              "lds": 4096
+            },
+            {
+              "config": [
+                3,
+                4,
+                2,
+                false,
+                true
+              ],
+              "mismatches": [
+                3873,
+                4730
+              ],
+              "packed_us": 17368.724822998047,
+              "kernel_us": 16613.187789916992,
+              "regs": 213,
+              "spills": 0,
+              "lds": 4096
+            }
+          ],
+          "best_exact_packed": {
+            "config": [
+              2,
+              2,
+              2,
+              true,
+              true
+            ],
+            "mismatches": [
+              0,
+              0
+            ],
+            "packed_us": 5156.910419464111,
+            "kernel_us": 4804.752349853516,
+            "regs": 255,
+            "spills": 0,
+            "lds": 8192,
+            "full_backward_us": 6408.384323120117
+          },
+          "checks": [
+            {
+              "input": "sharp",
+              "mismatches": [
+                0,
+                0
+              ]
+            },
+            {
+              "input": "signed-zero",
+              "mismatches": [
+                0,
+                0
+              ]
+            }
+          ],
+          "mean_stock_us": 2219.1872596740723,
+          "mean_stock_full_us": 3480.9805154800415,
+          "fastest_exact_packed_kernel": {
+            "config": [
+              2,
+              2,
+              2,
+              true,
+              true
+            ],
+            "mismatches": [
+              0,
+              0
+            ],
+            "packed_us": 5156.910419464111,
+            "kernel_us": 4804.752349853516,
+            "regs": 255,
+            "spills": 0,
+            "lds": 8192,
+            "full_backward_us": 6408.384323120117
+          },
+          "checked_exact": 16,
+          "full_change_pct": 84.09710409529181
+        }
+      ]
+    },
+    "explicit_word_load": {
+      "archive": "screen-attention-kv-word-pack-20261203t153842603z.tar.gz",
+      "shapes": [
+        {
+          "batch": 32,
+          "word_load": true,
+          "baseline_us": [
+            1458.9074850082397,
+            1456.0072422027588
+          ],
+          "full_baseline_us": [
+            2301.191806793213,
+            2297.7511882781982
+          ],
+          "candidates": [
+            {
+              "config": [
+                3,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3878.758668899536,
+              "kernel_us": 3346.2765216827393,
+              "regs": 179,
+              "spills": 0,
+              "lds": 4096,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 64,
+                "dwordx4": 2
+              }
+            },
+            {
+              "config": [
+                3,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2574.812889099121,
+              "kernel_us": 2065.4101371765137,
+              "regs": 168,
+              "spills": 22,
+              "lds": 4096,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 21,
+                "dwordx2": 64,
+                "dwordx4": 4
+              }
+            },
+            {
+              "config": [
+                3,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2338.911533355713,
+              "kernel_us": 1830.6092023849487,
+              "regs": 186,
+              "spills": 0,
+              "lds": 4096,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 64,
+                "dwordx4": 4
+              }
+            },
+            {
+              "config": [
+                3,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2485.6321811676025,
+              "kernel_us": 1973.3697175979614,
+              "regs": 256,
+              "spills": 19,
+              "lds": 4096,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 18,
+                "dwordx2": 128,
+                "dwordx4": 8
+              }
+            },
+            {
+              "config": [
+                2,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3372.437000274658,
+              "kernel_us": 3144.7556018829346,
+              "regs": 218,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 32,
+                "dwordx4": 10
+              }
+            },
+            {
+              "config": [
+                2,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 4775.484085083008,
+              "kernel_us": 4539.942264556885,
+              "regs": 168,
+              "spills": 74,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 139,
+                "dwordx2": 32,
+                "dwordx4": 20
+              }
+            },
+            {
+              "config": [
+                2,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2039.3102169036865,
+              "kernel_us": 1809.3090057373047,
+              "regs": 228,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 32,
+                "dwordx4": 20
+              },
+              "full_backward_us": 2880.59401512146
+            },
+            {
+              "config": [
+                2,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5130.565643310547,
+              "kernel_us": 4897.863864898682,
+              "regs": 256,
+              "spills": 124,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 201,
+                "dwordx2": 64,
+                "dwordx4": 40
+              }
+            },
+            {
+              "config": [
+                1,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3975.5194187164307,
+              "kernel_us": 3632.158041000366,
+              "regs": 214,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 32,
+                "dwordx4": 10
+              }
+            },
+            {
+              "config": [
+                1,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5433.647155761719,
+              "kernel_us": 5092.104911804199,
+              "regs": 168,
+              "spills": 77,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 126,
+                "dwordx2": 32,
+                "dwordx4": 20
+              }
+            },
+            {
+              "config": [
+                1,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2347.5515842437744,
+              "kernel_us": 2004.5897960662842,
+              "regs": 234,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 32,
+                "dwordx4": 20
+              }
+            },
+            {
+              "config": [
+                1,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5088.924884796143,
+              "kernel_us": 4729.022979736328,
+              "regs": 256,
+              "spills": 135,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 204,
+                "dwordx2": 64,
+                "dwordx4": 40
+              }
+            }
+          ],
+          "best_exact_packed": {
+            "config": [
+              2,
+              2,
+              2,
+              true,
+              true
+            ],
+            "mismatches": [
+              0,
+              0
+            ],
+            "packed_us": 2039.3102169036865,
+            "kernel_us": 1809.3090057373047,
+            "regs": 228,
+            "spills": 0,
+            "lds": 8192,
+            "buffer_loads": {
+              "ushort": 0,
+              "dword": 0,
+              "dwordx2": 32,
+              "dwordx4": 20
+            },
+            "full_backward_us": 2880.59401512146
+          },
+          "checks": [
+            {
+              "input": "sharp",
+              "mismatches": [
+                0,
+                0
+              ]
+            },
+            {
+              "input": "signed-zero",
+              "mismatches": [
+                0,
+                0
+              ]
+            }
+          ],
+          "mean_stock_us": 1457.4573636054993,
+          "mean_stock_full_us": 2299.4714975357056,
+          "fastest_exact_packed_kernel": {
+            "config": [
+              2,
+              2,
+              2,
+              true,
+              true
+            ],
+            "mismatches": [
+              0,
+              0
+            ],
+            "packed_us": 2039.3102169036865,
+            "kernel_us": 1809.3090057373047,
+            "regs": 228,
+            "spills": 0,
+            "lds": 8192,
+            "buffer_loads": {
+              "ushort": 0,
+              "dword": 0,
+              "dwordx2": 32,
+              "dwordx4": 20
+            },
+            "full_backward_us": 2880.59401512146
+          },
+          "checked_exact": 12,
+          "full_change_pct": 25.272003510742834
+        },
+        {
+          "batch": 48,
+          "word_load": true,
+          "baseline_us": [
+            2222.8286266326904,
+            2216.548442840576
+          ],
+          "full_baseline_us": [
+            3481.642484664917,
+            3482.222080230713
+          ],
+          "candidates": [
+            {
+              "config": [
+                1,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 9691.749572753906,
+              "kernel_us": 9191.230773925781,
+              "regs": 256,
+              "spills": 66,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 68,
+                "dwordx2": 32,
+                "dwordx4": 24
+              }
+            },
+            {
+              "config": [
+                1,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3376.4827251434326,
+              "kernel_us": 2861.4649772644043,
+              "regs": 212,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 16,
+                "dwordx4": 12
+              }
+            },
+            {
+              "config": [
+                1,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 4730.915546417236,
+              "kernel_us": 4207.697868347168,
+              "regs": 168,
+              "spills": 19,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 18,
+                "dwordx2": 16,
+                "dwordx4": 12
+              }
+            },
+            {
+              "config": [
+                1,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5801.729679107666,
+              "kernel_us": 5287.112712860107,
+              "regs": 200,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 16,
+                "dwordx4": 6
+              }
+            },
+            {
+              "config": [
+                2,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5996.268272399902,
+              "kernel_us": 5638.770580291748,
+              "regs": 255,
+              "spills": 57,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 66,
+                "dwordx2": 32,
+                "dwordx4": 24
+              }
+            },
+            {
+              "config": [
+                2,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2855.7651042938232,
+              "kernel_us": 2509.427070617676,
+              "regs": 208,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 16,
+                "dwordx4": 12
+              },
+              "full_backward_us": 4121.358871459961
+            },
+            {
+              "config": [
+                2,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 2911.9250774383545,
+              "kernel_us": 2557.1069717407227,
+              "regs": 168,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 16,
+                "dwordx4": 12
+              }
+            },
+            {
+              "config": [
+                2,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5020.813941955566,
+              "kernel_us": 4673.835754394531,
+              "regs": 202,
+              "spills": 0,
+              "lds": 8192,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 16,
+                "dwordx4": 6
+              }
+            },
+            {
+              "config": [
+                3,
+                1,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3563.441514968872,
+              "kernel_us": 2774.545669555664,
+              "regs": 245,
+              "spills": 0,
+              "lds": 4096,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 64,
+                "dwordx4": 8
+              }
+            },
+            {
+              "config": [
+                3,
+                2,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3345.9627628326416,
+              "kernel_us": 2590.1267528533936,
+              "regs": 169,
+              "spills": 0,
+              "lds": 4096,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 32,
+                "dwordx4": 4
+              }
+            },
+            {
+              "config": [
+                3,
+                2,
+                3,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 3049.7446060180664,
+              "kernel_us": 2292.328357696533,
+              "regs": 168,
+              "spills": 0,
+              "lds": 4096,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 32,
+                "dwordx4": 4
+              }
+            },
+            {
+              "config": [
+                3,
+                4,
+                2,
+                true,
+                true
+              ],
+              "mismatches": [
+                0,
+                0
+              ],
+              "packed_us": 5509.071350097656,
+              "kernel_us": 4752.135276794434,
+              "regs": 170,
+              "spills": 0,
+              "lds": 4096,
+              "buffer_loads": {
+                "ushort": 0,
+                "dword": 0,
+                "dwordx2": 32,
+                "dwordx4": 2
+              }
+            }
+          ],
+          "best_exact_packed": {
+            "config": [
+              2,
+              2,
+              2,
+              true,
+              true
+            ],
+            "mismatches": [
+              0,
+              0
+            ],
+            "packed_us": 2855.7651042938232,
+            "kernel_us": 2509.427070617676,
+            "regs": 208,
+            "spills": 0,
+            "lds": 8192,
+            "buffer_loads": {
+              "ushort": 0,
+              "dword": 0,
+              "dwordx2": 16,
+              "dwordx4": 12
+            },
+            "full_backward_us": 4121.358871459961
+          },
+          "checks": [
+            {
+              "input": "sharp",
+              "mismatches": [
+                0,
+                0
+              ]
+            },
+            {
+              "input": "signed-zero",
+              "mismatches": [
+                0,
+                0
+              ]
+            }
+          ],
+          "mean_stock_us": 2219.6885347366333,
+          "mean_stock_full_us": 3481.932282447815,
+          "fastest_exact_packed_kernel": {
+            "config": [
+              3,
+              2,
+              3,
+              true,
+              true
+            ],
+            "mismatches": [
+              0,
+              0
+            ],
+            "packed_us": 3049.7446060180664,
+            "kernel_us": 2292.328357696533,
+            "regs": 168,
+            "spills": 0,
+            "lds": 4096,
+            "buffer_loads": {
+              "ushort": 0,
+              "dword": 0,
+              "dwordx2": 32,
+              "dwordx4": 4
+            }
+          },
+          "checked_exact": 12,
+          "full_change_pct": 18.36413052130428
+        }
+      ]
+    }
+  }
+}

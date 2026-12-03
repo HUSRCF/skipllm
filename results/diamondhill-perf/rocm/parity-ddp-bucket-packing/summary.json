@@ -1,0 +1,560 @@
+{
+  "dp2": {
+    "control_tps": [
+      83266.16711944844,
+      82757.59226149265
+    ],
+    "by_variant": {
+      "clip": {
+        "tps": 82293.16571167148,
+        "wall_tps": 71826.95598756666,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": -0.8657965359644582,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "control-first": {
+        "tps": 83266.16711944844,
+        "wall_tps": 73080.74469848603,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": 0.3063265522068148,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "control-last": {
+        "tps": 82757.59226149265,
+        "wall_tps": 72134.57695537605,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": -0.3063265522068259,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "copy": {
+        "tps": 83192.86079561256,
+        "wall_tps": 73049.82407721612,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": 0.21801831956684836,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "copy-views": {
+        "tps": 82544.86953449788,
+        "wall_tps": 72024.0415123634,
+        "peak_allocated_gib": 47.12907791137695,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": -0.5625823167889177,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "trace-clip": {
+        "tps": 82842.40651435386,
+        "wall_tps": 59422.5516524263,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 3,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "trace": [
+          {
+            "process": 805780,
+            "agent": "Agent 6",
+            "step_ms": 3166.302219,
+            "backward_microbatches": 3,
+            "last_backward_compute_ms": 435.467806,
+            "last_backward_fp32_scalar_multiply_kernels": 2,
+            "last_backward_fp32_scalar_multiply_ms": 0.01008,
+            "collective_calls": {
+              "ncclAllReduce": 32
+            },
+            "gradient_communication_ms": 16.085589,
+            "compute_overlap_ms": 9.176243,
+            "overlap_fraction": 0.5704635994367381,
+            "last_gradient_to_collective_end_ms": 0.056161,
+            "last_gradient_to_clip_ms": 0.211682,
+            "post_clip_collectives_ms": 0.739207,
+            "clip_tensor_norm_gpu_ms": 2.397782,
+            "clip_tensor_norm_before_clip_ms": 2.397782,
+            "clip_tensor_norm_with_communication_ms": 0.133281,
+            "embedding_gradient_add_end_ns": 116022083438569,
+            "embedding_gradient_add_to_collective_end_ms": 2.578744,
+            "clip_tensor_norm_with_gradient_compute_ms": 1.342413,
+            "last_gradient_end_ns": 116022085961152,
+            "last_gradient_collective_end_ns": 116022086017313,
+            "adam_gpu_ms": 8.391117,
+            "parameter_gather_gpu_ms": 0.0,
+            "gather_overlapped_with_adam_ms": 0.0,
+            "parameter_copy_kernels": 0,
+            "parameter_copy_gpu_ms": 0.0,
+            "parameter_copy_overlap_ms": 0.0,
+            "optimizer_gpu_span_ms": 8.406477
+          },
+          {
+            "process": 805781,
+            "agent": "Agent 7",
+            "step_ms": 3166.076757,
+            "backward_microbatches": 3,
+            "last_backward_compute_ms": 434.433641,
+            "last_backward_fp32_scalar_multiply_kernels": 2,
+            "last_backward_fp32_scalar_multiply_ms": 0.00992,
+            "collective_calls": {
+              "ncclAllReduce": 32
+            },
+            "gradient_communication_ms": 37.608824,
+            "compute_overlap_ms": 11.268743,
+            "overlap_fraction": 0.299630294209678,
+            "last_gradient_to_collective_end_ms": 0.0,
+            "last_gradient_to_clip_ms": 0.0472,
+            "post_clip_collectives_ms": 0.544325,
+            "clip_tensor_norm_gpu_ms": 2.494422,
+            "clip_tensor_norm_before_clip_ms": 2.494422,
+            "clip_tensor_norm_with_communication_ms": 0.05936,
+            "embedding_gradient_add_end_ns": 116022083455151,
+            "embedding_gradient_add_to_collective_end_ms": 2.580929,
+            "clip_tensor_norm_with_gradient_compute_ms": 1.439053,
+            "last_gradient_end_ns": 116022086119121,
+            "last_gradient_collective_end_ns": 116022086036080,
+            "adam_gpu_ms": 8.445517,
+            "parameter_gather_gpu_ms": 0.0,
+            "gather_overlapped_with_adam_ms": 0.0,
+            "parameter_copy_kernels": 0,
+            "parameter_copy_gpu_ms": 0.0,
+            "parameter_copy_overlap_ms": 0.0,
+            "optimizer_gpu_span_ms": 8.460717
+          }
+        ],
+        "last_rank_embedding_to_collective_end_ms": 2.580929
+      },
+      "trace-control": {
+        "tps": 82754.75026052083,
+        "wall_tps": 59347.496126996186,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 3,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "trace": [
+          {
+            "process": 805130,
+            "agent": "Agent 6",
+            "step_ms": 3163.371409,
+            "backward_microbatches": 3,
+            "last_backward_compute_ms": 437.222282,
+            "last_backward_fp32_scalar_multiply_kernels": 243,
+            "last_backward_fp32_scalar_multiply_ms": 2.231534,
+            "collective_calls": {
+              "ncclAllReduce": 32
+            },
+            "gradient_communication_ms": 28.458512,
+            "compute_overlap_ms": 26.928738,
+            "overlap_fraction": 0.946245467788337,
+            "last_gradient_to_collective_end_ms": 2.546104,
+            "last_gradient_to_clip_ms": 2.814907,
+            "post_clip_collectives_ms": 0.875209,
+            "clip_tensor_norm_gpu_ms": 1.686255,
+            "clip_tensor_norm_before_clip_ms": 0.0,
+            "clip_tensor_norm_with_communication_ms": 0.0,
+            "embedding_gradient_add_end_ns": 115960305384585,
+            "embedding_gradient_add_to_collective_end_ms": 2.793466,
+            "clip_tensor_norm_with_gradient_compute_ms": 0.0,
+            "last_gradient_end_ns": 115960305631947,
+            "last_gradient_collective_end_ns": 115960308178051,
+            "adam_gpu_ms": 8.35096,
+            "parameter_gather_gpu_ms": 0.0,
+            "gather_overlapped_with_adam_ms": 0.0,
+            "parameter_copy_kernels": 0,
+            "parameter_copy_gpu_ms": 0.0,
+            "parameter_copy_overlap_ms": 0.0,
+            "optimizer_gpu_span_ms": 8.37864
+          },
+          {
+            "process": 805131,
+            "agent": "Agent 7",
+            "step_ms": 3163.536591,
+            "backward_microbatches": 3,
+            "last_backward_compute_ms": 454.339874,
+            "last_backward_fp32_scalar_multiply_kernels": 243,
+            "last_backward_fp32_scalar_multiply_ms": 2.192507,
+            "collective_calls": {
+              "ncclAllReduce": 32
+            },
+            "gradient_communication_ms": 105.611076,
+            "compute_overlap_ms": 103.52781,
+            "overlap_fraction": 0.9802741712431753,
+            "last_gradient_to_collective_end_ms": 3.15427,
+            "last_gradient_to_clip_ms": 3.415552,
+            "post_clip_collectives_ms": 0.379843,
+            "clip_tensor_norm_gpu_ms": 1.698257,
+            "clip_tensor_norm_before_clip_ms": 0.0,
+            "clip_tensor_norm_with_communication_ms": 0.0,
+            "embedding_gradient_add_end_ns": 115960304776221,
+            "embedding_gradient_add_to_collective_end_ms": 3.402752,
+            "clip_tensor_norm_with_gradient_compute_ms": 0.0,
+            "last_gradient_end_ns": 115960305024703,
+            "last_gradient_collective_end_ns": 115960308178973,
+            "adam_gpu_ms": 8.39192,
+            "parameter_gather_gpu_ms": 0.0,
+            "gather_overlapped_with_adam_ms": 0.0,
+            "parameter_copy_kernels": 0,
+            "parameter_copy_gpu_ms": 0.0,
+            "parameter_copy_overlap_ms": 0.0,
+            "optimizer_gpu_span_ms": 8.4196
+          }
+        ],
+        "last_rank_embedding_to_collective_end_ms": 2.794388
+      }
+    }
+  },
+  "dp4": {
+    "control_tps": [
+      162627.52156843632,
+      160435.1700432259
+    ],
+    "by_variant": {
+      "clip": {
+        "tps": 161729.46091005934,
+        "wall_tps": 147075.08752201713,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": 0.12264808619026901,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "control-first": {
+        "tps": 162627.52156843632,
+        "wall_tps": 147840.51923749974,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": 0.6786148887305554,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "control-last": {
+        "tps": 160435.1700432259,
+        "wall_tps": 145873.96929659546,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": -0.6786148887305554,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "copy": {
+        "tps": 161159.52808075343,
+        "wall_tps": 146503.1198571149,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": -0.23018301693877863,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "trace-control": {
+        "tps": 162893.81550923348,
+        "wall_tps": 128559.10632591038,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 3,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "trace": [
+          {
+            "process": 806263,
+            "agent": "Agent 4",
+            "step_ms": 3219.080342,
+            "backward_microbatches": 3,
+            "last_backward_compute_ms": 448.942167,
+            "last_backward_fp32_scalar_multiply_kernels": 243,
+            "last_backward_fp32_scalar_multiply_ms": 2.182404,
+            "collective_calls": {
+              "ncclAllReduce": 32
+            },
+            "gradient_communication_ms": 281.999089,
+            "compute_overlap_ms": 213.526535,
+            "overlap_fraction": 0.757188740421782,
+            "last_gradient_to_collective_end_ms": 70.147892,
+            "last_gradient_to_clip_ms": 70.267252,
+            "post_clip_collectives_ms": 1.178081,
+            "clip_tensor_norm_gpu_ms": 1.681761,
+            "clip_tensor_norm_before_clip_ms": 0.0,
+            "clip_tensor_norm_with_communication_ms": 0.0,
+            "embedding_gradient_add_end_ns": 116073928105808,
+            "embedding_gradient_add_to_collective_end_ms": 70.392213,
+            "clip_tensor_norm_with_gradient_compute_ms": 0.0,
+            "last_gradient_end_ns": 116073928350129,
+            "last_gradient_collective_end_ns": 116073998498021,
+            "adam_gpu_ms": 8.015046,
+            "parameter_gather_gpu_ms": 0.0,
+            "gather_overlapped_with_adam_ms": 0.0,
+            "parameter_copy_kernels": 0,
+            "parameter_copy_gpu_ms": 0.0,
+            "parameter_copy_overlap_ms": 0.0,
+            "optimizer_gpu_span_ms": 8.042566
+          },
+          {
+            "process": 806264,
+            "agent": "Agent 5",
+            "step_ms": 3218.876389,
+            "backward_microbatches": 3,
+            "last_backward_compute_ms": 455.136092,
+            "last_backward_fp32_scalar_multiply_kernels": 243,
+            "last_backward_fp32_scalar_multiply_ms": 2.260803,
+            "collective_calls": {
+              "ncclAllReduce": 32
+            },
+            "gradient_communication_ms": 251.409628,
+            "compute_overlap_ms": 217.324575,
+            "overlap_fraction": 0.8644242335858354,
+            "last_gradient_to_collective_end_ms": 35.019495,
+            "last_gradient_to_clip_ms": 35.139335,
+            "post_clip_collectives_ms": 0.63088,
+            "clip_tensor_norm_gpu_ms": 1.713121,
+            "clip_tensor_norm_before_clip_ms": 0.0,
+            "clip_tensor_norm_with_communication_ms": 0.0,
+            "embedding_gradient_add_end_ns": 116073963234629,
+            "embedding_gradient_add_to_collective_end_ms": 35.264936,
+            "clip_tensor_norm_with_gradient_compute_ms": 0.0,
+            "last_gradient_end_ns": 116073963480070,
+            "last_gradient_collective_end_ns": 116073998499565,
+            "adam_gpu_ms": 8.316327,
+            "parameter_gather_gpu_ms": 0.0,
+            "gather_overlapped_with_adam_ms": 0.0,
+            "parameter_copy_kernels": 0,
+            "parameter_copy_gpu_ms": 0.0,
+            "parameter_copy_overlap_ms": 0.0,
+            "optimizer_gpu_span_ms": 8.344327
+          },
+          {
+            "process": 806265,
+            "agent": "Agent 8",
+            "step_ms": 3219.121141,
+            "backward_microbatches": 3,
+            "last_backward_compute_ms": 459.369698,
+            "last_backward_fp32_scalar_multiply_kernels": 243,
+            "last_backward_fp32_scalar_multiply_ms": 2.252,
+            "collective_calls": {
+              "ncclAllReduce": 32
+            },
+            "gradient_communication_ms": 192.057889,
+            "compute_overlap_ms": 178.832472,
+            "overlap_fraction": 0.9311383819281696,
+            "last_gradient_to_collective_end_ms": 13.764798,
+            "last_gradient_to_clip_ms": 13.837918,
+            "post_clip_collectives_ms": 0.81712,
+            "clip_tensor_norm_gpu_ms": 1.707039,
+            "clip_tensor_norm_before_clip_ms": 0.0,
+            "clip_tensor_norm_with_communication_ms": 0.0,
+            "embedding_gradient_add_end_ns": 116073984490908,
+            "embedding_gradient_add_to_collective_end_ms": 14.007838,
+            "clip_tensor_norm_with_gradient_compute_ms": 0.0,
+            "last_gradient_end_ns": 116073984733948,
+            "last_gradient_collective_end_ns": 116073998498746,
+            "adam_gpu_ms": 8.444959,
+            "parameter_gather_gpu_ms": 0.0,
+            "gather_overlapped_with_adam_ms": 0.0,
+            "parameter_copy_kernels": 0,
+            "parameter_copy_gpu_ms": 0.0,
+            "parameter_copy_overlap_ms": 0.0,
+            "optimizer_gpu_span_ms": 8.473599
+          },
+          {
+            "process": 806266,
+            "agent": "Agent 9",
+            "step_ms": 3219.315763,
+            "backward_microbatches": 3,
+            "last_backward_compute_ms": 453.481495,
+            "last_backward_fp32_scalar_multiply_kernels": 243,
+            "last_backward_fp32_scalar_multiply_ms": 2.4424,
+            "collective_calls": {
+              "ncclAllReduce": 32
+            },
+            "gradient_communication_ms": 72.544785,
+            "compute_overlap_ms": 65.113386,
+            "overlap_fraction": 0.8975612237323468,
+            "last_gradient_to_collective_end_ms": 8.713438,
+            "last_gradient_to_clip_ms": 8.888478,
+            "post_clip_collectives_ms": 0.52192,
+            "clip_tensor_norm_gpu_ms": 1.72848,
+            "clip_tensor_norm_before_clip_ms": 0.0,
+            "clip_tensor_norm_with_communication_ms": 0.0,
+            "embedding_gradient_add_end_ns": 116073989506139,
+            "embedding_gradient_add_to_collective_end_ms": 8.991838,
+            "clip_tensor_norm_with_gradient_compute_ms": 0.0,
+            "last_gradient_end_ns": 116073989784539,
+            "last_gradient_collective_end_ns": 116073998497977,
+            "adam_gpu_ms": 8.717118,
+            "parameter_gather_gpu_ms": 0.0,
+            "gather_overlapped_with_adam_ms": 0.0,
+            "parameter_copy_kernels": 0,
+            "parameter_copy_gpu_ms": 0.0,
+            "parameter_copy_overlap_ms": 0.0,
+            "optimizer_gpu_span_ms": 8.744638
+          }
+        ],
+        "last_rank_embedding_to_collective_end_ms": 8.993426
+      }
+    }
+  },
+  "dp2-replica": {
+    "control_tps": [
+      80938.09254314471,
+      81102.06926527912
+    ],
+    "by_variant": {
+      "control-first": {
+        "tps": 80938.09254314471,
+        "wall_tps": 70656.6074999778,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": -0.10119511132571368,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "control-last": {
+        "tps": 81102.06926527912,
+        "wall_tps": 70508.19087349705,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": 0.10119511132573589,
+        "curve_exact": true,
+        "dev_exact": true
+      },
+      "local": {
+        "tps": 81116.97662472079,
+        "wall_tps": 70649.24844099367,
+        "peak_allocated_gib": 48.109161376953125,
+        "timed_steps": 8,
+        "audit_step": 3,
+        "rank_state_agreed": true,
+        "state_matches_control": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "throughput_change_pct": 0.11959469729909689,
+        "curve_exact": true,
+        "dev_exact": true
+      }
+    }
+  }
+}

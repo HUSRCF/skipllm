@@ -1,0 +1,912 @@
+{
+  "runtime": {
+    "torch": "2.12.0a0+git78258b9",
+    "torch_hip": "7.14.60850",
+    "triton": "3.7.1",
+    "amd_compiler_sha256": "8df3ef9dedbef00aa444ec0cb547412a8297f4393065f093668bb7626b5865f4"
+  },
+  "shapes": [
+    {
+      "batch": 32,
+      "hip": 2,
+      "prefetch": {
+        "baseline_us": 1433.8449239730835,
+        "trials": 13,
+        "bitwise_matches": 13,
+        "compile_failures": 0,
+        "fastest": {
+          "cache": ".cg",
+          "prefetch": 1,
+          "kv_outer": false,
+          "unroll": 1,
+          "waves": 2,
+          "us": 1448.0048418045044,
+          "mismatches": [
+            0,
+            0
+          ],
+          "regs": 256,
+          "spills": 0,
+          "lds": 8192
+        },
+        "relative_time_change": 0.009875487644915415
+      },
+      "gluon": {
+        "baseline_us": 1440.6639337539673,
+        "trials": 18,
+        "bitwise_matches": 16,
+        "compile_failures": 0,
+        "fastest": {
+          "waves": 2,
+          "query_rows": 64,
+          "read_width": 8,
+          "score_t": true,
+          "grad_t": true,
+          "occ": 2,
+          "cyclic": true,
+          "us": 1555.184006690979,
+          "mismatches": [
+            0,
+            0
+          ],
+          "regs": 220,
+          "spills": 0,
+          "lds": 8192
+        },
+        "relative_time_change": 0.0794911778200793
+      },
+      "gluon-direct": {
+        "baseline_us": 1446.4936256408691,
+        "trials": 15,
+        "bitwise_matches": 15,
+        "compile_failures": 0,
+        "fastest": {
+          "waves": 2,
+          "query_rows": 64,
+          "read_width": 8,
+          "score_t": true,
+          "grad_t": true,
+          "occ": 2,
+          "cyclic": false,
+          "direct": 1,
+          "us": 2270.7250118255615,
+          "mismatches": [
+            0,
+            0
+          ],
+          "regs": 242,
+          "spills": 0,
+          "lds": 8192
+        },
+        "relative_time_change": 0.5698133552572806
+      },
+      "gluon-buffer": {
+        "baseline_us": 1455.4928541183472,
+        "trials": 12,
+        "bitwise_matches": 12,
+        "compile_failures": 0,
+        "fastest": {
+          "waves": 2,
+          "query_rows": 64,
+          "read_width": 8,
+          "score_t": true,
+          "grad_t": true,
+          "occ": 2,
+          "cyclic": true,
+          "direct": 0,
+          "buffer": true,
+          "us": 1543.9029932022095,
+          "mismatches": [
+            0,
+            0
+          ],
+          "regs": 222,
+          "spills": 0,
+          "lds": 8192
+        },
+        "relative_time_change": 0.06074240683058241
+      },
+      "llvm": {
+        "kv": {
+          "baseline_us": 1443.7226057052612,
+          "trials": 11,
+          "bitwise_matches": 11,
+          "compile_failures": 0,
+          "fastest": {
+            "direction": "kv",
+            "schedule_hint": "memory-bound-attention",
+            "occupancy": 0,
+            "us": 1460.802674293518,
+            "mismatches": [
+              0,
+              0
+            ],
+            "regs": 242,
+            "spills": 0,
+            "lds": 8192
+          },
+          "relative_time_change": 0.011830575015422173
+        },
+        "q": {
+          "baseline_us": 791.1413908004761,
+          "trials": 11,
+          "bitwise_matches": 11,
+          "compile_failures": 0,
+          "fastest": {
+            "direction": "q",
+            "schedule_hint": "attention,memory-bound-attention",
+            "occupancy": 0,
+            "us": 783.3213806152344,
+            "mismatches": [
+              0
+            ],
+            "regs": 140,
+            "spills": 0,
+            "lds": 8192
+          },
+          "relative_time_change": -0.009884466008445614
+        }
+      },
+      "pipeline": {
+        "kv": {
+          "baseline_us": 1445.0023770332336,
+          "trials": 4,
+          "bitwise_matches": 0,
+          "compile_failures": 0
+        },
+        "q": {
+          "baseline_us": 791.6911840438843,
+          "trials": 4,
+          "bitwise_matches": 2,
+          "compile_failures": 0,
+          "fastest": {
+            "direction": "q",
+            "schedule_hint": "attention,memory-bound-attention",
+            "occupancy": 3,
+            "stages": 2,
+            "us": 1561.1224174499512,
+            "mismatches": [
+              0
+            ],
+            "regs": 162,
+            "spills": 0,
+            "lds": 8192
+          },
+          "relative_time_change": 0.9718830383785309
+        }
+      },
+      "pipeline-async": {
+        "kv": {
+          "baseline_us": 1443.1722164154053,
+          "trials": 4,
+          "bitwise_matches": 0,
+          "compile_failures": 0
+        },
+        "q": {
+          "baseline_us": 791.1611199378967,
+          "trials": 4,
+          "bitwise_matches": 0,
+          "compile_failures": 4
+        }
+      }
+    },
+    {
+      "batch": 48,
+      "hip": 0,
+      "prefetch": {
+        "baseline_us": 2215.8855199813843,
+        "trials": 13,
+        "bitwise_matches": 13,
+        "compile_failures": 0,
+        "fastest": {
+          "cache": "",
+          "prefetch": 1,
+          "kv_outer": false,
+          "unroll": 1,
+          "waves": 2,
+          "us": 2274.705410003662,
+          "mismatches": [
+            0,
+            0
+          ],
+          "regs": 256,
+          "spills": 0,
+          "lds": 8192
+        },
+        "relative_time_change": 0.02654464298443182
+      },
+      "gluon": {
+        "baseline_us": 2217.7953720092773,
+        "trials": 18,
+        "bitwise_matches": 16,
+        "compile_failures": 0,
+        "fastest": {
+          "waves": 2,
+          "query_rows": 64,
+          "read_width": 8,
+          "score_t": true,
+          "grad_t": true,
+          "occ": 2,
+          "cyclic": true,
+          "us": 2384.345531463623,
+          "mismatches": [
+            0,
+            0
+          ],
+          "regs": 220,
+          "spills": 0,
+          "lds": 8192
+        },
+        "relative_time_change": 0.0750971715228419
+      },
+      "gluon-direct": {
+        "baseline_us": 2222.853660583496,
+        "trials": 15,
+        "bitwise_matches": 15,
+        "compile_failures": 0,
+        "fastest": {
+          "waves": 1,
+          "query_rows": 32,
+          "read_width": 8,
+          "score_t": true,
+          "grad_t": true,
+          "occ": 2,
+          "cyclic": true,
+          "direct": 2,
+          "us": 2979.404926300049,
+          "mismatches": [
+            0,
+            0
+          ],
+          "regs": 256,
+          "spills": 2,
+          "lds": 4096
+        },
+        "relative_time_change": 0.34035135966528673
+      },
+      "gluon-buffer": {
+        "baseline_us": 2220.9335565567017,
+        "trials": 12,
+        "bitwise_matches": 12,
+        "compile_failures": 0,
+        "fastest": {
+          "waves": 1,
+          "query_rows": 32,
+          "read_width": 8,
+          "score_t": true,
+          "grad_t": true,
+          "occ": 2,
+          "cyclic": true,
+          "direct": 0,
+          "buffer": true,
+          "us": 2318.5434341430664,
+          "mismatches": [
+            0,
+            0
+          ],
+          "regs": 253,
+          "spills": 0,
+          "lds": 4096
+        },
+        "relative_time_change": 0.04394993145931725
+      },
+      "llvm": {
+        "kv": {
+          "baseline_us": 2220.9832668304443,
+          "trials": 11,
+          "bitwise_matches": 11,
+          "compile_failures": 0,
+          "fastest": {
+            "direction": "kv",
+            "schedule_hint": "memory-bound-attention",
+            "occupancy": 2,
+            "us": 2258.383274078369,
+            "mismatches": [
+              0,
+              0
+            ],
+            "regs": 235,
+            "spills": 0,
+            "lds": 8192
+          },
+          "relative_time_change": 0.01683939172639426
+        },
+        "q": {
+          "baseline_us": 1184.1715574264526,
+          "trials": 11,
+          "bitwise_matches": 11,
+          "compile_failures": 0,
+          "fastest": {
+            "direction": "q",
+            "schedule_hint": "attention,memory-bound-attention",
+            "occupancy": 3,
+            "us": 1166.961669921875,
+            "mismatches": [
+              0
+            ],
+            "regs": 140,
+            "spills": 0,
+            "lds": 8192
+          },
+          "relative_time_change": -0.014533272140043407
+        }
+      },
+      "pipeline": {
+        "kv": {
+          "baseline_us": 2222.3432064056396,
+          "trials": 4,
+          "bitwise_matches": 2,
+          "compile_failures": 0,
+          "fastest": {
+            "direction": "kv",
+            "schedule_hint": "none",
+            "occupancy": 2,
+            "stages": 2,
+            "us": 2250.0228881835938,
+            "mismatches": [
+              0,
+              0
+            ],
+            "regs": 256,
+            "spills": 2,
+            "lds": 8192
+          },
+          "relative_time_change": 0.012455178704248171
+        },
+        "q": {
+          "baseline_us": 1182.5814843177795,
+          "trials": 4,
+          "bitwise_matches": 2,
+          "compile_failures": 0,
+          "fastest": {
+            "direction": "q",
+            "schedule_hint": "none",
+            "occupancy": 3,
+            "stages": 2,
+            "us": 2337.662696838379,
+            "mismatches": [
+              0
+            ],
+            "regs": 162,
+            "spills": 0,
+            "lds": 8192
+          },
+          "relative_time_change": 0.9767455586258862
+        }
+      },
+      "pipeline-async": {
+        "kv": {
+          "baseline_us": 2219.31254863739,
+          "trials": 4,
+          "bitwise_matches": 2,
+          "compile_failures": 0,
+          "fastest": {
+            "direction": "kv",
+            "schedule_hint": "none",
+            "occupancy": 2,
+            "stages": 2,
+            "us": 2253.8039684295654,
+            "mismatches": [
+              0,
+              0
+            ],
+            "regs": 256,
+            "spills": 2,
+            "lds": 8192
+          },
+          "relative_time_change": 0.015541488202440057
+        },
+        "q": {
+          "baseline_us": 1183.8214993476868,
+          "trials": 4,
+          "bitwise_matches": 0,
+          "compile_failures": 4
+        }
+      }
+    }
+  ],
+  "half_diagonal": {
+    "mixed": [
+      {
+        "batch": 32,
+        "baseline_us": [
+          1462.1913433074951,
+          1460.2712392807007
+        ],
+        "candidates": [
+          {
+            "group": 8,
+            "cyclic": false,
+            "us": 1628.652572631836,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 256,
+            "spills": 49,
+            "lds_bytes": 8192
+          },
+          {
+            "group": 8,
+            "cyclic": true,
+            "us": 1597.6125001907349,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 254,
+            "spills": 0,
+            "lds_bytes": 8192
+          },
+          {
+            "group": 16,
+            "cyclic": false,
+            "us": 1597.0325469970703,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 256,
+            "spills": 49,
+            "lds_bytes": 8192
+          },
+          {
+            "group": 16,
+            "cyclic": true,
+            "us": 1551.4920949935913,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 254,
+            "spills": 0,
+            "lds_bytes": 8192
+          },
+          {
+            "group": 32,
+            "cyclic": false,
+            "us": 1623.4925985336304,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 256,
+            "spills": 49,
+            "lds_bytes": 8192
+          },
+          {
+            "group": 32,
+            "cyclic": true,
+            "us": 1510.191798210144,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 254,
+            "spills": 0,
+            "lds_bytes": 8192
+          }
+        ],
+        "best_exact_random": {
+          "group": 32,
+          "cyclic": true,
+          "us": 1510.191798210144,
+          "bit_mismatches": [
+            0,
+            0
+          ],
+          "registers": 254,
+          "spills": 0,
+          "lds_bytes": 8192
+        },
+        "additional_checks": [
+          {
+            "input": "peaked",
+            "bit_mismatches": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": "signed_zero_gradient",
+            "bit_mismatches": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "batch": 48,
+        "baseline_us": [
+          2219.3572521209717,
+          2219.2769050598145
+        ],
+        "candidates": [
+          {
+            "group": 8,
+            "cyclic": false,
+            "us": 2373.098611831665,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 256,
+            "spills": 49,
+            "lds_bytes": 8192
+          },
+          {
+            "group": 8,
+            "cyclic": true,
+            "us": 2339.8380279541016,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 254,
+            "spills": 0,
+            "lds_bytes": 8192
+          },
+          {
+            "group": 16,
+            "cyclic": false,
+            "us": 2368.518352508545,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 256,
+            "spills": 49,
+            "lds_bytes": 8192
+          },
+          {
+            "group": 16,
+            "cyclic": true,
+            "us": 2291.8176651000977,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": 254,
+            "spills": 0,
+            "lds_bytes": 8192
+          }
+        ],
+        "best_exact_random": {
+          "group": 16,
+          "cyclic": true,
+          "us": 2291.8176651000977,
+          "bit_mismatches": [
+            0,
+            0
+          ],
+          "registers": 254,
+          "spills": 0,
+          "lds_bytes": 8192
+        },
+        "additional_checks": [
+          {
+            "input": "peaked",
+            "bit_mismatches": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": "signed_zero_gradient",
+            "bit_mismatches": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "partitioned": [
+      {
+        "batch": 32,
+        "partitioned": true,
+        "baseline_us": [
+          1453.0761241912842,
+          1454.3559551239014
+        ],
+        "candidates": [
+          {
+            "group": 8,
+            "cyclic": false,
+            "us": 1719.2356586456299,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              256,
+              246
+            ],
+            "spills": [
+              3,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          },
+          {
+            "group": 8,
+            "cyclic": true,
+            "us": 1746.355414390564,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              236,
+              254
+            ],
+            "spills": [
+              0,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          },
+          {
+            "group": 16,
+            "cyclic": false,
+            "us": 1650.1555442810059,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              256,
+              246
+            ],
+            "spills": [
+              3,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          },
+          {
+            "group": 16,
+            "cyclic": true,
+            "us": 1682.6753616333008,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              236,
+              254
+            ],
+            "spills": [
+              0,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          },
+          {
+            "group": 32,
+            "cyclic": false,
+            "us": 1607.4355840682983,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              256,
+              246
+            ],
+            "spills": [
+              3,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          },
+          {
+            "group": 32,
+            "cyclic": true,
+            "us": 1650.5154371261597,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              236,
+              254
+            ],
+            "spills": [
+              0,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          }
+        ],
+        "best_exact_random": {
+          "group": 32,
+          "cyclic": false,
+          "us": 1607.4355840682983,
+          "bit_mismatches": [
+            0,
+            0
+          ],
+          "registers": [
+            256,
+            246
+          ],
+          "spills": [
+            3,
+            0
+          ],
+          "lds_bytes": [
+            8192,
+            8192
+          ]
+        },
+        "additional_checks": [
+          {
+            "input": "peaked",
+            "bit_mismatches": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": "signed_zero_gradient",
+            "bit_mismatches": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "batch": 48,
+        "partitioned": true,
+        "baseline_us": [
+          2218.074083328247,
+          2218.3139324188232
+        ],
+        "candidates": [
+          {
+            "group": 8,
+            "cyclic": false,
+            "us": 2430.053234100342,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              256,
+              246
+            ],
+            "spills": [
+              3,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          },
+          {
+            "group": 8,
+            "cyclic": true,
+            "us": 2479.552984237671,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              236,
+              254
+            ],
+            "spills": [
+              0,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          },
+          {
+            "group": 16,
+            "cyclic": false,
+            "us": 2372.833490371704,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              256,
+              246
+            ],
+            "spills": [
+              3,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          },
+          {
+            "group": 16,
+            "cyclic": true,
+            "us": 2428.6534786224365,
+            "bit_mismatches": [
+              0,
+              0
+            ],
+            "registers": [
+              236,
+              254
+            ],
+            "spills": [
+              0,
+              0
+            ],
+            "lds_bytes": [
+              8192,
+              8192
+            ]
+          }
+        ],
+        "best_exact_random": {
+          "group": 16,
+          "cyclic": false,
+          "us": 2372.833490371704,
+          "bit_mismatches": [
+            0,
+            0
+          ],
+          "registers": [
+            256,
+            246
+          ],
+          "spills": [
+            3,
+            0
+          ],
+          "lds_bytes": [
+            8192,
+            8192
+          ]
+        },
+        "additional_checks": [
+          {
+            "input": "peaked",
+            "bit_mismatches": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": "signed_zero_gradient",
+            "bit_mismatches": [
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

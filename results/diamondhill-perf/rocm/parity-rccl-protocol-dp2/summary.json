@@ -1,0 +1,261 @@
+{
+  "protocol_dp2": {
+    "gcds": [
+      0,
+      1
+    ],
+    "measured_tokens_per_step": 524288,
+    "configurations": {
+      "auto-a": {
+        "throughput": 79305.50468859344,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-protocol-dp2/auto-a/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      },
+      "auto-b": {
+        "throughput": 78916.9264505805,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-protocol-dp2/auto-b/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      },
+      "simple": {
+        "throughput": 79236.03971172549,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-protocol-dp2/simple/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      },
+      "ll": {
+        "throughput": 78709.84265093076,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-protocol-dp2/ll/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      },
+      "ll128": {
+        "throughput": 78659.99765134476,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-protocol-dp2/ll128/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      },
+      "deferred": {
+        "throughput": 78942.39339505442,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-protocol-dp2/deferred/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      }
+    },
+    "default_tps_mean": 79111.21556958697,
+    "default_vs_deferred": 0.0021385489756780007
+  },
+  "split_dp2": {
+    "runs": {
+      "default": {
+        "throughput": 79231.62668780755,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-trace-dp2/default/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      },
+      "split48": {
+        "throughput": 79309.82206381114,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-trace-dp2/split48/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      },
+      "trace-baseline": {
+        "throughput": 79546.95242907091,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-trace-dp2/trace-baseline/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      },
+      "trace-split48": {
+        "throughput": 79464.86659587544,
+        "timed_steps": 5,
+        "state_audit": "rocm/parity-rccl-trace-dp2/trace-split48/audit.json",
+        "matching_step_2_hashes": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "same_train_metrics": true
+      }
+    },
+    "gcds": [
+      6,
+      7
+    ],
+    "timeline": {
+      "trace-baseline": {
+        "path": "rocm/parity-rccl-trace-dp2/trace-baseline/overlap.json",
+        "update_span_ms": 6617.027319,
+        "tail_after_last_tied_embedding_gradient_ms": 1.671357,
+        "rank_communication_overlap_fractions": [
+          0.9845504226037821,
+          0.9416993973662549
+        ],
+        "collective_calls_per_rank": [
+          32,
+          32
+        ]
+      },
+      "trace-split48": {
+        "path": "rocm/parity-rccl-trace-dp2/trace-split48/overlap.json",
+        "update_span_ms": 6599.836404,
+        "tail_after_last_tied_embedding_gradient_ms": 2.282553,
+        "rank_communication_overlap_fractions": [
+          0.2849276695091271,
+          0.5762026900365637
+        ],
+        "collective_calls_per_rank": [
+          35,
+          35
+        ]
+      }
+    }
+  },
+  "isolated_fp32_collectives": {
+    "default": "rocm/parity-rccl-copy-engine-dp2/default.json",
+    "broadcast": "rocm/parity-rccl-copy-engine-dp2/broadcast.json",
+    "scatter-gather": "rocm/parity-rccl-copy-engine-dp2/scatter-gather.json",
+    "registered": "rocm/parity-rccl-copy-engine-dp2/registered.json"
+  },
+  "copy_engine_forced_failure": "rocm/parity-rccl-copy-engine-dp2/ce.log",
+  "dp4_overlap": {
+    "gcds": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "default": {
+      "throughput": 159214.6835341086,
+      "timed_steps": 16,
+      "state_audit": "rocm/parity-rccl-overlap-dp4/default/audit.json",
+      "matching_step_2_hashes": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "gradient_sample_relative_l2": 0.0,
+      "same_train_metrics": true
+    },
+    "abba": {
+      "throughput": 158417.1174422015,
+      "timed_steps": 16,
+      "state_audit": "rocm/parity-rccl-overlap-dp4/abba/audit.json",
+      "matching_step_2_hashes": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "gradient_sample_relative_l2": 0.0,
+      "same_train_metrics": true
+    },
+    "abba_blocks": [
+      {
+        "steps": [
+          5,
+          8
+        ],
+        "overlap_step_seconds": 3.3509538050129777,
+        "deferred_step_seconds": 3.327773381002771,
+        "overlap_savings_ms": -23.18042401020648
+      },
+      {
+        "steps": [
+          9,
+          12
+        ],
+        "overlap_step_seconds": 3.281018944995594,
+        "deferred_step_seconds": 3.2841969974979293,
+        "overlap_savings_ms": 3.178052502335049
+      },
+      {
+        "steps": [
+          13,
+          16
+        ],
+        "overlap_step_seconds": 3.298585152500891,
+        "deferred_step_seconds": 3.3082261595045566,
+        "overlap_savings_ms": 9.641007003665436
+      },
+      {
+        "steps": [
+          17,
+          20
+        ],
+        "overlap_step_seconds": 3.3098400844974094,
+        "deferred_step_seconds": 3.3009304134975537,
+        "overlap_savings_ms": -8.909670999855734
+      }
+    ],
+    "mean_overlap_tps": 158390.40503601075,
+    "mean_deferred_tps": 158621.27394228085,
+    "relative_overlap_throughput_change": -0.0014554725260503831
+  }
+}

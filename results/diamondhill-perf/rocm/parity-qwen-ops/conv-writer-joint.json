@@ -1,0 +1,77 @@
+{
+  "world": 1,
+  "arm": "dynamic",
+  "checkpoint_step": 36864,
+  "batch": 8,
+  "accumulate": 1,
+  "chunk": 4096,
+  "vocab_checkpoint": false,
+  "compile_vocab": true,
+  "fla_conv": true,
+  "joint_vocab": true,
+  "compile_writer": true,
+  "compile_teacher": false,
+  "compile_reader": true,
+  "blas": "_BlasBackend.Cublaslt",
+  "tuning": null,
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "effective_tokens_per_step": 4096,
+  "steps": 32,
+  "ms_per_step": 564.4936602502639,
+  "tokens_per_second": 7256.060233137197,
+  "max_reserved_gib": 37.775390625,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 18.063797128008446,
+      "memory_gib": 37.775390625,
+      "grad_norm": 1.899448037147522,
+      "loss": 1.7559220790863037,
+      "deep_ce": 3.5222535133361816,
+      "parity": {
+        "reference": {
+          "loss": 1.7443867921829224,
+          "grad_norm": 1.8685721158981323,
+          "deep_ce": 3.504432439804077,
+          "deep_kl": 0.4361655116081238,
+          "teacher_ce": 2.8349668979644775,
+          "teacher_topk_mass": 0.9258110523223877,
+          "short_ce": 3.592862606048584,
+          "short_kl": 0.4794839024543762,
+          "route_loss": 0.6873374581336975
+        },
+        "candidate": {
+          "loss": 1.744381308555603,
+          "grad_norm": 1.8673502206802368,
+          "deep_ce": 3.504230260848999,
+          "deep_kl": 0.4361915588378906,
+          "teacher_ce": 2.834969997406006,
+          "teacher_topk_mass": 0.9258339405059814,
+          "short_ce": 3.5931224822998047,
+          "short_kl": 0.47957688570022583,
+          "route_loss": 0.6873574256896973
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.006623611785471439,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.02587099000811577
+      },
+      "first_update": {
+        "loss": 1.818113088607788,
+        "grad_norm": 1.8838902711868286,
+        "deep_ce": 3.572904348373413,
+        "deep_kl": 0.48825931549072266,
+        "teacher_ce": 2.883796215057373,
+        "teacher_topk_mass": 0.9207652807235718,
+        "short_ce": 3.6822924613952637,
+        "short_kl": 0.5374212265014648,
+        "route_loss": 0.6847895383834839
+      }
+    }
+  ]
+}

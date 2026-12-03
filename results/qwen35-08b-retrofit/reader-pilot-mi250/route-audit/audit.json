@@ -1,0 +1,114 @@
+{
+  "step": 36864,
+  "training_tokens": 150994944,
+  "calibration_tokens": 65536,
+  "audit_tokens": 188416,
+  "original_panel_ce": {
+    "static18": {
+      "deep_ce": 3.5322680473327637
+    },
+    "dynamic": {
+      "deep_ce": 3.5173401832580566,
+      "short_ce": 3.6128129959106445
+    }
+  },
+  "teacher_ce_original_panel": 2.776965945959091,
+  "audit": {
+    "static18_ce": 3.432842969894409,
+    "deep_ce": 3.39971661567688,
+    "short_ce": 3.497392177581787,
+    "route_spearman": 0.2458626350965146,
+    "top25_recall": 0.41947605298913043
+  },
+  "methods": [
+    {
+      "target_deep_rate": 0.25,
+      "calibrated_threshold": 0.244140625,
+      "deep_rate": 0.2540123980978261,
+      "mean_layers": 17.286111582880434,
+      "probe_ce": 3.4456732273101807,
+      "random_ce": 3.472581386566162,
+      "oracle_ce": 3.326406478881836,
+      "probe_minus_static18_ce": 0.012830257415771484
+    },
+    {
+      "target_deep_rate": 0.3,
+      "calibrated_threshold": 0.228515625,
+      "deep_rate": 0.3028723675271739,
+      "mean_layers": 17.725851307744566,
+      "probe_ce": 3.439781665802002,
+      "random_ce": 3.467808961868286,
+      "oracle_ce": 3.316777229309082,
+      "probe_minus_static18_ce": 0.0069386959075927734
+    },
+    {
+      "target_deep_rate": 0.3333333333333333,
+      "calibrated_threshold": 0.21875,
+      "deep_rate": 0.33559251868206524,
+      "mean_layers": 18.020332668138586,
+      "probe_ce": 3.4356813430786133,
+      "random_ce": 3.4646129608154297,
+      "oracle_ce": 3.311997175216675,
+      "probe_minus_static18_ce": 0.0028383731842041016
+    },
+    {
+      "target_deep_rate": 0.38,
+      "calibrated_threshold": 0.2060546875,
+      "deep_rate": 0.3794051460597826,
+      "mean_layers": 18.414646314538043,
+      "probe_ce": 3.431079149246216,
+      "random_ce": 3.4603335857391357,
+      "oracle_ce": 3.3073172569274902,
+      "probe_minus_static18_ce": -0.0017638206481933594
+    },
+    {
+      "target_deep_rate": 0.5,
+      "calibrated_threshold": 0.173828125,
+      "deep_rate": 0.5004352072010869,
+      "mean_layers": 19.50391686480978,
+      "probe_ce": 3.4201319217681885,
+      "random_ce": 3.448511838912964,
+      "oracle_ce": 3.3017783164978027,
+      "probe_minus_static18_ce": -0.012711048126220703
+    }
+  ],
+  "data_manifest_sha256": "92f54fbbe5a2d4d1b5110835b5cc19624ac1e6ef0918ba77f61d91d911db5a2c",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "scope": "Teacher-forced token CE with calibrated thresholds and an evaluation-only oracle",
+  "teacher_distribution_followup": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "training_tokens": 150994944,
+    "audit_tokens": 188416,
+    "teacher_vocabulary_size": 248320,
+    "full_deep_hard_ce": 3.3997695446014404,
+    "full_short_hard_ce": 3.49735689163208,
+    "teacher_oracle": {
+      "deep_rate": 0.3355076002038043,
+      "mean_layers": 18.01956840183424,
+      "hard_ce": 3.404116153717041,
+      "teacher_expected_ce": 3.1612446308135986,
+      "delta_vs_static18": -0.028700178489089012,
+      "delta_vs_static18_ci95": [
+        -0.033218068070709705,
+        -0.024166028993204237
+      ]
+    },
+    "random": {
+      "deep_rate": 0.3355076002038043,
+      "hard_ce": 3.464615821838379,
+      "teacher_expected_ce": 3.2240235805511475
+    },
+    "original_probe": {
+      "deep_rate": 0.3355076002038043,
+      "mean_layers": 18.01956840183424,
+      "hard_ce": 3.435641050338745,
+      "teacher_expected_ce": 3.2022206783294678,
+      "delta_vs_static18": 0.0028246722649782896,
+      "delta_vs_static18_ci95": [
+        -0.0018654697720194232,
+        0.0074544590082950895
+      ]
+    },
+    "full_report": "../followup/teacher-audit.json"
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "compilation_only": true,
+  "target": "gfx90a offline compiler",
+  "triton": "3.6.0",
+  "measurements": [
+    {
+      "rows": 32768,
+      "original_fused": {
+        "vgprs": 186,
+        "sgprs": 26,
+        "vgpr_spills": 0,
+        "sgpr_spills": 0,
+        "lds_bytes": 16384,
+        "mfma_instructions": 64
+      },
+      "original_on_smaller_tiles": [
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "vgprs": 94,
+          "sgprs": 25,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 4096,
+          "mfma_instructions": 16
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "vgprs": 108,
+          "sgprs": 25,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 8192,
+          "mfma_instructions": 16
+        }
+      ],
+      "candidates": [
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 82,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 6144,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 60,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 8192,
+          "mfma_instructions": 16
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 88,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 132,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 24576,
+          "mfma_instructions": 48
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 92,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 134,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 16384,
+          "mfma_instructions": 64
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 188,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 32768,
+          "mfma_instructions": 96
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 62,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 16
+        },
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 82,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 6144,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 60,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 8192,
+          "mfma_instructions": 16
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 88,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 134,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 24576,
+          "mfma_instructions": 48
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 92,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 134,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 16384,
+          "mfma_instructions": 64
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 188,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 32768,
+          "mfma_instructions": 96
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 60,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 16
+        }
+      ]
+    },
+    {
+      "rows": 49152,
+      "original_fused": {
+        "vgprs": 186,
+        "sgprs": 26,
+        "vgpr_spills": 0,
+        "sgpr_spills": 0,
+        "lds_bytes": 16384,
+        "mfma_instructions": 64
+      },
+      "original_on_smaller_tiles": [
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "vgprs": 94,
+          "sgprs": 25,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 4096,
+          "mfma_instructions": 16
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "vgprs": 108,
+          "sgprs": 25,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 8192,
+          "mfma_instructions": 16
+        }
+      ],
+      "candidates": [
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 82,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 6144,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 60,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 8192,
+          "mfma_instructions": 16
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 88,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 132,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 24576,
+          "mfma_instructions": 48
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 92,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 134,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 16384,
+          "mfma_instructions": 64
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 188,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 32768,
+          "mfma_instructions": 96
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": false,
+          "vgprs": 62,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 16
+        },
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 82,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 6144,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 60,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 8192,
+          "mfma_instructions": 16
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 88,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 134,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 24576,
+          "mfma_instructions": 48
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 92,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 32
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 134,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 16384,
+          "mfma_instructions": 64
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 188,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 32768,
+          "mfma_instructions": 96
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": true,
+          "vgprs": 60,
+          "sgprs": 21,
+          "vgpr_spills": 0,
+          "sgpr_spills": 0,
+          "lds_bytes": 12288,
+          "mfma_instructions": 16
+        }
+      ]
+    }
+  ]
+}

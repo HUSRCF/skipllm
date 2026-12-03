@@ -1,0 +1,40 @@
+{
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "rccl": [
+    2,
+    30,
+    4
+  ],
+  "world": 8,
+  "gpus": "0,1,2,3,4,5,6,7",
+  "backend": "rccl",
+  "collective": "reduce-scatter-all-gather",
+  "dtype": "float32",
+  "symmetric_allocator": null,
+  "configuration": {},
+  "scratch_reclaim": "1",
+  "rows": [
+    {
+      "mib": 1,
+      "milliseconds": 0.1617949903011322,
+      "payload_gb_per_second": 6.480892875906692,
+      "max_abs_error": 2.384185791015625e-07,
+      "relative_l2": 7.305418847636247e-08
+    },
+    {
+      "mib": 25,
+      "milliseconds": 0.5516965985298157,
+      "payload_gb_per_second": 47.51597176755709,
+      "max_abs_error": 3.5762786865234375e-07,
+      "relative_l2": 7.289614956107471e-08
+    },
+    {
+      "mib": 147,
+      "milliseconds": 2.173518657684326,
+      "payload_gb_per_second": 70.91757480666026,
+      "max_abs_error": 3.5762786865234375e-07,
+      "relative_l2": 7.290564951745182e-08
+    }
+  ]
+}

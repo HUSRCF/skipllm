@@ -1,0 +1,42 @@
+{
+  "compatible": {
+    "shape": {
+      "width": 768,
+      "heads": 12,
+      "kv_heads": 3,
+      "vocab": 50257,
+      "max_seq": 1024,
+      "layers": 36,
+      "split": 18,
+      "keep_tail": 3,
+      "ffn_hidden": 2048
+    },
+    "dynamic": true,
+    "data": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+    "batch_rows": 128,
+    "world": 2,
+    "micro": 48,
+    "seed": 379,
+    "deep_rate": 0.3,
+    "deep_only_steps": 0,
+    "lr": 0.0006,
+    "warmup": 3,
+    "compile_head": true,
+    "router_group_rows": 8
+  },
+  "steps": 4,
+  "stable": 3,
+  "batch_tokens": 131072,
+  "parameters": 256790529,
+  "pytorch": "2.12.0a0+git78258b9",
+  "compile_blocks": false,
+  "compile_projections": true,
+  "tuning_table": "runs/parity-large-micro-router-grain/b48-tuning-complete/tuning.csv",
+  "device": "AMD Instinct MI250X / MI250",
+  "attention": "gfx90a attention override for 32 or 48 rows, AOTriton elsewhere",
+  "router_target": "top positive detached CE gain per row group, ties in token order",
+  "ffn_activation": "Wave64 SwiGLU",
+  "vocabulary_ce": "streamed gradient accumulation",
+  "gfx90a_attention": "wave64-serial-kv",
+  "query_rope": "fused query rotation and layout in the gfx90a backward kernel for 32 or 48 rows"
+}

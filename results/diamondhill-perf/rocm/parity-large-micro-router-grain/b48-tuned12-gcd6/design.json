@@ -1,0 +1,39 @@
+{
+  "compatible": {
+    "shape": {
+      "width": 768,
+      "heads": 12,
+      "kv_heads": 3,
+      "vocab": 50257,
+      "max_seq": 1024,
+      "layers": 36,
+      "split": 18,
+      "keep_tail": 3,
+      "ffn_hidden": 2048
+    },
+    "dynamic": true,
+    "data": "625f8f408f2fa3d78a0961fb776ab1cbf0f2d958c02ce3ab5add5b4794b2aef2",
+    "batch_rows": 192,
+    "world": 1,
+    "micro": 48,
+    "seed": 379,
+    "deep_rate": 0.3,
+    "deep_only_steps": 0,
+    "lr": 0.0006,
+    "warmup": 1,
+    "compile_head": true,
+    "router_group_rows": 8
+  },
+  "steps": 8,
+  "stable": 7,
+  "batch_tokens": 196608,
+  "parameters": 256790529,
+  "pytorch": "2.12.0a0+git78258b9",
+  "compile_blocks": false,
+  "compile_projections": true,
+  "tuning_table": "runs/parity-large-micro-router-grain/b48-tuning-complete/tuning.csv",
+  "device": "AMD Instinct MI250X / MI250",
+  "attention": "AOTriton sequence-major output and split backward",
+  "router_target": "top positive detached CE gain per row group, ties in token order",
+  "ffn_activation": "Wave64 SwiGLU"
+}

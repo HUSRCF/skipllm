@@ -1,0 +1,104 @@
+[
+  {
+    "warm_steps": [
+      17,
+      32
+    ],
+    "reference": {
+      "path": "results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/dense",
+      "gpu": "AMD Instinct MI250X / MI250",
+      "batch": 32,
+      "accumulate": 1,
+      "effective_tokens": 67454,
+      "computed_writer_slots": 204800,
+      "effective_tokens_per_second": 6727.187359191318,
+      "warm_seconds": 10.027073188000031,
+      "peak_reserved_gib": 49.58984375,
+      "first_loss": 2.6123931407928467,
+      "dev": {
+        "deep_ce": 1.481646180152893,
+        "deep_kl": 1.629734992980957,
+        "teacher_topk_mass": 0.999121904373169,
+        "short_ce": 1.6014496088027954,
+        "short_kl": 1.8043934106826782,
+        "route_loss": 0.6884967088699341,
+        "route_spearman": 0.1842920365589778,
+        "route_top25_recall": 0.46616541353383456
+      }
+    },
+    "candidate": {
+      "path": "results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/sparse",
+      "gpu": "AMD Instinct MI250X / MI250",
+      "batch": 32,
+      "accumulate": 1,
+      "effective_tokens": 67454,
+      "computed_writer_slots": 204800,
+      "effective_tokens_per_second": 7035.780322312227,
+      "warm_seconds": 9.587280573000044,
+      "peak_reserved_gib": 38.26171875,
+      "first_loss": 2.6123931407928467,
+      "dev": {
+        "deep_ce": 1.4882242679595947,
+        "deep_kl": 1.6343430280685425,
+        "teacher_topk_mass": 0.999121904373169,
+        "short_ce": 1.6060584783554077,
+        "short_kl": 1.8076870441436768,
+        "route_loss": 0.6905441284179688,
+        "route_spearman": 0.17681083449130536,
+        "route_top25_recall": 0.47368421052631576
+      }
+    },
+    "speedup": 1.0458725090656618
+  },
+  {
+    "warm_steps": [
+      17,
+      32
+    ],
+    "reference": {
+      "path": "results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/reverse/pack-vocab-dense",
+      "gpu": "AMD Instinct MI250X / MI250",
+      "batch": 32,
+      "accumulate": 1,
+      "effective_tokens": 67454,
+      "computed_writer_slots": 204800,
+      "effective_tokens_per_second": 6703.661804998502,
+      "warm_seconds": 10.062261784999919,
+      "peak_reserved_gib": 49.58984375,
+      "first_loss": 2.6123931407928467,
+      "dev": {
+        "deep_ce": 1.481646180152893,
+        "deep_kl": 1.629734992980957,
+        "teacher_topk_mass": 0.999121904373169,
+        "short_ce": 1.6014496088027954,
+        "short_kl": 1.8043934106826782,
+        "route_loss": 0.6884967088699341,
+        "route_spearman": 0.1842920365589778,
+        "route_top25_recall": 0.46616541353383456
+      }
+    },
+    "candidate": {
+      "path": "results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/reverse/pack-vocab-sparse",
+      "gpu": "AMD Instinct MI250X / MI250",
+      "batch": 32,
+      "accumulate": 1,
+      "effective_tokens": 67454,
+      "computed_writer_slots": 204800,
+      "effective_tokens_per_second": 7022.74327214945,
+      "warm_seconds": 9.605078440999932,
+      "peak_reserved_gib": 38.26171875,
+      "first_loss": 2.6123931407928467,
+      "dev": {
+        "deep_ce": 1.4882242679595947,
+        "deep_kl": 1.6343430280685425,
+        "teacher_topk_mass": 0.999121904373169,
+        "short_ce": 1.6060584783554077,
+        "short_kl": 1.8076870441436768,
+        "route_loss": 0.6905441284179688,
+        "route_spearman": 0.17681083449130536,
+        "route_top25_recall": 0.47368421052631576
+      }
+    },
+    "speedup": 1.0475980854095337
+  }
+]

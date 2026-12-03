@@ -1,0 +1,1056 @@
+{
+  "torch": "2.12.0a0+git78258b9",
+  "triton": "3.7.1",
+  "rows": [
+    {
+      "name": "narrow-q",
+      "dimensions": [
+        2232,
+        192,
+        192
+      ],
+      "transposed": false,
+      "baselines": {
+        "cublas": {
+          "cached_us": 5.590864767630895,
+          "cast_and_gemm_us": 6.949203088879585
+        },
+        "cublaslt": {
+          "cached_us": 8.20338043073813,
+          "cast_and_gemm_us": 9.73088045914968
+        },
+        "tuned": {
+          "cached_us": 5.441697935263316,
+          "cast_and_gemm_us": 6.808369730909665
+        }
+      },
+      "selected": {
+        "tile": [
+          128,
+          64,
+          64,
+          4,
+          32,
+          1
+        ],
+        "us": 7.5983696927626925,
+        "relative_l2": 1.1620933037193026e-05,
+        "matrix_instructions": [
+          "v_mfma_f32_32x32x8bf16_1k"
+        ]
+      },
+      "candidates": [
+        {
+          "tile": [
+            32,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 10.197551921010017,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            32,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 8.892541751265526,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 8.898379902044931,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 7.962541654706001,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            64,
+            4,
+            16,
+            2
+          ],
+          "us": 8.067531511187553,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            32,
+            2
+          ],
+          "us": 8.200869585076967,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            128,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 8.845875039696693,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 7.947536185383797,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            64,
+            4,
+            32,
+            1
+          ],
+          "us": 7.5983696927626925,
+          "relative_l2": 1.1620933037193026e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "narrow-ffn-down",
+      "dimensions": [
+        2232,
+        192,
+        576
+      ],
+      "transposed": false,
+      "baselines": {
+        "cublas": {
+          "cached_us": 52.22192903359731,
+          "cast_and_gemm_us": 53.82526417573293
+        },
+        "cublaslt": {
+          "cached_us": 15.575911849737167,
+          "cast_and_gemm_us": 17.031750331322353
+        },
+        "tuned": {
+          "cached_us": 10.360052188237509,
+          "cast_and_gemm_us": 11.804224302371344
+        }
+      },
+      "selected": {
+        "tile": [
+          128,
+          64,
+          64,
+          4,
+          32,
+          1
+        ],
+        "us": 15.720078100760778,
+        "relative_l2": 2.1032186850789003e-05,
+        "matrix_instructions": [
+          "v_mfma_f32_32x32x8bf16_1k"
+        ]
+      },
+      "candidates": [
+        {
+          "tile": [
+            32,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 23.32512040932973,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            32,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 20.96843719482422,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 20.751770585775375,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 18.49592725435893,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            64,
+            4,
+            16,
+            2
+          ],
+          "us": 16.593411564826965,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            32,
+            2
+          ],
+          "us": 18.80175992846489,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            128,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 20.96010496218999,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 18.116754790147144,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            64,
+            4,
+            32,
+            1
+          ],
+          "us": 15.720078100760778,
+          "relative_l2": 2.1032186850789003e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "narrow-ffn-up",
+      "dimensions": [
+        2232,
+        1152,
+        192
+      ],
+      "transposed": false,
+      "baselines": {
+        "cublas": {
+          "cached_us": 15.669245272874832,
+          "cast_and_gemm_us": 18.04925501346588
+        },
+        "cublaslt": {
+          "cached_us": 23.04094781478246,
+          "cast_and_gemm_us": 25.630963345368702
+        },
+        "tuned": {
+          "cached_us": 15.475078175465265,
+          "cast_and_gemm_us": 18.171754976113636
+        }
+      },
+      "selected": {
+        "tile": [
+          64,
+          128,
+          32,
+          4,
+          16,
+          2
+        ],
+        "us": 23.846785227457683,
+        "relative_l2": 9.968302038032562e-06,
+        "matrix_instructions": [
+          "v_mfma_f32_16x16x16bf16_1k"
+        ]
+      },
+      "candidates": [
+        {
+          "tile": [
+            32,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 49.43191011746725,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            32,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 37.30935355027517,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 36.822681625684105,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 30.144311487674713,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            64,
+            4,
+            16,
+            2
+          ],
+          "us": 28.403468430042267,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            32,
+            2
+          ],
+          "us": 32.89516021807989,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            128,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 23.846785227457683,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 24.00095264116923,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            64,
+            4,
+            32,
+            1
+          ],
+          "us": 31.72265738248825,
+          "relative_l2": 9.968302038032562e-06,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "narrow-ffn-up-dx",
+      "dimensions": [
+        2232,
+        192,
+        1152
+      ],
+      "transposed": true,
+      "baselines": {
+        "cublas": {
+          "cached_us": 18.173421422640484,
+          "cast_and_gemm_us": 20.943433046340942
+        },
+        "cublaslt": {
+          "cached_us": 23.665115237236023,
+          "cast_and_gemm_us": 25.680119792620342
+        },
+        "tuned": {
+          "cached_us": 17.29924976825714,
+          "cast_and_gemm_us": 19.27509407202403
+        }
+      },
+      "selected": {
+        "tile": [
+          128,
+          64,
+          64,
+          4,
+          32,
+          1
+        ],
+        "us": 31.255985299746197,
+        "relative_l2": 2.216726898041088e-05,
+        "matrix_instructions": [
+          "v_mfma_f32_32x32x8bf16_1k"
+        ]
+      },
+      "candidates": [
+        {
+          "tile": [
+            32,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 51.056077082951866,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            32,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 48.49023620287577,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 47.7327307065328,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 41.53019686539968,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            64,
+            4,
+            16,
+            2
+          ],
+          "us": 38.891019920508064,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            32,
+            2
+          ],
+          "us": 34.8976676662763,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            128,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 48.04439345995585,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 44.956048329671226,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            64,
+            4,
+            32,
+            1
+          ],
+          "us": 31.255985299746197,
+          "relative_l2": 2.216726898041088e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "web-q",
+      "dimensions": [
+        4096,
+        768,
+        768
+      ],
+      "transposed": false,
+      "baselines": {
+        "cublas": {
+          "cached_us": 46.71771824359894,
+          "cast_and_gemm_us": 51.50357882181803
+        },
+        "cublaslt": {
+          "cached_us": 51.846096913019814,
+          "cast_and_gemm_us": 56.87609314918518
+        },
+        "tuned": {
+          "cached_us": 46.691050132115684,
+          "cast_and_gemm_us": 51.516905426979065
+        }
+      },
+      "selected": {
+        "tile": [
+          128,
+          64,
+          32,
+          4,
+          16,
+          2
+        ],
+        "us": 76.97202761967976,
+        "relative_l2": 2.4990917154354975e-05,
+        "matrix_instructions": [
+          "v_mfma_f32_16x16x16bf16_1k"
+        ]
+      },
+      "candidates": [
+        {
+          "tile": [
+            32,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 216.24686320622763,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            32,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 146.57985170682272,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 144.1048483053843,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 106.92549745241801,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            64,
+            4,
+            16,
+            2
+          ],
+          "us": 101.1829674243927,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            32,
+            2
+          ],
+          "us": 104.08047835032146,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            128,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 82.15788503487904,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 76.97202761967976,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            64,
+            4,
+            32,
+            1
+          ],
+          "us": 92.71542231241862,
+          "relative_l2": 2.4990917154354975e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "web-ffn-down",
+      "dimensions": [
+        4096,
+        768,
+        2048
+      ],
+      "transposed": false,
+      "baselines": {
+        "cublas": {
+          "cached_us": 120.22306521733601,
+          "cast_and_gemm_us": 126.10057989756267
+        },
+        "cublaslt": {
+          "cached_us": 118.83221069971721,
+          "cast_and_gemm_us": 129.49559092521667
+        },
+        "tuned": {
+          "cached_us": 120.09472648302715,
+          "cast_and_gemm_us": 126.01891160011292
+        }
+      },
+      "selected": {
+        "tile": [
+          128,
+          64,
+          32,
+          4,
+          16,
+          2
+        ],
+        "us": 188.72918685277304,
+        "relative_l2": 3.2696705602575094e-05,
+        "matrix_instructions": [
+          "v_mfma_f32_16x16x16bf16_1k"
+        ]
+      },
+      "candidates": [
+        {
+          "tile": [
+            32,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 545.5316702524821,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            32,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 450.1795768737793,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            32,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 412.94268767038983,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 298.3655134836833,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            64,
+            4,
+            16,
+            2
+          ],
+          "us": 239.33192094167075,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            64,
+            32,
+            4,
+            32,
+            2
+          ],
+          "us": 258.4361632664998,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            64,
+            128,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 219.43849325180054,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            32,
+            4,
+            16,
+            2
+          ],
+          "us": 188.72918685277304,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_16x16x16bf16_1k"
+          ]
+        },
+        {
+          "tile": [
+            128,
+            64,
+            64,
+            4,
+            32,
+            1
+          ],
+          "us": 225.79602400461832,
+          "relative_l2": 3.2696705602575094e-05,
+          "matrix_instructions": [
+            "v_mfma_f32_32x32x8bf16_1k"
+          ]
+        }
+      ]
+    }
+  ]
+}

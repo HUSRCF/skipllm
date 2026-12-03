@@ -1,0 +1,764 @@
+{
+  "scope": "Isolated FineWeb vocabulary loss and BF16 gradient on synthetic production-shaped logits",
+  "physical_gcd": {
+    "16384": "HIP 0",
+    "8192": "HIP 4"
+  },
+  "runs": {
+    "paired": {
+      "archive": "screen-vocab-paired-lanes-20261203t151216925z.tar.gz",
+      "compiler_resources": {
+        "ILi0ELi2EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 25,
+          "Occupancy [waves/SIMD]": 8,
+          "LDS Size [bytes/block]": 2116,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi8ELi4EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 42,
+          "Occupancy [waves/SIMD]": 8,
+          "LDS Size [bytes/block]": 2116,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi16ELi4EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 74,
+          "Occupancy [waves/SIMD]": 6,
+          "LDS Size [bytes/block]": 2116,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi24ELi1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 107,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 2116,
+          "SGPRs Spill": 26,
+          "VGPRs Spill": 0
+        }
+      },
+      "shapes": {
+        "8192": {
+          "native_median_us": 2781.4696431159973,
+          "best_variant": 8,
+          "all_fixture_checks_exact": true,
+          "timings": {
+            "0": {
+              "layout": "0 tiles",
+              "median_us": 2926.0597229003906,
+              "us_in_all_fixtures": [
+                2928.1773567199707,
+                2928.1816482543945,
+                2923.9420890808105,
+                2923.6016273498535
+              ]
+            },
+            "8": {
+              "layout": "8 registers",
+              "median_us": 2905.531644821167,
+              "us_in_all_fixtures": [
+                2907.5005054473877,
+                2904.68168258667,
+                2905.9019088745117,
+                2905.1613807678223
+              ]
+            },
+            "16": {
+              "layout": "16 registers",
+              "median_us": 3524.680733680725,
+              "us_in_all_fixtures": [
+                3528.9909839630127,
+                3523.350477218628,
+                3526.0109901428223,
+                3523.131847381592
+              ]
+            },
+            "24": {
+              "layout": "24 registers",
+              "median_us": 3605.9221029281616,
+              "us_in_all_fixtures": [
+                3608.1511974334717,
+                3605.6718826293945,
+                3606.1723232269287,
+                3605.3922176361084
+              ]
+            }
+          }
+        },
+        "16384": {
+          "native_median_us": 5545.047283172607,
+          "best_variant": 8,
+          "all_fixture_checks_exact": true,
+          "timings": {
+            "0": {
+              "layout": "0 tiles",
+              "median_us": 5835.693836212158,
+              "us_in_all_fixtures": [
+                5836.56120300293,
+                5834.283828735352,
+                5835.52360534668,
+                5835.864067077637
+              ]
+            },
+            "8": {
+              "layout": "8 registers",
+              "median_us": 5809.144496917725,
+              "us_in_all_fixtures": [
+                5809.444904327393,
+                5808.463096618652,
+                5825.0627517700195,
+                5808.844089508057
+              ]
+            },
+            "16": {
+              "layout": "16 registers",
+              "median_us": 7027.787685394287,
+              "us_in_all_fixtures": [
+                7028.408050537109,
+                7027.167320251465,
+                7029.528617858887,
+                7022.748947143555
+              ]
+            },
+            "24": {
+              "layout": "24 registers",
+              "median_us": 7203.319311141968,
+              "us_in_all_fixtures": [
+                7204.68807220459,
+                7203.149318695068,
+                7203.489303588867,
+                7203.009128570557
+              ]
+            }
+          }
+        }
+      }
+    },
+    "lds": {
+      "archive": "screen-vocab-lds-20261203t151216925z.tar.gz",
+      "compiler_resources": {
+        "ILi0ELi4EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 31,
+          "Occupancy [waves/SIMD]": 6,
+          "LDS Size [bytes/block]": 16468,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi8EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 31,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 32852,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi8EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 44,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 32852,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi12EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 44,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 49236,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        }
+      },
+      "shapes": {
+        "8192": {
+          "native_median_us": 2781.0646295547485,
+          "best_variant": 4,
+          "all_fixture_checks_exact": true,
+          "timings": {
+            "4": {
+              "layout": "4 LDS",
+              "median_us": 2789.190173149109,
+              "us_in_all_fixtures": [
+                2791.2209033966064,
+                2788.8002395629883,
+                2789.5801067352295,
+                2788.1600856781006
+              ]
+            },
+            "8": {
+              "layout": "8 LDS",
+              "median_us": 4808.521032333374,
+              "us_in_all_fixtures": [
+                4810.112953186035,
+                4806.929111480713,
+                4810.688495635986,
+                4805.088996887207
+              ]
+            },
+            "12": {
+              "layout": "4 registers + 8 LDS",
+              "median_us": 4690.5577182769775,
+              "us_in_all_fixtures": [
+                4693.846225738525,
+                4690.727710723877,
+                4690.387725830078,
+                4689.927101135254
+              ]
+            },
+            "16": {
+              "layout": "4 registers + 12 LDS",
+              "median_us": 4582.475185394287,
+              "us_in_all_fixtures": [
+                4625.964641571045,
+                4582.984924316406,
+                4581.965446472168,
+                4581.645488739014
+              ]
+            }
+          }
+        },
+        "16384": {
+          "native_median_us": 5545.257925987244,
+          "best_variant": 4,
+          "all_fixture_checks_exact": true,
+          "timings": {
+            "4": {
+              "layout": "4 LDS",
+              "median_us": 5559.503555297852,
+              "us_in_all_fixtures": [
+                5560.264110565186,
+                5561.623573303223,
+                5558.743000030518,
+                5558.642864227295
+              ]
+            },
+            "8": {
+              "layout": "8 LDS",
+              "median_us": 9581.069946289062,
+              "us_in_all_fixtures": [
+                9580.2001953125,
+                9580.160140991211,
+                9584.280014038086,
+                9581.939697265625
+              ]
+            },
+            "12": {
+              "layout": "4 registers + 8 LDS",
+              "median_us": 9367.679119110107,
+              "us_in_all_fixtures": [
+                9366.98055267334,
+                9367.198944091797,
+                9373.457908630371,
+                9368.159294128418
+              ]
+            },
+            "16": {
+              "layout": "4 registers + 12 LDS",
+              "median_us": 9148.878574371338,
+              "us_in_all_fixtures": [
+                9149.398803710938,
+                9148.198127746582,
+                9148.358345031738,
+                9149.8384475708
+              ]
+            }
+          }
+        }
+      }
+    },
+    "tight": {
+      "archive": "screen-vocab-lds-20261203t151216925z-tight.tar.gz",
+      "compiler_resources": {
+        "ILi0ELi4ELb0EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 31,
+          "Occupancy [waves/SIMD]": 6,
+          "LDS Size [bytes/block]": 16468,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi8ELb0EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 31,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 32852,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi8ELb0EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 44,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 32852,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi12ELb0EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 44,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 49236,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi4ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 8,
+          "LDS Size [bytes/block]": 16340,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi6ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 24532,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi7ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 28628,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi8ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 32724,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi8ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 46,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 32724,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        }
+      },
+      "shapes": {
+        "8192": {
+          "native_median_us": 2780.2401185035706,
+          "best_variant": 104,
+          "all_fixture_checks_exact": true,
+          "timings": {
+            "104": {
+              "layout": "4 LDS",
+              "median_us": 2667.8489446640015,
+              "us_in_all_fixtures": [
+                2669.0196990966797,
+                2694.4589614868164,
+                2666.6781902313232,
+                2666.4981842041016
+              ]
+            },
+            "106": {
+              "layout": "6 LDS",
+              "median_us": 3196.285843849182,
+              "us_in_all_fixtures": [
+                3197.7694034576416,
+                3195.885419845581,
+                3196.1658000946045,
+                3196.4058876037598
+              ]
+            },
+            "107": {
+              "layout": "7 LDS",
+              "median_us": 3201.5159130096436,
+              "us_in_all_fixtures": [
+                3203.8869857788086,
+                3200.3660202026367,
+                3201.4260292053223,
+                3201.605796813965
+              ]
+            },
+            "108": {
+              "layout": "8 LDS",
+              "median_us": 3177.0955324172974,
+              "us_in_all_fixtures": [
+                3179.405927658081,
+                3176.486015319824,
+                3177.3054599761963,
+                3176.8856048583984
+              ]
+            },
+            "112": {
+              "layout": "4 registers + 8 LDS",
+              "median_us": 3154.5556783676147,
+              "us_in_all_fixtures": [
+                3155.6060314178467,
+                3153.505325317383,
+                3185.1654052734375,
+                3152.766466140747
+              ]
+            }
+          }
+        },
+        "16384": {
+          "native_median_us": 5545.745730400085,
+          "best_variant": 104,
+          "all_fixture_checks_exact": true,
+          "timings": {
+            "104": {
+              "layout": "4 LDS",
+              "median_us": 5309.350967407227,
+              "us_in_all_fixtures": [
+                5312.400341033936,
+                5307.401180267334,
+                5310.121059417725,
+                5308.5808753967285
+              ]
+            },
+            "106": {
+              "layout": "6 LDS",
+              "median_us": 6369.945049285889,
+              "us_in_all_fixtures": [
+                6368.362903594971,
+                6372.964382171631,
+                6370.065212249756,
+                6369.8248863220215
+              ]
+            },
+            "107": {
+              "layout": "7 LDS",
+              "median_us": 6378.825426101685,
+              "us_in_all_fixtures": [
+                6380.683898925781,
+                6377.843856811523,
+                6378.305435180664,
+                6379.345417022705
+              ]
+            },
+            "108": {
+              "layout": "8 LDS",
+              "median_us": 6334.354877471924,
+              "us_in_all_fixtures": [
+                6335.243701934814,
+                6333.085060119629,
+                6334.644794464111,
+                6334.064960479736
+              ]
+            },
+            "112": {
+              "layout": "4 registers + 8 LDS",
+              "median_us": 6289.865016937256,
+              "us_in_all_fixtures": [
+                6290.72380065918,
+                6288.684844970703,
+                6289.9651527404785,
+                6289.764881134033
+              ]
+            }
+          }
+        }
+      }
+    },
+    "balanced": {
+      "archive": "screen-vocab-lds-20261203t151216925z-balanced.tar.gz",
+      "compiler_resources": {
+        "ILi0ELi4ELb0EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 31,
+          "Occupancy [waves/SIMD]": 6,
+          "LDS Size [bytes/block]": 16468,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi8ELb0EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 31,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 32852,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi8ELb0EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 44,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 32852,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi12ELb0EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 44,
+          "Occupancy [waves/SIMD]": 2,
+          "LDS Size [bytes/block]": 49236,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi4ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 8,
+          "LDS Size [bytes/block]": 16340,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi6ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 24532,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi7ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 28628,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi8ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 32724,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi8ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 46,
+          "Occupancy [waves/SIMD]": 4,
+          "LDS Size [bytes/block]": 32724,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi1ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 28,
+          "Occupancy [waves/SIMD]": 8,
+          "LDS Size [bytes/block]": 4052,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi2ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 34,
+          "Occupancy [waves/SIMD]": 8,
+          "LDS Size [bytes/block]": 8148,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi0ELi3ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 30,
+          "Occupancy [waves/SIMD]": 8,
+          "LDS Size [bytes/block]": 12244,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi2ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 54,
+          "Occupancy [waves/SIMD]": 7,
+          "LDS Size [bytes/block]": 8148,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi4ELi4ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 46,
+          "Occupancy [waves/SIMD]": 8,
+          "LDS Size [bytes/block]": 16340,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        },
+        "ILi8ELi2ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 87,
+          "Occupancy [waves/SIMD]": 5,
+          "LDS Size [bytes/block]": 8148,
+          "SGPRs Spill": 18,
+          "VGPRs Spill": 0
+        },
+        "ILi8ELi4ELb1EEvPKtPKlPKfPfPtS6_i": {
+          "VGPRs": 76,
+          "Occupancy [waves/SIMD]": 6,
+          "LDS Size [bytes/block]": 16340,
+          "SGPRs Spill": 0,
+          "VGPRs Spill": 0
+        }
+      },
+      "shapes": {
+        "8192": {
+          "native_median_us": 2780.9542417526245,
+          "best_variant": 203,
+          "all_fixture_checks_exact": true,
+          "timings": {
+            "prior_fused": {
+              "layout": "prior fused kernel",
+              "median_us": 2654.648780822754,
+              "us_in_all_fixtures": [
+                2655.940055847168,
+                2652.857780456543,
+                2653.35750579834,
+                2682.677984237671
+              ]
+            },
+            "104": {
+              "layout": "4 LDS",
+              "median_us": 2666.807770729065,
+              "us_in_all_fixtures": [
+                2667.6204204559326,
+                2665.5378341674805,
+                2666.7776107788086,
+                2666.8379306793213
+              ]
+            },
+            "201": {
+              "layout": "1 LDS",
+              "median_us": 2654.5876264572144,
+              "us_in_all_fixtures": [
+                2656.9786071777344,
+                2653.277635574341,
+                2655.1778316497803,
+                2653.9974212646484
+              ]
+            },
+            "202": {
+              "layout": "2 LDS",
+              "median_us": 2662.027597427368,
+              "us_in_all_fixtures": [
+                2663.71750831604,
+                2661.1180305480957,
+                2661.897659301758,
+                2662.1575355529785
+              ]
+            },
+            "203": {
+              "layout": "3 LDS",
+              "median_us": 2650.7073640823364,
+              "us_in_all_fixtures": [
+                2652.1968841552734,
+                2649.817705154419,
+                2651.057243347168,
+                2650.357484817505
+              ]
+            },
+            "242": {
+              "layout": "4 registers + 2 LDS",
+              "median_us": 2733.048677444458,
+              "us_in_all_fixtures": [
+                2733.539581298828,
+                2731.579065322876,
+                2733.438730239868,
+                2732.658624649048
+              ]
+            },
+            "244": {
+              "layout": "4 registers + 4 LDS",
+              "median_us": 2656.1474800109863,
+              "us_in_all_fixtures": [
+                2658.2179069519043,
+                2654.8378467559814,
+                2657.257556915283,
+                2655.0374031066895
+              ]
+            },
+            "282": {
+              "layout": "8 registers + 2 LDS",
+              "median_us": 3092.353582382202,
+              "us_in_all_fixtures": [
+                3093.4243202209473,
+                3091.343879699707,
+                3092.723608016968,
+                3091.9835567474365
+              ]
+            },
+            "284": {
+              "layout": "8 registers + 4 LDS",
+              "median_us": 2739.9784326553345,
+              "us_in_all_fixtures": [
+                2740.6392097473145,
+                2740.098476409912,
+                2739.858388900757,
+                2739.3786907196045
+              ]
+            }
+          }
+        },
+        "16384": {
+          "native_median_us": 5544.892072677612,
+          "best_variant": 203,
+          "all_fixture_checks_exact": true,
+          "timings": {
+            "prior_fused": {
+              "layout": "prior fused kernel",
+              "median_us": 5278.89084815979,
+              "us_in_all_fixtures": [
+                5282.582759857178,
+                5278.740406036377,
+                5278.820514678955,
+                5278.961181640625
+              ]
+            },
+            "104": {
+              "layout": "4 LDS",
+              "median_us": 5308.340549468994,
+              "us_in_all_fixtures": [
+                5310.142517089844,
+                5307.120323181152,
+                5309.560775756836,
+                5306.921005249023
+              ]
+            },
+            "201": {
+              "layout": "1 LDS",
+              "median_us": 5280.470848083496,
+              "us_in_all_fixtures": [
+                5282.602310180664,
+                5280.000686645508,
+                5280.941009521484,
+                5279.961109161377
+              ]
+            },
+            "202": {
+              "layout": "2 LDS",
+              "median_us": 5297.921180725098,
+              "us_in_all_fixtures": [
+                5301.640033721924,
+                5295.800685882568,
+                5297.601222991943,
+                5298.241138458252
+              ]
+            },
+            "203": {
+              "layout": "3 LDS",
+              "median_us": 5274.5208740234375,
+              "us_in_all_fixtures": [
+                5275.840282440186,
+                5274.020671844482,
+                5275.021076202393,
+                5274.001121520996
+              ]
+            },
+            "242": {
+              "layout": "4 registers + 2 LDS",
+              "median_us": 5442.501068115234,
+              "us_in_all_fixtures": [
+                5442.640781402588,
+                5471.9414710998535,
+                5442.361354827881,
+                5441.601753234863
+              ]
+            },
+            "244": {
+              "layout": "4 registers + 4 LDS",
+              "median_us": 5289.12091255188,
+              "us_in_all_fixtures": [
+                5291.740417480469,
+                5288.400650024414,
+                5289.841175079346,
+                5286.401271820068
+              ]
+            },
+            "282": {
+              "layout": "8 registers + 2 LDS",
+              "median_us": 6163.764238357544,
+              "us_in_all_fixtures": [
+                6164.124011993408,
+                6161.843776702881,
+                6170.3643798828125,
+                6163.40446472168
+              ]
+            },
+            "284": {
+              "layout": "8 registers + 4 LDS",
+              "median_us": 5458.601474761963,
+              "us_in_all_fixtures": [
+                5459.200859069824,
+                5457.041263580322,
+                5459.301471710205,
+                5458.002090454102
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

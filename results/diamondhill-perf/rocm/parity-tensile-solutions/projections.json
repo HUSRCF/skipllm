@@ -1,0 +1,1778 @@
+[
+  {
+    "name": "query-forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_768_49152_768_ld_768_768_768"
+    ],
+    "dimensions": [
+      768,
+      49152,
+      768,
+      true,
+      false,
+      768,
+      768,
+      768
+    ],
+    "baseline_us": 472.3013639450073,
+    "incumbent": "Gemm_Rocblas_-606604352",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 520,
+    "successful": 520,
+    "failures": {},
+    "best": [
+      {
+        "index": -606617216,
+        "us": 469.30137276649475,
+        "reference_fp32_relative_l2": 0.0017074561910703778,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604319,
+        "us": 469.8615074157715,
+        "reference_fp32_relative_l2": 0.0017074561910703778,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604352,
+        "us": 471.3013768196106,
+        "reference_fp32_relative_l2": 0.0017074561910703778,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604353,
+        "us": 475.36149621009827,
+        "reference_fp32_relative_l2": 0.0017074561910703778,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604082,
+        "us": 481.9214940071106,
+        "reference_fp32_relative_l2": 0.0017074561910703778,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606616990,
+        "us": 482.28150606155396,
+        "reference_fp32_relative_l2": 0.0017074561910703778,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617244,
+        "us": 484.72151160240173,
+        "reference_fp32_relative_l2": 0.0017074561910703778,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604106,
+        "us": 486.80150508880615,
+        "reference_fp32_relative_l2": 0.0017074561910703778,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "query-dx",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_768_49152_768_ld_768_768_768"
+    ],
+    "dimensions": [
+      768,
+      49152,
+      768,
+      false,
+      false,
+      768,
+      768,
+      768
+    ],
+    "baseline_us": 473.60149025917053,
+    "incumbent": "Gemm_Rocblas_-606617680",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605161,
+        "us": 474.08148646354675,
+        "reference_fp32_relative_l2": 0.0016509337583556771,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617680,
+        "us": 474.96137022972107,
+        "reference_fp32_relative_l2": 0.0016509337583556771,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605159,
+        "us": 485.90150475502014,
+        "reference_fp32_relative_l2": 0.0016509337583556771,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617678,
+        "us": 486.2214922904968,
+        "reference_fp32_relative_l2": 0.0016509337583556771,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605158,
+        "us": 487.7215027809143,
+        "reference_fp32_relative_l2": 0.0016509337583556771,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617677,
+        "us": 488.2414937019348,
+        "reference_fp32_relative_l2": 0.0016509337583556771,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617682,
+        "us": 506.30152225494385,
+        "reference_fp32_relative_l2": 0.0016509337583556771,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605163,
+        "us": 507.12162256240845,
+        "reference_fp32_relative_l2": 0.0016509337583556771,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "query-dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_768_768_49152_ld_768_768_768"
+    ],
+    "dimensions": [
+      768,
+      768,
+      49152,
+      false,
+      true,
+      768,
+      768,
+      768
+    ],
+    "baseline_us": 500.28151273727417,
+    "incumbent": "Gemm_Hipblaslt_338",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 364,
+    "successful": 364,
+    "failures": {},
+    "best": [
+      {
+        "index": -606617753,
+        "us": 510.7816457748413,
+        "reference_fp32_relative_l2": 0.0016912987921386957,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605440,
+        "us": 512.7416253089905,
+        "reference_fp32_relative_l2": 0.0016912987921386957,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605441,
+        "us": 609.7018718719482,
+        "reference_fp32_relative_l2": 0.0016912987921386957,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617754,
+        "us": 609.7018718719482,
+        "reference_fp32_relative_l2": 0.0016912987921386957,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605439,
+        "us": 724.3622541427612,
+        "reference_fp32_relative_l2": 0.0016912987921386957,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617752,
+        "us": 725.1822352409363,
+        "reference_fp32_relative_l2": 0.0016912987921386957,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617755,
+        "us": 734.0623736381531,
+        "reference_fp32_relative_l2": 0.0016912987921386957,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605442,
+        "us": 734.3822717666626,
+        "reference_fp32_relative_l2": 0.0016912987921386957,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "kv-forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_384_49152_768_ld_768_768_384"
+    ],
+    "dimensions": [
+      384,
+      49152,
+      768,
+      true,
+      false,
+      768,
+      768,
+      384
+    ],
+    "baseline_us": 254.42087650299072,
+    "incumbent": "Gemm_Rocblas_-606604352",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 520,
+    "successful": 520,
+    "failures": {},
+    "best": [
+      {
+        "index": -606604352,
+        "us": 254.44087386131287,
+        "reference_fp32_relative_l2": 0.0016385995550081134,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604347,
+        "us": 271.06088399887085,
+        "reference_fp32_relative_l2": 0.0016385995550081134,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617244,
+        "us": 271.24086022377014,
+        "reference_fp32_relative_l2": 0.0016385995550081134,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617216,
+        "us": 273.76073598861694,
+        "reference_fp32_relative_l2": 0.0016385995550081134,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604319,
+        "us": 274.88088607788086,
+        "reference_fp32_relative_l2": 0.0016385995550081134,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604082,
+        "us": 275.0808596611023,
+        "reference_fp32_relative_l2": 0.0016385995550081134,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606616990,
+        "us": 276.48088335990906,
+        "reference_fp32_relative_l2": 0.0016385995550081134,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606616995,
+        "us": 281.6208600997925,
+        "reference_fp32_relative_l2": 0.0016385995550081134,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "kv-dx",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_768_49152_384_ld_768_384_768"
+    ],
+    "dimensions": [
+      768,
+      49152,
+      384,
+      false,
+      false,
+      768,
+      384,
+      768
+    ],
+    "baseline_us": 250.9208619594574,
+    "incumbent": "Gemm_Rocblas_-606605161",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606617680,
+        "us": 249.32074546813965,
+        "reference_fp32_relative_l2": 0.0016359844012185931,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605161,
+        "us": 249.52074885368347,
+        "reference_fp32_relative_l2": 0.0016359844012185931,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617678,
+        "us": 252.84087657928467,
+        "reference_fp32_relative_l2": 0.0016359844012185931,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605159,
+        "us": 252.94086337089539,
+        "reference_fp32_relative_l2": 0.0016359844012185931,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605158,
+        "us": 254.46075201034546,
+        "reference_fp32_relative_l2": 0.0016359844012185931,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605163,
+        "us": 254.68075275421143,
+        "reference_fp32_relative_l2": 0.0016359844012185931,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617677,
+        "us": 254.8007369041443,
+        "reference_fp32_relative_l2": 0.0016359844012185931,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617682,
+        "us": 255.76087832450867,
+        "reference_fp32_relative_l2": 0.0016359844012185931,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "kv-dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_768_384_49152_ld_768_384_768"
+    ],
+    "dimensions": [
+      768,
+      384,
+      49152,
+      false,
+      true,
+      768,
+      384,
+      768
+    ],
+    "baseline_us": 258.8607370853424,
+    "incumbent": "Gemm_Hipblaslt_1450",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 375,
+    "successful": 375,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605472,
+        "us": 293.22099685668945,
+        "reference_fp32_relative_l2": 0.0017108035972341895,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617785,
+        "us": 293.56101155281067,
+        "reference_fp32_relative_l2": 0.0017108035972341895,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617848,
+        "us": 353.10113430023193,
+        "reference_fp32_relative_l2": 0.0017108035972341895,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605535,
+        "us": 354.94112968444824,
+        "reference_fp32_relative_l2": 0.0017108035972341895,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605459,
+        "us": 394.6612477302551,
+        "reference_fp32_relative_l2": 0.0017108035972341895,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617772,
+        "us": 394.90124583244324,
+        "reference_fp32_relative_l2": 0.0017108035972341895,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617844,
+        "us": 399.90124106407166,
+        "reference_fp32_relative_l2": 0.0017108035972341895,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605531,
+        "us": 400.2012610435486,
+        "reference_fp32_relative_l2": 0.0017108035972341895,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "gate-up-forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_4096_49152_768_ld_768_768_4096"
+    ],
+    "dimensions": [
+      4096,
+      49152,
+      768,
+      true,
+      false,
+      768,
+      768,
+      4096
+    ],
+    "baseline_us": 2486.128091812134,
+    "incumbent": "Gemm_Rocblas_-606604353",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 520,
+    "successful": 520,
+    "failures": {},
+    "best": [
+      {
+        "index": -606604353,
+        "us": 2487.708568572998,
+        "reference_fp32_relative_l2": 0.0016890811966732144,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606616991,
+        "us": 2576.488733291626,
+        "reference_fp32_relative_l2": 0.0016890811966732144,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604083,
+        "us": 2578.22847366333,
+        "reference_fp32_relative_l2": 0.0016890811966732144,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604093,
+        "us": 2579.56862449646,
+        "reference_fp32_relative_l2": 0.0016890811966732144,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604119,
+        "us": 2580.568790435791,
+        "reference_fp32_relative_l2": 0.0016890811966732144,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617024,
+        "us": 2581.068515777588,
+        "reference_fp32_relative_l2": 0.0016890811966732144,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617001,
+        "us": 2581.8088054656982,
+        "reference_fp32_relative_l2": 0.0016890811966732144,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604319,
+        "us": 2599.569082260132,
+        "reference_fp32_relative_l2": 0.0016890811966732144,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "gate-up-dx",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_768_49152_4096_ld_768_4096_768"
+    ],
+    "dimensions": [
+      768,
+      49152,
+      4096,
+      false,
+      false,
+      768,
+      4096,
+      768
+    ],
+    "baseline_us": 2316.067695617676,
+    "incumbent": "Gemm_Rocblas_-606605158",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606604862,
+        "us": 2302.208185195923,
+        "reference_fp32_relative_l2": 0.0016872360138222575,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617378,
+        "us": 2302.828311920166,
+        "reference_fp32_relative_l2": 0.0016872360138222575,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604909,
+        "us": 2311.6681575775146,
+        "reference_fp32_relative_l2": 0.0016872360138222575,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617677,
+        "us": 2314.908266067505,
+        "reference_fp32_relative_l2": 0.0016872360138222575,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605158,
+        "us": 2315.3083324432373,
+        "reference_fp32_relative_l2": 0.0016872360138222575,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617425,
+        "us": 2321.7685222625732,
+        "reference_fp32_relative_l2": 0.0016872360138222575,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617678,
+        "us": 2423.7687587738037,
+        "reference_fp32_relative_l2": 0.0016872360138222575,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605159,
+        "us": 2455.789089202881,
+        "reference_fp32_relative_l2": 0.0016872360138222575,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "gate-up-dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_768_4096_49152_ld_768_4096_768"
+    ],
+    "dimensions": [
+      768,
+      4096,
+      49152,
+      false,
+      true,
+      768,
+      4096,
+      768
+    ],
+    "baseline_us": 2327.268600463867,
+    "incumbent": "Gemm_Hipblaslt_337",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 331,
+    "successful": 331,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605521,
+        "us": 2361.0687255859375,
+        "reference_fp32_relative_l2": 0.001679563196375966,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617834,
+        "us": 2361.3486289978027,
+        "reference_fp32_relative_l2": 0.001679563196375966,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617891,
+        "us": 2378.4890174865723,
+        "reference_fp32_relative_l2": 0.001679563196375966,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605575,
+        "us": 2380.789041519165,
+        "reference_fp32_relative_l2": 0.001679563196375966,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605576,
+        "us": 2388.909101486206,
+        "reference_fp32_relative_l2": 0.001679563196375966,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617892,
+        "us": 2389.1289234161377,
+        "reference_fp32_relative_l2": 0.001679563196375966,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617744,
+        "us": 2408.108949661255,
+        "reference_fp32_relative_l2": 0.001679563196375966,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605577,
+        "us": 2409.9490642547607,
+        "reference_fp32_relative_l2": 0.001679563196375966,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "down-forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_768_49152_2048_ld_2048_2048_768"
+    ],
+    "dimensions": [
+      768,
+      49152,
+      2048,
+      true,
+      false,
+      2048,
+      2048,
+      768
+    ],
+    "baseline_us": 1202.344536781311,
+    "incumbent": "Gemm_Rocblas_-606616995",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 520,
+    "successful": 520,
+    "failures": {},
+    "best": [
+      {
+        "index": -606604353,
+        "us": 1192.704677581787,
+        "reference_fp32_relative_l2": 0.0016817488940432668,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617216,
+        "us": 1198.3845233917236,
+        "reference_fp32_relative_l2": 0.0016817488940432668,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604319,
+        "us": 1199.2446184158325,
+        "reference_fp32_relative_l2": 0.0016817488940432668,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604098,
+        "us": 1200.22451877594,
+        "reference_fp32_relative_l2": 0.0016817488940432668,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606616995,
+        "us": 1200.264573097229,
+        "reference_fp32_relative_l2": 0.0016817488940432668,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617006,
+        "us": 1200.6646394729614,
+        "reference_fp32_relative_l2": 0.0016817488940432668,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604087,
+        "us": 1202.324628829956,
+        "reference_fp32_relative_l2": 0.0016817488940432668,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604352,
+        "us": 1206.7046165466309,
+        "reference_fp32_relative_l2": 0.0016817488940432668,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "down-dx",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_2048_49152_768_ld_2048_768_2048"
+    ],
+    "dimensions": [
+      2048,
+      49152,
+      768,
+      false,
+      false,
+      2048,
+      768,
+      2048
+    ],
+    "baseline_us": 1211.824655532837,
+    "incumbent": "Gemm_Rocblas_-606617678",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605159,
+        "us": 1214.2647504806519,
+        "reference_fp32_relative_l2": 0.0016056607710197568,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617678,
+        "us": 1215.6047821044922,
+        "reference_fp32_relative_l2": 0.0016056607710197568,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605163,
+        "us": 1225.8447408676147,
+        "reference_fp32_relative_l2": 0.0016056607710197568,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617682,
+        "us": 1228.2646894454956,
+        "reference_fp32_relative_l2": 0.0016056607710197568,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605161,
+        "us": 1242.364764213562,
+        "reference_fp32_relative_l2": 0.0016056607710197568,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617680,
+        "us": 1245.9847927093506,
+        "reference_fp32_relative_l2": 0.0016056607710197568,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617677,
+        "us": 1260.9848976135254,
+        "reference_fp32_relative_l2": 0.0016056607710197568,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605158,
+        "us": 1261.4648342132568,
+        "reference_fp32_relative_l2": 0.0016056607710197568,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "down-dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_2048_768_49152_ld_2048_768_2048"
+    ],
+    "dimensions": [
+      2048,
+      768,
+      49152,
+      false,
+      true,
+      2048,
+      768,
+      2048
+    ],
+    "baseline_us": 1199.0046501159668,
+    "incumbent": "Default",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 357,
+    "successful": 357,
+    "failures": {},
+    "best": [
+      {
+        "index": -606617764,
+        "us": 1255.484938621521,
+        "reference_fp32_relative_l2": 0.001617552014067769,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605445,
+        "us": 1256.7449808120728,
+        "reference_fp32_relative_l2": 0.001617552014067769,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605451,
+        "us": 1257.124900817871,
+        "reference_fp32_relative_l2": 0.001617552014067769,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605432,
+        "us": 1260.2850198745728,
+        "reference_fp32_relative_l2": 0.001617552014067769,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605428,
+        "us": 1260.8850002288818,
+        "reference_fp32_relative_l2": 0.001617552014067769,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617758,
+        "us": 1264.5050287246704,
+        "reference_fp32_relative_l2": 0.001617552014067769,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617741,
+        "us": 1267.9250240325928,
+        "reference_fp32_relative_l2": 0.001617552014067769,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617759,
+        "us": 1287.2450351715088,
+        "reference_fp32_relative_l2": 0.001617552014067769,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "query-forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_768_32768_768_ld_768_768_768"
+    ],
+    "dimensions": [
+      768,
+      32768,
+      768,
+      true,
+      false,
+      768,
+      768,
+      768
+    ],
+    "baseline_us": 324.3812620639801,
+    "incumbent": "Gemm_Rocblas_-606604352",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 520,
+    "successful": 520,
+    "failures": {},
+    "best": [
+      {
+        "index": -606617216,
+        "us": 323.8212466239929,
+        "reference_fp32_relative_l2": 0.0017507803859189153,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604352,
+        "us": 324.72124695777893,
+        "reference_fp32_relative_l2": 0.0017507803859189153,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604347,
+        "us": 325.6412446498871,
+        "reference_fp32_relative_l2": 0.0017507803859189153,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606616990,
+        "us": 325.72126388549805,
+        "reference_fp32_relative_l2": 0.0017507803859189153,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604082,
+        "us": 326.0612487792969,
+        "reference_fp32_relative_l2": 0.0017507803859189153,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617244,
+        "us": 326.081246137619,
+        "reference_fp32_relative_l2": 0.0017507803859189153,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604353,
+        "us": 328.24137806892395,
+        "reference_fp32_relative_l2": 0.0017507803859189153,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617014,
+        "us": 331.621378660202,
+        "reference_fp32_relative_l2": 0.0017507803859189153,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "query-dx",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_768_32768_768_ld_768_768_768"
+    ],
+    "dimensions": [
+      768,
+      32768,
+      768,
+      false,
+      false,
+      768,
+      768,
+      768
+    ],
+    "baseline_us": 320.7213878631592,
+    "incumbent": "Gemm_Rocblas_-606605161",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605161,
+        "us": 319.88126039505005,
+        "reference_fp32_relative_l2": 0.0016186630818992853,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617680,
+        "us": 320.0812637805939,
+        "reference_fp32_relative_l2": 0.0016186630818992853,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617678,
+        "us": 323.50125908851624,
+        "reference_fp32_relative_l2": 0.0016186630818992853,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605159,
+        "us": 323.921263217926,
+        "reference_fp32_relative_l2": 0.0016186630818992853,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617677,
+        "us": 330.5812478065491,
+        "reference_fp32_relative_l2": 0.0016186630818992853,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605158,
+        "us": 330.9612572193146,
+        "reference_fp32_relative_l2": 0.0016186630818992853,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605163,
+        "us": 345.3613817691803,
+        "reference_fp32_relative_l2": 0.0016186630818992853,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617682,
+        "us": 345.8213806152344,
+        "reference_fp32_relative_l2": 0.0016186630818992853,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "query-dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_768_768_32768_ld_768_768_768"
+    ],
+    "dimensions": [
+      768,
+      768,
+      32768,
+      false,
+      true,
+      768,
+      768,
+      768
+    ],
+    "baseline_us": 349.2613732814789,
+    "incumbent": "Gemm_Rocblas_-606605440",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 364,
+    "successful": 364,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605440,
+        "us": 349.2213785648346,
+        "reference_fp32_relative_l2": 0.0017643551109358668,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617753,
+        "us": 349.3613600730896,
+        "reference_fp32_relative_l2": 0.0017643551109358668,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605441,
+        "us": 410.7016324996948,
+        "reference_fp32_relative_l2": 0.001764354994520545,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617754,
+        "us": 411.2016260623932,
+        "reference_fp32_relative_l2": 0.001764354994520545,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617752,
+        "us": 483.80187153816223,
+        "reference_fp32_relative_l2": 0.0017643551109358668,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605439,
+        "us": 486.7018759250641,
+        "reference_fp32_relative_l2": 0.0017643551109358668,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617755,
+        "us": 496.9620108604431,
+        "reference_fp32_relative_l2": 0.001764354994520545,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605442,
+        "us": 497.161865234375,
+        "reference_fp32_relative_l2": 0.001764354994520545,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "kv-forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_384_32768_768_ld_768_768_384"
+    ],
+    "dimensions": [
+      384,
+      32768,
+      768,
+      true,
+      false,
+      768,
+      768,
+      384
+    ],
+    "baseline_us": 183.0807477235794,
+    "incumbent": "Gemm_Rocblas_-606604352",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 520,
+    "successful": 520,
+    "failures": {},
+    "best": [
+      {
+        "index": -606604352,
+        "us": 179.32075262069702,
+        "reference_fp32_relative_l2": 0.0017058926168829203,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604347,
+        "us": 183.00074338912964,
+        "reference_fp32_relative_l2": 0.0017058926168829203,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617244,
+        "us": 184.80074405670166,
+        "reference_fp32_relative_l2": 0.0017058926168829203,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604082,
+        "us": 186.64075434207916,
+        "reference_fp32_relative_l2": 0.0017058926168829203,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606616990,
+        "us": 187.14062869548798,
+        "reference_fp32_relative_l2": 0.0017058926168829203,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617014,
+        "us": 190.06074965000153,
+        "reference_fp32_relative_l2": 0.0017058926168829203,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617037,
+        "us": 190.26075303554535,
+        "reference_fp32_relative_l2": 0.0017058926168829203,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604132,
+        "us": 191.78088009357452,
+        "reference_fp32_relative_l2": 0.0017058926168829203,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "kv-dx",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_768_32768_384_ld_768_384_768"
+    ],
+    "dimensions": [
+      768,
+      32768,
+      384,
+      false,
+      false,
+      768,
+      384,
+      768
+    ],
+    "baseline_us": 172.42075502872467,
+    "incumbent": "Gemm_Rocblas_-606617680",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606617680,
+        "us": 171.26062512397766,
+        "reference_fp32_relative_l2": 0.0015802460256963968,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605161,
+        "us": 171.40062153339386,
+        "reference_fp32_relative_l2": 0.0015802460256963968,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605159,
+        "us": 172.1007525920868,
+        "reference_fp32_relative_l2": 0.0015802460256963968,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617678,
+        "us": 172.18075692653656,
+        "reference_fp32_relative_l2": 0.0015802460256963968,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605158,
+        "us": 175.76074600219727,
+        "reference_fp32_relative_l2": 0.0015802460256963968,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617677,
+        "us": 176.0406196117401,
+        "reference_fp32_relative_l2": 0.0015802460256963968,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605163,
+        "us": 183.24075639247894,
+        "reference_fp32_relative_l2": 0.0015802460256963968,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617682,
+        "us": 183.4806203842163,
+        "reference_fp32_relative_l2": 0.0015802460256963968,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "kv-dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_768_384_32768_ld_768_384_768"
+    ],
+    "dimensions": [
+      768,
+      384,
+      32768,
+      false,
+      true,
+      768,
+      384,
+      768
+    ],
+    "baseline_us": 185.82074344158173,
+    "incumbent": "Gemm_Hipblaslt_1033",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 375,
+    "successful": 375,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605472,
+        "us": 211.70087158679962,
+        "reference_fp32_relative_l2": 0.0015873115044087172,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617785,
+        "us": 211.94075047969818,
+        "reference_fp32_relative_l2": 0.0015873115044087172,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617848,
+        "us": 247.7010041475296,
+        "reference_fp32_relative_l2": 0.0015873113879933953,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605535,
+        "us": 251.1810064315796,
+        "reference_fp32_relative_l2": 0.0015873113879933953,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605459,
+        "us": 268.18111538887024,
+        "reference_fp32_relative_l2": 0.0015873115044087172,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617772,
+        "us": 268.2611346244812,
+        "reference_fp32_relative_l2": 0.0015873115044087172,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605531,
+        "us": 271.10111713409424,
+        "reference_fp32_relative_l2": 0.0015873115044087172,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617844,
+        "us": 271.3211178779602,
+        "reference_fp32_relative_l2": 0.0015873115044087172,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "gate-up-forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_4096_32768_768_ld_768_768_4096"
+    ],
+    "dimensions": [
+      4096,
+      32768,
+      768,
+      true,
+      false,
+      768,
+      768,
+      4096
+    ],
+    "baseline_us": 1728.4069061279297,
+    "incumbent": "Gemm_Rocblas_-606604119",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 520,
+    "successful": 520,
+    "failures": {},
+    "best": [
+      {
+        "index": -606604353,
+        "us": 1668.0867671966553,
+        "reference_fp32_relative_l2": 0.0016087162075564265,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606616991,
+        "us": 1718.7469005584717,
+        "reference_fp32_relative_l2": 0.0016087162075564265,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604083,
+        "us": 1721.2870121002197,
+        "reference_fp32_relative_l2": 0.0016087162075564265,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617001,
+        "us": 1728.2270193099976,
+        "reference_fp32_relative_l2": 0.0016087162075564265,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617216,
+        "us": 1730.1470041275024,
+        "reference_fp32_relative_l2": 0.0016087162075564265,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604093,
+        "us": 1730.4470539093018,
+        "reference_fp32_relative_l2": 0.0016087162075564265,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604347,
+        "us": 1731.0669422149658,
+        "reference_fp32_relative_l2": 0.0016087162075564265,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617024,
+        "us": 1731.6869497299194,
+        "reference_fp32_relative_l2": 0.0016087162075564265,
+        "bitwise_equal": true
+      }
+    ]
+  },
+  {
+    "name": "gate-up-dx",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_768_32768_4096_ld_768_4096_768"
+    ],
+    "dimensions": [
+      768,
+      32768,
+      4096,
+      false,
+      false,
+      768,
+      4096,
+      768
+    ],
+    "baseline_us": 1538.966178894043,
+    "incumbent": "Gemm_Rocblas_-606605159",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605159,
+        "us": 1537.5664234161377,
+        "reference_fp32_relative_l2": 0.0017269272357225418,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617678,
+        "us": 1537.866234779358,
+        "reference_fp32_relative_l2": 0.0017269272357225418,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605161,
+        "us": 1542.1863794326782,
+        "reference_fp32_relative_l2": 0.0017269272357225418,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617677,
+        "us": 1548.6663579940796,
+        "reference_fp32_relative_l2": 0.0017269272357225418,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606604913,
+        "us": 1550.3263473510742,
+        "reference_fp32_relative_l2": 0.0017269272357225418,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605158,
+        "us": 1552.8264045715332,
+        "reference_fp32_relative_l2": 0.0017269272357225418,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617429,
+        "us": 1556.0263395309448,
+        "reference_fp32_relative_l2": 0.0017269272357225418,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617680,
+        "us": 1571.2064504623413,
+        "reference_fp32_relative_l2": 0.0017269272357225418,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "gate-up-dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_768_4096_32768_ld_768_4096_768"
+    ],
+    "dimensions": [
+      768,
+      4096,
+      32768,
+      false,
+      true,
+      768,
+      4096,
+      768
+    ],
+    "baseline_us": 1578.566551208496,
+    "incumbent": "Gemm_Hipblaslt_337",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 331,
+    "successful": 331,
+    "failures": {},
+    "best": [
+      {
+        "index": -606617834,
+        "us": 1575.8863687515259,
+        "reference_fp32_relative_l2": 0.0016885166987776756,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605521,
+        "us": 1576.5866041183472,
+        "reference_fp32_relative_l2": 0.0016885166987776756,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617891,
+        "us": 1587.4664783477783,
+        "reference_fp32_relative_l2": 0.0016885166987776756,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605575,
+        "us": 1587.7866744995117,
+        "reference_fp32_relative_l2": 0.0016885166987776756,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605576,
+        "us": 1591.666579246521,
+        "reference_fp32_relative_l2": 0.0016885166987776756,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617892,
+        "us": 1591.7465686798096,
+        "reference_fp32_relative_l2": 0.0016885166987776756,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605577,
+        "us": 1612.5667095184326,
+        "reference_fp32_relative_l2": 0.0016885166987776756,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617743,
+        "us": 1616.9466972351074,
+        "reference_fp32_relative_l2": 0.0016885166987776756,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "down-forward",
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_768_32768_2048_ld_2048_2048_768"
+    ],
+    "dimensions": [
+      768,
+      32768,
+      2048,
+      true,
+      false,
+      2048,
+      2048,
+      768
+    ],
+    "baseline_us": 806.2232732772827,
+    "incumbent": "Gemm_Rocblas_-606617006",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 520,
+    "successful": 520,
+    "failures": {},
+    "best": [
+      {
+        "index": -606604098,
+        "us": 803.723394870758,
+        "reference_fp32_relative_l2": 0.0015599512262269855,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617006,
+        "us": 803.9034008979797,
+        "reference_fp32_relative_l2": 0.0015599512262269855,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617216,
+        "us": 805.6633472442627,
+        "reference_fp32_relative_l2": 0.0015599512262269855,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604319,
+        "us": 806.3833713531494,
+        "reference_fp32_relative_l2": 0.0015599512262269855,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604353,
+        "us": 807.6033592224121,
+        "reference_fp32_relative_l2": 0.0015599512262269855,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606616995,
+        "us": 809.6033930778503,
+        "reference_fp32_relative_l2": 0.0015599512262269855,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604087,
+        "us": 809.6233606338501,
+        "reference_fp32_relative_l2": 0.0015599512262269855,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606604347,
+        "us": 815.3433799743652,
+        "reference_fp32_relative_l2": 0.0015599512262269855,
+        "bitwise_equal": true
+      }
+    ]
+  },
+  {
+    "name": "down-dx",
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_2048_32768_768_ld_2048_768_2048"
+    ],
+    "dimensions": [
+      2048,
+      32768,
+      768,
+      false,
+      false,
+      2048,
+      768,
+      2048
+    ],
+    "baseline_us": 819.7833895683289,
+    "incumbent": "Gemm_Rocblas_-606605159",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 587,
+    "successful": 587,
+    "failures": {},
+    "best": [
+      {
+        "index": -606605159,
+        "us": 818.0034756660461,
+        "reference_fp32_relative_l2": 0.0017020771047100425,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617678,
+        "us": 818.3033466339111,
+        "reference_fp32_relative_l2": 0.0017020771047100425,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605163,
+        "us": 825.2235054969788,
+        "reference_fp32_relative_l2": 0.0017020771047100425,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617682,
+        "us": 825.8833885192871,
+        "reference_fp32_relative_l2": 0.0017020771047100425,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617680,
+        "us": 836.9235992431641,
+        "reference_fp32_relative_l2": 0.0017020771047100425,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605161,
+        "us": 837.0036482810974,
+        "reference_fp32_relative_l2": 0.0017020771047100425,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606617677,
+        "us": 851.06360912323,
+        "reference_fp32_relative_l2": 0.001702076755464077,
+        "bitwise_equal": false
+      },
+      {
+        "index": -606605158,
+        "us": 852.9835939407349,
+        "reference_fp32_relative_l2": 0.001702076755464077,
+        "bitwise_equal": false
+      }
+    ]
+  },
+  {
+    "name": "down-dw",
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_2048_768_32768_ld_2048_768_2048"
+    ],
+    "dimensions": [
+      2048,
+      768,
+      32768,
+      false,
+      true,
+      2048,
+      768,
+      2048
+    ],
+    "baseline_us": 803.3233880996704,
+    "incumbent": "Gemm_Hipblaslt_1461",
+    "reference_entry": "pytorch",
+    "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+    "reported": 357,
+    "successful": 357,
+    "failures": {},
+    "best": [
+      {
+        "index": -606617758,
+        "us": 837.9034996032715,
+        "reference_fp32_relative_l2": 0.0016520458739250898,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617764,
+        "us": 838.2434844970703,
+        "reference_fp32_relative_l2": 0.0016520458739250898,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605445,
+        "us": 838.423490524292,
+        "reference_fp32_relative_l2": 0.0016520458739250898,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605451,
+        "us": 838.7835025787354,
+        "reference_fp32_relative_l2": 0.0016520458739250898,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617745,
+        "us": 841.2835001945496,
+        "reference_fp32_relative_l2": 0.0016520458739250898,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606605432,
+        "us": 841.403603553772,
+        "reference_fp32_relative_l2": 0.0016520458739250898,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617741,
+        "us": 841.5834903717041,
+        "reference_fp32_relative_l2": 0.0016520458739250898,
+        "bitwise_equal": true
+      },
+      {
+        "index": -606617759,
+        "us": 846.0236191749573,
+        "reference_fp32_relative_l2": 0.0016520458739250898,
+        "bitwise_equal": true
+      }
+    ]
+  }
+]

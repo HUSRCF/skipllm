@@ -1,0 +1,2279 @@
+{
+  "measured_at": "2026-12-02T12:29:45-06:00",
+  "rocm": "7.14.60850",
+  "rccl": "2.30.4",
+  "pairs": [
+    {
+      "workload": "TorchTitan 26-layer, matched shape",
+      "tokens_per_update": 16384,
+      "microbatch_mi250": 16,
+      "microbatch_rtx4090": 16,
+      "mi250": {
+        "paths": [
+          "rocm/titan26-rope-gcd4/real-rope.json"
+        ],
+        "samples_tokens_per_second": [
+          49397.526802140615
+        ],
+        "mean_tokens_per_second": 49397.526802140615
+      },
+      "rtx4090": {
+        "paths": [
+          "4090/titan-b16-real-rope.json"
+        ],
+        "samples_tokens_per_second": [
+          70188.53348605515
+        ],
+        "mean_tokens_per_second": 70188.53348605515
+      },
+      "throughput_ratio": 0.7037834294109417
+    },
+    {
+      "workload": "TorchTitan 26-layer, larger update",
+      "tokens_per_update": 32768,
+      "microbatch_mi250": 32,
+      "microbatch_rtx4090": 16,
+      "mi250": {
+        "paths": [
+          "rocm/titan26-b32-gcd6/b32.json"
+        ],
+        "samples_tokens_per_second": [
+          53612.54007290776
+        ],
+        "mean_tokens_per_second": 53612.54007290776
+      },
+      "rtx4090": {
+        "paths": [
+          "4090/titan-b16-real-rope-32k.json"
+        ],
+        "samples_tokens_per_second": [
+          70871.3944912919
+        ],
+        "mean_tokens_per_second": 70871.3944912919
+      },
+      "throughput_ratio": 0.7564764381699197
+    },
+    {
+      "workload": "FineWeb Native Reader fixed 26-layer",
+      "tokens_per_update": 32768,
+      "microbatch_mi250": 32,
+      "microbatch_rtx4090": 8,
+      "mi250": {
+        "paths": [
+          "rocm/parity-web-regions-gcd4/fixed32/done.json"
+        ],
+        "samples_tokens_per_second": [
+          59237.394602427434
+        ],
+        "mean_tokens_per_second": 59237.394602427434
+      },
+      "rtx4090": {
+        "paths": [
+          "4090-fineweb/static8-32k-regions/done.json"
+        ],
+        "samples_tokens_per_second": [
+          76419.80447196467
+        ],
+        "mean_tokens_per_second": 76419.80447196467
+      },
+      "throughput_ratio": 0.775157631084482,
+      "note": "Both use the expanded compilation regions. All update tokens and data rows match."
+    },
+    {
+      "workload": "FineWeb Native Reader dynamic 36-layer",
+      "tokens_per_update": 32768,
+      "microbatch_mi250": 32,
+      "microbatch_rtx4090": 8,
+      "mi250": {
+        "paths": [
+          "rocm/parity-web-regions-gcd4/dynamic32/done.json"
+        ],
+        "samples_tokens_per_second": [
+          37278.89180210642
+        ],
+        "mean_tokens_per_second": 37278.89180210642
+      },
+      "rtx4090": {
+        "paths": [
+          "4090-fineweb/dynamic8-32k-regions/done.json"
+        ],
+        "samples_tokens_per_second": [
+          48424.37019290774
+        ],
+        "mean_tokens_per_second": 48424.37019290774
+      },
+      "throughput_ratio": 0.7698374114851431,
+      "note": "The auxiliary routing target is calculated separately within each microbatch."
+    },
+    {
+      "workload": "Qwen3.5-0.8B dynamic distillation, matched small microbatch",
+      "tokens_per_update": 4096,
+      "microbatch_mi250": 2,
+      "microbatch_rtx4090": 2,
+      "mi250": {
+        "paths": [
+          "rocm/qwen-dynamic-study2-gcd6/b2-match-reader-vocab.json"
+        ],
+        "samples_tokens_per_second": [
+          3505.416485984156
+        ],
+        "mean_tokens_per_second": 3505.416485984156
+      },
+      "rtx4090": {
+        "paths": [
+          "4090/qwen-b2-compiled-expandable.json"
+        ],
+        "samples_tokens_per_second": [
+          4475.053153952614
+        ],
+        "mean_tokens_per_second": 4475.053153952614
+      },
+      "throughput_ratio": 0.7833239886520631
+    },
+    {
+      "workload": "Qwen3.5-0.8B dynamic distillation, fastest tested per device",
+      "tokens_per_update": 4096,
+      "microbatch_mi250": 8,
+      "microbatch_rtx4090": 8,
+      "mi250": {
+        "paths": [
+          "rocm/parity-qwen-ops/all-optimized.json",
+          "rocm/parity-qwen-ops/all-optimized-repeat.json"
+        ],
+        "samples_tokens_per_second": [
+          7533.279122350673,
+          7521.276993519067
+        ],
+        "mean_tokens_per_second": 7527.27805793487
+      },
+      "rtx4090": {
+        "paths": [
+          "4090/qwen-b8-fla-conv.json",
+          "4090/qwen-b8-fla-conv-repeat.json"
+        ],
+        "samples_tokens_per_second": [
+          7302.4977695873695,
+          7304.397961250006
+        ],
+        "mean_tokens_per_second": 7303.447865418688
+      },
+      "throughput_ratio": 1.0306471952207672,
+      "note": "MI250 uses a 4096-token joint vocabulary projection. RTX 4090 uses 1024-token vocabulary chunks with recomputation."
+    }
+  ],
+  "fineweb_ddp": {
+    "tokens_per_update": 65536,
+    "dp1": {
+      "paths": [
+        "rocm/parity-fineweb-ddp/dp1-base/done.json"
+      ],
+      "samples_tokens_per_second": [
+        31007.405650516626
+      ],
+      "mean_tokens_per_second": 31007.405650516626
+    },
+    "dp2": {
+      "paths": [
+        "rocm/parity-fineweb-ddp/dp2-base/done.json"
+      ],
+      "samples_tokens_per_second": [
+        60821.48755716068
+      ],
+      "mean_tokens_per_second": 60821.48755716068,
+      "linear_efficiency": 0.9807574397335515
+    },
+    "dp4": {
+      "paths": [
+        "rocm/parity-fineweb-ddp/dp4-base/done.json",
+        "rocm/parity-fineweb-ddp/dp4-base-repeat/done.json"
+      ],
+      "samples_tokens_per_second": [
+        114707.85560662718,
+        118249.71437380092
+      ],
+      "mean_tokens_per_second": 116478.78499021404,
+      "linear_efficiency": 0.9391206918682775
+    },
+    "dp4_peer_read": {
+      "paths": [
+        "rocm/parity-fineweb-ddp/dp4-read/done.json"
+      ],
+      "samples_tokens_per_second": [
+        117832.31621283958
+      ],
+      "mean_tokens_per_second": 117832.31621283958
+    },
+    "peer_read_audit_step": 2,
+    "peer_read_update_bitwise_equal": true
+  },
+  "qwen_ddp": {
+    "paths": [
+      "rocm/parity-qwen-optimized-dp4/final.json"
+    ],
+    "tokens_per_update": 16384,
+    "tokens_per_second": 27351.611446579678,
+    "peak_reserved_gib": 47.2109375,
+    "all_ranks_same_final_state": true,
+    "linear_efficiency": 0.9084164035147809
+  },
+  "native_split_backward": {
+    "fixed26": {
+      "standard": {
+        "path": "rocm/parity-aotriton-fineweb-gcd6/fixed-standard/done.json",
+        "tokens_per_second": 59398.28198514054
+      },
+      "split": {
+        "path": "rocm/parity-aotriton-fineweb-gcd6/fixed-split/done.json",
+        "tokens_per_second": 60960.05039332335
+      },
+      "rtx4090": {
+        "path": "4090-fineweb/static8-32k-regions/done.json",
+        "tokens_per_second": 76419.80447196467
+      },
+      "tokens_per_update": 32768,
+      "throughput_ratio": 0.7976996383926515
+    },
+    "dynamic36": {
+      "standard": {
+        "path": "rocm/parity-aotriton-fineweb-gcd6/dynamic-standard/done.json",
+        "tokens_per_second": 37381.0028729641
+      },
+      "split": {
+        "path": "rocm/parity-aotriton-fineweb-gcd6/dynamic-split/done.json",
+        "tokens_per_second": 38178.41378016398
+      },
+      "rtx4090": {
+        "path": "4090-fineweb/dynamic8-32k-regions/done.json",
+        "tokens_per_second": 48424.37019290774
+      },
+      "tokens_per_update": 32768,
+      "throughput_ratio": 0.7884132230955812
+    },
+    "dp2_dynamic36": {
+      "standard": {
+        "path": "rocm/parity-aotriton-dp2-gcd45/standard/done.json",
+        "tokens_per_second": 63853.75821340805
+      },
+      "split": {
+        "path": "rocm/parity-aotriton-dp2-gcd45/split/done.json",
+        "tokens_per_second": 65178.92862958662
+      },
+      "tokens_per_update": 32768,
+      "audit_step": 2,
+      "audit_bitwise_equal": true
+    },
+    "measured_at": "2026-12-02T12:48:07-06:00",
+    "dp4_dynamic36": {
+      "tokens_per_update": 65536,
+      "microbatch": 8,
+      "variants": {
+        "standard": {
+          "path": "rocm/parity-aotriton-dp4-gcd4567/standard/done.json",
+          "tokens_per_second": 125698.97668999626
+        },
+        "split": {
+          "path": "rocm/parity-aotriton-dp4-gcd4567/split/done.json",
+          "tokens_per_second": 126327.07466765835
+        },
+        "split-repeat": {
+          "path": "rocm/parity-aotriton-dp4-gcd4567/split-repeat/done.json",
+          "tokens_per_second": 126210.91289776952
+        },
+        "split-read": {
+          "path": "rocm/parity-aotriton-dp4-gcd4567/split-read/done.json",
+          "tokens_per_second": 126698.75762866714
+        },
+        "dp1-split": {
+          "path": "rocm/parity-aotriton-dp4-gcd4567/dp1-split/done.json",
+          "tokens_per_second": 33960.92333307504
+        },
+        "dp2-split": {
+          "path": "rocm/parity-aotriton-dp4-gcd4567/dp2-split/done.json",
+          "tokens_per_second": 66388.70714351429
+        }
+      },
+      "dp2_linear_efficiency": 0.9774278881112951,
+      "dp4_linear_efficiency": 0.9295167901084326,
+      "audit_step": 2,
+      "dp4_updates_bitwise_equal": true
+    }
+  },
+  "fineweb_ddp_overlap": {
+    "measured_at": "2026-12-02T13:05:24-06:00",
+    "world": 4,
+    "hip_devices": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "tokens_per_update": 65536,
+    "microbatch": 8,
+    "trace_step": 8,
+    "trace": "rocm/parity-ddp-overlap-gcd4567/rocprof/overlap.json",
+    "trace_archive": "rocm/parity-ddp-overlap-gcd4567/rocprof/trace-csv.tar.gz",
+    "collectives": {
+      "all-reduce": "rocm/parity-ddp-overlap-gcd4567/all-reduce.json",
+      "reduce-scatter-all-gather": "rocm/parity-ddp-overlap-gcd4567/reduce-scatter-all-gather.json",
+      "broadcast": "rocm/parity-ddp-overlap-gcd4567/broadcast.json"
+    },
+    "training_trials": {
+      "repeat-default": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/repeat-default/done.json",
+        "tokens_per_second": 125271.26610689257
+      },
+      "batched-copy": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/batched-copy/done.json",
+        "tokens_per_second": 124630.73824197176
+      },
+      "staggered-buckets": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/staggered-buckets/done.json",
+        "tokens_per_second": 123789.14122450135
+      },
+      "all-parameters-used": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/all-parameters-used/done.json",
+        "tokens_per_second": 127646.82817292381
+      },
+      "all-used-repeat": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/all-used-repeat/done.json",
+        "tokens_per_second": 127567.12334947432,
+        "wall_tokens_per_second": 127472.3709637132
+      },
+      "pause-configured": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/pause-configured/done.json",
+        "tokens_per_second": 128005.40395725131,
+        "wall_tokens_per_second": 127654.65008238441
+      },
+      "pause-configured-repeat": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/pause-configured-repeat/done.json",
+        "tokens_per_second": 126110.9469329838,
+        "wall_tokens_per_second": 125755.01922733273
+      },
+      "pause-omitted": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/pause-omitted/done.json",
+        "tokens_per_second": 128129.58908553647,
+        "wall_tokens_per_second": 128043.39631179335
+      },
+      "channels-default": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/channels-default/done.json",
+        "tokens_per_second": 125319.2876128604,
+        "wall_tokens_per_second": 125149.02973624237,
+        "collective_channels": 16
+      },
+      "channels8": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/channels8/done.json",
+        "tokens_per_second": 127972.1208438311,
+        "wall_tokens_per_second": 127832.63206816134,
+        "collective_channels": 8
+      },
+      "channels4": {
+        "path": "rocm/parity-ddp-overlap-gcd4567/channels4/done.json",
+        "tokens_per_second": 127459.89479471346,
+        "wall_tokens_per_second": 127317.17171168848,
+        "collective_channels": 4
+      }
+    },
+    "audit_step": 2,
+    "pause_flag_update_bitwise_equal": true,
+    "pause_request_recheck": "rocm/parity-ddp-overlap-gcd4567/pause-request-recheck/curve.jsonl"
+  },
+  "wave64_swiglu": {
+    "fixed26": {
+      "reference": [
+        {
+          "path": "rocm/parity-fineweb-swiglu-gcd6/fixed-standard/done.json",
+          "tokens_per_second": 61011.48231248835
+        }
+      ],
+      "wave64": {
+        "path": "rocm/parity-fineweb-swiglu-exact-gcd6/fixed-wave64/done.json",
+        "tokens_per_second": 62502.08608834878
+      },
+      "rtx4090": {
+        "path": "4090-fineweb/static8-32k-regions/done.json",
+        "tokens_per_second": 76419.80447196467
+      },
+      "speedup": 1.0244315286133496,
+      "rtx4090_ratio": 0.8178781209951703
+    },
+    "dynamic36": {
+      "reference": [
+        {
+          "path": "rocm/parity-fineweb-swiglu-gcd6/dynamic-standard/done.json",
+          "tokens_per_second": 38912.72275995725
+        },
+        {
+          "path": "rocm/parity-fineweb-swiglu-exact-gcd6/dynamic-standard-repeat/done.json",
+          "tokens_per_second": 38909.615096786314
+        }
+      ],
+      "wave64": {
+        "path": "rocm/parity-fineweb-swiglu-exact-gcd6/dynamic-wave64/done.json",
+        "tokens_per_second": 39933.66825316027
+      },
+      "rtx4090": {
+        "path": "4090-fineweb/dynamic8-32k-regions/done.json",
+        "tokens_per_second": 48424.37019290774
+      },
+      "speedup": 1.026277784835267,
+      "rtx4090_ratio": 0.8246605602525519
+    },
+    "dp2_dynamic36": {
+      "reference": {
+        "path": "rocm/parity-fineweb-swiglu-gcd6/dp2-standard/done.json",
+        "tokens_per_second": 64537.43791947598
+      },
+      "wave64": {
+        "path": "rocm/parity-fineweb-swiglu-exact-gcd6/dp2-wave64/done.json",
+        "tokens_per_second": 66012.01864048249
+      },
+      "first_update_bitwise_equal": true
+    },
+    "torch_titan26": {
+      "reference": {
+        "path": "rocm/parity-titan-swiglu-gcd6/standard.json",
+        "tokens_per_second": 53877.0732342325
+      },
+      "wave64": {
+        "path": "rocm/parity-titan-swiglu-gcd6/wave64-exact.json",
+        "tokens_per_second": 55522.178634185744
+      },
+      "rtx4090": {
+        "path": "4090/titan-b16-real-rope-32k.json",
+        "tokens_per_second": 70871.3944912919
+      }
+    },
+    "operator_probe": "rocm/parity-fineweb-swiglu-exact-gcd5/probe.json",
+    "measured_at": "2026-12-02T13:28:02-06:00"
+  },
+  "vocab_gemm_replay": {
+    "reference": {
+      "path": "rocm/parity-fineweb-vocab-tuning-gcd4/fixed-standard/done.json",
+      "tokens_per_second": 62365.680998588425
+    },
+    "tuned": {
+      "path": "rocm/parity-fineweb-vocab-tuning-gcd4/fixed-tuned/done.json",
+      "tokens_per_second": 62488.45614177598
+    },
+    "tuning_table": "rocm/parity-fineweb-vocab-tuning-gcd4/combined.csv",
+    "weight_gradient_tuning_timed_out": true
+  },
+  "attention_sequence_output": {
+    "measured_at": "2026-12-02T13:42:57-06:00",
+    "operator_probes": "rocm/parity-attention-layout-gcd6/direct-forward.json",
+    "fixed26_b32": {
+      "reference": {
+        "path": "rocm/parity-attention-layout-gcd6/baseline/done.json",
+        "tokens_per_second": 62351.818669644126,
+        "max_allocated_gib": 26.13467025756836
+      },
+      "selected": {
+        "path": "rocm/parity-attention-layout-gcd6/fixed-output/done.json",
+        "tokens_per_second": 62307.16424202696,
+        "max_allocated_gib": 24.91482162475586
+      },
+      "first_update_bitwise_equal": true
+    },
+    "dynamic36_b32": {
+      "reference": {
+        "path": "rocm/parity-attention-layout-gcd6/dynamic-baseline/done.json",
+        "tokens_per_second": 39727.26965491162,
+        "max_allocated_gib": 39.688289642333984
+      },
+      "selected": {
+        "path": "rocm/parity-attention-layout-gcd6/dynamic-output/done.json",
+        "tokens_per_second": 39918.28097777558,
+        "max_allocated_gib": 37.860652923583984
+      },
+      "first_update_bitwise_equal": true
+    },
+    "fixed26_b64": {
+      "reference": {
+        "path": "rocm/parity-web-large-update-gcd4/b64/done.json",
+        "tokens_per_second": 62644.60659414643,
+        "max_allocated_gib": 48.75844192504883
+      },
+      "selected": {
+        "path": "rocm/parity-web-large-update-gcd4/b64-sequence/done.json",
+        "tokens_per_second": 62072.96877016826,
+        "max_allocated_gib": 46.32081985473633
+      },
+      "first_update_bitwise_equal": true
+    },
+    "production_cli": "rocm/parity-attention-layout-gcd6/production-cli/design.json"
+  },
+  "web_kernel_budget": {
+    "fixed26": "rocm/parity-web-kernel-budget-gcd6/fixed/budget.json",
+    "dynamic36": "rocm/parity-web-kernel-budget-gcd4/dynamic/budget.json"
+  },
+  "gate_epilogue": {
+    "operator_probes": "rocm/parity-gate-epilogue-gcd4/probe.json",
+    "paired_dot_probes": "rocm/parity-gate-epilogue-gcd4/paired-dot.json",
+    "dp2": {
+      "reference": {
+        "path": "rocm/parity-gate-epilogue-gcd4/dp2-baseline/done.json",
+        "tokens_per_second": 65574.04881695987,
+        "max_allocated_gib": 14.457626342773438
+      },
+      "selected": {
+        "path": "rocm/parity-gate-epilogue-gcd4/dp2-fused-gate/done.json",
+        "tokens_per_second": 65707.05149833126,
+        "max_allocated_gib": 14.446884155273438
+      },
+      "first_update_bitwise_equal": false
+    }
+  },
+  "projection_groups": {
+    "fixed26_reference": [
+      {
+        "path": "rocm/parity-web-region-groups-gcd6/fixed-1/done.json",
+        "tokens_per_second": 61795.33224336215
+      },
+      {
+        "path": "rocm/parity-web-region-groups-gcd6/fixed-1-repeat/done.json",
+        "tokens_per_second": 61859.34233588995
+      }
+    ],
+    "fixed26_pair": {
+      "path": "rocm/parity-web-region-groups-gcd6/fixed-2/done.json",
+      "tokens_per_second": 62345.54171077985,
+      "first_gradient_sample_relative_l2": 0.004636821541296911
+    },
+    "fixed26_triple": {
+      "path": "rocm/parity-web-region-groups-gcd6/fixed-3/done.json",
+      "tokens_per_second": 62455.69717345298,
+      "first_gradient_sample_relative_l2": 0.004538892873712057
+    },
+    "dynamic36_reference": {
+      "path": "rocm/parity-web-region-groups-gcd6/dynamic-1/done.json",
+      "tokens_per_second": 40268.70814994327
+    },
+    "dynamic36_triple": {
+      "path": "rocm/parity-web-region-groups-gcd6/dynamic-3/done.json",
+      "tokens_per_second": 40041.53702009882,
+      "first_gradient_sample_relative_l2": 0.004966158979378362
+    }
+  },
+  "attention_backward_candidates": [
+    "rocm/parity-gqa-backward-groups-gcd4/probe.json",
+    "rocm/parity-packed-gqa-backward-gcd2/probe.json",
+    "rocm/parity-packed-gqa-backward-gcd2/pack-dq.json",
+    "rocm/parity-packed-gqa-backward-gcd2/fused.json"
+  ],
+  "ffn32_workspace": {
+    "reference": "rocm/parity-ffn32-workspace-gcd4/replay.json",
+    "hipblaslt_256_mib": "rocm/parity-ffn32-workspace-gcd4/hipblaslt-256m.json"
+  },
+  "fixed26_step_budget_estimate": {
+    "measured_at": "2026-12-02T13:55:35-06:00",
+    "tokens_per_update": 32768,
+    "dense_gemm_flops": 38840882429952,
+    "measured_gemm_ms": 309.21628200000026,
+    "measured_step_ms": 523.786442,
+    "rtx4090_step_ms": 428.7893724200937,
+    "mi250_peak_bf16_flops_per_gcd": 181050000000000.0,
+    "ideal_gemm_ms": 214.5312478870588,
+    "source": "https://www.amd.com/en/products/accelerators/instinct/mi200/mi250.html"
+  },
+  "fineweb_dp8_overlap": {
+    "tokens_per_update": 65536,
+    "microbatch": 8,
+    "hip_devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "hip_device_bdf": [
+      "0000:32:00.0",
+      "0000:35:00.0",
+      "0000:11:00.0",
+      "0000:14:00.0",
+      "0000:ae:00.0",
+      "0000:b3:00.0",
+      "0000:8e:00.0",
+      "0000:93:00.0"
+    ],
+    "package_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "scaling_trials": {
+      "dp1": {
+        "path": "rocm/parity-web-dp8-scaling/dp1/done.json",
+        "steady_tokens_per_second": 35002.457863219905,
+        "steady_wall_tokens_per_second": 34999.25713316501,
+        "timed_updates": 12,
+        "linear_efficiency": 1.0
+      },
+      "dp4": {
+        "path": "rocm/parity-web-dp8-scaling/dp4/done.json",
+        "steady_tokens_per_second": 127961.86378212222,
+        "steady_wall_tokens_per_second": 127813.90640548426,
+        "timed_updates": 12,
+        "linear_efficiency": 0.9139491309593345
+      },
+      "dp8": {
+        "path": "rocm/parity-web-dp8-scaling/dp8/done.json",
+        "steady_tokens_per_second": 239913.24823647054,
+        "steady_wall_tokens_per_second": 239411.58669879197,
+        "timed_updates": 12,
+        "linear_efficiency": 0.8567728628300416
+      },
+      "dp8-repeat": {
+        "path": "rocm/parity-web-dp8-scaling/dp8-repeat/done.json",
+        "steady_tokens_per_second": 220719.91422545488,
+        "steady_wall_tokens_per_second": 220377.78182356287,
+        "timed_updates": 12,
+        "linear_efficiency": 0.7882300547577556
+      }
+    },
+    "trace_step": 8,
+    "trace": "rocm/parity-web-dp8-collective/rocprof/overlap.json",
+    "trace_archive": "rocm/parity-web-dp8-collective/rocprof/trace-csv.tar.gz",
+    "trace_rank_ranges": {
+      "step_ms": [
+        272.394912,
+        272.823018
+      ],
+      "gradient_communication_ms": [
+        31.121671,
+        71.612199
+      ],
+      "overlap_fraction": [
+        0.9072441979289608,
+        0.9257866571111242
+      ],
+      "last_gradient_to_collective_end_ms": [
+        3.248807,
+        6.769459
+      ],
+      "last_gradient_to_clip_ms": [
+        3.472968,
+        6.872659
+      ]
+    },
+    "collective_microbench": "rocm/parity-web-dp8-collective/collectives.json",
+    "transport_trials": {
+      "default": {
+        "path": "rocm/parity-web-dp8-collective-fixture/default/done.json",
+        "steady_tokens_per_second": 227806.94095956106,
+        "steady_wall_tokens_per_second": 227528.8948276171,
+        "timed_updates": 32,
+        "relative_speed": 0.9990449439293385,
+        "rank_state_audit": "rocm/parity-web-dp8-collective-fixture/default/audit.json",
+        "full_update_bitwise_equal_to_default": true,
+        "sample_gradient_relative_l2": 0.0
+      },
+      "hierarchical": {
+        "path": "rocm/parity-web-dp8-collective-fixture/hierarchical/done.json",
+        "steady_tokens_per_second": 217062.094032941,
+        "steady_wall_tokens_per_second": 216785.435667962,
+        "timed_updates": 32,
+        "relative_speed": 0.9519235307269199,
+        "rank_state_audit": "rocm/parity-web-dp8-collective-fixture/hierarchical/audit.json",
+        "full_update_bitwise_equal_to_default": false,
+        "sample_gradient_relative_l2": 0.00040088141265694205
+      },
+      "small-bucket": {
+        "path": "rocm/parity-web-dp8-collective-fixture/small-bucket/done.json",
+        "steady_tokens_per_second": 218715.81384000994,
+        "steady_wall_tokens_per_second": 218397.34831061136,
+        "timed_updates": 32,
+        "relative_speed": 0.9591759015500779,
+        "rank_state_audit": "rocm/parity-web-dp8-collective-fixture/small-bucket/audit.json",
+        "full_update_bitwise_equal_to_default": false,
+        "sample_gradient_relative_l2": 0.0002797529575216463
+      },
+      "ipc-read": {
+        "path": "rocm/parity-web-dp8-collective-fixture/ipc-read/done.json",
+        "steady_tokens_per_second": 224962.64750352813,
+        "steady_wall_tokens_per_second": 224625.3834318257,
+        "timed_updates": 32,
+        "relative_speed": 0.9865713248888834,
+        "rank_state_audit": "rocm/parity-web-dp8-collective-fixture/ipc-read/audit.json",
+        "full_update_bitwise_equal_to_default": true,
+        "sample_gradient_relative_l2": 0.0
+      },
+      "tree": {
+        "path": "rocm/parity-web-dp8-collective-fixture/tree/done.json",
+        "steady_tokens_per_second": 227336.39966427616,
+        "steady_wall_tokens_per_second": 226968.6968111199,
+        "timed_updates": 32,
+        "relative_speed": 0.9969813900271429,
+        "rank_state_audit": "rocm/parity-web-dp8-collective-fixture/tree/audit.json",
+        "full_update_bitwise_equal_to_default": false,
+        "sample_gradient_relative_l2": 0.0002174558524369335
+      },
+      "default-repeat": {
+        "path": "rocm/parity-web-dp8-collective-fixture/default-repeat/done.json",
+        "steady_tokens_per_second": 228242.4937406933,
+        "steady_wall_tokens_per_second": 227923.68314382675,
+        "timed_updates": 32,
+        "relative_speed": 1.0009550560706615,
+        "rank_state_audit": "rocm/parity-web-dp8-collective-fixture/default-repeat/audit.json",
+        "full_update_bitwise_equal_to_default": true,
+        "sample_gradient_relative_l2": 0.0
+      }
+    },
+    "deferred_trials": {
+      "deferred": {
+        "path": "rocm/parity-web-dp8-deferred/deferred/done.json",
+        "steady_tokens_per_second": 217620.6410039144,
+        "steady_wall_tokens_per_second": 216192.3984772057,
+        "timed_updates": 32
+      },
+      "control": {
+        "path": "rocm/parity-web-dp8-deferred/control/done.json",
+        "steady_tokens_per_second": 230566.59618612428,
+        "steady_wall_tokens_per_second": 230292.03537477078,
+        "timed_updates": 32
+      },
+      "deferred-repeat": {
+        "path": "rocm/parity-web-dp8-deferred/deferred-repeat/done.json",
+        "steady_tokens_per_second": 218308.1492493679,
+        "steady_wall_tokens_per_second": 218073.77021177538,
+        "timed_updates": 32
+      }
+    },
+    "overlap_speedup_vs_deferred_mean": 1.057817704823584,
+    "deferred_step2_update_bitwise_equal": true,
+    "deferred_logged_loss_and_grad_norm_bitwise_equal": true,
+    "production_batch_scaling": {
+      "tokens_per_update": 524288,
+      "microbatch": 8,
+      "data": "Four passes over the original 1,024 packed FineWeb sequences",
+      "trials": {
+        "dp1": {
+          "path": "rocm/parity-web-dp8-accumulation/dp1/done.json",
+          "rank_state_audit": "rocm/parity-web-dp8-accumulation/dp1/audit.json",
+          "steady_tokens_per_second": 35329.36530278405,
+          "steady_wall_tokens_per_second": 35328.375768646525,
+          "timed_updates": 6,
+          "linear_efficiency": 1.0,
+          "steps_per_reduction": 64,
+          "step2_gradient_sample_relative_l2_to_dp1": 0.0
+        },
+        "dp4": {
+          "path": "rocm/parity-web-dp8-accumulation/dp4/done.json",
+          "rank_state_audit": "rocm/parity-web-dp8-accumulation/dp4/audit.json",
+          "steady_tokens_per_second": 134960.37053682597,
+          "steady_wall_tokens_per_second": 134923.28780197175,
+          "timed_updates": 6,
+          "linear_efficiency": 0.9550155329721614,
+          "steps_per_reduction": 16,
+          "step2_gradient_sample_relative_l2_to_dp1": 0.0001655452000323059
+        },
+        "dp8": {
+          "path": "rocm/parity-web-dp8-accumulation/dp8/done.json",
+          "rank_state_audit": "rocm/parity-web-dp8-accumulation/dp8/audit.json",
+          "steady_tokens_per_second": 260740.35235461508,
+          "steady_wall_tokens_per_second": 260620.16782186154,
+          "timed_updates": 6,
+          "linear_efficiency": 0.9225340949376893,
+          "steps_per_reduction": 8,
+          "step2_gradient_sample_relative_l2_to_dp1": 0.00017416537859787503
+        }
+      }
+    }
+  },
+  "attention_layout_followup": {
+    "projection_layout": "rocm/parity-projection-weight-layout-gcd6/probe.json",
+    "split_head_gqa": "rocm/parity-split-head-gqa-gcd2/probe.json",
+    "hybrid_attention": "rocm/parity-hybrid-ck-aotriton-gcd4/sequence-major.json",
+    "sequence_major_ck_flash_attention_version": "2.8.3",
+    "microbatch": 32,
+    "context": 1024,
+    "branch_order": [
+      "base",
+      "hybrid",
+      "hybrid-repeat",
+      "base-repeat"
+    ],
+    "training_trials": {
+      "fixed": {
+        "base": {
+          "path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-base/done.json",
+          "audit_path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-base/audit.json",
+          "curve_path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-base/curve.jsonl",
+          "steady_tps": 62344.428569564516,
+          "steady_wall_tps": 62322.56664471128,
+          "max_allocated_gib": 24.91482162475586,
+          "step2_sample_gradient_l2": 0.0,
+          "recorded_max_absolute_difference": {
+            "deep_ce": 0.0,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.0
+          },
+          "first": {
+            "deep_ce": 10.981740951538086,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 15.367319107055664
+          },
+          "last": {
+            "deep_ce": 7.617508888244629,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.727794885635376
+          }
+        },
+        "hybrid": {
+          "path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-hybrid/done.json",
+          "audit_path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-hybrid/audit.json",
+          "curve_path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-hybrid/curve.jsonl",
+          "steady_tps": 62774.48246351314,
+          "steady_wall_tps": 62750.46795305361,
+          "max_allocated_gib": 24.91482162475586,
+          "step2_sample_gradient_l2": 0.02194366074060438,
+          "recorded_max_absolute_difference": {
+            "deep_ce": 0.09395933151245117,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.26813429594039917
+          },
+          "first": {
+            "deep_ce": 10.981678009033203,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 15.372513771057129
+          },
+          "last": {
+            "deep_ce": 7.71146821975708,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.6790116429328918
+          }
+        },
+        "hybrid-repeat": {
+          "path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-hybrid-repeat/done.json",
+          "audit_path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-hybrid-repeat/audit.json",
+          "curve_path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-hybrid-repeat/curve.jsonl",
+          "steady_tps": 63260.57885254838,
+          "steady_wall_tps": 63242.72748936232,
+          "max_allocated_gib": 24.91482162475586,
+          "step2_sample_gradient_l2": 0.02194366074060438,
+          "recorded_max_absolute_difference": {
+            "deep_ce": 0.09395933151245117,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.26813429594039917
+          },
+          "first": {
+            "deep_ce": 10.981678009033203,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 15.372513771057129
+          },
+          "last": {
+            "deep_ce": 7.71146821975708,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.6790116429328918
+          }
+        },
+        "base-repeat": {
+          "path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-base-repeat/done.json",
+          "audit_path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-base-repeat/audit.json",
+          "curve_path": "rocm/parity-hybrid-ck-aotriton-gcd4/fixed-base-repeat/curve.jsonl",
+          "steady_tps": 61675.62316061404,
+          "steady_wall_tps": 61647.036679474084,
+          "max_allocated_gib": 24.91482162475586,
+          "step2_sample_gradient_l2": 0.0,
+          "recorded_max_absolute_difference": {
+            "deep_ce": 0.0,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.0
+          },
+          "first": {
+            "deep_ce": 10.981740951538086,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 15.367319107055664
+          },
+          "last": {
+            "deep_ce": 7.617508888244629,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.727794885635376
+          }
+        }
+      },
+      "dynamic": {
+        "base": {
+          "path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-base/done.json",
+          "audit_path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-base/audit.json",
+          "curve_path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-base/curve.jsonl",
+          "steady_tps": 40006.84082419867,
+          "steady_wall_tps": 39993.942403074485,
+          "max_allocated_gib": 37.860652923583984,
+          "step2_sample_gradient_l2": 0.0,
+          "recorded_max_absolute_difference": {
+            "deep_ce": 0.0,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.0
+          },
+          "first": {
+            "deep_ce": 10.969633102416992,
+            "short_ce": 10.966360092163086,
+            "router_bce": 0.7020553946495056,
+            "grad_norm": 21.547454833984375
+          },
+          "last": {
+            "deep_ce": 7.6884307861328125,
+            "short_ce": 7.6618852615356445,
+            "router_bce": 0.6238582134246826,
+            "grad_norm": 0.7957887649536133
+          }
+        },
+        "hybrid": {
+          "path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-hybrid/done.json",
+          "audit_path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-hybrid/audit.json",
+          "curve_path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-hybrid/curve.jsonl",
+          "steady_tps": 40433.30528018566,
+          "steady_wall_tps": 40423.44233308329,
+          "max_allocated_gib": 37.860652923583984,
+          "step2_sample_gradient_l2": 0.013344715115622444,
+          "recorded_max_absolute_difference": {
+            "deep_ce": 0.016832351684570312,
+            "short_ce": 0.02662181854248047,
+            "router_bce": 0.39113807678222656,
+            "grad_norm": 1.414717197418213
+          },
+          "first": {
+            "deep_ce": 10.96957015991211,
+            "short_ce": 10.966322898864746,
+            "router_bce": 0.7020571231842041,
+            "grad_norm": 21.54931640625
+          },
+          "last": {
+            "deep_ce": 7.678627014160156,
+            "short_ce": 7.6834716796875,
+            "router_bce": 0.6388119459152222,
+            "grad_norm": 0.9722871780395508
+          }
+        },
+        "hybrid-repeat": {
+          "path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-hybrid-repeat/done.json",
+          "audit_path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-hybrid-repeat/audit.json",
+          "curve_path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-hybrid-repeat/curve.jsonl",
+          "steady_tps": 40461.49789384142,
+          "steady_wall_tps": 40451.78920920494,
+          "max_allocated_gib": 37.860652923583984,
+          "step2_sample_gradient_l2": 0.013344715115622444,
+          "recorded_max_absolute_difference": {
+            "deep_ce": 0.016832351684570312,
+            "short_ce": 0.02662181854248047,
+            "router_bce": 0.39113807678222656,
+            "grad_norm": 1.414717197418213
+          },
+          "first": {
+            "deep_ce": 10.96957015991211,
+            "short_ce": 10.966322898864746,
+            "router_bce": 0.7020571231842041,
+            "grad_norm": 21.54931640625
+          },
+          "last": {
+            "deep_ce": 7.678627014160156,
+            "short_ce": 7.6834716796875,
+            "router_bce": 0.6388119459152222,
+            "grad_norm": 0.9722871780395508
+          }
+        },
+        "base-repeat": {
+          "path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-base-repeat/done.json",
+          "audit_path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-base-repeat/audit.json",
+          "curve_path": "rocm/parity-hybrid-ck-aotriton-dual-gcd6/dynamic-base-repeat/curve.jsonl",
+          "steady_tps": 40049.22752179434,
+          "steady_wall_tps": 40039.22304263871,
+          "max_allocated_gib": 37.860652923583984,
+          "step2_sample_gradient_l2": 0.0,
+          "recorded_max_absolute_difference": {
+            "deep_ce": 0.0,
+            "short_ce": 0.0,
+            "router_bce": 0.0,
+            "grad_norm": 0.0
+          },
+          "first": {
+            "deep_ce": 10.969633102416992,
+            "short_ce": 10.966360092163086,
+            "router_bce": 0.7020553946495056,
+            "grad_norm": 21.547454833984375
+          },
+          "last": {
+            "deep_ce": 7.6884307861328125,
+            "short_ce": 7.6618852615356445,
+            "router_bce": 0.6238582134246826,
+            "grad_norm": 0.7957887649536133
+          }
+        }
+      }
+    },
+    "production_adoption": false,
+    "selection_reason": "Small end-to-end gain and reproducible short-run training differences"
+  },
+  "routing_group_grain": {
+    "tokens_per_update": 32768,
+    "rows_per_router_group": 8,
+    "context": 1024,
+    "tie_resolution": "earlier token first for equal positive gains",
+    "data_sha256": "dae692fac33261512d052e61e9e48ee9631af64a8663a4730822aab30934dde4",
+    "target_audit": "rocm/parity-router-group-grain-gcd6/target-check.json",
+    "timed_updates": 24,
+    "trials": {
+      "micro8": {
+        "path": "rocm/parity-router-group-grain-gcd6/micro8/done.json",
+        "audit": "rocm/parity-router-group-grain-gcd6/micro8/audit.json",
+        "cpu_initialized_weights_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "design": "rocm/parity-router-group-grain-gcd6/micro8/design.json",
+        "curve": "rocm/parity-router-group-grain-gcd6/micro8/curve.jsonl",
+        "microbatch": 8,
+        "data": "03a6537f4a08ef67212353ec458cce26762f9ec853f6ca0d752b0dbbc7c6d591",
+        "steady_tps": 34669.86323868914,
+        "steady_wall_tps": 34663.21833441175,
+        "max_allocated_gib": 13.997282981872559,
+        "step1_sample_gradient_relative_l2_to_gcd_micro8": 0.0,
+        "step1_deep_ce": 10.979314804077148,
+        "step1_short_ce": 10.97895622253418,
+        "step1_router_bce": 0.698850154876709,
+        "step32_deep_ce": 7.658172130584717,
+        "step32_short_ce": 7.673231601715088,
+        "step32_router_bce": 0.6138778924942017
+      },
+      "micro8-repeat": {
+        "path": "rocm/parity-router-group-grain-gcd6/micro8-repeat/done.json",
+        "audit": "rocm/parity-router-group-grain-gcd6/micro8-repeat/audit.json",
+        "cpu_initialized_weights_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "design": "rocm/parity-router-group-grain-gcd6/micro8-repeat/design.json",
+        "curve": "rocm/parity-router-group-grain-gcd6/micro8-repeat/curve.jsonl",
+        "microbatch": 8,
+        "data": "03a6537f4a08ef67212353ec458cce26762f9ec853f6ca0d752b0dbbc7c6d591",
+        "steady_tps": 34675.87520422479,
+        "steady_wall_tps": 34669.53046168746,
+        "max_allocated_gib": 13.997282981872559,
+        "step1_sample_gradient_relative_l2_to_gcd_micro8": 0.0,
+        "step1_deep_ce": 10.979314804077148,
+        "step1_short_ce": 10.97895622253418,
+        "step1_router_bce": 0.698850154876709,
+        "step32_deep_ce": 7.658172130584717,
+        "step32_short_ce": 7.673231601715088,
+        "step32_router_bce": 0.6138778924942017
+      },
+      "grouped32": {
+        "path": "rocm/parity-router-group-grain-gcd6/grouped32/done.json",
+        "audit": "rocm/parity-router-group-grain-gcd6/grouped32/audit.json",
+        "cpu_initialized_weights_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "design": "rocm/parity-router-group-grain-gcd6/grouped32/design.json",
+        "curve": "rocm/parity-router-group-grain-gcd6/grouped32/curve.jsonl",
+        "microbatch": 32,
+        "data": "03a6537f4a08ef67212353ec458cce26762f9ec853f6ca0d752b0dbbc7c6d591",
+        "steady_tps": 39961.3765068558,
+        "steady_wall_tps": 39949.95076921465,
+        "max_allocated_gib": 37.864437103271484,
+        "step1_sample_gradient_relative_l2_to_gcd_micro8": 0.0033963294204817024,
+        "step1_deep_ce": 10.979348182678223,
+        "step1_short_ce": 10.978962898254395,
+        "step1_router_bce": 0.698858916759491,
+        "step32_deep_ce": 7.668948650360107,
+        "step32_short_ce": 7.682661056518555,
+        "step32_router_bce": 0.5894294381141663
+      },
+      "grouped32-repeat": {
+        "path": "rocm/parity-router-group-grain-gcd6/grouped32-repeat/done.json",
+        "audit": "rocm/parity-router-group-grain-gcd6/grouped32-repeat/audit.json",
+        "cpu_initialized_weights_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "design": "rocm/parity-router-group-grain-gcd6/grouped32-repeat/design.json",
+        "curve": "rocm/parity-router-group-grain-gcd6/grouped32-repeat/curve.jsonl",
+        "microbatch": 32,
+        "data": "03a6537f4a08ef67212353ec458cce26762f9ec853f6ca0d752b0dbbc7c6d591",
+        "steady_tps": 40016.50034013174,
+        "steady_wall_tps": 40006.035782051025,
+        "max_allocated_gib": 37.864437103271484,
+        "step1_sample_gradient_relative_l2_to_gcd_micro8": 0.0033963294204817024,
+        "step1_deep_ce": 10.979348182678223,
+        "step1_short_ce": 10.978962898254395,
+        "step1_router_bce": 0.698858916759491,
+        "step32_deep_ce": 7.668948650360107,
+        "step32_short_ce": 7.682661056518555,
+        "step32_router_bce": 0.5894294381141663
+      },
+      "nvidia": {
+        "path": "4090-fineweb/router-grain8-stable/done.json",
+        "audit": "4090-fineweb/router-grain8-stable/audit.json",
+        "cpu_initialized_weights_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "design": "4090-fineweb/router-grain8-stable/design.json",
+        "curve": "4090-fineweb/router-grain8-stable/curve.jsonl",
+        "microbatch": 8,
+        "data": "03a6537f4a08ef67212353ec458cce26762f9ec853f6ca0d752b0dbbc7c6d591",
+        "steady_tps": 48309.88030982106,
+        "steady_wall_tps": 48302.77798949565,
+        "max_allocated_gib": 14.323492050170898,
+        "step1_sample_gradient_relative_l2_to_gcd_micro8": 0.0039728663834608866,
+        "step1_deep_ce": 10.979385375976562,
+        "step1_short_ce": 10.979001998901367,
+        "step1_router_bce": 0.6988481879234314,
+        "step32_deep_ce": 7.65721321105957,
+        "step32_short_ce": 7.642820358276367,
+        "step32_router_bce": 0.6214572191238403
+      }
+    },
+    "amd_micro8": 34672.86922145696,
+    "amd_grouped32": 39988.93842349377,
+    "nvidia_micro8": 48309.88030982106,
+    "amd_speedup": 1.1533207179389415,
+    "amd_grouped32_fraction_of_4090": 0.8277590043079509,
+    "production_entry_smoke": "rocm/parity-router-group-grain-gcd6/production-entry/done.json"
+  },
+  "split_gemm_and_ce": {
+    "projection": "rocm/parity-split-projections-gcd6/probe.json",
+    "vocabulary_split": "rocm/parity-vocab-ce-tiles-gcd4/probe.json",
+    "vocabulary_whole_row": "rocm/parity-vocab-ce-tiles-gcd4/whole-row.json"
+  },
+  "large_microbatch_and_streamed_vocabulary": {
+    "tokens_per_update": 196608,
+    "router_group_rows": 8,
+    "packed_sha256": "1a31119b02774da27f17176ed561de3e9719695072b319552dd3b47472698f12",
+    "initial_weights_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+    "trials": {
+      "b32-gcd6": {
+        "path": "rocm/parity-large-micro-router-grain/b32-gcd6/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b32-gcd6/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b32-gcd6/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b32-gcd6/curve.jsonl",
+        "steady_tps": 40691.93516294699,
+        "steady_wall_tps": 40684.63447666519,
+        "max_allocated_gib": 38.842918395996094,
+        "microbatch": 32,
+        "step1_relative_gradient_l2_vs_b32": 0.0,
+        "step1_bitwise_equal_to_b32": true,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "step8": {
+          "deep_ce": 8.013578414916992,
+          "short_ce": 8.02725601196289,
+          "router_bce": 0.6117839813232422,
+          "grad_norm": 1.1506505012512207
+        }
+      },
+      "b32-no-ddp-gcd6": {
+        "path": "rocm/parity-large-micro-router-grain/b32-no-ddp-gcd6/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b32-no-ddp-gcd6/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b32-no-ddp-gcd6/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b32-no-ddp-gcd6/curve.jsonl",
+        "steady_tps": 40553.88308205168,
+        "steady_wall_tps": 40547.619218438595,
+        "max_allocated_gib": 37.88732147216797,
+        "microbatch": 32,
+        "step1_relative_gradient_l2_vs_b32": 0.0021346630838990632,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.1755428314208984,
+          "short_ce": 2.0091915130615234,
+          "router_bce": 0.44190382957458496,
+          "grad_norm": 180.89367008209229
+        },
+        "step8": {
+          "deep_ce": 8.230344772338867,
+          "short_ce": 8.244685173034668,
+          "router_bce": 0.614948570728302,
+          "grad_norm": 1.4364142417907715
+        }
+      },
+      "b32-repeat-gcd6": {
+        "path": "rocm/parity-large-micro-router-grain/b32-repeat-gcd6/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b32-repeat-gcd6/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b32-repeat-gcd6/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b32-repeat-gcd6/curve.jsonl",
+        "steady_tps": 40790.5851214091,
+        "steady_wall_tps": 40782.90345339775,
+        "max_allocated_gib": 38.842918395996094,
+        "microbatch": 32,
+        "step1_relative_gradient_l2_vs_b32": 0.0,
+        "step1_bitwise_equal_to_b32": true,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "step8": {
+          "deep_ce": 8.013578414916992,
+          "short_ce": 8.02725601196289,
+          "router_bce": 0.6117839813232422,
+          "grad_norm": 1.1506505012512207
+        }
+      },
+      "b32-streamed-gcd6": {
+        "path": "rocm/parity-large-micro-router-grain/b32-streamed-gcd6/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b32-streamed-gcd6/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b32-streamed-gcd6/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b32-streamed-gcd6/curve.jsonl",
+        "steady_tps": 40649.426382388454,
+        "steady_wall_tps": 40641.07461821249,
+        "max_allocated_gib": 34.586952209472656,
+        "microbatch": 32,
+        "step1_relative_gradient_l2_vs_b32": 0.0,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "step8": {
+          "deep_ce": 8.013578414916992,
+          "short_ce": 8.02725601196289,
+          "router_bce": 0.6117839813232422,
+          "grad_norm": 1.1506505012512207
+        }
+      },
+      "b32-streamed-joint-gcd4": {
+        "path": "rocm/parity-large-micro-router-grain/b32-streamed-joint-gcd4/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b32-streamed-joint-gcd4/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b32-streamed-joint-gcd4/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b32-streamed-joint-gcd4/curve.jsonl",
+        "steady_tps": 40488.18171636847,
+        "steady_wall_tps": 40480.374341205796,
+        "max_allocated_gib": 34.44744110107422,
+        "microbatch": 32,
+        "step1_relative_gradient_l2_vs_b32": 0.0,
+        "step1_bitwise_equal_to_b32": true,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "step8": {
+          "deep_ce": 8.013578414916992,
+          "short_ce": 8.02725601196289,
+          "router_bce": 0.6117839813232422,
+          "grad_norm": 1.1506505012512207
+        }
+      },
+      "b48-base-gcd6": {
+        "path": "rocm/parity-large-micro-router-grain/b48-base-gcd6/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b48-base-gcd6/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b48-base-gcd6/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b48-base-gcd6/curve.jsonl",
+        "steady_tps": 39834.6500123734,
+        "steady_wall_tps": 39826.27283285956,
+        "max_allocated_gib": 55.50811767578125,
+        "microbatch": 48,
+        "step1_relative_gradient_l2_vs_b32": 0.0019023620774740373,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.2245655059814453,
+          "short_ce": 2.058436393737793,
+          "router_bce": 0.9806649088859558,
+          "grad_norm": 181.87136697769165
+        },
+        "step8": {
+          "deep_ce": 8.258954048156738,
+          "short_ce": 8.274834632873535,
+          "router_bce": 0.6185215711593628,
+          "grad_norm": 1.4905794858932495
+        }
+      },
+      "b48-gcd2": {
+        "path": "rocm/parity-large-micro-router-grain/b48-gcd2/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b48-gcd2/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b48-gcd2/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b48-gcd2/curve.jsonl",
+        "steady_tps": 40043.993177715565,
+        "steady_wall_tps": 40035.324171413195,
+        "max_allocated_gib": 55.50811767578125,
+        "microbatch": 48,
+        "step1_relative_gradient_l2_vs_b32": 0.0019023620774740373,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.2245655059814453,
+          "short_ce": 2.058436393737793,
+          "router_bce": 0.9806649088859558,
+          "grad_norm": 181.87136697769165
+        },
+        "step8": {
+          "deep_ce": 8.258954048156738,
+          "short_ce": 8.274834632873535,
+          "router_bce": 0.6185215711593628,
+          "grad_norm": 1.4905794858932495
+        }
+      },
+      "b48-tuned12-gcd6": {
+        "path": "rocm/parity-large-micro-router-grain/b48-tuned12-gcd6/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b48-tuned12-gcd6/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b48-tuned12-gcd6/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b48-tuned12-gcd6/curve.jsonl",
+        "steady_tps": 41452.63493916396,
+        "steady_wall_tps": 41443.3320527912,
+        "max_allocated_gib": 55.50811767578125,
+        "microbatch": 48,
+        "step1_relative_gradient_l2_vs_b32": 0.0021135249533428603,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.2282514572143555,
+          "short_ce": 2.055307388305664,
+          "router_bce": 0.9756871461868286,
+          "grad_norm": 182.9553427696228
+        },
+        "step8": {
+          "deep_ce": 8.346979141235352,
+          "short_ce": 8.360082626342773,
+          "router_bce": 0.6119183301925659,
+          "grad_norm": 1.5800999402999878
+        }
+      },
+      "b48-tuned12-joint-gcd4": {
+        "path": "rocm/parity-large-micro-router-grain/b48-tuned12-joint-gcd4/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b48-tuned12-joint-gcd4/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b48-tuned12-joint-gcd4/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b48-tuned12-joint-gcd4/curve.jsonl",
+        "steady_tps": 41315.470664786466,
+        "steady_wall_tps": 41308.90459965804,
+        "max_allocated_gib": 47.986045837402344,
+        "microbatch": 48,
+        "step1_relative_gradient_l2_vs_b32": 0.0021135249533428603,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.2282514572143555,
+          "short_ce": 2.055307388305664,
+          "router_bce": 0.9756871461868286,
+          "grad_norm": 182.9553427696228
+        },
+        "step8": {
+          "deep_ce": 8.346979141235352,
+          "short_ce": 8.360082626342773,
+          "router_bce": 0.6119183301925659,
+          "grad_norm": 1.5800999402999878
+        }
+      },
+      "b48-tuned8-gcd6": {
+        "path": "rocm/parity-large-micro-router-grain/b48-tuned8-gcd6/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b48-tuned8-gcd6/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b48-tuned8-gcd6/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b48-tuned8-gcd6/curve.jsonl",
+        "steady_tps": 40971.76861270865,
+        "steady_wall_tps": 40965.02763215045,
+        "max_allocated_gib": 55.50811767578125,
+        "microbatch": 48,
+        "step1_relative_gradient_l2_vs_b32": 0.0019215940385617295,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.206819534301758,
+          "short_ce": 2.036561965942383,
+          "router_bce": 0.5941201448440552,
+          "grad_norm": 181.9254994392395
+        },
+        "step8": {
+          "deep_ce": 8.281719207763672,
+          "short_ce": 8.294144630432129,
+          "router_bce": 0.6328579187393188,
+          "grad_norm": 1.540321707725525
+        }
+      },
+      "b64-streamed-4k-gcd4": {
+        "path": "rocm/parity-large-micro-router-grain/b64-streamed-4k-gcd4/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b64-streamed-4k-gcd4/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b64-streamed-4k-gcd4/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b64-streamed-4k-gcd4/curve.jsonl",
+        "steady_tps": 38679.016237057054,
+        "steady_wall_tps": 38670.65527681462,
+        "max_allocated_gib": 60.41838836669922,
+        "microbatch": 64,
+        "step1_relative_gradient_l2_vs_b32": 0.00207847710116649,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.235898017883301,
+          "short_ce": 2.0612001419067383,
+          "router_bce": 0.9928798079490662,
+          "grad_norm": 183.0815486907959
+        },
+        "step8": {
+          "deep_ce": 8.356115341186523,
+          "short_ce": 8.374748229980469,
+          "router_bce": 0.6110087037086487,
+          "grad_norm": 1.5921359062194824
+        }
+      },
+      "b64-streamed-8k-no-ddp-gcd4": {
+        "path": "rocm/parity-large-micro-router-grain/b64-streamed-8k-no-ddp-gcd4/done.json",
+        "audit": "rocm/parity-large-micro-router-grain/b64-streamed-8k-no-ddp-gcd4/audit.json",
+        "design": "rocm/parity-large-micro-router-grain/b64-streamed-8k-no-ddp-gcd4/design.json",
+        "curve": "rocm/parity-large-micro-router-grain/b64-streamed-8k-no-ddp-gcd4/curve.jsonl",
+        "steady_tps": 39173.44077295401,
+        "steady_wall_tps": 39167.24395699025,
+        "max_allocated_gib": 59.85143280029297,
+        "microbatch": 64,
+        "step1_relative_gradient_l2_vs_b32": 0.002284357331813711,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.174618721008301,
+          "short_ce": 2.0078372955322266,
+          "router_bce": 0.4572099447250366,
+          "grad_norm": 180.9138627052307
+        },
+        "step8": {
+          "deep_ce": 8.230360984802246,
+          "short_ce": 8.245414733886719,
+          "router_bce": 0.6133068203926086,
+          "grad_norm": 1.4315721988677979
+        }
+      },
+      "nvidia": {
+        "path": "4090-fineweb/large-router-grain/done.json",
+        "audit": "4090-fineweb/large-router-grain/audit.json",
+        "design": "4090-fineweb/large-router-grain/design.json",
+        "curve": "4090-fineweb/large-router-grain/curve.jsonl",
+        "steady_tps": 49001.639193445415,
+        "steady_wall_tps": 48996.607249983266,
+        "max_allocated_gib": 14.323492050170898,
+        "microbatch": 8,
+        "step1_relative_gradient_l2_vs_b32": 0.002267092680254431,
+        "step1_bitwise_equal_to_b32": false,
+        "max_metric_diff_vs_b32": {
+          "deep_ce": 2.216053009033203,
+          "short_ce": 2.043977737426758,
+          "router_bce": 0.75270015001297,
+          "grad_norm": 182.63691639900208
+        },
+        "step8": {
+          "deep_ce": 8.33053207397461,
+          "short_ce": 8.341072082519531,
+          "router_bce": 0.6589138507843018,
+          "grad_norm": 1.6294817924499512
+        }
+      }
+    },
+    "gemm_tuning": "rocm/parity-large-micro-router-grain/b48-tuning-complete/probe.json",
+    "tuning_table": "rocm/parity-large-micro-router-grain/b48-tuning-complete/tuning.csv",
+    "b64_all_vocab_oom_log": "rocm/parity-large-micro-router-grain/b64-memory-check-gcd4/step.log",
+    "b64_stream8k_60_gib_oom_log": "rocm/parity-large-micro-router-grain/b64-streamed-gcd4/step.log",
+    "b48_gain_over_b48_base": 1.0406175258547015,
+    "b48_gain_over_b32": 1.0174607951374939,
+    "b48_ratio_to_4090": 0.8459438423176009,
+    "b48_joint_memory_saved_gib": 7.522071838378906,
+    "b48_joint_step1_and_eight_logged_points_exact": true
+  },
+  "tail_micro_and_vocab_tuning": {
+    "fixture_checksums": "rocm/parity-tail-micro-16m/fixture-sha256.txt",
+    "fixture_manifest": "rocm/parity-tail-micro-16m/fixture-manifest.json",
+    "production_early_training": {
+      "b32": {
+        "path": "rocm/parity-tail-micro-16m/b32-gcd6/done.json",
+        "design": "rocm/parity-tail-micro-16m/b32-gcd6/design.json",
+        "audit": "rocm/parity-tail-micro-16m/b32-gcd6/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/b32-gcd6/curve.jsonl",
+        "micro_rows": 32,
+        "global_rows": 512,
+        "world": 1,
+        "steady_tps": 40870.823149384894,
+        "steady_wall_tps": 39251.450785498,
+        "max_allocated_gib": 38.842918395996094,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "dev": "rocm/parity-tail-micro-16m/b32-gcd6/dev.jsonl"
+      },
+      "b48_tail32": {
+        "path": "rocm/parity-tail-micro-16m/b48-joint-gcd4/done.json",
+        "design": "rocm/parity-tail-micro-16m/b48-joint-gcd4/design.json",
+        "audit": "rocm/parity-tail-micro-16m/b48-joint-gcd4/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/b48-joint-gcd4/curve.jsonl",
+        "micro_rows": 48,
+        "global_rows": 512,
+        "world": 1,
+        "steady_tps": 41344.337865155,
+        "steady_wall_tps": 39706.21648969824,
+        "max_allocated_gib": 47.986045837402344,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "dev": "rocm/parity-tail-micro-16m/b48-joint-gcd4/dev.jsonl"
+      },
+      "4090": {
+        "path": "4090-fineweb/tail-micro-16m/done.json",
+        "design": "4090-fineweb/tail-micro-16m/design.json",
+        "audit": "4090-fineweb/tail-micro-16m/audit.json",
+        "curve": "4090-fineweb/tail-micro-16m/curve.jsonl",
+        "micro_rows": 8,
+        "global_rows": 512,
+        "world": 1,
+        "steady_tps": 48827.504648476024,
+        "steady_wall_tps": 47014.116335907085,
+        "max_allocated_gib": 14.323492050170898,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "dev": "4090-fineweb/tail-micro-16m/dev.jsonl"
+      }
+    },
+    "max_amd_heldout_bpb_difference": {
+      "deep_bpb": 0.0007161240161885907,
+      "short_bpb": 0.0011031471119813396
+    },
+    "amd_b48_fraction_of_4090": 0.846742797175596,
+    "same_gcd0_relative_b48_speed": 1.018073047558776,
+    "tail_dp2_relative_sample_gradient_l2": 0.002734251854187011,
+    "tail_dp2_max_ce_difference": {
+      "deep_ce": 0.000728607177734375,
+      "short_ce": 0.0005645751953125
+    },
+    "vocab8k_relative_sample_gradient_l2": 0.0010637555614487477,
+    "vocab8k_replay_speedup": 1.0157702112700773,
+    "vocab8k_max_ce_difference": {
+      "deep_ce": 0.05552101135253906,
+      "short_ce": 0.05630302429199219
+    },
+    "short_trials": {
+      "b32-speed-same-gcd0": {
+        "path": "rocm/parity-tail-micro-16m/b32-speed-same-gcd0/done.json",
+        "design": "rocm/parity-tail-micro-16m/b32-speed-same-gcd0/design.json",
+        "audit": "rocm/parity-tail-micro-16m/b32-speed-same-gcd0/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/b32-speed-same-gcd0/curve.jsonl",
+        "micro_rows": 32,
+        "global_rows": 512,
+        "world": 1,
+        "steady_tps": 40673.25678398314,
+        "steady_wall_tps": 40671.818972710054,
+        "max_allocated_gib": 38.842918395996094,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37"
+      },
+      "b48-speed-same-gcd0": {
+        "path": "rocm/parity-tail-micro-16m/b48-speed-same-gcd0/done.json",
+        "design": "rocm/parity-tail-micro-16m/b48-speed-same-gcd0/design.json",
+        "audit": "rocm/parity-tail-micro-16m/b48-speed-same-gcd0/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/b48-speed-same-gcd0/curve.jsonl",
+        "micro_rows": 48,
+        "global_rows": 512,
+        "world": 1,
+        "steady_tps": 41408.34648821038,
+        "steady_wall_tps": 41406.91261369354,
+        "max_allocated_gib": 47.986045837402344,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37"
+      },
+      "b48-vocab8k-speed-gcd4": {
+        "path": "rocm/parity-tail-micro-16m/b48-vocab8k-speed-gcd4/done.json",
+        "design": "rocm/parity-tail-micro-16m/b48-vocab8k-speed-gcd4/design.json",
+        "audit": "rocm/parity-tail-micro-16m/b48-vocab8k-speed-gcd4/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/b48-vocab8k-speed-gcd4/curve.jsonl",
+        "micro_rows": 48,
+        "global_rows": 512,
+        "world": 1,
+        "steady_tps": 41408.99868014023,
+        "steady_wall_tps": 41407.386646840925,
+        "max_allocated_gib": 47.20781707763672,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37"
+      },
+      "dp2-16-plus-16": {
+        "path": "rocm/parity-tail-micro-16m/dp2-16-plus-16/done.json",
+        "design": "rocm/parity-tail-micro-16m/dp2-16-plus-16/design.json",
+        "audit": "rocm/parity-tail-micro-16m/dp2-16-plus-16/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/dp2-16-plus-16/curve.jsonl",
+        "micro_rows": 16,
+        "global_rows": 64,
+        "world": 2,
+        "steady_tps": 70008.04298444887,
+        "steady_wall_tps": 69961.85986371206,
+        "max_allocated_gib": 22.205568313598633,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "03a6537f4a08ef67212353ec458cce26762f9ec853f6ca0d752b0dbbc7c6d591"
+      },
+      "dp2-24-plus-8": {
+        "path": "rocm/parity-tail-micro-16m/dp2-24-plus-8/done.json",
+        "design": "rocm/parity-tail-micro-16m/dp2-24-plus-8/design.json",
+        "audit": "rocm/parity-tail-micro-16m/dp2-24-plus-8/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/dp2-24-plus-8/curve.jsonl",
+        "micro_rows": 24,
+        "global_rows": 64,
+        "world": 2,
+        "steady_tps": 69740.13672315102,
+        "steady_wall_tps": 69667.6520035546,
+        "max_allocated_gib": 29.619653701782227,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "03a6537f4a08ef67212353ec458cce26762f9ec853f6ca0d752b0dbbc7c6d591"
+      },
+      "vocab8k-base-gcd2": {
+        "path": "rocm/parity-tail-micro-16m/vocab8k-base-gcd2/done.json",
+        "design": "rocm/parity-tail-micro-16m/vocab8k-base-gcd2/design.json",
+        "audit": "rocm/parity-tail-micro-16m/vocab8k-base-gcd2/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/vocab8k-base-gcd2/curve.jsonl",
+        "micro_rows": 48,
+        "global_rows": 192,
+        "world": 1,
+        "steady_tps": 40869.792862980525,
+        "steady_wall_tps": 40865.242231116106,
+        "max_allocated_gib": 47.20781707763672,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "625f8f408f2fa3d78a0961fb776ab1cbf0f2d958c02ce3ab5add5b4794b2aef2"
+      },
+      "vocab8k-tuned-gcd2": {
+        "path": "rocm/parity-tail-micro-16m/vocab8k-tuned-gcd2/done.json",
+        "design": "rocm/parity-tail-micro-16m/vocab8k-tuned-gcd2/design.json",
+        "audit": "rocm/parity-tail-micro-16m/vocab8k-tuned-gcd2/audit.json",
+        "curve": "rocm/parity-tail-micro-16m/vocab8k-tuned-gcd2/curve.jsonl",
+        "micro_rows": 48,
+        "global_rows": 192,
+        "world": 1,
+        "steady_tps": 41514.31813099403,
+        "steady_wall_tps": 41510.6147166668,
+        "max_allocated_gib": 47.20781707763672,
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744",
+        "data_sha256": "625f8f408f2fa3d78a0961fb776ab1cbf0f2d958c02ce3ab5add5b4794b2aef2"
+      }
+    },
+    "hipblaslt_vocab_scan": "rocm/parity-vocab-lt-scan-gcd2/probe.json",
+    "hipblaslt_extended_tuning_table": "rocm/parity-vocab-lt-scan-gcd2/tuning.csv",
+    "projection_backward_overlap": "rocm/parity-projection-backward-overlap-gcd2/probe.json"
+  },
+  "fineweb_dp8_512row_communication_schedule": {
+    "hip_devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "tokens_per_update": 524288,
+    "router_group_rows": 8,
+    "training_tokens_ordinary_round": 10485760,
+    "fixture_digest": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+    "trials": {
+      "control": {
+        "path": "rocm/parity-communication-schedule-512/control/done.json",
+        "audit": "rocm/parity-communication-schedule-512/control/audit.json",
+        "curve": "rocm/parity-communication-schedule-512/control/curve.jsonl",
+        "timed_steps": 15,
+        "micro_rows": 16,
+        "steady_wall_tps": 280156.4337351343,
+        "max_allocated_gib": 22.207157135009766,
+        "bitwise_audit_matches_dp8_control": true,
+        "sampled_gradient_relative_l2_to_dp8_control": 0.0
+      },
+      "control-repeat": {
+        "path": "rocm/parity-communication-schedule-512/control-repeat/done.json",
+        "audit": "rocm/parity-communication-schedule-512/control-repeat/audit.json",
+        "curve": "rocm/parity-communication-schedule-512/control-repeat/curve.jsonl",
+        "timed_steps": 15,
+        "micro_rows": 16,
+        "steady_wall_tps": 278383.0552335116,
+        "max_allocated_gib": 22.207157135009766,
+        "bitwise_audit_matches_dp8_control": true,
+        "sampled_gradient_relative_l2_to_dp8_control": 0.0
+      },
+      "priority": {
+        "path": "rocm/parity-communication-schedule-512/priority/done.json",
+        "audit": "rocm/parity-communication-schedule-512/priority/audit.json",
+        "curve": "rocm/parity-communication-schedule-512/priority/curve.jsonl",
+        "timed_steps": 15,
+        "micro_rows": 16,
+        "steady_wall_tps": 278359.14465206285,
+        "max_allocated_gib": 22.207157135009766,
+        "bitwise_audit_matches_dp8_control": true,
+        "sampled_gradient_relative_l2_to_dp8_control": 0.0
+      },
+      "sharded-serial": {
+        "path": "rocm/parity-communication-schedule-512/sharded-serial/done.json",
+        "audit": "rocm/parity-communication-schedule-512/sharded-serial/audit.json",
+        "curve": "rocm/parity-communication-schedule-512/sharded-serial/curve.jsonl",
+        "timed_steps": 15,
+        "micro_rows": 16,
+        "steady_wall_tps": 274008.45116230537,
+        "max_allocated_gib": 21.723243713378906,
+        "bitwise_audit_matches_dp8_control": false,
+        "sampled_gradient_relative_l2_to_dp8_control": 0.00016100044310109305
+      },
+      "sharded-overlap": {
+        "path": "rocm/parity-communication-schedule-512/sharded-overlap/done.json",
+        "audit": "rocm/parity-communication-schedule-512/sharded-overlap/audit.json",
+        "curve": "rocm/parity-communication-schedule-512/sharded-overlap/curve.jsonl",
+        "timed_steps": 15,
+        "micro_rows": 16,
+        "steady_wall_tps": 280261.3100402716,
+        "max_allocated_gib": 21.723243713378906,
+        "bitwise_audit_matches_dp8_control": false,
+        "sampled_gradient_relative_l2_to_dp8_control": 0.00016100044310109305
+      },
+      "sharded-abba": {
+        "path": "rocm/parity-communication-schedule-512/sharded-abba/done.json",
+        "audit": "rocm/parity-communication-schedule-512/sharded-abba/audit.json",
+        "curve": "rocm/parity-communication-schedule-512/sharded-abba/curve.jsonl",
+        "timed_steps": 20,
+        "micro_rows": 16,
+        "steady_wall_tps": 279785.0065927968,
+        "max_allocated_gib": 21.723243713378906,
+        "bitwise_audit_matches_dp8_control": false,
+        "sampled_gradient_relative_l2_to_dp8_control": 0.00016100044310109305
+      },
+      "control-micro32": {
+        "path": "rocm/parity-communication-schedule-512/control-micro32/done.json",
+        "audit": "rocm/parity-communication-schedule-512/control-micro32/audit.json",
+        "curve": "rocm/parity-communication-schedule-512/control-micro32/curve.jsonl",
+        "timed_steps": 15,
+        "micro_rows": 32,
+        "steady_wall_tps": 295603.35725011147,
+        "max_allocated_gib": 38.842918395996094,
+        "bitwise_audit_matches_dp8_control": false,
+        "sampled_gradient_relative_l2_to_dp8_control": 0.0022539939613809234
+      },
+      "affinity-micro32": {
+        "path": "rocm/parity-communication-schedule-512/affinity-micro32/done.json",
+        "audit": "rocm/parity-communication-schedule-512/affinity-micro32/audit.json",
+        "curve": "rocm/parity-communication-schedule-512/affinity-micro32/curve.jsonl",
+        "timed_steps": 15,
+        "micro_rows": 32,
+        "steady_wall_tps": 297414.5361276343,
+        "max_allocated_gib": 38.842918395996094,
+        "bitwise_audit_matches_dp8_control": false,
+        "sampled_gradient_relative_l2_to_dp8_control": 0.0022539939613809234
+      }
+    },
+    "trace_update": 8,
+    "traces": {
+      "trace-control": {
+        "path": "rocm/parity-communication-schedule-512/trace-control/overlap.json",
+        "raw_archives": "rocm/parity-communication-schedule-512/trace-control/compact",
+        "rank_ready_spread_ms": 24.803331,
+        "critical_gradient_tail_ms": 2.21906
+      },
+      "trace-sharded": {
+        "path": "rocm/parity-communication-schedule-512/trace-sharded/overlap.json",
+        "raw_archives": "rocm/parity-communication-schedule-512/trace-sharded/compact",
+        "rank_ready_spread_ms": 20.328155,
+        "critical_gradient_tail_ms": 1.18305
+      }
+    },
+    "sharded_serial_overlap_abba": {
+      "timed_steps": 20,
+      "serial_average_ms": 1876.7622050989303,
+      "overlap_average_ms": 1869.350524598849,
+      "delta_ms_by_block": [
+        9.883411505143158,
+        1.5660120116081089,
+        -1.5016115066828206,
+        23.97928249411052,
+        3.131307996227406
+      ],
+      "relative_throughput_gain": 0.003964842549618597
+    },
+    "original_reduction_kept": true
+  },
+  "single_gcd_wave64_attention": {
+    "trace_step": 5,
+    "profiles": {
+      "b48-amd": {
+        "budget": "rocm/parity-single-update-timeline/b48-amd/budget.json",
+        "trace": "b48-amd",
+        "training_update_ms": 12623.035748998518,
+        "gpu_kernel_ms": 12601.166225000014,
+        "gemm_ms": 7731.473159999992,
+        "attention_ms": 2789.223900000001
+      },
+      "b8-4090": {
+        "budget": "rocm/parity-single-update-timeline/b8-4090/budget.json",
+        "trace": "b8-4090",
+        "training_update_ms": 10737.4147051014,
+        "gpu_kernel_ms": 10531.99533200016,
+        "gemm_ms": 6906.752712000138,
+        "attention_ms": 1174.4788889999957
+      }
+    },
+    "training_trials": {
+      "b48-amd-eval": {
+        "attention_implementation": "aotriton-0.11.2-v2",
+        "done": "rocm/parity-single-update-timeline/b48-amd-eval/done.json",
+        "design": "rocm/parity-single-update-timeline/b48-amd-eval/design.json",
+        "heldout": "rocm/parity-single-update-timeline/b48-amd-eval/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/b48-amd-eval/audit.json",
+        "training_tps": 41453.35964113915,
+        "wall_tps_includes_heldout": 38147.952458785956,
+        "tokens": 4194304,
+        "micro_rows": 48,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.6941638709820412,
+        "short_bpb": 2.7003453694371773,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 47.986045837402344,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b48-ck": {
+        "attention_implementation": "ck-forward-aotriton-backward",
+        "done": "rocm/parity-single-update-timeline/b48-ck/done.json",
+        "design": "rocm/parity-single-update-timeline/b48-ck/design.json",
+        "heldout": "rocm/parity-single-update-timeline/b48-ck/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/b48-ck/audit.json",
+        "training_tps": 42039.94715932618,
+        "wall_tps_includes_heldout": 38748.59908805242,
+        "tokens": 4194304,
+        "micro_rows": 48,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.6914682302659365,
+        "short_bpb": 2.6978185397047745,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 47.986045837402344,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b48-packed": {
+        "attention_implementation": "aotriton-forward-wave64-b48",
+        "done": "rocm/parity-single-update-timeline/b48-packed/done.json",
+        "design": "rocm/parity-single-update-timeline/b48-packed/design.json",
+        "heldout": "rocm/parity-single-update-timeline/b48-packed/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/b48-packed/audit.json",
+        "training_tps": 43102.019565173825,
+        "wall_tps_includes_heldout": 39568.01098555063,
+        "tokens": 4194304,
+        "micro_rows": 48,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.704345467517836,
+        "short_bpb": 2.7108604766231315,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 47.981651306152344,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b48-pipeline": {
+        "attention_implementation": "aotriton-forward-wave64-pipeline-b32-b48",
+        "done": "rocm/parity-single-update-timeline/b48-pipeline/done.json",
+        "design": "rocm/parity-single-update-timeline/b48-pipeline/design.json",
+        "heldout": "rocm/parity-single-update-timeline/b48-pipeline/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/b48-pipeline/audit.json",
+        "training_tps": 43660.782936815376,
+        "wall_tps_includes_heldout": 40081.07414991794,
+        "tokens": 4194304,
+        "micro_rows": 48,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.692566745672007,
+        "short_bpb": 2.6991103024383656,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 47.981651306152344,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b16-4090": {
+        "attention_implementation": "pytorch-cuda-flash-sdpa",
+        "done": "rocm/parity-single-update-timeline/b16-4090/done.json",
+        "design": "rocm/parity-single-update-timeline/b16-4090/design.json",
+        "heldout": "rocm/parity-single-update-timeline/b16-4090/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/b16-4090/audit.json",
+        "training_tps": 49655.851930295146,
+        "wall_tps_includes_heldout": 43044.8087673141,
+        "tokens": 4194304,
+        "micro_rows": 16,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.6860931885376687,
+        "short_bpb": 2.6931982159538723,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 20.88959312438965,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b48-packed-16m": {
+        "attention_implementation": "aotriton-forward-wave64-b48",
+        "done": "rocm/parity-single-update-timeline/b48-packed-16m/done.json",
+        "design": "rocm/parity-single-update-timeline/b48-packed-16m/design.json",
+        "heldout": "rocm/parity-single-update-timeline/b48-packed-16m/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/b48-packed-16m/audit.json",
+        "training_tps": 42961.2334002095,
+        "wall_tps_includes_heldout": 41202.92497116137,
+        "tokens": 16777216,
+        "micro_rows": 48,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.3894448154006964,
+        "short_bpb": 2.3812311452680675,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 47.981651306152344,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b48-packed-ck-16m": {
+        "attention_implementation": "ck-forward-wave64-b48",
+        "done": "rocm/parity-single-update-timeline/b48-packed-ck-16m/done.json",
+        "design": "rocm/parity-single-update-timeline/b48-packed-ck-16m/design.json",
+        "heldout": "rocm/parity-single-update-timeline/b48-packed-ck-16m/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/b48-packed-ck-16m/audit.json",
+        "training_tps": 43393.87168128728,
+        "wall_tps_includes_heldout": 41651.26813264651,
+        "tokens": 16777216,
+        "micro_rows": 48,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.353599020502081,
+        "short_bpb": 2.3520350666851173,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 47.981651306152344,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b16-4090-16m": {
+        "attention_implementation": "pytorch-cuda-flash-sdpa",
+        "done": "rocm/parity-single-update-timeline/b16-4090-16m/done.json",
+        "design": "rocm/parity-single-update-timeline/b16-4090-16m/design.json",
+        "heldout": "rocm/parity-single-update-timeline/b16-4090-16m/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/b16-4090-16m/audit.json",
+        "training_tps": 49533.75634373805,
+        "wall_tps_includes_heldout": 47666.53670442579,
+        "tokens": 16777216,
+        "micro_rows": 16,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.365297989150673,
+        "short_bpb": 2.368909660742798,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 20.892181396484375,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "dp2-base": {
+        "attention_implementation": "aotriton-0.11.2-v2",
+        "done": "rocm/parity-single-update-timeline/dp2-base/done.json",
+        "design": "rocm/parity-single-update-timeline/dp2-base/design.json",
+        "heldout": "rocm/parity-single-update-timeline/dp2-base/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/dp2-base/audit.json",
+        "training_tps": 78005.25036405755,
+        "wall_tps_includes_heldout": 62576.21740246063,
+        "tokens": 5242880,
+        "micro_rows": 32,
+        "world": 2,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.575788799012307,
+        "short_bpb": 2.578592681879745,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 38.842918395996094,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "dp2-pipeline": {
+        "attention_implementation": "aotriton-forward-wave64-pipeline-b32-b48",
+        "done": "rocm/parity-single-update-timeline/dp2-pipeline/done.json",
+        "design": "rocm/parity-single-update-timeline/dp2-pipeline/design.json",
+        "heldout": "rocm/parity-single-update-timeline/dp2-pipeline/dev.jsonl",
+        "audit": "rocm/parity-single-update-timeline/dp2-pipeline/audit.json",
+        "training_tps": 80324.98233442014,
+        "wall_tps_includes_heldout": 74944.30475837395,
+        "tokens": 5242880,
+        "micro_rows": 32,
+        "world": 2,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.5479719654399755,
+        "short_bpb": 2.549142363552379,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 38.843284606933594,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b48-reference-16m": {
+        "attention_implementation": "aotriton-0.11.2-v2",
+        "done": "rocm/parity-tail-micro-16m/b48-joint-gcd4/done.json",
+        "design": "rocm/parity-tail-micro-16m/b48-joint-gcd4/design.json",
+        "heldout": "rocm/parity-tail-micro-16m/b48-joint-gcd4/dev.jsonl",
+        "audit": "rocm/parity-tail-micro-16m/b48-joint-gcd4/audit.json",
+        "training_tps": 41344.337865155,
+        "wall_tps_includes_heldout": 39706.21648969824,
+        "tokens": 16777216,
+        "micro_rows": 48,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.3617927904251688,
+        "short_bpb": 2.3661726778381853,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 47.986045837402344,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      },
+      "b8-4090-16m": {
+        "attention_implementation": "pytorch-cuda-flash-sdpa",
+        "done": "4090-fineweb/tail-micro-16m/done.json",
+        "design": "4090-fineweb/tail-micro-16m/design.json",
+        "heldout": "4090-fineweb/tail-micro-16m/dev.jsonl",
+        "audit": "4090-fineweb/tail-micro-16m/audit.json",
+        "training_tps": 48827.504648476024,
+        "wall_tps_includes_heldout": 47014.116335907085,
+        "tokens": 16777216,
+        "micro_rows": 8,
+        "world": 1,
+        "global_tokens_per_update": 524288,
+        "deep_bpb": 2.345180126754172,
+        "short_bpb": 2.344352071951018,
+        "heldout_bytes": 2421700,
+        "peak_allocated_gib": 14.323492050170898,
+        "fixture_sha256": "200ef44bcc549de53f594e8599834e1262958fd3b03c157f82c1c5d9bb0e1d37",
+        "initial_sha256": "cce9ea4c7c729a674073129e2dc0f6881b36eb107001b8e4850b448d68a51744"
+      }
+    },
+    "deltas_against_matched_rocm_control": {
+      "b48-ck": {
+        "reference": "b48-amd-eval",
+        "tokens_per_second_fractional_change": 0.014150542278481337,
+        "heldout_deep_bpb_delta": -0.00269564071610473,
+        "heldout_short_bpb_delta": -0.0025268297324028133,
+        "sampled_gradient_relative_l2": 0.0016959207878062513
+      },
+      "b48-packed": {
+        "reference": "b48-amd-eval",
+        "tokens_per_second_fractional_change": 0.03977144285305445,
+        "heldout_deep_bpb_delta": 0.010181596535794757,
+        "heldout_short_bpb_delta": 0.010515107185954164,
+        "sampled_gradient_relative_l2": 0.0006032841948208363
+      },
+      "b48-pipeline": {
+        "reference": "b48-amd-eval",
+        "tokens_per_second_fractional_change": 0.053250769413766275,
+        "heldout_deep_bpb_delta": -0.0015971253100341976,
+        "heldout_short_bpb_delta": -0.001235066998811707,
+        "sampled_gradient_relative_l2": 0.0006440733245380596
+      },
+      "b48-packed-16m": {
+        "reference": "b48-reference-16m",
+        "tokens_per_second_fractional_change": 0.03910802829466076,
+        "heldout_deep_bpb_delta": 0.027652024975527656,
+        "heldout_short_bpb_delta": 0.01505846742988215,
+        "sampled_gradient_relative_l2": 0.0006032841948208363
+      },
+      "b48-packed-ck-16m": {
+        "reference": "b48-reference-16m",
+        "tokens_per_second_fractional_change": 0.049572297488881256,
+        "heldout_deep_bpb_delta": -0.008193769923087846,
+        "heldout_short_bpb_delta": -0.014137611153067997,
+        "sampled_gradient_relative_l2": 0.0016618084528467138
+      },
+      "dp2-pipeline": {
+        "reference": "dp2-base",
+        "tokens_per_second_fractional_change": 0.029738151721021344,
+        "heldout_deep_bpb_delta": -0.027816833572331667,
+        "heldout_short_bpb_delta": -0.029450318327366,
+        "sampled_gradient_relative_l2": 0.0006210380039333531
+      }
+    },
+    "aotriton_release_recheck": "rocm/parity-single-update-timeline/aotriton-014/operators.json",
+    "aotriton_release_assets": {
+      "shared_sha256": "02370004391255af58141068d83df1b50786a1046df6ef49d0e2509b9537b61b",
+      "gfx90a_sha256": "7cc293803aa73bd223554d51a77fab50fd37b0bdb9d5e874f7e2997f4390b9c5"
+    },
+    "backward_search": {
+      "initial": "rocm/parity-single-update-timeline/wave64-causal-tiles/probe.json",
+      "multi_shape": "rocm/parity-single-update-timeline/wave64-causal-tiles/smaller-batches.json",
+      "pipeline": "rocm/parity-single-update-timeline/wave64-causal-tiles/pipeline.json"
+    },
+    "implementation_sha256": "5007c86e25c4a8c032ad9f0b51b83525a7e5bbc92148f15eb8e5104616906a56"
+  },
+  "single_gcd_ck_wave64_replicates": {
+    "paired_training": {
+      "seed379": {
+        "base": "rocm/parity-tail-micro-16m/b48-joint-gcd4/done.json",
+        "candidate": "rocm/parity-attention-two-seeds/379-pipeline-ck/done.json",
+        "base_dev": "rocm/parity-tail-micro-16m/b48-joint-gcd4/dev.jsonl",
+        "candidate_dev": "rocm/parity-attention-two-seeds/379-pipeline-ck/dev.jsonl",
+        "hip_device": 4,
+        "candidate_gradient_relative_l2": 0.001657845517545523,
+        "train_tokens": 16777216,
+        "steps": 32,
+        "measured_steps": 24,
+        "baseline_tps": 41344.337865155,
+        "candidate_tps": 43803.00072059167,
+        "throughput_change": 0.059467946093504365,
+        "deep_bpb_change": 0.00979112902612611,
+        "short_bpb_change": 0.0048522645407631515,
+        "peak_gib_change": -0.00439453125
+      },
+      "seed211": {
+        "base": "rocm/parity-attention-two-seeds/211-base/done.json",
+        "candidate": "rocm/parity-attention-two-seeds/211-pipeline-ck/done.json",
+        "base_dev": "rocm/parity-attention-two-seeds/211-base/dev.jsonl",
+        "candidate_dev": "rocm/parity-attention-two-seeds/211-pipeline-ck/dev.jsonl",
+        "hip_device": 2,
+        "candidate_gradient_relative_l2": 0.0016308226962010162,
+        "train_tokens": 16777216,
+        "steps": 32,
+        "measured_steps": 24,
+        "baseline_tps": 41691.4574529841,
+        "candidate_tps": 44189.59401399035,
+        "throughput_change": 0.05991962655235605,
+        "deep_bpb_change": 0.019964216042515748,
+        "short_bpb_change": 0.0185915694781964,
+        "peak_gib_change": -0.00439453125
+      },
+      "entry_wave64": {
+        "base": "rocm/parity-attention-two-seeds/entry-base/done.json",
+        "candidate": "rocm/parity-attention-two-seeds/entry-wave64/done.json",
+        "base_dev": "rocm/parity-attention-two-seeds/entry-base/dev.jsonl",
+        "candidate_dev": "rocm/parity-attention-two-seeds/entry-wave64/dev.jsonl",
+        "hip_device": 4,
+        "candidate_gradient_relative_l2": 0.0013806637668470735,
+        "train_tokens": 655360,
+        "steps": 5,
+        "measured_steps": 3,
+        "baseline_tps": 41231.55285391997,
+        "candidate_tps": 42682.7038033636,
+        "throughput_change": 0.035195156354768775,
+        "deep_bpb_change": -0.008850154686391054,
+        "short_bpb_change": -0.008505920546742818,
+        "peak_gib_change": 0.002197265625
+      },
+      "entry_ck_wave64": {
+        "base": "rocm/parity-attention-two-seeds/entry-base/done.json",
+        "candidate": "rocm/parity-attention-two-seeds/entry-ck-wave64/done.json",
+        "base_dev": "rocm/parity-attention-two-seeds/entry-base/dev.jsonl",
+        "candidate_dev": "rocm/parity-attention-two-seeds/entry-ck-wave64/dev.jsonl",
+        "hip_device": 4,
+        "candidate_gradient_relative_l2": 0.002886597468157152,
+        "train_tokens": 655360,
+        "steps": 5,
+        "measured_steps": 3,
+        "baseline_tps": 41231.55285391997,
+        "candidate_tps": 43689.9504572692,
+        "throughput_change": 0.05962418180220208,
+        "deep_bpb_change": -0.006030770095641458,
+        "short_bpb_change": 0.004189804476789849,
+        "peak_gib_change": 0.002197265625
+      },
+      "joined_tail": {
+        "base": "rocm/parity-attention-two-seeds/379-short-separate/done.json",
+        "candidate": "rocm/parity-attention-two-seeds/379-retry-short-joined/done.json",
+        "base_dev": "rocm/parity-attention-two-seeds/379-short-separate/dev.jsonl",
+        "candidate_dev": "rocm/parity-attention-two-seeds/379-retry-short-joined/dev.jsonl",
+        "hip_device": 0,
+        "candidate_gradient_relative_l2": 0.0007447499175315791,
+        "train_tokens": 3145728,
+        "steps": 6,
+        "measured_steps": 3,
+        "baseline_tps": 43783.675924435636,
+        "candidate_tps": 43607.634029654975,
+        "throughput_change": -0.004020719847380616,
+        "deep_bpb_change": 0.0034094802917912226,
+        "short_bpb_change": 0.005335093377971667,
+        "peak_gib_change": 0.10400390625
+      },
+      "micro56": {
+        "base": "rocm/parity-attention-two-seeds/379-short-micro48/done.json",
+        "candidate": "rocm/parity-attention-two-seeds/379-short-micro56/done.json",
+        "base_dev": "rocm/parity-attention-two-seeds/379-short-micro48/dev.jsonl",
+        "candidate_dev": "rocm/parity-attention-two-seeds/379-short-micro56/dev.jsonl",
+        "hip_device": 6,
+        "candidate_gradient_relative_l2": 0.0013041723884281691,
+        "train_tokens": 3145728,
+        "steps": 6,
+        "measured_steps": 3,
+        "baseline_tps": 43819.32191451677,
+        "candidate_tps": 42196.58236567959,
+        "throughput_change": -0.03703251163956478,
+        "deep_bpb_change": 0.0008351157736314896,
+        "short_bpb_change": -0.0015840129371387235,
+        "peak_gib_change": 6.7698974609375
+      },
+      "micro56_tuned": {
+        "base": "rocm/parity-attention-two-seeds/379-short-micro48/done.json",
+        "candidate": "rocm/parity-attention-two-seeds/379-tuned-micro56/done.json",
+        "base_dev": "rocm/parity-attention-two-seeds/379-short-micro48/dev.jsonl",
+        "candidate_dev": "rocm/parity-attention-two-seeds/379-tuned-micro56/dev.jsonl",
+        "hip_device": 6,
+        "candidate_gradient_relative_l2": 0.001325019112068946,
+        "train_tokens": 3145728,
+        "steps": 6,
+        "measured_steps": 3,
+        "baseline_tps": 43819.32191451677,
+        "candidate_tps": 43092.54339721077,
+        "throughput_change": -0.016585800180199173,
+        "deep_bpb_change": 0.00011886975181241155,
+        "short_bpb_change": 0.0024196807879337534,
+        "peak_gib_change": 6.7698974609375
+      }
+    },
+    "nvidia_reference_tps": 49533.75634373805,
+    "same_seed379_fraction_of_4090": 0.8843060561896826,
+    "short_sweep_hipblaslt_provenance": {
+      "32_or_48": "rocm/parity-attention-two-seeds/projection-lt/operators.json",
+      "8_or_56": "rocm/parity-attention-two-seeds/projection-lt-micro56/operators.json"
+    },
+    "fused_kv_atomic_runs": "rocm/parity-attention-two-seeds/fused-kv/operators.json",
+    "split_kv_concurrent_runs": "rocm/parity-attention-two-seeds/fused-kv/streams.json",
+    "entry_dispatch_trace": "rocm/parity-attention-two-seeds/entry-fallback-trace/dispatch.json",
+    "optional_flag": "--gfx90a-attention ck-wave64"
+  },
+  "dp8_fp32_collective_overlap_b512": {
+    "summary": "rocm/parity-dp8-collective-contention/summary.json",
+    "global_tokens_per_update": 524288,
+    "default_mean_wall_tps": 295249.472381411,
+    "rccl_avg_mean_wall_tps": 296325.3651426118,
+    "default_tail_after_last_rank_ms": 2.202407,
+    "rccl_avg_tail_after_last_rank_ms": 2.253588,
+    "rccl_avg_step_2_update_bitwise_matches": true
+  },
+  "grouped_wave64_backward": {
+    "summary": "rocm/parity-attention-tile-order/summary.json",
+    "train_tokens_per_case": 16777216,
+    "seed_211_old_wave64_tps": 43790.41084713937,
+    "seed_211_grouped_wave64_tps": 44348.89916797625,
+    "seed_211_wave64_step_1_bitwise_match": true,
+    "seed_211_wave64_dev_records_match": true,
+    "seed_379_grouped_wave64_tps": 44078.1531958594,
+    "seed_379_4090_referenced_tps": 49533.75634373805,
+    "seed_379_fraction_of_4090": 0.889860903945591
+  },
+  "aotriton_bitwise_backward": {
+    "report": "rocm/parity-aotriton-schedule/summary.json",
+    "seed_211_tps": 44329.06548002669,
+    "seed_379_tps": 43916.12022621287,
+    "seed_379_fraction_of_4090": 0.8865897413767339,
+    "first_update_and_dev_equal_for_both_seeds": true
+  },
+  "rccl_overlap_with_aotriton_ordered_backward": {
+    "report": "rocm/parity-rccl-protocol-dp2/summary.json",
+    "batch_tokens": 524288,
+    "dp2_default_mean_tps": 79111.21556958697,
+    "dp4_abba_overlap_tps": 158390.40503601075,
+    "dp4_abba_deferred_tps": 158621.27394228085
+  },
+  "wide_aotriton_and_tensile": {
+    "summary": "rocm/parity-large-exact/summary.json",
+    "micro56_tps": 43040.81801852031,
+    "micro64_tps": 42260.76338572541,
+    "timeline_differences_ms": {
+      "gemm": 890.4947230000334,
+      "attention": 853.488111999998,
+      "vocabulary_cross_entropy": 193.593687
+    }
+  },
+  "dp4_vocabulary_stream": {
+    "summary": "rocm/parity-dp4-stream-head/summary.json",
+    "b32_baseline_tps": 159593.8960646202,
+    "b48_no_stream_tps": 161069.3902457959,
+    "b48_stream_mean_tps": 161264.97835178452,
+    "b48_stream_peak_gib_saved": 7.528663635253906,
+    "attention_sweep": "rocm/parity-attention-wide-tiles/summary.json"
+  }
+}

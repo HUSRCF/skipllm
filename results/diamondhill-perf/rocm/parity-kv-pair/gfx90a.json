@@ -1,0 +1,702 @@
+{
+  "target": "gfx90a offline compiler",
+  "triton": "3.6.0",
+  "cases": [
+    {
+      "batch": 32,
+      "waves": 2,
+      "mode": "separate",
+      "vgprs": 256,
+      "sgprs": 68,
+      "spills": 4,
+      "lds_bytes": 8192,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 2], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 208,
+      "lds_writes": 80,
+      "barriers": 27
+    },
+    {
+      "batch": 32,
+      "waves": 2,
+      "mode": "score_pair",
+      "vgprs": 256,
+      "sgprs": 44,
+      "spills": 84,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 2], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 304,
+      "lds_writes": 52,
+      "barriers": 21
+    },
+    {
+      "batch": 32,
+      "waves": 2,
+      "mode": "kv_pair",
+      "vgprs": 256,
+      "sgprs": 68,
+      "spills": 5,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 208,
+      "lds_writes": 112,
+      "barriers": 31
+    },
+    {
+      "batch": 32,
+      "waves": 2,
+      "mode": "both_pairs",
+      "vgprs": 256,
+      "sgprs": 100,
+      "spills": 35,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 416,
+      "lds_writes": 108,
+      "barriers": 33
+    },
+    {
+      "batch": 32,
+      "waves": 2,
+      "mode": "persistent_pair",
+      "score_waves": [
+        1,
+        2,
+        1
+      ],
+      "grad_waves": [
+        1,
+        1,
+        2
+      ],
+      "vgprs": 256,
+      "sgprs": 60,
+      "spills": 49,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 1, 2], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 2, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 112,
+      "lds_writes": 108,
+      "barriers": 33
+    },
+    {
+      "batch": 32,
+      "waves": 2,
+      "mode": "persistent_pair",
+      "score_waves": [
+        2,
+        1,
+        1
+      ],
+      "grad_waves": [
+        1,
+        1,
+        2
+      ],
+      "vgprs": 246,
+      "sgprs": 53,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 1, 2], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 104,
+      "lds_writes": 104,
+      "barriers": 33
+    },
+    {
+      "batch": 32,
+      "waves": 2,
+      "mode": "persistent_pair",
+      "score_waves": [
+        1,
+        2,
+        1
+      ],
+      "grad_waves": [
+        2,
+        1,
+        1
+      ],
+      "vgprs": 256,
+      "sgprs": 60,
+      "spills": 59,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 2, 1], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 80,
+      "lds_writes": 76,
+      "barriers": 31
+    },
+    {
+      "batch": 32,
+      "waves": 2,
+      "mode": "persistent_pair",
+      "score_waves": [
+        2,
+        1,
+        1
+      ],
+      "grad_waves": [
+        2,
+        1,
+        1
+      ],
+      "vgprs": 256,
+      "sgprs": 53,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 72,
+      "lds_writes": 72,
+      "barriers": 31
+    },
+    {
+      "batch": 32,
+      "waves": 4,
+      "mode": "separate",
+      "vgprs": 241,
+      "sgprs": 63,
+      "spills": 0,
+      "lds_bytes": 8192,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 4], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 208,
+      "lds_writes": 76,
+      "barriers": 27
+    },
+    {
+      "batch": 32,
+      "waves": 4,
+      "mode": "score_pair",
+      "vgprs": 256,
+      "sgprs": 44,
+      "spills": 72,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 4], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 288,
+      "lds_writes": 18,
+      "barriers": 21
+    },
+    {
+      "batch": 32,
+      "waves": 4,
+      "mode": "kv_pair",
+      "vgprs": 255,
+      "sgprs": 32,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 192,
+      "lds_writes": 76,
+      "barriers": 31
+    },
+    {
+      "batch": 32,
+      "waves": 4,
+      "mode": "both_pairs",
+      "vgprs": 256,
+      "sgprs": 76,
+      "spills": 52,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 312,
+      "lds_writes": 22,
+      "barriers": 33
+    },
+    {
+      "batch": 32,
+      "waves": 4,
+      "mode": "persistent_pair",
+      "score_waves": [
+        1,
+        4,
+        1
+      ],
+      "grad_waves": [
+        1,
+        1,
+        4
+      ],
+      "vgprs": 244,
+      "sgprs": 83,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 1, 4], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 4, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 60,
+      "lds_writes": 50,
+      "barriers": 33
+    },
+    {
+      "batch": 32,
+      "waves": 4,
+      "mode": "persistent_pair",
+      "score_waves": [
+        4,
+        1,
+        1
+      ],
+      "grad_waves": [
+        1,
+        1,
+        4
+      ],
+      "vgprs": 202,
+      "sgprs": 83,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 1, 4], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 52,
+      "lds_writes": 48,
+      "barriers": 33
+    },
+    {
+      "batch": 32,
+      "waves": 4,
+      "mode": "persistent_pair",
+      "score_waves": [
+        1,
+        4,
+        1
+      ],
+      "grad_waves": [
+        4,
+        1,
+        1
+      ],
+      "vgprs": 249,
+      "sgprs": 53,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 4, 1], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 60,
+      "lds_writes": 50,
+      "barriers": 31
+    },
+    {
+      "batch": 32,
+      "waves": 4,
+      "mode": "persistent_pair",
+      "score_waves": [
+        4,
+        1,
+        1
+      ],
+      "grad_waves": [
+        4,
+        1,
+        1
+      ],
+      "vgprs": 196,
+      "sgprs": 53,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 64,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 52,
+      "lds_writes": 48,
+      "barriers": 31
+    },
+    {
+      "batch": 48,
+      "waves": 2,
+      "mode": "separate",
+      "vgprs": 234,
+      "sgprs": 64,
+      "spills": 0,
+      "lds_bytes": 8192,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 2], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 112,
+      "lds_writes": 40,
+      "barriers": 15
+    },
+    {
+      "batch": 48,
+      "waves": 2,
+      "mode": "score_pair",
+      "vgprs": 256,
+      "sgprs": 60,
+      "spills": 36,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 2], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 168,
+      "lds_writes": 28,
+      "barriers": 11
+    },
+    {
+      "batch": 48,
+      "waves": 2,
+      "mode": "kv_pair",
+      "vgprs": 229,
+      "sgprs": 63,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 112,
+      "lds_writes": 56,
+      "barriers": 19
+    },
+    {
+      "batch": 48,
+      "waves": 2,
+      "mode": "both_pairs",
+      "vgprs": 220,
+      "sgprs": 65,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 224,
+      "lds_writes": 56,
+      "barriers": 19
+    },
+    {
+      "batch": 48,
+      "waves": 2,
+      "mode": "persistent_pair",
+      "score_waves": [
+        1,
+        2,
+        1
+      ],
+      "grad_waves": [
+        1,
+        1,
+        2
+      ],
+      "vgprs": 254,
+      "sgprs": 100,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 1, 2], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 2, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 64,
+      "lds_writes": 60,
+      "barriers": 19
+    },
+    {
+      "batch": 48,
+      "waves": 2,
+      "mode": "persistent_pair",
+      "score_waves": [
+        2,
+        1,
+        1
+      ],
+      "grad_waves": [
+        1,
+        1,
+        2
+      ],
+      "vgprs": 218,
+      "sgprs": 100,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 1, 2], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 56,
+      "lds_writes": 56,
+      "barriers": 19
+    },
+    {
+      "batch": 48,
+      "waves": 2,
+      "mode": "persistent_pair",
+      "score_waves": [
+        1,
+        2,
+        1
+      ],
+      "grad_waves": [
+        2,
+        1,
+        1
+      ],
+      "vgprs": 256,
+      "sgprs": 100,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 2, 1], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 48,
+      "lds_writes": 44,
+      "barriers": 17
+    },
+    {
+      "batch": 48,
+      "waves": 2,
+      "mode": "persistent_pair",
+      "score_waves": [
+        2,
+        1,
+        1
+      ],
+      "grad_waves": [
+        2,
+        1,
+        1
+      ],
+      "vgprs": 232,
+      "sgprs": 100,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [2, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 40,
+      "lds_writes": 40,
+      "barriers": 17
+    },
+    {
+      "batch": 48,
+      "waves": 4,
+      "mode": "separate",
+      "vgprs": 218,
+      "sgprs": 64,
+      "spills": 0,
+      "lds_bytes": 8192,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 4], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 112,
+      "lds_writes": 40,
+      "barriers": 15
+    },
+    {
+      "batch": 48,
+      "waves": 4,
+      "mode": "score_pair",
+      "vgprs": 256,
+      "sgprs": 104,
+      "spills": 24,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 4], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 160,
+      "lds_writes": 10,
+      "barriers": 11
+    },
+    {
+      "batch": 48,
+      "waves": 4,
+      "mode": "kv_pair",
+      "vgprs": 239,
+      "sgprs": 62,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 112,
+      "lds_writes": 40,
+      "barriers": 19
+    },
+    {
+      "batch": 48,
+      "waves": 4,
+      "mode": "both_pairs",
+      "vgprs": 216,
+      "sgprs": 60,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 180,
+      "lds_writes": 12,
+      "barriers": 19
+    },
+    {
+      "batch": 48,
+      "waves": 4,
+      "mode": "persistent_pair",
+      "score_waves": [
+        1,
+        4,
+        1
+      ],
+      "grad_waves": [
+        1,
+        1,
+        4
+      ],
+      "vgprs": 220,
+      "sgprs": 71,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 1, 4], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 4, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 36,
+      "lds_writes": 30,
+      "barriers": 19
+    },
+    {
+      "batch": 48,
+      "waves": 4,
+      "mode": "persistent_pair",
+      "score_waves": [
+        4,
+        1,
+        1
+      ],
+      "grad_waves": [
+        1,
+        1,
+        4
+      ],
+      "vgprs": 185,
+      "sgprs": 71,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 1, 4], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 28,
+      "lds_writes": 28,
+      "barriers": 19
+    },
+    {
+      "batch": 48,
+      "waves": 4,
+      "mode": "persistent_pair",
+      "score_waves": [
+        1,
+        4,
+        1
+      ],
+      "grad_waves": [
+        4,
+        1,
+        1
+      ],
+      "vgprs": 223,
+      "sgprs": 100,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [1, 4, 1], instrShape = [32, 32, 8], isTransposed = true}>",
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 36,
+      "lds_writes": 30,
+      "barriers": 17
+    },
+    {
+      "batch": 48,
+      "waves": 4,
+      "mode": "persistent_pair",
+      "score_waves": [
+        4,
+        1,
+        1
+      ],
+      "grad_waves": [
+        4,
+        1,
+        1
+      ],
+      "vgprs": 190,
+      "sgprs": 100,
+      "spills": 0,
+      "lds_bytes": 16384,
+      "mfma": 32,
+      "mfma_layouts": [
+        "#ttg.amd_mfma<{version = 2, warpsPerCTA = [4, 1, 1], instrShape = [32, 32, 8], isTransposed = true}>"
+      ],
+      "lds_reads": 28,
+      "lds_writes": 28,
+      "barriers": 17
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+{
+  "batch": 24,
+  "context": 512,
+  "heads": 16,
+  "head_dim": 128,
+  "operators": {
+    "output": {
+      "baseline": {
+        "tile": {
+          "BK": 64,
+          "BV": 64
+        },
+        "warps": 4,
+        "stages": 3
+      },
+      "baseline_us": [
+        6839.138984680176,
+        6844.618797302246
+      ],
+      "candidates": [
+        {
+          "tile": {
+            "BK": 64,
+            "BV": 64
+          },
+          "warps": 2,
+          "stages": 1,
+          "exact": true,
+          "us": 6704.097747802734
+        },
+        {
+          "tile": {
+            "BK": 64,
+            "BV": 64
+          },
+          "warps": 2,
+          "stages": 2,
+          "exact": true,
+          "us": 6745.078563690186
+        },
+        {
+          "tile": {
+            "BK": 64,
+            "BV": 64
+          },
+          "warps": 2,
+          "stages": 3,
+          "exact": true,
+          "us": 6882.499694824219
+        },
+        {
+          "tile": {
+            "BK": 64,
+            "BV": 64
+          },
+          "warps": 4,
+          "stages": 1,
+          "exact": true,
+          "us": 6695.457935333252
+        },
+        {
+          "tile": {
+            "BK": 64,
+            "BV": 64
+          },
+          "warps": 4,
+          "stages": 2,
+          "exact": true,
+          "us": 6704.497814178467
+        },
+        {
+          "tile": {
+            "BK": 64,
+            "BV": 64
+          },
+          "warps": 8,
+          "stages": 1,
+          "exact": true,
+          "us": 6764.47868347168
+        },
+        {
+          "tile": {
+            "BK": 64,
+            "BV": 64
+          },
+          "warps": 8,
+          "stages": 2,
+          "exact": true,
+          "us": 6760.438442230225
+        },
+        {
+          "tile": {
+            "BK": 64,
+            "BV": 64
+          },
+          "warps": 8,
+          "stages": 3,
+          "exact": true,
+          "us": 6875.658988952637
+        }
+      ]
+    },
+    "value_grad": {
+      "baseline": {
+        "tile": {},
+        "warps": 4,
+        "stages": 3
+      },
+      "baseline_us": [
+        6840.198993682861,
+        6835.198879241943
+      ],
+      "candidates": [
+        {
+          "tile": {},
+          "warps": 2,
+          "stages": 1,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 2.1560448658419773e-05,
+            "v": 2.025253706960939e-05,
+            "a": 1.1585229003685527e-05,
+            "b": 3.4638353099580854e-05,
+            "a_log": 9.380328265251592e-07,
+            "dt_bias": 9.744877615958103e-07
+          },
+          "us": 6860.078811645508
+        },
+        {
+          "tile": {},
+          "warps": 2,
+          "stages": 2,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 2.1560448658419773e-05,
+            "v": 2.025253706960939e-05,
+            "a": 1.1585229003685527e-05,
+            "b": 3.4638353099580854e-05,
+            "a_log": 9.380328265251592e-07,
+            "dt_bias": 9.744877615958103e-07
+          },
+          "us": 6855.598926544189
+        },
+        {
+          "tile": {},
+          "warps": 2,
+          "stages": 3,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 2.1560448658419773e-05,
+            "v": 2.025253706960939e-05,
+            "a": 1.1585229003685527e-05,
+            "b": 3.4638353099580854e-05,
+            "a_log": 9.380328265251592e-07,
+            "dt_bias": 9.744877615958103e-07
+          },
+          "us": 6842.558860778809
+        },
+        {
+          "tile": {},
+          "warps": 4,
+          "stages": 1,
+          "exact": true,
+          "us": 6869.879245758057
+        },
+        {
+          "tile": {},
+          "warps": 4,
+          "stages": 2,
+          "exact": true,
+          "us": 6838.658809661865
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 1,
+          "exact": true,
+          "us": 6964.719772338867
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 2,
+          "exact": true,
+          "us": 6925.879955291748
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 3,
+          "exact": true,
+          "us": 6904.699802398682
+        }
+      ]
+    },
+    "qkwg_grad": {
+      "baseline": {
+        "tile": {},
+        "warps": 2,
+        "stages": 2
+      },
+      "baseline_us": [
+        6838.278770446777,
+        6840.018749237061
+      ],
+      "candidates": [
+        {
+          "tile": {},
+          "warps": 2,
+          "stages": 1,
+          "exact": true,
+          "us": 6820.018768310547
+        },
+        {
+          "tile": {},
+          "warps": 2,
+          "stages": 3,
+          "exact": true,
+          "us": 6828.699111938477
+        },
+        {
+          "tile": {},
+          "warps": 4,
+          "stages": 1,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 8.01693313405849e-05,
+            "b": 0.0,
+            "a_log": 1.3258791113912594e-05,
+            "dt_bias": 1.3209524695412256e-05
+          },
+          "us": 7012.000560760498
+        },
+        {
+          "tile": {},
+          "warps": 4,
+          "stages": 2,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 8.01693313405849e-05,
+            "b": 0.0,
+            "a_log": 1.3258791113912594e-05,
+            "dt_bias": 1.3209524695412256e-05
+          },
+          "us": 7051.5007972717285
+        },
+        {
+          "tile": {},
+          "warps": 4,
+          "stages": 3,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 8.01693313405849e-05,
+            "b": 0.0,
+            "a_log": 1.3258791113912594e-05,
+            "dt_bias": 1.3209524695412256e-05
+          },
+          "us": 7029.84094619751
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 1,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 9.486130875302479e-05,
+            "b": 0.0,
+            "a_log": 3.0401222829823382e-05,
+            "dt_bias": 3.165043017361313e-05
+          },
+          "us": 9095.178604125977
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 2,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 9.486130875302479e-05,
+            "b": 0.0,
+            "a_log": 3.0401222829823382e-05,
+            "dt_bias": 3.165043017361313e-05
+          },
+          "us": 8461.092948913574
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 3,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 9.486130875302479e-05,
+            "b": 0.0,
+            "a_log": 3.0401222829823382e-05,
+            "dt_bias": 3.165043017361313e-05
+          },
+          "us": 8510.973930358887
+        }
+      ]
+    },
+    "state": {
+      "baseline": {
+        "tile": {
+          "BV": 32
+        },
+        "warps": 2,
+        "stages": 2
+      },
+      "baseline_us": [
+        6846.0187911987305,
+        6838.658809661865
+      ],
+      "candidates": [
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 2,
+          "stages": 1,
+          "exact": true,
+          "us": 7039.280891418457
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 2,
+          "stages": 3,
+          "error": "out of resource: shared memory, Required: 69632, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 4,
+          "stages": 1,
+          "exact": true,
+          "us": 6864.258766174316
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 4,
+          "stages": 2,
+          "exact": true,
+          "us": 6942.780017852783
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 4,
+          "stages": 3,
+          "error": "out of resource: shared memory, Required: 69632, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 8,
+          "stages": 1,
+          "exact": true,
+          "us": 7564.905643463135
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 8,
+          "stages": 2,
+          "exact": true,
+          "us": 7275.362968444824
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 8,
+          "stages": 3,
+          "error": "out of resource: shared memory, Required: 69632, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+        }
+      ]
+    },
+    "state_grad": {
+      "baseline": {
+        "tile": {
+          "BV": 32
+        },
+        "warps": 2,
+        "stages": 1
+      },
+      "baseline_us": [
+        6832.939147949219,
+        6832.219123840332
+      ],
+      "candidates": [
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 2,
+          "stages": 2,
+          "exact": true,
+          "us": 7180.582046508789
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 2,
+          "stages": 3,
+          "error": "out of resource: shared memory, Required: 110592, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 4,
+          "stages": 1,
+          "exact": true,
+          "us": 6949.699878692627
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 4,
+          "stages": 2,
+          "exact": true,
+          "us": 7129.361629486084
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 4,
+          "stages": 3,
+          "error": "out of resource: shared memory, Required: 110592, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 8,
+          "stages": 1,
+          "exact": true,
+          "us": 7964.808940887451
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 8,
+          "stages": 2,
+          "exact": true,
+          "us": 9457.101821899414
+        },
+        {
+          "tile": {
+            "BV": 32
+          },
+          "warps": 8,
+          "stages": 3,
+          "error": "out of resource: shared memory, Required: 110592, Hardware limit: 65536. Reducing block sizes or `num_stages` may help."
+        }
+      ]
+    },
+    "solve": {
+      "baseline": {
+        "tile": {
+          "BK": 64
+        },
+        "warps": 1,
+        "stages": 3
+      },
+      "baseline_us": [
+        6836.839199066162,
+        6853.39879989624
+      ],
+      "candidates": [
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 2,
+          "stages": 1,
+          "exact": true,
+          "us": 6967.400074005127
+        },
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 2,
+          "stages": 2,
+          "exact": true,
+          "us": 6967.27991104126
+        },
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 2,
+          "stages": 3,
+          "exact": true,
+          "us": 6956.480026245117
+        },
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 4,
+          "stages": 1,
+          "exact": true,
+          "us": 7252.722263336182
+        },
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 4,
+          "stages": 2,
+          "exact": true,
+          "us": 7249.062538146973
+        },
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 4,
+          "stages": 3,
+          "exact": true,
+          "us": 7256.103038787842
+        },
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 8,
+          "stages": 1,
+          "exact": true,
+          "us": 7969.889163970947
+        },
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 8,
+          "stages": 2,
+          "exact": true,
+          "us": 7956.209182739258
+        },
+        {
+          "tile": {
+            "BK": 64
+          },
+          "warps": 8,
+          "stages": 3,
+          "exact": true,
+          "us": 7956.569194793701
+        }
+      ]
+    },
+    "wy_grad": {
+      "baseline": {
+        "tile": {},
+        "warps": 2,
+        "stages": 2
+      },
+      "baseline_us": [
+        6838.338851928711,
+        6847.9790687561035
+      ],
+      "candidates": [
+        {
+          "tile": {},
+          "warps": 2,
+          "stages": 1,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 0.0,
+            "b": 4.853276323046884e-07,
+            "a_log": 4.036859380107671e-08,
+            "dt_bias": 3.4854576114184965e-08
+          },
+          "us": 6867.819309234619
+        },
+        {
+          "tile": {},
+          "warps": 2,
+          "stages": 3,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 0.0,
+            "b": 4.7437611101486254e-06,
+            "a_log": 4.036859380107671e-08,
+            "dt_bias": 3.337071774467404e-08
+          },
+          "us": 7384.704113006592
+        },
+        {
+          "tile": {},
+          "warps": 4,
+          "stages": 1,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 4.930021987092914e-06,
+            "b": 4.853276323046884e-07,
+            "a_log": 2.1899474234032823e-07,
+            "dt_bias": 2.304315387391398e-07
+          },
+          "us": 7722.066402435303
+        },
+        {
+          "tile": {},
+          "warps": 4,
+          "stages": 2,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 4.930021987092914e-06,
+            "b": 0.0,
+            "a_log": 2.1899474234032823e-07,
+            "dt_bias": 2.304315387391398e-07
+          },
+          "us": 7455.004692077637
+        },
+        {
+          "tile": {},
+          "warps": 4,
+          "stages": 3,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 4.930021987092914e-06,
+            "b": 4.7437611101486254e-06,
+            "a_log": 2.1899474234032823e-07,
+            "dt_bias": 2.304315387391398e-07
+          },
+          "us": 8385.952949523926
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 1,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 4.930021987092914e-06,
+            "b": 4.853276323046884e-07,
+            "a_log": 2.1899474234032823e-07,
+            "dt_bias": 2.304315387391398e-07
+          },
+          "us": 8231.090545654297
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 2,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 4.930021987092914e-06,
+            "b": 0.0,
+            "a_log": 2.1899474234032823e-07,
+            "dt_bias": 2.304315387391398e-07
+          },
+          "us": 8163.150787353516
+        },
+        {
+          "tile": {},
+          "warps": 8,
+          "stages": 3,
+          "exact": false,
+          "relative_l2": {
+            "output": 0.0,
+            "q": 0.0,
+            "k": 0.0,
+            "v": 0.0,
+            "a": 4.930021987092914e-06,
+            "b": 4.7437611101486254e-06,
+            "a_log": 2.1899474234032823e-07,
+            "dt_bias": 2.304315387391398e-07
+          },
+          "us": 8946.256637573242
+        }
+      ]
+    }
+  },
+  "combined": {
+    "schedules": {
+      "output": {
+        "tile": {
+          "BK": 64,
+          "BV": 64
+        },
+        "warps": 4,
+        "stages": 1
+      }
+    },
+    "baseline_us": [
+      6844.278812408447,
+      6824.799060821533
+    ],
+    "selected_us": 6686.217784881592,
+    "checks": [
+      {
+        "batch": 24,
+        "seed": 379,
+        "relative_l2": {
+          "output": 0.0,
+          "q": 0.0,
+          "k": 0.0,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "a_log": 0.0,
+          "dt_bias": 0.0
+        },
+        "exact": true
+      },
+      {
+        "batch": 24,
+        "seed": 211,
+        "relative_l2": {
+          "output": 0.0,
+          "q": 0.0,
+          "k": 0.0,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "a_log": 0.0,
+          "dt_bias": 0.0
+        },
+        "exact": true
+      },
+      {
+        "batch": 12,
+        "seed": 147,
+        "relative_l2": {
+          "output": 0.0,
+          "q": 0.0,
+          "k": 0.0,
+          "v": 0.0,
+          "a": 0.0,
+          "b": 0.0,
+          "a_log": 0.0,
+          "dt_bias": 0.0
+        },
+        "exact": true
+      }
+    ]
+  }
+}

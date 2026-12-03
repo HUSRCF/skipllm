@@ -1,0 +1,328 @@
+{
+  "rows": 16384,
+  "backend": "default",
+  "copy_us": {
+    "hidden": 330.58351278305054,
+    "weight": 1319.4541931152344,
+    "gradient": 40368.15643310547,
+    "logits_to_row": 45725.17013549805
+  },
+  "control_us": [
+    {
+      "forward": 11376.103401184082,
+      "dh": 9258.959770202637,
+      "dw": 9602.203369140625
+    },
+    {
+      "forward": 11412.603378295898,
+      "dh": 9627.44426727295,
+      "dw": 9589.723587036133
+    }
+  ],
+  "candidates": [
+    {
+      "direction": "forward",
+      "layout": "row-row",
+      "left_stride": [
+        768,
+        1
+      ],
+      "right_stride": [
+        1,
+        768
+      ],
+      "output_stride": [
+        50304,
+        1
+      ],
+      "us": 11366.981506347656,
+      "mismatches": 0,
+      "sampled_fp32_l2": 0.001656108070164919
+    },
+    {
+      "direction": "forward",
+      "layout": "row-col",
+      "left_stride": [
+        768,
+        1
+      ],
+      "right_stride": [
+        50304,
+        1
+      ],
+      "output_stride": [
+        50304,
+        1
+      ],
+      "us": 10497.093200683594,
+      "mismatches": 99779,
+      "sampled_fp32_l2": 0.001656108070164919
+    },
+    {
+      "direction": "forward",
+      "layout": "col-row",
+      "left_stride": [
+        1,
+        16384
+      ],
+      "right_stride": [
+        1,
+        768
+      ],
+      "output_stride": [
+        50304,
+        1
+      ],
+      "us": 36914.93606567383,
+      "mismatches": 118742,
+      "sampled_fp32_l2": 0.001656108070164919
+    },
+    {
+      "direction": "forward",
+      "layout": "col-col",
+      "left_stride": [
+        1,
+        16384
+      ],
+      "right_stride": [
+        50304,
+        1
+      ],
+      "output_stride": [
+        50304,
+        1
+      ],
+      "us": 10081.707954406738,
+      "mismatches": 118480,
+      "sampled_fp32_l2": 0.001656108070164919
+    },
+    {
+      "direction": "forward",
+      "layout": "row-row-colout",
+      "left_stride": [
+        768,
+        1
+      ],
+      "right_stride": [
+        1,
+        768
+      ],
+      "output_stride": [
+        1,
+        16384
+      ],
+      "us": 13361.063003540039,
+      "mismatches": 100421,
+      "sampled_fp32_l2": 0.001656108070164919
+    },
+    {
+      "direction": "forward",
+      "layout": "col-col-colout",
+      "left_stride": [
+        1,
+        16384
+      ],
+      "right_stride": [
+        50304,
+        1
+      ],
+      "output_stride": [
+        1,
+        16384
+      ],
+      "us": 10324.891090393066,
+      "mismatches": 118838,
+      "sampled_fp32_l2": 0.001656108070164919
+    },
+    {
+      "direction": "dh",
+      "layout": "row-row",
+      "left_stride": [
+        50304,
+        1
+      ],
+      "right_stride": [
+        768,
+        1
+      ],
+      "output_stride": [
+        768,
+        1
+      ],
+      "us": 9265.639305114746,
+      "mismatches": 0,
+      "sampled_fp32_l2": 0.0016446487279608846
+    },
+    {
+      "direction": "dh",
+      "layout": "row-col",
+      "left_stride": [
+        50304,
+        1
+      ],
+      "right_stride": [
+        1,
+        50304
+      ],
+      "output_stride": [
+        768,
+        1
+      ],
+      "us": 9668.463706970215,
+      "mismatches": 6970,
+      "sampled_fp32_l2": 0.001644648378714919
+    },
+    {
+      "direction": "dh",
+      "layout": "col-row",
+      "left_stride": [
+        1,
+        16384
+      ],
+      "right_stride": [
+        768,
+        1
+      ],
+      "output_stride": [
+        768,
+        1
+      ],
+      "us": 10051.92756652832,
+      "mismatches": 16502,
+      "sampled_fp32_l2": 0.0016446487279608846
+    },
+    {
+      "direction": "dh",
+      "layout": "col-col",
+      "left_stride": [
+        1,
+        16384
+      ],
+      "right_stride": [
+        1,
+        50304
+      ],
+      "output_stride": [
+        768,
+        1
+      ],
+      "us": 119157.30285644531,
+      "mismatches": 16689,
+      "sampled_fp32_l2": 0.0016446487279608846
+    },
+    {
+      "direction": "dh",
+      "layout": "row-row-colout",
+      "left_stride": [
+        50304,
+        1
+      ],
+      "right_stride": [
+        768,
+        1
+      ],
+      "output_stride": [
+        1,
+        16384
+      ],
+      "us": 77915.0390625,
+      "mismatches": 16345,
+      "sampled_fp32_l2": 0.0016446481458842754
+    },
+    {
+      "direction": "dw",
+      "layout": "row-row",
+      "left_stride": [
+        1,
+        50304
+      ],
+      "right_stride": [
+        768,
+        1
+      ],
+      "output_stride": [
+        768,
+        1
+      ],
+      "us": 9585.002899169922,
+      "mismatches": 0,
+      "sampled_fp32_l2": 0.001638546702452004
+    },
+    {
+      "direction": "dw",
+      "layout": "row-col",
+      "left_stride": [
+        1,
+        50304
+      ],
+      "right_stride": [
+        1,
+        16384
+      ],
+      "output_stride": [
+        768,
+        1
+      ],
+      "us": 74841.56799316406,
+      "mismatches": 25865,
+      "sampled_fp32_l2": 0.001638546702452004
+    },
+    {
+      "direction": "dw",
+      "layout": "col-row",
+      "left_stride": [
+        16384,
+        1
+      ],
+      "right_stride": [
+        768,
+        1
+      ],
+      "output_stride": [
+        768,
+        1
+      ],
+      "us": 9554.082870483398,
+      "mismatches": 31204,
+      "sampled_fp32_l2": 0.001638546702452004
+    },
+    {
+      "direction": "dw",
+      "layout": "col-col",
+      "left_stride": [
+        16384,
+        1
+      ],
+      "right_stride": [
+        1,
+        16384
+      ],
+      "output_stride": [
+        768,
+        1
+      ],
+      "us": 10838.03653717041,
+      "mismatches": 31204,
+      "sampled_fp32_l2": 0.001638546702452004
+    },
+    {
+      "direction": "dw",
+      "layout": "row-row-colout",
+      "left_stride": [
+        1,
+        50304
+      ],
+      "right_stride": [
+        768,
+        1
+      ],
+      "output_stride": [
+        1,
+        50257
+      ],
+      "us": 10131.24942779541,
+      "mismatches": 26334,
+      "sampled_fp32_l2": 0.001638546702452004
+    }
+  ]
+}

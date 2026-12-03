@@ -1,0 +1,460 @@
+{
+  "world": 1,
+  "arm": "dynamic",
+  "checkpoint_step": 61440,
+  "batch": 24,
+  "accumulate": 1,
+  "chunk": 4096,
+  "vocab_checkpoint": false,
+  "compile_vocab": true,
+  "fla_conv": true,
+  "joint_vocab": true,
+  "compile_writer": true,
+  "teacher_topk_bf16": true,
+  "student_loss": "sparse_student_terms",
+  "delta_transform": "retain_fla_intermediates",
+  "compile_teacher": true,
+  "compile_reader": true,
+  "blas": "_BlasBackend.Cublaslt",
+  "tuning": null,
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "effective_tokens_per_step": 12288,
+  "steps": 8,
+  "dev_batch": 24,
+  "ms_per_step": 1264.9202622487792,
+  "tokens_per_second": 9714.44633051759,
+  "max_reserved_gib": 53.482421875,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 10.119362097990233,
+      "memory_gib": 53.482421875,
+      "grad_norm": 0.8549937009811401,
+      "loss": 1.3914889097213745,
+      "deep_ce": 3.023947238922119,
+      "parity": null,
+      "first_update": {
+        "loss": 1.3214449882507324,
+        "grad_norm": 0.7933635115623474,
+        "deep_ce": 2.8953089714050293,
+        "deep_kl": 0.22099792957305908,
+        "teacher_ce": 2.8784310817718506,
+        "teacher_topk_mass": 0.9252263903617859,
+        "short_ce": 3.0011422634124756,
+        "short_kl": 0.2595948874950409,
+        "route_loss": 0.5527790784835815
+      },
+      "state_sha256": {
+        "weights": "f300f5499f6edec1be85dc6ee763969cbd06ce580558aae0dc8428bf8d8141a5",
+        "gradients": "ce5829845ca43cc94905a690ffb3e218cc5fe193cd4177b10f40862deeca259f",
+        "moments": "f73d3d00cd3fb99a40e4512405f717aac1fd7bb45d9470beb97a597937e9daf6"
+      },
+      "profile": [
+        {
+          "operator": "aten::mm",
+          "count": 706,
+          "self_gpu_ms": 763.3149399999993
+        },
+        {
+          "operator": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT128x96x64_MI32x32x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA128_LBSPPB128_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA8_LPB8_LPMXSA0_LPMXSB0_LPMn1_LRVW8_LWPMn1_MIAV0_MIWT1_3_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS2_NLCA1_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO1_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA1_VWB1_WSGRA1_WSGRB1_WS64_WG128_2_1_WGMXCC1.kd",
+          "count": 250,
+          "self_gpu_ms": 167.727368
+        },
+        {
+          "operator": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT128x256x32_MI32x32x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA128_LBSPPB128_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA8_LPB8_LPMXSA0_LPMXSB0_LPMn1_LRVW8_LWPMn1_MIAV0_MIWT2_4_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS2_NLCA1_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO1_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA1_VWB1_WSGRA1_WSGRB1_WS64_WG64_4_1_WGMXCC1.kd",
+          "count": 6,
+          "self_gpu_ms": 154.43896500000008
+        },
+        {
+          "operator": "Cijk_Ailk_Bjlk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x128x32_MI32x32x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA0_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA0_LPB0_LPMXSA0_LPMXSB0_LPMn1_LRVW4_LWPMn1_MIAV0_MIWT4_2_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS0_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA4_VWB2_WSGRA0_WSGRB0_WS64_WG64_4_1_WGMXCC1.kd",
+          "count": 12,
+          "self_gpu_ms": 104.58901000000058
+        },
+        {
+          "operator": "Cijk_Ailk_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x64x32_MI32x32x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA0_LBSPPB128_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA0_LPB8_LPMXSA0_LPMXSB0_LPMn1_LRVW8_LWPMn1_MIAV0_MIWT2_2_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB1_WSGRA0_WSGRB1_WS64_WG128_2_1_WGMXCC1.kd",
+          "count": 3,
+          "self_gpu_ms": 92.12789199999999
+        },
+        {
+          "operator": "Cijk_Ailk_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x96x32_MI32x32x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA4_GRVWB4_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA0_LBSPPB128_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA0_LPB8_LPMXSA0_LPMXSB0_LPMn1_LRVW8_LWPMn1_MIAV0_MIWT2_3_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB1_WSGRA0_WSGRB1_WS64_WG128_2_1_WGMXCC1.kd",
+          "count": 81,
+          "self_gpu_ms": 65.4847559999997
+        },
+        {
+          "operator": "ChunkGatedDeltaRuleFunction",
+          "count": 27,
+          "self_gpu_ms": 61.01313200000004
+        },
+        {
+          "operator": "aten::_flash_attention_backward",
+          "count": 18,
+          "self_gpu_ms": 52.59245500000042
+        },
+        {
+          "operator": "aten::topk",
+          "count": 3,
+          "self_gpu_ms": 48.72768700000015
+        },
+        {
+          "operator": "Cijk_Ailk_Bjlk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT160x256x32_MI32x32x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA4_GRVWB4_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA0_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA0_LPB0_LPMXSA0_LPMXSB0_LPMn1_LRVW4_LWPMn1_MIAV0_MIWT5_2_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA5_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS0_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA1_VWB2_WSGRA0_WSGRB0_WS64_WG32_8_1_WGMXCC1.kd",
+          "count": 54,
+          "self_gpu_ms": 44.710214000000036
+        },
+        {
+          "operator": "ChunkGatedDeltaRuleFunctionBackward",
+          "count": 9,
+          "self_gpu_ms": 38.144282000000125
+        },
+        {
+          "operator": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT128x192x64_MI32x32x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA128_LBSPPB128_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA8_LPB8_LPMXSA0_LPMXSB0_LPMn1_LRVW8_LWPMn1_MIAV0_MIWT2_3_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA1_VWB1_WSGRA1_WSGRB1_WS64_WG64_4_1_WGMXCC1.kd",
+          "count": 51,
+          "self_gpu_ms": 38.040466999999936
+        },
+        {
+          "operator": "Cijk_Ailk_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x128x32_MI32x32x1_SN_LDSB1_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA0_LBSPPB128_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA0_LPB8_LPMXSA0_LPMXSB0_LPMn1_LRVW8_LWPMn1_MIAV0_MIWT4_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS2_NLCA1_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO1_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA4_VWB1_WSGRA0_WSGRB1_WS64_WG64_4_1_WGMXCC1.kd",
+          "count": 63,
+          "self_gpu_ms": 36.87275699999963
+        },
+        {
+          "operator": "bwd_kernel_dk_dv.kd",
+          "count": 18,
+          "self_gpu_ms": 32.0857610000004
+        },
+        {
+          "operator": "void at::native::mbtopk::computeBlockDigitCounts<c10::BFloat16, unsigned int, unsigned int, 2>(at::cuda::detail::TensorInfo<c10::BFloat16 const, unsigned int>, unsigned int, unsigned int*, unsigned int, unsigned int, int, int, unsigned int, unsigned int, unsigned int*, short*) [clone .kd]",
+          "count": 6,
+          "self_gpu_ms": 30.541772000000115
+        },
+        {
+          "operator": "Optimizer.step#AdamW.step",
+          "count": 1,
+          "self_gpu_ms": 25.80161499999999
+        },
+        {
+          "operator": "aten::_fused_adamw_",
+          "count": 1,
+          "self_gpu_ms": 25.62334099999955
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::FusedOptimizerTensorListMetadata<4>, at::native::(anonymous namespace)::FusedAdamMathFunctor<float, 4, (at::native::ADAM_MODE)1, false>, float const*, double, double, double, double, double, bool, float const*, float const*>(at::native::(anonymous namespace)::FusedOptimizerTensorListMetadata<4>, at::native::(anonymous namespace)::FusedAdamMathFunctor<float, 4, (at::native::ADAM_MODE)1, false>, float const*, double, double, double, double, double, bool, float const*, float const*) [clone .kd]",
+          "count": 35,
+          "self_gpu_ms": 25.62334099999955
+        },
+        {
+          "operator": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64.kd",
+          "count": 27,
+          "self_gpu_ms": 21.431825999999994
+        },
+        {
+          "operator": "diamondhill_probe::grouped_kl_backward",
+          "count": 3,
+          "self_gpu_ms": 21.040966999999945
+        },
+        {
+          "operator": "triton_red_fused__to_copy_logsumexp_2",
+          "count": 3,
+          "self_gpu_ms": 20.966408999999985
+        },
+        {
+          "operator": "triton_red_fused__to_copy_logsumexp_2.kd",
+          "count": 3,
+          "self_gpu_ms": 20.966408999999985
+        },
+        {
+          "operator": "Cijk_Ailk_Bjlk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT144x256x32_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA2_GRVWB2_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA1152_LBSPPB2048_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB16_LPMXSA0_LPMXSB0_LPMn1_LRVW4_LWPMn1_MIAV0_MIWT9_4_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA9_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS0_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA1_VWB4_WSGRA0_WSGRB0_WS64_WG16_16_1_WGMXCC1.kd",
+          "count": 27,
+          "self_gpu_ms": 20.68590699999989
+        },
+        {
+          "operator": "dense_gradient.kd",
+          "count": 3,
+          "self_gpu_ms": 20.59248999999999
+        },
+        {
+          "operator": "aten::copy_",
+          "count": 277,
+          "self_gpu_ms": 19.69125400000169
+        },
+        {
+          "operator": "bwd_kernel_dq.kd",
+          "count": 18,
+          "self_gpu_ms": 18.826072000000277
+        },
+        {
+          "operator": "chunk_fwd_kernel_o.kd",
+          "count": 27,
+          "self_gpu_ms": 17.34798700000002
+        },
+        {
+          "operator": "void at::native::mbtopk::gatherTopK<c10::BFloat16, unsigned int, 2>(at::cuda::detail::TensorInfo<c10::BFloat16 const, unsigned int>, unsigned int, unsigned int, bool, unsigned int, unsigned int, at::cuda::detail::TensorInfo<c10::BFloat16, unsigned int>, unsigned int, at::cuda::detail::TensorInfo<long, unsigned int>, unsigned int, unsigned int, unsigned int, c10::BFloat16*, unsigned int*, unsigned int*, unsigned int) [clone .kd]",
+          "count": 3,
+          "self_gpu_ms": 16.727685999999927
+        },
+        {
+          "operator": "aten::_flash_attention_forward",
+          "count": 24,
+          "self_gpu_ms": 16.482384999999915
+        },
+        {
+          "operator": "attn_fwd.kd",
+          "count": 24,
+          "self_gpu_ms": 16.482384999999915
+        },
+        {
+          "operator": "Cijk_Ailk_Bjlk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x160x32_MI32x32x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA4_GRVWB4_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA0_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA0_LPB0_LPMXSA0_LPMXSB0_LPMn1_LRVW4_LWPMn1_MIAV0_MIWT2_5_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB5_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS0_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB1_WSGRA0_WSGRB0_WS64_WG128_2_1_WGMXCC1.kd",
+          "count": 18,
+          "self_gpu_ms": 15.331033000000055
+        },
+        {
+          "operator": "aten::add_",
+          "count": 111,
+          "self_gpu_ms": 13.911255000000587
+        },
+        {
+          "operator": "Cijk_Ailk_Bjlk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT160x128x32_MI32x32x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA4_GRVWB4_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA0_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA0_LPB0_LPMXSA0_LPMXSB0_LPMn1_LRVW4_LWPMn1_MIAV0_MIWT5_1_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA5_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS0_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG32_8_1_WGMXCC1.kd",
+          "count": 27,
+          "self_gpu_ms": 12.712143999999505
+        },
+        {
+          "operator": "chunk_bwd_kernel_dqkwg.kd",
+          "count": 9,
+          "self_gpu_ms": 12.354558000000194
+        },
+        {
+          "operator": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}) [clone .kd]",
+          "count": 138,
+          "self_gpu_ms": 11.939550000000743
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>) [clone .kd]",
+          "count": 98,
+          "self_gpu_ms": 11.840547000000486
+        },
+        {
+          "operator": "chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64.kd",
+          "count": 9,
+          "self_gpu_ms": 11.822558000000194
+        },
+        {
+          "operator": "recompute_w_u_fwd_kernel.kd",
+          "count": 27,
+          "self_gpu_ms": 11.298376000000028
+        },
+        {
+          "operator": "triton_red_fused__to_copy_logsumexp_0",
+          "count": 3,
+          "self_gpu_ms": 10.47792300000001
+        },
+        {
+          "operator": "triton_red_fused__to_copy_logsumexp_0.kd",
+          "count": 3,
+          "self_gpu_ms": 10.47792300000001
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_silu_backward_view_2",
+          "count": 26,
+          "self_gpu_ms": 10.120620000000345
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_silu_backward_view_2.kd",
+          "count": 26,
+          "self_gpu_ms": 10.120620000000345
+        },
+        {
+          "operator": "prepare_wy_repr_bwd_kernel.kd",
+          "count": 9,
+          "self_gpu_ms": 8.704317999999738
+        },
+        {
+          "operator": "triton_poi_fused_silu_0",
+          "count": 27,
+          "self_gpu_ms": 8.139974999999945
+        },
+        {
+          "operator": "triton_poi_fused_silu_0.kd",
+          "count": 27,
+          "self_gpu_ms": 8.139974999999945
+        },
+        {
+          "operator": "aten::_foreach_mul_",
+          "count": 1,
+          "self_gpu_ms": 7.7631690000004605
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::(anonymous namespace)::BinaryOpScalarTensorFunctor<float, 1, 1, 0>, std::multiplies<float>, float*, float>(at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::(anonymous namespace)::BinaryOpScalarTensorFunctor<float, 1, 1, 0>, std::multiplies<float>, float*, float) [clone .kd]",
+          "count": 35,
+          "self_gpu_ms": 7.7631690000004605
+        },
+        {
+          "operator": "causal_conv1d_fwd_kernel.kd",
+          "count": 27,
+          "self_gpu_ms": 7.327334999999941
+        },
+        {
+          "operator": "aten::sum",
+          "count": 121,
+          "self_gpu_ms": 6.616437000001141
+        },
+        {
+          "operator": "chunk_gated_delta_rule_fwd_kkt_solve_kernel.kd",
+          "count": 27,
+          "self_gpu_ms": 6.508935000000027
+        },
+        {
+          "operator": "aten::mul",
+          "count": 103,
+          "self_gpu_ms": 6.413020000000137
+        },
+        {
+          "operator": "void at::native::elementwise_kernel_manual_unroll<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int, bool)#1}) [clone .kd]",
+          "count": 16,
+          "self_gpu_ms": 5.475187000000209
+        },
+        {
+          "operator": "CausalConv1dFunctionBackward",
+          "count": 9,
+          "self_gpu_ms": 5.417433000000194
+        },
+        {
+          "operator": "causal_conv1d_bwd_kernel.kd",
+          "count": 9,
+          "self_gpu_ms": 5.417433000000194
+        },
+        {
+          "operator": "aten::_foreach_norm",
+          "count": 1,
+          "self_gpu_ms": 5.409567000000272
+        },
+        {
+          "operator": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::LpNormFunctor<float, (at::native::NormType)2, float, 1, 1, 0>, float*, int>(at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::LpNormFunctor<float, (at::native::NormType)2, float, 1, 1, 0>, float*, int) [clone .kd]",
+          "count": 35,
+          "self_gpu_ms": 5.398528000000399
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_1",
+          "count": 90,
+          "self_gpu_ms": 5.378153000000457
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_1.kd",
+          "count": 90,
+          "self_gpu_ms": 5.378153000000457
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::exp_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>) [clone .kd]",
+          "count": 9,
+          "self_gpu_ms": 5.342713999999804
+        },
+        {
+          "operator": "aten::exp_",
+          "count": 3,
+          "self_gpu_ms": 5.3167999999999305
+        },
+        {
+          "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16tofloat32_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16tofloat32_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul>) [clone .kd]",
+          "count": 36,
+          "self_gpu_ms": 5.156287000000244
+        },
+        {
+          "operator": "aten::sub",
+          "count": 23,
+          "self_gpu_ms": 5.121740000000379
+        },
+        {
+          "operator": "Torch-Compiled Region: 7/0",
+          "count": 18,
+          "self_gpu_ms": 4.890862999999991
+        },
+        {
+          "operator": "triton_per_fused__to_copy__unsafe_view_add_div_expand_mul_pow_sum_view_8",
+          "count": 15,
+          "self_gpu_ms": 4.634226000000024
+        },
+        {
+          "operator": "triton_per_fused__to_copy__unsafe_view_add_div_expand_mul_pow_sum_view_8.kd",
+          "count": 15,
+          "self_gpu_ms": 4.634226000000024
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_t_1",
+          "count": 56,
+          "self_gpu_ms": 4.471628000000026
+        },
+        {
+          "operator": "triton_poi_fused__to_copy_t_1.kd",
+          "count": 56,
+          "self_gpu_ms": 4.471628000000026
+        },
+        {
+          "operator": "triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_silu_view_0",
+          "count": 27,
+          "self_gpu_ms": 4.40701499999997
+        },
+        {
+          "operator": "triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_silu_view_0.kd",
+          "count": 27,
+          "self_gpu_ms": 4.40701499999997
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_1",
+          "count": 18,
+          "self_gpu_ms": 4.234542000000072
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_1.kd",
+          "count": 18,
+          "self_gpu_ms": 4.234542000000072
+        },
+        {
+          "operator": "Cijk_Ailk_Bjlk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT128x160x32_MI32x32x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA4_GRVWB4_GSUAMB_GLS0_HPLR0_ISA90a_ICIW0_IU1_K1_LDSSI0_LDSTI0_LBSPPA0_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA0_LPB0_LPMXSA0_LPMXSB0_LPMn1_LRVW4_LWPMn1_MIAV0_MIWT1_5_MXLIBL_MXSFNS_MO1_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB5_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA1_SGROB0_SIA3_SS1_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMLWS0_TDMPLB0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS0_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS64_WG128_2_1_WGMXCC1.kd",
+          "count": 9,
+          "self_gpu_ms": 4.233113000000128
+        },
+        {
+          "operator": "l2norm_fwd_kernel.kd",
+          "count": 54,
+          "self_gpu_ms": 4.089874999999954
+        },
+        {
+          "operator": "triton_per_fused__to_copy__unsafe_view_add_div_expand_mul_pow_sum_view_3",
+          "count": 17,
+          "self_gpu_ms": 4.077905999999959
+        },
+        {
+          "operator": "triton_per_fused__to_copy__unsafe_view_add_div_expand_mul_pow_sum_view_3.kd",
+          "count": 17,
+          "self_gpu_ms": 4.077905999999959
+        },
+        {
+          "operator": "triton_per_fused__to_copy_add_div_expand_mul_pow_silu_silu_backward_sum_view_1",
+          "count": 9,
+          "self_gpu_ms": 4.054873000000137
+        },
+        {
+          "operator": "triton_per_fused__to_copy_add_div_expand_mul_pow_silu_silu_backward_sum_view_1.kd",
+          "count": 9,
+          "self_gpu_ms": 4.054873000000137
+        },
+        {
+          "operator": "triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0",
+          "count": 68,
+          "self_gpu_ms": 4.0485729999998465
+        },
+        {
+          "operator": "triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0.kd",
+          "count": 68,
+          "self_gpu_ms": 4.0485729999998465
+        },
+        {
+          "operator": "triton_poi_fused__unsafe_view_mul_silu_10",
+          "count": 15,
+          "self_gpu_ms": 3.485426000000036
+        }
+      ]
+    }
+  ]
+}

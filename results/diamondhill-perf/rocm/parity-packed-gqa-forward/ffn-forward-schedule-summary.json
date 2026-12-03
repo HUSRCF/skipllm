@@ -1,0 +1,527 @@
+{
+  "scope": "Isolated gfx90a BF16 FineWeb FFN forward on synthetic, production-shaped tensors. The full Gate/Up, SwiGLU and Down tensors are checked for bitwise equality.",
+  "hardware": {
+    "pipeline": {
+      "49152": "HIP 0",
+      "32768": "HIP 4"
+    },
+    "address": {
+      "49152": "HIP 2",
+      "32768": "HIP 6"
+    }
+  },
+  "archives": [
+    "screen-ffn-forward-pipeline-20261203t150337798z.tar.gz",
+    "screen-ffn-forward-pipeline-20261203t150337798z-exact.tar.gz",
+    "screen-ffn-forward-pipeline-20261203t150337798z-graph.tar.gz",
+    "screen-ffn-weight-address-20261203t150337798z.tar.gz"
+  ],
+  "whole_forward_eager": [
+    {
+      "rows": 32768,
+      "controls_us": [
+        2746.680974960327,
+        2744.1210746765137
+      ],
+      "candidates": 54,
+      "exact_candidates": 24,
+      "best_us": 2771.3615894317627,
+      "reduction_pct": -0.9456019131142801,
+      "best_by_schedule": {
+        "activate-early": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "activate-early",
+          "us": 2771.3615894317627,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015976818976923823,
+          "down_sample_fp32_l2": 0.00170314300339669
+        },
+        "overlap": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "overlap",
+          "us": 2878.002882003784,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015976818976923823,
+          "down_sample_fp32_l2": 0.00170314300339669
+        },
+        "overlap-activate": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "overlap-activate",
+          "us": 2812.242031097412,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015976818976923823,
+          "down_sample_fp32_l2": 0.00170314300339669
+        },
+        "streamed": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "streamed",
+          "us": 2777.1615982055664,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015976818976923823,
+          "down_sample_fp32_l2": 0.00170314300339669
+        }
+      },
+      "stack": "/opt/rocm/core-10.1/lib/librocblas.so.5.7"
+    },
+    {
+      "rows": 49152,
+      "controls_us": [
+        4049.5381355285645,
+        4037.998676300049
+      ],
+      "candidates": 54,
+      "exact_candidates": 24,
+      "best_us": 4095.1390266418457,
+      "reduction_pct": -1.2703650548435474,
+      "best_by_schedule": {
+        "activate-early": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "activate-early",
+          "us": 4095.1390266418457,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015623248182237148,
+          "down_sample_fp32_l2": 0.0016656286315992475
+        },
+        "overlap": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "overlap",
+          "us": 4265.900135040283,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015623248182237148,
+          "down_sample_fp32_l2": 0.0016656286315992475
+        },
+        "overlap-activate": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "overlap-activate",
+          "us": 4129.158973693848,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015623248182237148,
+          "down_sample_fp32_l2": 0.0016656286315992475
+        },
+        "streamed": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "streamed",
+          "us": 4111.719131469727,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015623248182237148,
+          "down_sample_fp32_l2": 0.0016656286315992475
+        }
+      },
+      "stack": "/opt/rocm/core-10.1/lib/librocblas.so.5.7"
+    }
+  ],
+  "whole_forward_graph": [
+    {
+      "rows": 32768,
+      "controls_us": [
+        2742.260456085205,
+        2737.060308456421
+      ],
+      "candidates": 8,
+      "exact_candidates": 8,
+      "best_us": 2759.2010498046875,
+      "reduction_pct": -0.7132514548273239,
+      "best_by_schedule": {
+        "activate-early": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "activate-early",
+          "us": 2775.1410007476807,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015976818976923823,
+          "down_sample_fp32_l2": 0.00170314300339669,
+          "graph_us": 2776.8609523773193,
+          "graph_exact": true
+        },
+        "overlap": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "overlap",
+          "us": 2877.042531967163,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015976818976923823,
+          "down_sample_fp32_l2": 0.00170314300339669,
+          "graph_us": 2842.761993408203,
+          "graph_exact": true
+        },
+        "overlap-activate": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "overlap-activate",
+          "us": 2809.3414306640625,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015976818976923823,
+          "down_sample_fp32_l2": 0.00170314300339669,
+          "graph_us": 2759.2010498046875,
+          "graph_exact": true
+        },
+        "streamed": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "streamed",
+          "us": 2782.8009128570557,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015976818976923823,
+          "down_sample_fp32_l2": 0.00170314300339669,
+          "graph_us": 2781.4810276031494,
+          "graph_exact": true
+        }
+      },
+      "stack": "/opt/rocm/core-10.1/lib/librocblas.so.5.7"
+    },
+    {
+      "rows": 49152,
+      "controls_us": [
+        4043.6978340148926,
+        4039.557933807373
+      ],
+      "candidates": 8,
+      "exact_candidates": 8,
+      "best_us": 4069.718360900879,
+      "reduction_pct": -0.6950287803973332,
+      "best_by_schedule": {
+        "activate-early": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "activate-early",
+          "us": 4094.7585105895996,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015623248182237148,
+          "down_sample_fp32_l2": 0.0016656286315992475,
+          "graph_us": 4094.938278198242,
+          "graph_exact": true
+        },
+        "overlap": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "overlap",
+          "us": 4249.739170074463,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015623248182237148,
+          "down_sample_fp32_l2": 0.0016656286315992475,
+          "graph_us": 4190.838813781738,
+          "graph_exact": true
+        },
+        "overlap-activate": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "overlap-activate",
+          "us": 4123.658657073975,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015623248182237148,
+          "down_sample_fp32_l2": 0.0016656286315992475,
+          "graph_us": 4069.718360900879,
+          "graph_exact": true
+        },
+        "streamed": {
+          "rows_per_chunk": 16384,
+          "backend": "reference-index",
+          "schedule": "streamed",
+          "us": 4110.978603363037,
+          "gate_up": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "swiglu": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "down": {
+            "exact": true,
+            "relative_l2": 0.0
+          },
+          "gate_up_sample_fp32_l2": 0.0015623248182237148,
+          "down_sample_fp32_l2": 0.0016656286315992475,
+          "graph_us": 4143.678665161133,
+          "graph_exact": true
+        }
+      },
+      "stack": "/opt/rocm/core-10.1/lib/librocblas.so.5.7"
+    }
+  ],
+  "gate_up_weight_address": [
+    {
+      "rows": 32768,
+      "solution": -606604119,
+      "controls": [
+        {
+          "pad": 64,
+          "offset_bytes": 0,
+          "status": 0,
+          "weight_ptr_mod_2m": 0,
+          "us": 1619.364857673645,
+          "exact": true,
+          "sampled_fp32_relative_l2": 0.0015976818976923823
+        },
+        {
+          "pad": 64,
+          "offset_bytes": 0,
+          "status": 0,
+          "weight_ptr_mod_2m": 0,
+          "us": 1662.5651121139526,
+          "exact": true,
+          "sampled_fp32_relative_l2": 0.0015976818976923823
+        }
+      ],
+      "profiles_screened": 29,
+      "finalists": [
+        {
+          "pad": 32,
+          "offset_bytes": 0,
+          "baseline_us": 1687.1451139450073,
+          "candidate_us": 1741.1152720451355,
+          "reduction_pct": -3.198904329807828
+        },
+        {
+          "pad": 96,
+          "offset_bytes": 0,
+          "baseline_us": 1680.6451082229614,
+          "candidate_us": 1734.5752120018005,
+          "reduction_pct": -3.2088930325012255
+        },
+        {
+          "pad": 64,
+          "offset_bytes": 8192,
+          "baseline_us": 1685.6051087379456,
+          "candidate_us": 1679.895043373108,
+          "reduction_pct": 0.33875463091784797
+        },
+        {
+          "pad": 64,
+          "offset_bytes": 65536,
+          "baseline_us": 1682.6450824737549,
+          "candidate_us": 1680.625081062317,
+          "reduction_pct": 0.12004916737807791
+        }
+      ]
+    },
+    {
+      "rows": 49152,
+      "solution": -606604353,
+      "controls": [
+        {
+          "pad": 64,
+          "offset_bytes": 0,
+          "status": 0,
+          "weight_ptr_mod_2m": 0,
+          "us": 2359.431505203247,
+          "exact": true,
+          "sampled_fp32_relative_l2": 0.0015623248182237148
+        },
+        {
+          "pad": 64,
+          "offset_bytes": 0,
+          "status": 0,
+          "weight_ptr_mod_2m": 0,
+          "us": 2361.8714809417725,
+          "exact": true,
+          "sampled_fp32_relative_l2": 0.0015623248182237148
+        }
+      ],
+      "profiles_screened": 29,
+      "finalists": [
+        {
+          "pad": 96,
+          "offset_bytes": 0,
+          "baseline_us": 2361.1714839935303,
+          "candidate_us": 2361.2414598464966,
+          "reduction_pct": -0.0029636074059258277
+        },
+        {
+          "pad": 32,
+          "offset_bytes": 0,
+          "baseline_us": 2360.1715564727783,
+          "candidate_us": 2362.871527671814,
+          "reduction_pct": -0.11439724335424728
+        },
+        {
+          "pad": 64,
+          "offset_bytes": 16384,
+          "baseline_us": 2361.5814447402954,
+          "candidate_us": 2360.2315187454224,
+          "reduction_pct": 0.057161949585926575
+        },
+        {
+          "pad": 64,
+          "offset_bytes": 4096,
+          "baseline_us": 2360.2315187454224,
+          "candidate_us": 2359.181523323059,
+          "reduction_pct": 0.044486967232837404
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "tuning": "runs/parity-large-micro-router-grain/b48-tuning-complete/tuning.csv",
+  "rows": [
+    {
+      "shape": "query",
+      "dimensions": [
+        49152,
+        768,
+        768
+      ],
+      "direction": "forward",
+      "baseline_us": 495.26113271713257,
+      "tuned_us": 467.2611355781555,
+      "relative_l2": 3.15746983687859e-05,
+      "baseline_fp32_relative_l2": 0.0016632573679089546,
+      "tuned_fp32_relative_l2": 0.0016632573679089546
+    },
+    {
+      "shape": "query",
+      "dimensions": [
+        49152,
+        768,
+        768
+      ],
+      "direction": "dx",
+      "baseline_us": 475.0809967517853,
+      "tuned_us": 472.9610085487366,
+      "relative_l2": 3.0166864235070534e-05,
+      "baseline_fp32_relative_l2": 0.0016035345615819097,
+      "tuned_fp32_relative_l2": 0.0016035345615819097
+    },
+    {
+      "shape": "query",
+      "dimensions": [
+        49152,
+        768,
+        768
+      ],
+      "direction": "dw",
+      "baseline_us": 556.4211010932922,
+      "tuned_us": 498.54111671447754,
+      "relative_l2": 7.12224718881771e-05,
+      "baseline_fp32_relative_l2": 0.0016912997234612703,
+      "tuned_fp32_relative_l2": 0.0016912987921386957
+    },
+    {
+      "shape": "kv",
+      "dimensions": [
+        49152,
+        768,
+        384
+      ],
+      "direction": "forward",
+      "baseline_us": 328.88063788414,
+      "tuned_us": 256.9405138492584,
+      "relative_l2": 2.931302151409909e-05,
+      "baseline_fp32_relative_l2": 0.0017159517155960202,
+      "tuned_fp32_relative_l2": 0.0017159517155960202
+    },
+    {
+      "shape": "kv",
+      "dimensions": [
+        49152,
+        768,
+        384
+      ],
+      "direction": "dx",
+      "baseline_us": 291.4206385612488,
+      "tuned_us": 249.82061982154846,
+      "relative_l2": 2.074159601761494e-05,
+      "baseline_fp32_relative_l2": 0.0016190983587875962,
+      "tuned_fp32_relative_l2": 0.0016190983587875962
+    },
+    {
+      "shape": "kv",
+      "dimensions": [
+        49152,
+        768,
+        384
+      ],
+      "direction": "dw",
+      "baseline_us": 258.76063108444214,
+      "tuned_us": 257.760614156723,
+      "relative_l2": 3.3636944863246754e-05,
+      "baseline_fp32_relative_l2": 0.0017108037136495113,
+      "tuned_fp32_relative_l2": 0.0017108037136495113
+    },
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        49152,
+        768,
+        4096
+      ],
+      "direction": "forward",
+      "baseline_us": 2823.806047439575,
+      "tuned_us": 2490.2853965759277,
+      "relative_l2": 3.0324419640237466e-05,
+      "baseline_fp32_relative_l2": 0.001686149975284934,
+      "tuned_fp32_relative_l2": 0.001686149975284934
+    },
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        49152,
+        768,
+        4096
+      ],
+      "direction": "dx",
+      "baseline_us": 2459.425210952759,
+      "tuned_us": 2295.5050468444824,
+      "relative_l2": 4.8524878366151825e-05,
+      "baseline_fp32_relative_l2": 0.0015738354995846748,
+      "tuned_fp32_relative_l2": 0.0015738354995846748
+    },
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        49152,
+        768,
+        4096
+      ],
+      "direction": "dw",
+      "baseline_us": 2357.145071029663,
+      "tuned_us": 2298.4888553619385,
+      "relative_l2": 6.570747791556641e-05,
+      "baseline_fp32_relative_l2": 0.001679563196375966,
+      "tuned_fp32_relative_l2": 0.001679563196375966
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        49152,
+        2048,
+        768
+      ],
+      "direction": "forward",
+      "baseline_us": 1329.9450874328613,
+      "tuned_us": 1194.1848993301392,
+      "relative_l2": 3.401831418159418e-05,
+      "baseline_fp32_relative_l2": 0.0016552188899368048,
+      "tuned_fp32_relative_l2": 0.0016552188899368048
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        49152,
+        2048,
+        768
+      ],
+      "direction": "dx",
+      "baseline_us": 1296.7052459716797,
+      "tuned_us": 1202.9451131820679,
+      "relative_l2": 2.658643643371761e-05,
+      "baseline_fp32_relative_l2": 0.0016064929077401757,
+      "tuned_fp32_relative_l2": 0.0016064929077401757
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        49152,
+        2048,
+        768
+      ],
+      "direction": "dw",
+      "baseline_us": 1186.0249042510986,
+      "tuned_us": 1184.645175933838,
+      "relative_l2": 0.0,
+      "baseline_fp32_relative_l2": 0.001617552014067769,
+      "tuned_fp32_relative_l2": 0.001617552014067769
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "seed": 379,
+  "tokens_per_update": 524288,
+  "microbatches": [
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    32
+  ],
+  "updates": 8,
+  "timed_updates": 5,
+  "fineweb_first_microbatch_forward_calls_equal": 39,
+  "same_gcd_throughput": {
+    "control": "base-379",
+    "candidate": "cached-phase-379",
+    "audit_step": 1,
+    "audit_state_equal": {
+      "gradient_sha256": true,
+      "before_sha256": true,
+      "after_sha256": true,
+      "moment_sha256": true
+    },
+    "logged_training_metrics_equal": true,
+    "dev_equal": false,
+    "dev_delta": {
+      "deep_bpb": -7.64424356258786e-07,
+      "short_bpb": 3.6297465033641174e-07
+    },
+    "tokens_per_second": {
+      "control": 44130.94554018693,
+      "candidate": 44477.88334898935
+    },
+    "increase_pct": 0.7861553940340826
+  },
+  "final_cross_gcd_audit": {
+    "control": "base-final-audit",
+    "candidate": "cached-phase-exact-eval",
+    "audit_step": 8,
+    "audit_state_equal": {
+      "gradient_sha256": true,
+      "before_sha256": true,
+      "after_sha256": true,
+      "moment_sha256": true
+    },
+    "logged_training_metrics_equal": true,
+    "dev_equal": true,
+    "dev_delta": {
+      "deep_bpb": 0.0,
+      "short_bpb": 0.0
+    },
+    "tokens_per_second": {
+      "control": 41543.180133294394,
+      "candidate": 41860.86230159033
+    },
+    "increase_pct": 0.7647035380455414,
+    "note": "The audited final step is included in the timer. Use the same-GCD pair above for throughput."
+  }
+}

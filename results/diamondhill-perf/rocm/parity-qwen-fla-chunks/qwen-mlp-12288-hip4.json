@@ -1,0 +1,100 @@
+{
+  "12288": [
+    {
+      "case": "separate",
+      "training_us": 7793.550491333008,
+      "teacher_us": 2506.5555572509766,
+      "output_and_gradients": [
+        {
+          "relative_l2": 0.0,
+          "exact": true
+        },
+        {
+          "relative_l2": 0.0,
+          "exact": true
+        },
+        {
+          "relative_l2": 0.0,
+          "exact": true
+        },
+        {
+          "relative_l2": 0.0,
+          "exact": true
+        },
+        {
+          "relative_l2": 0.0,
+          "exact": true
+        }
+      ],
+      "teacher_vs_separate": {
+        "relative_l2": 0.0,
+        "exact": true
+      },
+      "teacher_fp32_sample_relative_l2": 0.004833908285945654
+    },
+    {
+      "case": "join-and-cast",
+      "training_us": 8045.6132888793945,
+      "teacher_us": 2547.2159385681152,
+      "output_and_gradients": [
+        {
+          "relative_l2": 0.00020193350792396814,
+          "exact": false
+        },
+        {
+          "relative_l2": 0.002345416694879532,
+          "exact": false
+        },
+        {
+          "relative_l2": 0.0002253417478641495,
+          "exact": false
+        },
+        {
+          "relative_l2": 0.00020457932259887457,
+          "exact": false
+        },
+        {
+          "relative_l2": 0.000268431642325595,
+          "exact": false
+        }
+      ],
+      "teacher_vs_separate": {
+        "relative_l2": 0.00020193350792396814,
+        "exact": false
+      },
+      "teacher_fp32_sample_relative_l2": 0.004833908285945654
+    },
+    {
+      "case": "prepacked-parameters",
+      "training_us": 8043.272972106934,
+      "teacher_us": 2519.615411758423,
+      "output_and_gradients": [
+        {
+          "relative_l2": 0.00020193350792396814,
+          "exact": false
+        },
+        {
+          "relative_l2": 0.002345416694879532,
+          "exact": false
+        },
+        {
+          "relative_l2": 0.0002253417478641495,
+          "exact": false
+        },
+        {
+          "relative_l2": 0.00020457932259887457,
+          "exact": false
+        },
+        {
+          "relative_l2": 0.000268431642325595,
+          "exact": false
+        }
+      ],
+      "teacher_vs_separate": {
+        "relative_l2": 0.00020193350792396814,
+        "exact": false
+      },
+      "teacher_fp32_sample_relative_l2": 0.004833908285945654
+    }
+  ]
+}

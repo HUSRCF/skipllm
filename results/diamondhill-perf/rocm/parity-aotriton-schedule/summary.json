@@ -1,0 +1,110 @@
+{
+  "training_tokens_per_seed": 16777216,
+  "updates": 32,
+  "timed_updates": 24,
+  "seeds": {
+    "211": {
+      "baseline": "rocm/parity-attention-two-seeds/211-base",
+      "candidate": "rocm/parity-aotriton-schedule/serial-kv-211",
+      "baseline_tps": 41691.4574529841,
+      "candidate_tps": 44329.06548002669,
+      "tps_change": 0.06326495133966126,
+      "first_update_bitwise": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "equal_common_training_steps": [
+        1,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "hip_gcd": 2,
+      "same_dev_records": 4,
+      "final_dev": {
+        "step": 32,
+        "tokens": 16777216,
+        "deep_bpb": 2.348105028264936,
+        "bytes": 2421700,
+        "short_bpb": 2.3478734144491273,
+        "threshold0_bpb": 2.348111822049993,
+        "threshold0_deep_rate": 0.06372642517089844,
+        "train_deep_rate": 0.3
+      }
+    },
+    "379": {
+      "baseline": "rocm/parity-tail-micro-16m/b48-joint-gcd4",
+      "candidate": "rocm/parity-aotriton-schedule/serial-kv-379",
+      "baseline_tps": 41344.337865155,
+      "candidate_tps": 43916.12022621287,
+      "tps_change": 0.06220397988826831,
+      "first_update_bitwise": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "equal_common_training_steps": [
+        1,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+      ],
+      "hip_gcd": 4,
+      "same_dev_records": 4,
+      "final_dev": {
+        "step": 32,
+        "tokens": 16777216,
+        "deep_bpb": 2.3617927904251688,
+        "bytes": 2421700,
+        "short_bpb": 2.3661726778381853,
+        "threshold0_bpb": 2.365503128196252,
+        "threshold0_deep_rate": 0.08380508422851562,
+        "train_deep_rate": 0.3
+      }
+    }
+  },
+  "nvidia_reference": "rocm/parity-single-update-timeline/b16-4090-16m",
+  "nvidia_tps": 49533.75634373805,
+  "seed_379_fraction_of_4090": 0.8865897413767339,
+  "seed_379_remaining_tps": 5617.63611752518,
+  "normal_entry": {
+    "baseline": "rocm/parity-aotriton-schedule/entry-base",
+    "candidate": "rocm/parity-aotriton-schedule/entry-serial-kv",
+    "baseline_tps": 40750.00647228221,
+    "candidate_tps": 43583.95417803746,
+    "tps_change": 0.06954471792987005,
+    "first_update_bitwise": {
+      "gradient_sha256": true,
+      "before_sha256": true,
+      "after_sha256": true,
+      "moment_sha256": true
+    },
+    "equal_common_training_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "fallback_trace": "entry-fallback/dispatch.json",
+  "kernel_timings": "integrated.json",
+  "seed_379_gradient_isolation": {
+    "dq_only": "../parity-gradient-isolation-379/dq",
+    "dkv_only": "../parity-gradient-isolation-379/dkv"
+  }
+}

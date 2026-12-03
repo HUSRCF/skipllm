@@ -1,0 +1,101 @@
+[
+  {
+    "rows": 12288,
+    "direction": "query-output-dx",
+    "key": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_2048_12288_1024_ld_2048_1024_2048"
+    ],
+    "baseline_us": 421.90125584602356,
+    "baseline_fp32_relative_l2": 0.001637514098547399,
+    "best": {
+      "index": 2841,
+      "us": 416.6462707519531,
+      "workspace": 0
+    },
+    "best_fp32_relative_l2": 0.001637514098547399,
+    "trials": [
+      {
+        "index": 2841,
+        "us": 416.6462707519531,
+        "workspace": 0
+      }
+    ],
+    "baseline_bitwise_match": true,
+    "replay": [
+      {
+        "index": 2841,
+        "us": 416.1612548828125,
+        "bitwise_equal": true,
+        "sample_fp32_relative_l2": 0.001637514098547399
+      }
+    ],
+    "repeated_baseline_us": 421.24125361442566
+  },
+  {
+    "rows": 12288,
+    "direction": "key-value-forward",
+    "key": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_512_12288_1024_ld_1024_1024_512"
+    ],
+    "baseline_us": 122.56037443876266,
+    "baseline_fp32_relative_l2": 0.0016317737754434347,
+    "best": {
+      "index": 4069,
+      "us": 117.26034545898438,
+      "workspace": 0
+    },
+    "best_fp32_relative_l2": 0.0016317737754434347,
+    "trials": [
+      {
+        "index": 4069,
+        "us": 117.26034545898438,
+        "workspace": 0
+      }
+    ],
+    "baseline_bitwise_match": true,
+    "replay": [
+      {
+        "index": 4069,
+        "us": 116.8253402709961,
+        "bitwise_equal": true,
+        "sample_fp32_relative_l2": 0.0016317737754434347
+      }
+    ],
+    "repeated_baseline_us": 122.60037660598755
+  },
+  {
+    "rows": 12288,
+    "direction": "down-dw",
+    "key": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_3584_1024_12288_ld_3584_1024_3584"
+    ],
+    "baseline_us": 742.0222759246826,
+    "baseline_fp32_relative_l2": 0.0016623842529952526,
+    "best": {
+      "index": 253,
+      "us": 731.1222534179688,
+      "workspace": 0
+    },
+    "best_fp32_relative_l2": 0.0016623842529952526,
+    "trials": [
+      {
+        "index": 253,
+        "us": 731.1222534179688,
+        "workspace": 0
+      }
+    ],
+    "baseline_bitwise_match": true,
+    "replay": [
+      {
+        "index": 253,
+        "us": 732.3772583007812,
+        "bitwise_equal": true,
+        "sample_fp32_relative_l2": 0.0016623842529952526
+      }
+    ],
+    "repeated_baseline_us": 743.0422306060791
+  }
+]

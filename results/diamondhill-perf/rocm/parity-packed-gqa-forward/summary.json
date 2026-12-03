@@ -1,0 +1,2735 @@
+{
+  "rtx_4090_tps": 49533.756,
+  "baseline_tps": 45493.70244728635,
+  "endpoint": {
+    "source_step": 9536,
+    "source_tokens": 4999610368,
+    "lr": 6e-05,
+    "short_weight": 0.1,
+    "updates_per_arm": 8,
+    "tokens_per_update": 524288
+  },
+  "query_split_operator": {
+    "48": {
+      "baseline_us": 1184.0425729751587,
+      "candidate": {
+        "config": [
+          128,
+          32,
+          4,
+          32,
+          1
+        ],
+        "us": 1127.652883529663,
+        "exact": true,
+        "relative_l2": 0.0
+      }
+    },
+    "32": {
+      "baseline_us": 798.9349961280823,
+      "candidate": {
+        "config": [
+          128,
+          32,
+          4,
+          32,
+          1
+        ],
+        "us": 760.6752514839172,
+        "exact": true,
+        "relative_l2": 0.0
+      }
+    }
+  },
+  "native_query_mask_dispatch": {
+    "updates": 2,
+    "command": "rocprofv3 --kernel-trace --stats --output-format csv",
+    "launches": [
+      {
+        "kernel": "split_query",
+        "grid": [
+          8192,
+          96,
+          1
+        ],
+        "dispatches": 78
+      },
+      {
+        "kernel": "split_query",
+        "grid": [
+          8192,
+          144,
+          1
+        ],
+        "dispatches": 780
+      }
+    ]
+  },
+  "pairs": {
+    "init-keys32": {
+      "reference": "parity-packed-gqa-forward/train-8-379-hip0-control",
+      "candidate": "parity-packed-gqa-forward/train-8-379-hip0-keys32",
+      "reference_tps": 45453.011306023545,
+      "candidate_tps": 45980.480955934894,
+      "relative_to_rtx_4090_pct": 92.82655843004294,
+      "throughput_delta_pct": 1.1604723972192588,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0011867773402971429,
+        "maximum_training_deltas": {
+          "deep_ce": 1.116800308227539,
+          "short_ce": 1.0528316497802734,
+          "router_bce": 0.2358626127243042,
+          "grad_norm": 55.98896265029907
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": -0.05384406754160498,
+          "short_bpb": -0.056681635170227285,
+          "threshold0_bpb": -0.060025565996741026
+        }
+      }
+    },
+    "init-keys64": {
+      "reference": "parity-packed-gqa-forward/train-8-379-hip2-control",
+      "candidate": "parity-packed-gqa-forward/train-8-379-hip2-keys64",
+      "reference_tps": 45765.50363052458,
+      "candidate_tps": 46166.68123637024,
+      "relative_to_rtx_4090_pct": 93.20246426774146,
+      "throughput_delta_pct": 0.87659388408452,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0011492648020701383,
+        "maximum_training_deltas": {
+          "deep_ce": 0.8693513870239258,
+          "short_ce": 0.7835903167724609,
+          "router_bce": 0.1399562954902649,
+          "grad_norm": 6.762584686279297
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0032936205336469015,
+          "short_bpb": 0.0029546633472556927,
+          "threshold0_bpb": 0.0029546633472556927
+        }
+      }
+    },
+    "init-matched64": {
+      "reference": "parity-ffn-update-pack/update-32-379-hip6-staged",
+      "candidate": "parity-packed-gqa-forward/repeat-32-379-hip6-matched64",
+      "reference_tps": 45493.70244728635,
+      "candidate_tps": 45964.28537462765,
+      "relative_to_rtx_4090_pct": 92.79386238069176,
+      "throughput_delta_pct": 1.0343913597416377,
+      "timed_steps": 24,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "packed_gqa_forward_dispatches": {
+          "32": 1248,
+          "48": 12480
+        },
+        "key_tile": 64,
+        "reference_epilogue": true
+      },
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0011398430009565256,
+        "maximum_training_deltas": {
+          "deep_ce": 1.2960829734802246,
+          "short_ce": 1.215327262878418,
+          "router_bce": 0.18334758281707764,
+          "grad_norm": 107.44139099121094
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": -0.03932265195495299,
+          "short_bpb": -0.041552876360977375,
+          "threshold0_bpb": -0.04089379562329043
+        }
+      }
+    },
+    "endpoint-matched64": {
+      "reference": "parity-packed-gqa-forward/endpoint-8-379-hip2-control",
+      "candidate": "parity-packed-gqa-forward/endpoint-8-379-hip2-matched64",
+      "reference_tps": 45348.145075643515,
+      "candidate_tps": 45991.27793909381,
+      "relative_to_rtx_4090_pct": 92.84835565284774,
+      "throughput_delta_pct": 1.4182120622078465,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        48.387821197509766
+      ],
+      "dispatches": {
+        "packed_gqa_forward_dispatches": {
+          "32": 312,
+          "48": 3120
+        },
+        "key_tile": 64,
+        "reference_epilogue": true
+      },
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.017730869469442488,
+        "maximum_training_deltas": {
+          "deep_ce": 7.081031799316406e-05,
+          "short_ce": 6.651878356933594e-05,
+          "router_bce": 0.0002627372741699219,
+          "grad_norm": 0.00012159347534179688
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": -1.6389417437645548e-05,
+          "short_bpb": 5.759789445392016e-06,
+          "threshold0_bpb": 6.54641044750548e-06
+        }
+      }
+    },
+    "dq-split-211": {
+      "reference": "parity-packed-gqa-forward/dq-split-8-211-hip0-control",
+      "candidate": "parity-packed-gqa-forward/dq-split-8-211-hip0-split-query",
+      "reference_tps": 45365.408889861166,
+      "candidate_tps": 45589.20571730529,
+      "relative_to_rtx_4090_pct": 92.03664207758703,
+      "throughput_delta_pct": 0.49332042391034836,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "split_query_dispatches": {
+          "32": 312,
+          "48": 3120
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "dq-split-379": {
+      "reference": "parity-packed-gqa-forward/dq-split-8-379-hip4-control",
+      "candidate": "parity-packed-gqa-forward/dq-split-8-379-hip4-split-query",
+      "reference_tps": 45503.59178792203,
+      "candidate_tps": 45602.068563225024,
+      "relative_to_rtx_4090_pct": 92.06260991640735,
+      "throughput_delta_pct": 0.21641538927732462,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "split_query_dispatches": {
+          "32": 312,
+          "48": 3120
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "dq-split-379-32": {
+      "reference": "parity-ffn-update-pack/update-32-379-hip6-staged",
+      "candidate": "parity-packed-gqa-forward/dq-split-32-379-hip6-split-query",
+      "reference_tps": 45493.70244728635,
+      "candidate_tps": 45606.91012552838,
+      "relative_to_rtx_4090_pct": 92.0723841848948,
+      "throughput_delta_pct": 0.2488425257830107,
+      "timed_steps": 24,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "split_query_dispatches": {
+          "32": 1248,
+          "48": 12480
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "joined-tail-379": {
+      "reference": "parity-packed-gqa-forward/joined-repeat-8-379-hip6-control",
+      "candidate": "parity-packed-gqa-forward/joined-repeat-8-379-hip6-joined-tail",
+      "reference_tps": 45604.35441702894,
+      "candidate_tps": 44380.98225531609,
+      "relative_to_rtx_4090_pct": 89.5974499800017,
+      "throughput_delta_pct": -2.6825775243427885,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.530399322509766
+      ],
+      "dispatches": {
+        "joined_tail_microbatches": {
+          "32": 8,
+          "48": 80
+        }
+      },
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0007305675252028626,
+        "maximum_training_deltas": {
+          "deep_ce": 0.32387638092041016,
+          "short_ce": 0.27439403533935547,
+          "router_bce": 0.05857360363006592,
+          "grad_norm": 1.1330718994140625
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": -0.00018829647345341982,
+          "short_bpb": -0.0001714044513976276,
+          "threshold0_bpb": -0.0001714044513976276
+        }
+      }
+    },
+    "joined-ffn-211": {
+      "reference": "parity-packed-gqa-forward/joint-ffn-8-211-hip4-control",
+      "candidate": "parity-packed-gqa-forward/joint-ffn-8-211-hip4-joined-ffn",
+      "reference_tps": 45376.769560994624,
+      "candidate_tps": 45097.73431632637,
+      "relative_to_rtx_4090_pct": 91.04444717724691,
+      "throughput_delta_pct": -0.6149297258659536,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.401615142822266
+      ],
+      "dispatches": {
+        "joined_tail_microbatches": {
+          "32": 8,
+          "48": 80
+        }
+      },
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0009218602158632348,
+        "maximum_training_deltas": {
+          "deep_ce": 0.003444671630859375,
+          "short_ce": 0.0009517669677734375,
+          "router_bce": 0.1370999813079834,
+          "grad_norm": 0.3631134033203125
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0005617747110808757,
+          "short_bpb": 0.00021192744290665644,
+          "threshold0_bpb": 0.00021192744290665644
+        }
+      }
+    },
+    "gate-input-pitch-211": {
+      "reference": "parity-packed-gqa-forward/gate-pitch-8-211-hip6-control",
+      "candidate": "parity-packed-gqa-forward/gate-pitch-8-211-hip6-padded-gate-input",
+      "reference_tps": 44952.3910483952,
+      "candidate_tps": 45193.14015873645,
+      "relative_to_rtx_4090_pct": 91.237054906025,
+      "throughput_delta_pct": 0.5355646378900403,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.521244049072266
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "gate-input-pitch-379": {
+      "reference": "parity-packed-gqa-forward/gate-pitch-8-379-hip4-control",
+      "candidate": "parity-packed-gqa-forward/gate-pitch-8-379-hip4-padded-gate-input",
+      "reference_tps": 45512.70766686447,
+      "candidate_tps": 45603.072603924564,
+      "relative_to_rtx_4090_pct": 92.06463689917753,
+      "throughput_delta_pct": 0.19854880470202563,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.521244049072266
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "native-dq-split-379": {
+      "reference": "parity-packed-gqa-forward/native-split-8-379-hip0-control",
+      "candidate": "parity-packed-gqa-forward/native-split-8-379-hip0-native-split-query",
+      "reference_tps": 45184.20812223686,
+      "candidate_tps": 45229.49513663489,
+      "relative_to_rtx_4090_pct": 91.31044925532176,
+      "throughput_delta_pct": 0.10022752700571402,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "gate-query-long-379": {
+      "reference": "parity-packed-gqa-forward/gate-query-long-32-379-hip6-native-split-query",
+      "candidate": "parity-packed-gqa-forward/gate-query-long-32-379-hip6-padded-gate-query-mask",
+      "reference_tps": 45261.47071128563,
+      "candidate_tps": 45648.567559645075,
+      "relative_to_rtx_4090_pct": 92.15648326697671,
+      "throughput_delta_pct": 0.8552458465803436,
+      "timed_steps": 24,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.521244049072266
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "gate-query-long-211": {
+      "reference": "parity-packed-gqa-forward/gate-query-long-32-211-hip4-native-split-query",
+      "candidate": "parity-packed-gqa-forward/gate-query-long-32-211-hip4-padded-gate-query-mask",
+      "reference_tps": 45353.38877182774,
+      "candidate_tps": 45361.41821067743,
+      "relative_to_rtx_4090_pct": 91.57677889534044,
+      "throughput_delta_pct": 0.01770416515090023,
+      "timed_steps": 24,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.521244049072266
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "exact-shared-aot-379": {
+      "reference": "parity-packed-gqa-forward/exact-shared-aot-8-379-hip0-native-split-query",
+      "candidate": "parity-packed-gqa-forward/exact-shared-aot-8-379-hip0-aot-shared-query",
+      "reference_tps": 45563.37966970551,
+      "candidate_tps": 45919.76507737068,
+      "relative_to_rtx_4090_pct": 92.70398367806123,
+      "throughput_delta_pct": 0.7821750937894612,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "packed_gqa_forward_dispatches": {
+          "32": 312,
+          "48": 3120
+        },
+        "key_tile": null,
+        "reference_epilogue": false,
+        "aot_configs": {
+          "48": [
+            32,
+            4,
+            4,
+            false,
+            16,
+            false,
+            true,
+            32,
+            true
+          ],
+          "32": [
+            32,
+            4,
+            4,
+            false,
+            16,
+            false,
+            true,
+            32,
+            true
+          ]
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "exact-shared-aot-211": {
+      "reference": "parity-packed-gqa-forward/exact-shared-aot-8-211-hip4-native-split-query",
+      "candidate": "parity-packed-gqa-forward/exact-shared-aot-8-211-hip4-aot-shared-query",
+      "reference_tps": 45354.173748722584,
+      "candidate_tps": 46084.98542824876,
+      "relative_to_rtx_4090_pct": 93.03753470309975,
+      "throughput_delta_pct": 1.611343828189038,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "packed_gqa_forward_dispatches": {
+          "32": 312,
+          "48": 3120
+        },
+        "key_tile": null,
+        "reference_epilogue": false,
+        "aot_configs": {
+          "48": [
+            32,
+            4,
+            4,
+            false,
+            16,
+            false,
+            true,
+            32,
+            true,
+            true,
+            false
+          ],
+          "32": [
+            32,
+            4,
+            4,
+            false,
+            16,
+            false,
+            true,
+            32,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "exact-clip-long-379": {
+      "reference": "parity-packed-gqa-forward/gate-query-long-32-379-hip6-native-split-query",
+      "candidate": "parity-packed-gqa-forward/exact-clip-long-32-379-hip6-aot-shared-query",
+      "reference_tps": 45261.47071128563,
+      "candidate_tps": 46220.54822906612,
+      "relative_to_rtx_4090_pct": 93.31121231563,
+      "throughput_delta_pct": 2.11897117506028,
+      "timed_steps": 24,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "packed_gqa_forward_dispatches": {
+          "32": 1248,
+          "48": 12480
+        },
+        "key_tile": null,
+        "reference_epilogue": false,
+        "aot_configs": {
+          "48": [
+            32,
+            4,
+            4,
+            false,
+            16,
+            false,
+            true,
+            32,
+            true,
+            true,
+            false
+          ],
+          "32": [
+            32,
+            4,
+            4,
+            false,
+            16,
+            false,
+            true,
+            32,
+            true,
+            true,
+            false
+          ]
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "native-aot-short-379": {
+      "reference": "parity-packed-gqa-forward/native-aot-short-4-379-hip4-native-split-query",
+      "candidate": "parity-packed-gqa-forward/native-aot-short-4-379-hip4-native-aot-shared-query",
+      "reference_tps": 45210.05989475672,
+      "candidate_tps": 45869.65566446843,
+      "relative_to_rtx_4090_pct": 92.60282152734074,
+      "throughput_delta_pct": 1.4589579647697137,
+      "timed_steps": 2,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "native-aot-endpoint-379": {
+      "reference": "parity-packed-gqa-forward/native-aot-endpoint-8-379-hip6-native-split-query",
+      "candidate": "parity-packed-gqa-forward/native-aot-endpoint-8-379-hip6-native-aot-shared-query",
+      "reference_tps": 45104.03720625553,
+      "candidate_tps": 46018.6305291535,
+      "relative_to_rtx_4090_pct": 92.90357575378194,
+      "throughput_delta_pct": 2.0277415937638654,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        48.387821197509766
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "projection-stack-379": {
+      "reference": "parity-packed-gqa-forward/projection-stack-8-379-hip6-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/projection-stack-8-379-hip6-native-aot-tuned-staged",
+      "reference_tps": 46360.171596423235,
+      "candidate_tps": 45804.161549118,
+      "relative_to_rtx_4090_pct": 92.47060035002795,
+      "throughput_delta_pct": -1.199326982965987,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.386749267578125
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "vector-swiglu-211": {
+      "reference": "parity-packed-gqa-forward/vector-swiglu-16-211-hip4-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/vector-swiglu-16-211-hip4-native-aot-vector-swiglu",
+      "reference_tps": 46045.08239187021,
+      "candidate_tps": 46065.10196312037,
+      "relative_to_rtx_4090_pct": 92.99739346057336,
+      "throughput_delta_pct": 0.04347819617256388,
+      "timed_steps": 12,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "vector_swiglu_batches": {
+          "32": 624,
+          "48": 6240
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "vector-swiglu-379": {
+      "reference": "parity-packed-gqa-forward/vector-swiglu-r2-16-379-hip6-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/vector-swiglu-r2-16-379-hip6-native-aot-vector-swiglu",
+      "reference_tps": 46265.57682434581,
+      "candidate_tps": 46320.70985182323,
+      "relative_to_rtx_4090_pct": 93.51342113411152,
+      "throughput_delta_pct": 0.11916641110245596,
+      "timed_steps": 12,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.40150833129883
+      ],
+      "dispatches": {
+        "vector_swiglu_batches": {
+          "32": 624,
+          "48": 6240
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "wide56-shared-query": {
+      "reference": "parity-packed-gqa-forward/wide56-r2-reference-8-379-hip4-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/wide56-r2-query-8-379-hip4-native-aot-shared-query",
+      "reference_tps": 43651.632248733666,
+      "candidate_tps": 44506.99469479294,
+      "relative_to_rtx_4090_pct": 89.85184708139828,
+      "throughput_delta_pct": 1.9595199583495315,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        54.77311706542969,
+        54.76823425292969
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "wide64-shared-query": {
+      "reference": "parity-packed-gqa-forward/wide64-r2-reference-8-379-hip6-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/wide64-r2-query-8-379-hip6-native-aot-shared-query",
+      "reference_tps": 42837.90349262129,
+      "candidate_tps": 43747.75800199183,
+      "relative_to_rtx_4090_pct": 88.31908083447543,
+      "throughput_delta_pct": 2.123947334461085,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        60.78709411621094,
+        60.78221130371094
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "wide56-tuned-ffn": {
+      "reference": "parity-packed-gqa-forward/wide56-r2-query-8-379-hip4-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/wide56-ffn-8-379-hip4-native-aot-wide-query",
+      "reference_tps": 44506.99469479294,
+      "candidate_tps": 45108.36569476687,
+      "relative_to_rtx_4090_pct": 91.06591007305578,
+      "throughput_delta_pct": 1.3511831209854552,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        54.76823425292969,
+        54.80436706542969
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0014221682687424106,
+        "maximum_training_deltas": {
+          "deep_ce": 1.4504270553588867,
+          "short_ce": 1.3491754531860352,
+          "router_bce": 2.0195772647857666,
+          "grad_norm": 30.303900957107544
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": -0.027027321688215533,
+          "short_bpb": -0.028833749692602773,
+          "threshold0_bpb": -0.03288818367881596
+        }
+      }
+    },
+    "wide64-tuned-ffn": {
+      "reference": "parity-packed-gqa-forward/wide64-r2-query-8-379-hip6-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/wide64-ffn-8-379-hip6-native-aot-wide-query",
+      "reference_tps": 43747.75800199183,
+      "candidate_tps": 44729.212974593676,
+      "relative_to_rtx_4090_pct": 90.30046696760422,
+      "throughput_delta_pct": 2.2434406182761713,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        60.78221130371094,
+        60.81834411621094
+      ],
+      "dispatches": {},
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0013964942153083838,
+        "maximum_training_deltas": {
+          "deep_ce": 0.027419090270996094,
+          "short_ce": 0.026360511779785156,
+          "router_bce": 0.19426000118255615,
+          "grad_norm": 0.49256229400634766
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.007586497478475618,
+          "short_bpb": 0.007147525508119035,
+          "threshold0_bpb": 0.007578151957882806
+        }
+      }
+    },
+    "direct-ffn-grad-211": {
+      "reference": "parity-packed-gqa-forward/direct-grad-pair-8-211-hip4-native-aot-local-grad",
+      "candidate": "parity-packed-gqa-forward/direct-grad-pair-8-211-hip4-native-aot-direct-ffn-grad",
+      "reference_tps": 45831.12287498446,
+      "candidate_tps": 45878.58110395288,
+      "relative_to_rtx_4090_pct": 92.62084043041857,
+      "throughput_delta_pct": 0.1035502208791117,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        47.449588775634766,
+        47.45594787597656
+      ],
+      "dispatches": {
+        "direct_ffn_gradient_buffers": {
+          "gradients": 66,
+          "updates": 8
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "direct-ffn-grad-379": {
+      "reference": "parity-packed-gqa-forward/direct-grad-pair-8-379-hip6-native-aot-local-grad",
+      "candidate": "parity-packed-gqa-forward/direct-grad-pair-8-379-hip6-native-aot-direct-ffn-grad",
+      "reference_tps": 45983.51820301645,
+      "candidate_tps": 46135.65539410389,
+      "relative_to_rtx_4090_pct": 93.13982851230561,
+      "throughput_delta_pct": 0.3308515681983204,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        47.449588775634766,
+        47.45594787597656
+      ],
+      "dispatches": {
+        "direct_ffn_gradient_buffers": {
+          "gradients": 66,
+          "updates": 8
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "vocab-column-init-211": {
+      "reference": "parity-packed-gqa-forward/vocab-column-init-r2-8-211-hip4-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/vocab-column-init-r3-8-211-hip4-native-aot-column-vocab",
+      "reference_tps": 45989.10943365077,
+      "candidate_tps": 46317.99685841434,
+      "relative_to_rtx_4090_pct": 93.5079440743689,
+      "throughput_delta_pct": 0.7151419734232167,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.40150833129883,
+        48.47377395629883
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 512,
+          "column_vocab_refreshes": 8
+        }
+      },
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0007718349178709049,
+        "maximum_training_deltas": {
+          "deep_ce": 0.000247955322265625,
+          "short_ce": 0.0005950927734375,
+          "router_bce": 0.013056278228759766,
+          "grad_norm": 0.075653076171875
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": -0.00010656055060920266,
+          "short_bpb": -0.0001870880033436606,
+          "threshold0_bpb": -0.0001870880033436606
+        }
+      }
+    },
+    "vocab-column-endpoint-379": {
+      "reference": "parity-packed-gqa-forward/vocab-column-end-r2-8-379-hip0-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/vocab-column-end-r2-8-379-hip0-native-aot-column-vocab",
+      "reference_tps": 45723.931605192716,
+      "candidate_tps": 45536.904517501185,
+      "relative_to_rtx_4090_pct": 91.93105509200873,
+      "throughput_delta_pct": -0.4090354462657153,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        48.460086822509766
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 512,
+          "column_vocab_refreshes": 8
+        }
+      },
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.0039714843765354104,
+        "maximum_training_deltas": {
+          "deep_ce": 7.414817810058594e-05,
+          "short_ce": 5.698204040527344e-05,
+          "router_bce": 0.00018602609634399414,
+          "grad_norm": 0.00017406046390533447
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": -5.371105800455744e-06,
+          "short_bpb": -1.3292456108926487e-05,
+          "threshold0_bpb": -2.2896990274134943e-05
+        }
+      }
+    },
+    "vocab-column-exact-379": {
+      "reference": "parity-packed-gqa-forward/vocab-column-end-8-379-hip6-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/vocab-column-exact-8-379-hip6-native-aot-column-vocab",
+      "reference_tps": 45649.24296788144,
+      "candidate_tps": 45846.047033601375,
+      "relative_to_rtx_4090_pct": 92.55515982596066,
+      "throughput_delta_pct": 0.43112229891393294,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        48.460086822509766
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 512,
+          "column_vocab_refreshes": 8
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "exact-stack-init-211": {
+      "reference": "parity-packed-gqa-forward/exact-stack-init-16-211-hip0-native-aot-local-grad",
+      "candidate": "parity-packed-gqa-forward/exact-stack-init-16-211-hip0-native-aot-exact-stack",
+      "reference_tps": 45519.17813157492,
+      "candidate_tps": 45952.190440619794,
+      "relative_to_rtx_4090_pct": 92.76944482187014,
+      "throughput_delta_pct": 0.9512744447916832,
+      "timed_steps": 12,
+      "peak_allocated_gib": [
+        47.449588775634766,
+        47.52821350097656
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 1024,
+          "column_vocab_refreshes": 16
+        },
+        "vector_swiglu_batches": {
+          "32": 624,
+          "48": 6240
+        },
+        "direct_ffn_gradient_buffers": {
+          "gradients": 66,
+          "updates": 16
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "exact-stack-endpoint-379": {
+      "reference": "parity-packed-gqa-forward/exact-stack-end-r2-16-379-hip6-native-aot-local-grad",
+      "candidate": "parity-packed-gqa-forward/exact-stack-end-r2-16-379-hip6-native-aot-exact-stack",
+      "reference_tps": 45391.34234294678,
+      "candidate_tps": 45566.095103014944,
+      "relative_to_rtx_4090_pct": 91.98998578467366,
+      "throughput_delta_pct": 0.38499139053400633,
+      "timed_steps": 12,
+      "peak_allocated_gib": [
+        47.430667877197266,
+        47.51197814941406
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 1024,
+          "column_vocab_refreshes": 16
+        },
+        "vector_swiglu_batches": {
+          "32": 624,
+          "48": 6240
+        },
+        "direct_ffn_gradient_buffers": {
+          "gradients": 66,
+          "updates": 16
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "fused-tail-endpoint-379": {
+      "reference": "parity-packed-gqa-forward/fused-tail-end-8-379-hip4-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/fused-tail-end-8-379-hip4-native-aot-vocab-fused-tail",
+      "reference_tps": 45667.442753749776,
+      "candidate_tps": 45849.98189313758,
+      "relative_to_rtx_4090_pct": 92.56310361995884,
+      "throughput_delta_pct": 0.39971395020321765,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        48.387821197509766
+      ],
+      "dispatches": {
+        "fused_vocab_rows": {
+          "8192": 0,
+          "16384": 512
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "fused-stack-endpoint-379": {
+      "reference": "parity-packed-gqa-forward/stack-fused-end-16-379-hip6-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/stack-fused-end-16-379-hip6-native-aot-exact-stack-fused",
+      "reference_tps": 45662.34015967069,
+      "candidate_tps": 45675.4112036082,
+      "relative_to_rtx_4090_pct": 92.21067589465292,
+      "throughput_delta_pct": 0.02862543595401057,
+      "timed_steps": 12,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        47.51197814941406
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 1024,
+          "column_vocab_refreshes": 16
+        },
+        "vector_swiglu_batches": {
+          "32": 624,
+          "48": 6240
+        },
+        "direct_ffn_gradient_buffers": {
+          "gradients": 66,
+          "updates": 16
+        },
+        "fused_vocab_rows": {
+          "8192": 0,
+          "16384": 1024
+        }
+      },
+      "all_evaluation_records_match": false,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": false,
+          "before_sha256": true,
+          "after_sha256": false,
+          "moment_sha256": false
+        },
+        "gradient_sample_relative_l2": 0.03210157757906429,
+        "maximum_training_deltas": {
+          "deep_ce": 9.989738464355469e-05,
+          "short_ce": 0.00011992454528808594,
+          "router_bce": 0.0002567768096923828,
+          "grad_norm": 0.0003444552421569824
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": -1.2501844427470488e-06,
+          "short_bpb": 3.4214070248062e-06,
+          "threshold0_bpb": 5.683020630309343e-06
+        }
+      }
+    },
+    "fused-stack-isolated-379": {
+      "reference": "parity-packed-gqa-forward/stack-fused-isolate-16-379-hip0-native-aot-exact-stack",
+      "candidate": "parity-packed-gqa-forward/stack-fused-isolate-16-379-hip0-native-aot-exact-stack-fused",
+      "reference_tps": 45460.35010258515,
+      "candidate_tps": 45505.64743194264,
+      "relative_to_rtx_4090_pct": 91.86795249676331,
+      "throughput_delta_pct": 0.09964140015479295,
+      "timed_steps": 12,
+      "peak_allocated_gib": [
+        47.51197814941406,
+        47.51197814941406
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 1024,
+          "column_vocab_refreshes": 16
+        },
+        "vector_swiglu_batches": {
+          "32": 624,
+          "48": 6240
+        },
+        "direct_ffn_gradient_buffers": {
+          "gradients": 66,
+          "updates": 16
+        },
+        "fused_vocab_rows": {
+          "8192": 0,
+          "16384": 1024
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "fused-stack-ddp-379": {
+      "reference": "parity-packed-gqa-forward/stack-fused-ddp-8-379-hip0-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/stack-fused-ddp-8-379-hip0-native-aot-exact-stack-fused-ddp",
+      "reference_tps": 45635.07329009623,
+      "candidate_tps": 45871.25982600447,
+      "relative_to_rtx_4090_pct": 92.6060600492409,
+      "throughput_delta_pct": 0.5175548517405204,
+      "timed_steps": 5,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        48.460086822509766
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 512,
+          "column_vocab_refreshes": 8
+        },
+        "vector_swiglu_batches": {
+          "32": 312,
+          "48": 3120
+        },
+        "fused_vocab_rows": {
+          "8192": 0,
+          "16384": 512
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "fused-stack-ddp-long-hip0": {
+      "reference": "parity-packed-gqa-forward/stack-fused-ddp-long-32-379-hip0-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/stack-fused-ddp-long-32-379-hip0-native-aot-exact-stack-fused-ddp",
+      "reference_tps": 45567.746199800094,
+      "candidate_tps": 45728.69128523676,
+      "relative_to_rtx_4090_pct": 92.31823907162776,
+      "throughput_delta_pct": 0.35319957395076873,
+      "timed_steps": 24,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        48.460086822509766
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 2048,
+          "column_vocab_refreshes": 32
+        },
+        "vector_swiglu_batches": {
+          "32": 1248,
+          "48": 12480
+        },
+        "fused_vocab_rows": {
+          "8192": 0,
+          "16384": 2048
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    },
+    "fused-stack-ddp-long-hip6": {
+      "reference": "parity-packed-gqa-forward/stack-fused-ddp-long-32-379-hip6-native-aot-shared-query",
+      "candidate": "parity-packed-gqa-forward/stack-fused-ddp-long-32-379-hip6-native-aot-exact-stack-fused-ddp",
+      "reference_tps": 45844.08220675131,
+      "candidate_tps": 45840.7399910665,
+      "relative_to_rtx_4090_pct": 92.54444583420343,
+      "throughput_delta_pct": -0.007290397198345122,
+      "timed_steps": 24,
+      "peak_allocated_gib": [
+        48.387821197509766,
+        48.460086822509766
+      ],
+      "dispatches": {
+        "column_vocab": {
+          "column_vocab_projections": 2048,
+          "column_vocab_refreshes": 32
+        },
+        "vector_swiglu_batches": {
+          "32": 1248,
+          "48": 12480
+        },
+        "fused_vocab_rows": {
+          "8192": 0,
+          "16384": 2048
+        }
+      },
+      "all_evaluation_records_match": true,
+      "numerics": {
+        "audit_step": 1,
+        "hashes_match": {
+          "gradient_sha256": true,
+          "before_sha256": true,
+          "after_sha256": true,
+          "moment_sha256": true
+        },
+        "gradient_sample_relative_l2": 0.0,
+        "maximum_training_deltas": {
+          "deep_ce": 0.0,
+          "short_ce": 0.0,
+          "router_bce": 0.0,
+          "grad_norm": 0.0
+        },
+        "final_bpb_deltas": {
+          "deep_bpb": 0.0,
+          "short_bpb": 0.0,
+          "threshold0_bpb": 0.0
+        }
+      }
+    }
+  },
+  "wide_gqa_operators": [
+    {
+      "batch": 56,
+      "forward_us": [
+        1670.5529689788818,
+        1291.7945384979248,
+        1671.8729734420776
+      ],
+      "backward_us": [
+        4149.082660675049,
+        4070.7831382751465,
+        4149.662494659424
+      ],
+      "parity": [
+        {
+          "case": "random",
+          "out": true,
+          "lse": true,
+          "gradient": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "case": "peaked",
+          "out": true,
+          "lse": true,
+          "gradient": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "case": "tied_queries",
+          "out": true,
+          "lse": true,
+          "gradient": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "batch": 64,
+      "forward_us": [
+        1896.4520692825317,
+        1457.5538635253906,
+        1903.4919738769531
+      ],
+      "backward_us": [
+        4597.060680389404,
+        4527.260780334473,
+        4594.740867614746
+      ],
+      "parity": [
+        {
+          "case": "random",
+          "out": true,
+          "lse": true,
+          "gradient": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "case": "peaked",
+          "out": true,
+          "lse": true,
+          "gradient": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "case": "tied_queries",
+          "out": true,
+          "lse": true,
+          "gradient": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "wide_ffn_tuning": [
+    {
+      "name": "gate-up-forward",
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_4096_57344_768_ld_768_768_4096"
+      ],
+      "dimensions": [
+        4096,
+        57344,
+        768,
+        true,
+        false,
+        768,
+        768,
+        4096
+      ],
+      "baseline_us": 3111.1323833465576,
+      "incumbent": "Gemm_Hipblaslt_4069",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 520,
+      "successful": 520,
+      "failures": {},
+      "best": [
+        {
+          "index": -606604353,
+          "us": 2887.6144886016846,
+          "reference_fp32_relative_l2": 0.0017045506974682212,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604083,
+          "us": 2990.5543327331543,
+          "reference_fp32_relative_l2": 0.0017045506974682212,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606616991,
+          "us": 2991.8744564056396,
+          "reference_fp32_relative_l2": 0.0017045506974682212,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604319,
+          "us": 2995.9545135498047,
+          "reference_fp32_relative_l2": 0.0017045506974682212,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604093,
+          "us": 3002.4542808532715,
+          "reference_fp32_relative_l2": 0.0017045506974682212,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617001,
+          "us": 3010.514497756958,
+          "reference_fp32_relative_l2": 0.0017045506974682212,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617216,
+          "us": 3014.214515686035,
+          "reference_fp32_relative_l2": 0.0017045506974682212,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617024,
+          "us": 3021.05450630188,
+          "reference_fp32_relative_l2": 0.0017045506974682212,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "gate-up-dx",
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_768_57344_4096_ld_768_4096_768"
+      ],
+      "dimensions": [
+        768,
+        57344,
+        4096,
+        false,
+        false,
+        768,
+        4096,
+        768
+      ],
+      "baseline_us": 2660.015106201172,
+      "incumbent": "Gemm_Hipblaslt_2733",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 587,
+      "successful": 587,
+      "failures": {},
+      "best": [
+        {
+          "index": -606617682,
+          "us": 2627.0766258239746,
+          "reference_fp32_relative_l2": 0.0016959735658019781,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605163,
+          "us": 2629.716634750366,
+          "reference_fp32_relative_l2": 0.0016959735658019781,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605009,
+          "us": 2697.216749191284,
+          "reference_fp32_relative_l2": 0.0016959735658019781,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617428,
+          "us": 2707.4368000030518,
+          "reference_fp32_relative_l2": 0.0016959735658019781,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617678,
+          "us": 2714.3168449401855,
+          "reference_fp32_relative_l2": 0.0016959735658019781,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605159,
+          "us": 2856.736421585083,
+          "reference_fp32_relative_l2": 0.0016959735658019781,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617680,
+          "us": 2865.9164905548096,
+          "reference_fp32_relative_l2": 0.0016959735658019781,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605161,
+          "us": 2869.97652053833,
+          "reference_fp32_relative_l2": 0.0016959735658019781,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "gate-up-dw",
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_768_4096_57344_ld_768_4096_768"
+      ],
+      "dimensions": [
+        768,
+        4096,
+        57344,
+        false,
+        true,
+        768,
+        4096,
+        768
+      ],
+      "baseline_us": 2714.6968841552734,
+      "incumbent": "Gemm_Hipblaslt_670",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 331,
+      "successful": 331,
+      "failures": {},
+      "best": [
+        {
+          "index": -606605521,
+          "us": 2756.297826766968,
+          "reference_fp32_relative_l2": 0.0016937253531068563,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617834,
+          "us": 2758.0578327178955,
+          "reference_fp32_relative_l2": 0.0016937253531068563,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605575,
+          "us": 2787.677526473999,
+          "reference_fp32_relative_l2": 0.0016937253531068563,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617891,
+          "us": 2796.9374656677246,
+          "reference_fp32_relative_l2": 0.0016937253531068563,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605576,
+          "us": 2800.7373809814453,
+          "reference_fp32_relative_l2": 0.0016937253531068563,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617892,
+          "us": 2803.8575649261475,
+          "reference_fp32_relative_l2": 0.0016937253531068563,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617744,
+          "us": 2814.8977756500244,
+          "reference_fp32_relative_l2": 0.0016937253531068563,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617769,
+          "us": 2815.537452697754,
+          "reference_fp32_relative_l2": 0.0016937253531068563,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "down-forward",
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_768_57344_2048_ld_2048_2048_768"
+      ],
+      "dimensions": [
+        768,
+        57344,
+        2048,
+        true,
+        false,
+        2048,
+        2048,
+        768
+      ],
+      "baseline_us": 1441.9187307357788,
+      "incumbent": "Gemm_Hipblaslt_3842",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 520,
+      "successful": 520,
+      "failures": {},
+      "best": [
+        {
+          "index": -606604098,
+          "us": 1391.4990425109863,
+          "reference_fp32_relative_l2": 0.001691756653599441,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617006,
+          "us": 1394.0991163253784,
+          "reference_fp32_relative_l2": 0.001691756653599441,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606616995,
+          "us": 1394.739031791687,
+          "reference_fp32_relative_l2": 0.001691756653599441,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604353,
+          "us": 1398.6389636993408,
+          "reference_fp32_relative_l2": 0.001691756653599441,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604087,
+          "us": 1399.0591764450073,
+          "reference_fp32_relative_l2": 0.001691756653599441,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617216,
+          "us": 1407.5390100479126,
+          "reference_fp32_relative_l2": 0.001691756653599441,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604319,
+          "us": 1413.8790369033813,
+          "reference_fp32_relative_l2": 0.001691756653599441,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604352,
+          "us": 1415.4189825057983,
+          "reference_fp32_relative_l2": 0.001691756653599441,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "down-dx",
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2048_57344_768_ld_2048_768_2048"
+      ],
+      "dimensions": [
+        2048,
+        57344,
+        768,
+        false,
+        false,
+        2048,
+        768,
+        2048
+      ],
+      "baseline_us": 1449.8389959335327,
+      "incumbent": "Gemm_Hipblaslt_1843",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 587,
+      "successful": 587,
+      "failures": {},
+      "best": [
+        {
+          "index": -606617678,
+          "us": 1405.239224433899,
+          "reference_fp32_relative_l2": 0.0016544264508411288,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605159,
+          "us": 1406.1192274093628,
+          "reference_fp32_relative_l2": 0.0016544264508411288,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605163,
+          "us": 1423.2392311096191,
+          "reference_fp32_relative_l2": 0.0016544264508411288,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617682,
+          "us": 1425.9192943572998,
+          "reference_fp32_relative_l2": 0.0016544264508411288,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605161,
+          "us": 1439.799189567566,
+          "reference_fp32_relative_l2": 0.0016544264508411288,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617680,
+          "us": 1466.9193029403687,
+          "reference_fp32_relative_l2": 0.0016544264508411288,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605158,
+          "us": 1474.2990732192993,
+          "reference_fp32_relative_l2": 0.0016544264508411288,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617677,
+          "us": 1477.019190788269,
+          "reference_fp32_relative_l2": 0.0016544264508411288,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "down-dw",
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2048_768_57344_ld_2048_768_2048"
+      ],
+      "dimensions": [
+        2048,
+        768,
+        57344,
+        false,
+        true,
+        2048,
+        768,
+        2048
+      ],
+      "baseline_us": 1399.3192911148071,
+      "incumbent": "Default",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 357,
+      "successful": 357,
+      "failures": {},
+      "best": [
+        {
+          "index": -606617764,
+          "us": 1465.2595520019531,
+          "reference_fp32_relative_l2": 0.0016896999441087246,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605451,
+          "us": 1465.6394720077515,
+          "reference_fp32_relative_l2": 0.0016896999441087246,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605445,
+          "us": 1468.1994915008545,
+          "reference_fp32_relative_l2": 0.0016896999441087246,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605428,
+          "us": 1470.1793193817139,
+          "reference_fp32_relative_l2": 0.0016896999441087246,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617758,
+          "us": 1478.0194759368896,
+          "reference_fp32_relative_l2": 0.0016896999441087246,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617745,
+          "us": 1486.9394302368164,
+          "reference_fp32_relative_l2": 0.0016896999441087246,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617741,
+          "us": 1494.4194555282593,
+          "reference_fp32_relative_l2": 0.0016896999441087246,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617759,
+          "us": 1521.5994119644165,
+          "reference_fp32_relative_l2": 0.0016896999441087246,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "gate-up-forward",
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_4096_65536_768_ld_768_768_4096"
+      ],
+      "dimensions": [
+        4096,
+        65536,
+        768,
+        true,
+        false,
+        768,
+        768,
+        4096
+      ],
+      "baseline_us": 3747.3983764648438,
+      "incumbent": "Default",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 520,
+      "successful": 520,
+      "failures": {},
+      "best": [
+        {
+          "index": -606604353,
+          "us": 3295.199155807495,
+          "reference_fp32_relative_l2": 0.001669948105700314,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606616991,
+          "us": 3419.6393489837646,
+          "reference_fp32_relative_l2": 0.001669948105700314,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604083,
+          "us": 3426.119327545166,
+          "reference_fp32_relative_l2": 0.001669948105700314,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617024,
+          "us": 3442.9593086242676,
+          "reference_fp32_relative_l2": 0.001669948105700314,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604319,
+          "us": 3446.979284286499,
+          "reference_fp32_relative_l2": 0.001669948105700314,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617001,
+          "us": 3450.7391452789307,
+          "reference_fp32_relative_l2": 0.001669948105700314,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604093,
+          "us": 3451.1191844940186,
+          "reference_fp32_relative_l2": 0.001669948105700314,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617216,
+          "us": 3455.8191299438477,
+          "reference_fp32_relative_l2": 0.001669948105700314,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "gate-up-dx",
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_768_65536_4096_ld_768_4096_768"
+      ],
+      "dimensions": [
+        768,
+        65536,
+        4096,
+        false,
+        false,
+        768,
+        4096,
+        768
+      ],
+      "baseline_us": 3169.2991256713867,
+      "incumbent": "Default",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 587,
+      "successful": 587,
+      "failures": {},
+      "best": [
+        {
+          "index": -606605163,
+          "us": 3023.819923400879,
+          "reference_fp32_relative_l2": 0.0016541032819077373,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617682,
+          "us": 3024.739980697632,
+          "reference_fp32_relative_l2": 0.0016541032819077373,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617461,
+          "us": 3096.9200134277344,
+          "reference_fp32_relative_l2": 0.0016541032819077373,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604946,
+          "us": 3101.5000343322754,
+          "reference_fp32_relative_l2": 0.0016541032819077373,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617678,
+          "us": 3166.5799617767334,
+          "reference_fp32_relative_l2": 0.0016541032819077373,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605159,
+          "us": 3272.6800441741943,
+          "reference_fp32_relative_l2": 0.0016541032819077373,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617680,
+          "us": 3281.1200618743896,
+          "reference_fp32_relative_l2": 0.0016541032819077373,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605161,
+          "us": 3282.900094985962,
+          "reference_fp32_relative_l2": 0.0016541032819077373,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "gate-up-dw",
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_768_4096_65536_ld_768_4096_768"
+      ],
+      "dimensions": [
+        768,
+        4096,
+        65536,
+        false,
+        true,
+        768,
+        4096,
+        768
+      ],
+      "baseline_us": 3175.5599975585938,
+      "incumbent": "Default",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 331,
+      "successful": 331,
+      "failures": {},
+      "best": [
+        {
+          "index": -606617834,
+          "us": 3146.940231323242,
+          "reference_fp32_relative_l2": 0.0017241991590708494,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605521,
+          "us": 3158.7202548980713,
+          "reference_fp32_relative_l2": 0.0017241991590708494,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605575,
+          "us": 3193.420171737671,
+          "reference_fp32_relative_l2": 0.0017241991590708494,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617892,
+          "us": 3199.500322341919,
+          "reference_fp32_relative_l2": 0.0017241991590708494,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605576,
+          "us": 3202.900171279907,
+          "reference_fp32_relative_l2": 0.0017241991590708494,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617891,
+          "us": 3204.5202255249023,
+          "reference_fp32_relative_l2": 0.0017241991590708494,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617769,
+          "us": 3217.8802490234375,
+          "reference_fp32_relative_l2": 0.0017241991590708494,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605577,
+          "us": 3224.7602939605713,
+          "reference_fp32_relative_l2": 0.0017241991590708494,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "down-forward",
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_768_65536_2048_ld_2048_2048_768"
+      ],
+      "dimensions": [
+        768,
+        65536,
+        2048,
+        true,
+        false,
+        2048,
+        2048,
+        768
+      ],
+      "baseline_us": 1684.960126876831,
+      "incumbent": "Default",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 520,
+      "successful": 520,
+      "failures": {},
+      "best": [
+        {
+          "index": -606604098,
+          "us": 1589.1802310943604,
+          "reference_fp32_relative_l2": 0.001656235777772963,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617006,
+          "us": 1593.6001539230347,
+          "reference_fp32_relative_l2": 0.001656235777772963,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604353,
+          "us": 1596.8800783157349,
+          "reference_fp32_relative_l2": 0.001656235777772963,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604087,
+          "us": 1601.1402606964111,
+          "reference_fp32_relative_l2": 0.001656235777772963,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606616995,
+          "us": 1601.2401580810547,
+          "reference_fp32_relative_l2": 0.001656235777772963,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604352,
+          "us": 1614.5200729370117,
+          "reference_fp32_relative_l2": 0.001656235777772963,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606604319,
+          "us": 1624.1402626037598,
+          "reference_fp32_relative_l2": 0.001656235777772963,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617216,
+          "us": 1628.6001205444336,
+          "reference_fp32_relative_l2": 0.001656235777772963,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "down-dx",
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2048_65536_768_ld_2048_768_2048"
+      ],
+      "dimensions": [
+        2048,
+        65536,
+        768,
+        false,
+        false,
+        2048,
+        768,
+        2048
+      ],
+      "baseline_us": 1735.2802753448486,
+      "incumbent": "Default",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 587,
+      "successful": 587,
+      "failures": {},
+      "best": [
+        {
+          "index": -606617678,
+          "us": 1598.6602306365967,
+          "reference_fp32_relative_l2": 0.0015490518417209387,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605159,
+          "us": 1600.1602411270142,
+          "reference_fp32_relative_l2": 0.0015490518417209387,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617682,
+          "us": 1625.5003213882446,
+          "reference_fp32_relative_l2": 0.0015490518417209387,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605163,
+          "us": 1631.0802698135376,
+          "reference_fp32_relative_l2": 0.0015490518417209387,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605161,
+          "us": 1654.260277748108,
+          "reference_fp32_relative_l2": 0.0015490518417209387,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617680,
+          "us": 1668.4603691101074,
+          "reference_fp32_relative_l2": 0.0015490518417209387,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605158,
+          "us": 1682.4802160263062,
+          "reference_fp32_relative_l2": 0.0015490518417209387,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617677,
+          "us": 1683.220386505127,
+          "reference_fp32_relative_l2": 0.0015490518417209387,
+          "bitwise_equal": false
+        }
+      ]
+    },
+    {
+      "name": "down-dw",
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2048_768_65536_ld_2048_768_2048"
+      ],
+      "dimensions": [
+        2048,
+        768,
+        65536,
+        false,
+        true,
+        2048,
+        768,
+        2048
+      ],
+      "baseline_us": 1597.040295600891,
+      "incumbent": "Default",
+      "reference_entry": "pytorch",
+      "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+      "reported": 357,
+      "successful": 357,
+      "failures": {},
+      "best": [
+        {
+          "index": -606617758,
+          "us": 1675.1203536987305,
+          "reference_fp32_relative_l2": 0.0016524596139788628,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605451,
+          "us": 1676.180362701416,
+          "reference_fp32_relative_l2": 0.0016524596139788628,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605428,
+          "us": 1683.0404996871948,
+          "reference_fp32_relative_l2": 0.0016524596139788628,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617741,
+          "us": 1683.3404302597046,
+          "reference_fp32_relative_l2": 0.0016524596139788628,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605445,
+          "us": 1695.5804824829102,
+          "reference_fp32_relative_l2": 0.0016524596139788628,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606605432,
+          "us": 1709.3404531478882,
+          "reference_fp32_relative_l2": 0.0016524596139788628,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617745,
+          "us": 1720.1603651046753,
+          "reference_fp32_relative_l2": 0.0016524596139788628,
+          "bitwise_equal": false
+        },
+        {
+          "index": -606617764,
+          "us": 1731.7404747009277,
+          "reference_fp32_relative_l2": 0.0016524596139788628,
+          "bitwise_equal": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "world": 1,
+  "arm": "dynamic",
+  "checkpoint_step": 36864,
+  "batch": 2,
+  "accumulate": 4,
+  "chunk": 256,
+  "vocab_checkpoint": false,
+  "compile_vocab": true,
+  "compile_reader": true,
+  "blas": "_BlasBackend.Cublaslt",
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "effective_tokens_per_step": 4096,
+  "steps": 20,
+  "ms_per_step": 1168.4774166998977,
+  "tokens_per_second": 3505.416485984156,
+  "max_reserved_gib": 23.06640625,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 23.369548333997955,
+      "memory_gib": 23.06640625,
+      "grad_norm": 2.7441792488098145,
+      "loss": 1.6657196283340454,
+      "deep_ce": 3.4109671115875244,
+      "parity": null
+    }
+  ]
+}

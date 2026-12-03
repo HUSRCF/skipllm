@@ -1,0 +1,54 @@
+{
+  "fit_questions": 1024,
+  "fit_tokens": 111386,
+  "subval_questions": 300,
+  "subval_tokens": 33123,
+  "target_deep_rate": 0.3,
+  "subval_full_deep_ce": 0.524621,
+  "subval_full_short_ce": 0.637534,
+  "subval_mean_kl_gain": 0.105248,
+  "probes": {
+    "joint": {
+      "spearman_kl": 0.83085,
+      "spearman_ce": 0.34991,
+      "auc_kl_top30": 0.89614,
+      "routed_ce_at_30pct": 0.550927,
+      "residual_kl_at_30pct": 0.024254,
+      "subval_threshold_30pct": 1.4453125
+    },
+    "refit_warm_bce": {
+      "spearman_kl": 0.84207,
+      "spearman_ce": 0.34952,
+      "auc_kl_top30": 0.90232,
+      "routed_ce_at_30pct": 0.549906,
+      "residual_kl_at_30pct": 0.023766,
+      "subval_threshold_30pct": 1.515625
+    },
+    "refit_cold_bce": {
+      "spearman_kl": 0.83282,
+      "spearman_ce": 0.34205,
+      "auc_kl_top30": 0.89529,
+      "routed_ce_at_30pct": 0.552027,
+      "residual_kl_at_30pct": 0.025421,
+      "subval_threshold_30pct": 1.671875
+    },
+    "refit_warm_l1": {
+      "spearman_kl": 0.4121,
+      "spearman_ce": 0.17662,
+      "auc_kl_top30": 0.72584,
+      "routed_ce_at_30pct": 0.57261,
+      "residual_kl_at_30pct": 0.041611,
+      "subval_threshold_30pct": 0.240234375
+    },
+    "refit_cold_ce_bce": {
+      "spearman_kl": 0.8295,
+      "spearman_ce": 0.34215,
+      "auc_kl_top30": 0.88896,
+      "routed_ce_at_30pct": 0.553004,
+      "residual_kl_at_30pct": 0.026508,
+      "subval_threshold_30pct": 2.359375
+    }
+  },
+  "best_refit_head": "refit_warm_bce",
+  "best_overall_head": "refit_warm_bce"
+}

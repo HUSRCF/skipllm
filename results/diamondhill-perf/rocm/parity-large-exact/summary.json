@@ -1,0 +1,177 @@
+{
+  "wide_attention": {
+    "56": {
+      "control": "rocm/parity-large-exact/b56-reference",
+      "candidate": "rocm/parity-large-exact/b56",
+      "control_tps": 40707.990354412206,
+      "candidate_tps": 43040.81801852031,
+      "relative_tps": 0.057306382452143145,
+      "first_update_bitwise": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "gradient_sample_relative_l2": 0.0,
+      "identical_training_log": true,
+      "identical_dev_log": true,
+      "validation_checks": 2,
+      "final_deep_bpb_difference": 0.0,
+      "final_short_bpb_difference": 0.0
+    },
+    "64": {
+      "control": "rocm/parity-large-exact/b64-reference",
+      "candidate": "rocm/parity-large-exact/b64",
+      "control_tps": 39129.29859952902,
+      "candidate_tps": 42260.76338572541,
+      "relative_tps": 0.0800286460088524,
+      "first_update_bitwise": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "gradient_sample_relative_l2": 0.0,
+      "identical_training_log": true,
+      "identical_dev_log": true,
+      "validation_checks": 2,
+      "final_deep_bpb_difference": 0.0,
+      "final_short_bpb_difference": 0.0
+    }
+  },
+  "wide_operators": "rocm/parity-large-exact/operators.json",
+  "vocabulary_tensile": {
+    "control": "rocm/parity-tensile-solutions/train-baseline",
+    "candidate": "rocm/parity-tensile-solutions/train-vocabulary",
+    "control_tps": 44128.19004785124,
+    "candidate_tps": 44362.10722849842,
+    "relative_tps": 0.005300855992360631,
+    "first_update_bitwise": {
+      "gradient_sha256": false,
+      "before_sha256": true,
+      "after_sha256": false,
+      "moment_sha256": false
+    },
+    "gradient_sample_relative_l2": 0.0006897971444972651,
+    "identical_training_log": false,
+    "identical_dev_log": false,
+    "validation_checks": 1,
+    "final_deep_bpb_difference": 0.0014624320913547706,
+    "final_short_bpb_difference": -0.0005096066149898881
+  },
+  "rocblas_image": "/opt/rocm/core-10.1/lib/librocblas.so.5.7",
+  "rocblas_sha256": "d2722466fcc2e0674201c751f8ef0a2b57683ad584e6f8b15dd46ca21371d238",
+  "excluded_second_image": [
+    "projections-initial.log",
+    "projections-second-image.log",
+    "vocabulary-second-image.log",
+    "vocabulary-second-image.json"
+  ],
+  "forward_tiles": {
+    "control": "rocm/parity-aotriton-forward-tiles/original",
+    "candidate": "rocm/parity-aotriton-forward-tiles/jit",
+    "control_tps": 44155.935001376805,
+    "candidate_tps": 44225.70800448008,
+    "relative_tps": 0.0015801500545986613,
+    "first_update_bitwise": {
+      "gradient_sha256": true,
+      "before_sha256": true,
+      "after_sha256": true,
+      "moment_sha256": true
+    },
+    "gradient_sample_relative_l2": 0.0,
+    "identical_training_log": true,
+    "identical_dev_log": true,
+    "validation_checks": 1,
+    "final_deep_bpb_difference": 0.0,
+    "final_short_bpb_difference": 0.0
+  },
+  "forward_operators": [
+    {
+      "batch": 48,
+      "baseline_us": 1450.6727457046509,
+      "best": {
+        "multiplier": 4,
+        "block_m": 128,
+        "warps": 4,
+        "waves_per_eu": 2,
+        "preload_v": true,
+        "us": 1322.3658800125122,
+        "exact_output": true,
+        "exact_lse": true,
+        "lse_max_abs": 0.0
+      }
+    },
+    {
+      "batch": 32,
+      "baseline_us": 987.8844022750854,
+      "best": {
+        "multiplier": 2,
+        "block_m": 128,
+        "warps": 4,
+        "waves_per_eu": 2,
+        "preload_v": false,
+        "us": 904.9639701843262,
+        "exact_output": true,
+        "exact_lse": true,
+        "lse_max_abs": 0.0
+      }
+    }
+  ],
+  "timelines": [
+    "rocm/parity-aotriton-schedule/trace-serial-kv/budget.json",
+    "4090-fineweb/b16-full-batch-timeline/budget.json"
+  ],
+  "mi250_minus_rtx4090_ms": {
+    "gemm": 890.4947230000334,
+    "attention": 853.488111999998,
+    "vocabulary_cross_entropy": 193.593687
+  },
+  "trainer_streaming": {
+    "micro56_tail_dispatch": "entry56-stream/dispatch.json",
+    "micro56_peak_gib": 52.937747955322266,
+    "micro56_ordinary_head_oom": "entry56/step.log",
+    "micro64": {
+      "control": "b64",
+      "candidate": "b64-entry",
+      "step_audited": 1,
+      "matching_update_hashes": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "identical_training_steps": 8,
+      "compared_heldout": true,
+      "throughput": [
+        42260.76338572541,
+        42134.135831789
+      ],
+      "peak_gib": [
+        60.66426467895508,
+        60.66426467895508
+      ]
+    },
+    "dp2_with_deep_only_warmup": {
+      "control": "dp2-control",
+      "candidate": "dp2-stream",
+      "step_audited": 2,
+      "matching_update_hashes": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "identical_training_steps": 4,
+      "compared_heldout": false,
+      "throughput": [
+        76786.7583186327,
+        78552.22175929579
+      ],
+      "peak_gib": [
+        39.13162612915039,
+        33.66727828979492
+      ]
+    }
+  }
+}

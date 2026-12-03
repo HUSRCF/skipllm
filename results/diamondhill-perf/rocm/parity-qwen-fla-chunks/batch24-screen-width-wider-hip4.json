@@ -1,0 +1,71 @@
+{
+  "world": 1,
+  "arm": "dynamic",
+  "checkpoint_step": 61440,
+  "batch": 24,
+  "accumulate": 1,
+  "chunk": 8192,
+  "vocab_checkpoint": false,
+  "compile_vocab": true,
+  "fla_conv": true,
+  "joint_vocab": true,
+  "compile_writer": true,
+  "teacher_topk_bf16": true,
+  "student_loss": "sparse_student_terms",
+  "delta_transform": "retain_fla_intermediates",
+  "compile_teacher": true,
+  "compile_reader": true,
+  "blas": "_BlasBackend.Cublaslt",
+  "tuning": null,
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "effective_tokens_per_step": 12288,
+  "steps": 48,
+  "dev_batch": 8,
+  "eager_dev": true,
+  "ms_per_step": 1220.5648132706604,
+  "tokens_per_second": 10067.470294406345,
+  "max_reserved_gib": 56.107421875,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 58.5871110369917,
+      "memory_gib": 56.107421875,
+      "grad_norm": 0.891800582408905,
+      "loss": 1.3053653240203857,
+      "deep_ce": 2.838606834411621,
+      "parity": null,
+      "microbatch_parity": null,
+      "first_update": {
+        "loss": 1.3214449882507324,
+        "grad_norm": 0.7932645678520203,
+        "deep_ce": 2.8953089714050293,
+        "deep_kl": 0.22099792957305908,
+        "teacher_ce": 2.8784310817718506,
+        "teacher_topk_mass": 0.9253556132316589,
+        "short_ce": 3.0011422634124756,
+        "short_kl": 0.2595948874950409,
+        "route_loss": 0.5527790188789368
+      },
+      "state_sha256": {
+        "weights": "a893f6e85403b55c9c52281aa3c511f55711a52f9d5b61571247306b05bd25c0",
+        "gradients": "d20c51021c35336b13815e0c0773144f6b5a5538b1bc3ab4ee7104f78ba159e2",
+        "moments": "b2bb4313305b8d473b6a6a04fdd48a7b9bb9e24645d130f2d6d2f88e6256b1b1"
+      },
+      "dev": {
+        "deep_ce": 2.9066575318574905,
+        "deep_kl": 0.249366688542068,
+        "teacher_ce": 2.783388450741768,
+        "teacher_topk_mass": 0.9287044331431389,
+        "short_ce": 3.012671247124672,
+        "short_kl": 0.29136823303997517,
+        "route_loss": 0.5584576763212681,
+        "route_spearman": 0.3204253680572809,
+        "route_top25_recall": 0.50341796875
+      }
+    }
+  ]
+}

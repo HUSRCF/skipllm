@@ -1,0 +1,24 @@
+{
+  "updates": 2,
+  "command": "rocprofv3 --kernel-trace --stats --output-format csv",
+  "launches": [
+    {
+      "kernel": "split_query",
+      "grid": [
+        8192,
+        96,
+        1
+      ],
+      "dispatches": 78
+    },
+    {
+      "kernel": "split_query",
+      "grid": [
+        8192,
+        144,
+        1
+      ],
+      "dispatches": 780
+    }
+  ]
+}

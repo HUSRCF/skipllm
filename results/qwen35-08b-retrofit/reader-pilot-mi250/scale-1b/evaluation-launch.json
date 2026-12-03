@@ -1,0 +1,83 @@
+{
+  "version": 4,
+  "pid": 2261947,
+  "argv": [
+    "/data/zhuoxu/miniconda3/envs/aris-vllm/bin/python",
+    "-u",
+    "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-retrofit/reader-pilot-mi250/scale-1b/eval-code-v4/native_reader_qwen35_scale_collect.py",
+    "--plan",
+    "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-retrofit/reader-pilot-mi250/scale-1b/plan.json",
+    "--evaluator",
+    "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-retrofit/reader-pilot-mi250/scale-1b/eval-code-v4/native_reader_qwen35_scale_eval.py",
+    "--weights",
+    "/data/zhuoxu/models/qwen3.5/reader-scale-mi250-61440",
+    "--model",
+    "/data/zhuoxu/models/qwen3.5/Qwen3.5-0.8B",
+    "--data",
+    "/data/zhuoxu/datasets/skipllm-qwen35-reader-1b-t512",
+    "--qa",
+    "/data/zhuoxu/datasets/skipllm-qa-eval",
+    "--fla",
+    "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-retrofit/reader-pilot-local/runtime/fla-0.6.0",
+    "--gpu",
+    "GPU-4cc58bdd-dfba-b754-4ddf-976885e4abfb",
+    "--probe-data",
+    "/data/zhuoxu/datasets/skipllm-qwen35-reader-pilot-t512",
+    "--qa-prompt-style",
+    "plain-four-shot",
+    "--benchmarks",
+    "/data/zhuoxu/datasets/skipllm-native-reader-eval"
+  ],
+  "updated_at": "2026-12-02T10:11:15.476253-06:00",
+  "training_pid_unchanged": {
+    "dynamic": 78321,
+    "static18": 78322
+  },
+  "protocol": {
+    "probe_comparison": [
+      "joint",
+      "refit"
+    ],
+    "threshold_scope": "one global value chosen on FineWeb development",
+    "mean_layer_limit": 17.77,
+    "calibration_tokens": 65536,
+    "audit_tokens": 188416,
+    "questions_per_task": 256,
+    "qa_metrics": [
+      "EM",
+      "F1",
+      "canonical_answer_bits",
+      "paired_ci95"
+    ],
+    "popqa_stratum": "teacher exact match",
+    "interleaved_final_latency_gpu": "RTX 4090 GPU 1",
+    "qa_prompt_style": "plain-four-shot",
+    "qa_stop": "newline",
+    "popqa_primary_metric": "teacher-forced bits/answer",
+    "qa_id_verification": "preliminary-eval/formal-qa-ids-check.json",
+    "choice_tasks": [
+      "ARC-Easy",
+      "PIQA",
+      "HellaSwag",
+      "LAMBADA"
+    ],
+    "choice_normalization": [
+      "total NLL",
+      "characters",
+      "UTF-8 bytes"
+    ],
+    "lambada_route_regions": [
+      "final-word prediction",
+      "preceding-text prediction"
+    ],
+    "choice_evaluator_sha256": "861204102dc7db1ef8e3e79f6e9d56cf2c86d712f315a2d89d763274473f1074"
+  },
+  "log": "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-retrofit/reader-pilot-mi250/scale-1b/evaluation-v4.log",
+  "fallback_gpus": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "timing_gpu_guard": "Per-GPU advisory lease and no GPU PIDs at launch; reject and retry if a foreign PID appears during interleaved timing."
+}

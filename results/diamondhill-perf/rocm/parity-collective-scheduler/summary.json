@@ -1,0 +1,543 @@
+{
+  "large": {
+    "control": {
+      "updates": 23,
+      "tps": 308353.10451202106,
+      "median_ms": 1696.5367410011822
+    },
+    "overlap": {
+      "0": {
+        "updates": 14,
+        "tps": 307335.4050937202,
+        "median_ms": 1702.8978474991163
+      },
+      "4": {
+        "updates": 3,
+        "tps": 310042.0439352749,
+        "median_ms": 1695.7296440086793
+      },
+      "12": {
+        "updates": 4,
+        "tps": 305657.6154350631,
+        "median_ms": 1712.1519645006629
+      },
+      "40": {
+        "updates": 2,
+        "tps": 304720.2981626164,
+        "median_ms": 1720.554892999644
+      }
+    },
+    "audited_step": 6,
+    "identical_training_metrics": true,
+    "identical_audit": true,
+    "identical_dev": true,
+    "repeat": {
+      "control": {
+        "updates": 23,
+        "tps": 307021.56940906885,
+        "median_ms": 1702.842258993769
+      },
+      "delay": 4,
+      "candidate": {
+        "updates": 23,
+        "tps": 306928.85150688107,
+        "median_ms": 1706.21630900132
+      }
+    }
+  },
+  "small": {
+    "control": {
+      "updates": 23,
+      "tps": 221609.61124169864,
+      "median_ms": 275.8817579888273
+    },
+    "overlap": {
+      "0": {
+        "updates": 14,
+        "tps": 228947.97186335336,
+        "median_ms": 277.30944650102174
+      },
+      "4": {
+        "updates": 3,
+        "tps": 215032.8088324912,
+        "median_ms": 302.3210560058942
+      },
+      "12": {
+        "updates": 4,
+        "tps": 186413.10229642125,
+        "median_ms": 328.5972844969365
+      },
+      "40": {
+        "updates": 2,
+        "tps": 171208.23241626055,
+        "median_ms": 382.7853314942331
+      }
+    },
+    "audited_step": 6,
+    "identical_training_metrics": true,
+    "identical_audit": true,
+    "identical_dev": true,
+    "repeat": {
+      "control": {
+        "updates": 23,
+        "tps": 224275.15971988408,
+        "median_ms": 275.31653399637435
+      },
+      "delay": 40,
+      "candidate": {
+        "updates": 23,
+        "tps": 217615.5270521736,
+        "median_ms": 282.3279430012917
+      }
+    }
+  },
+  "peer_microbenchmark": {
+    "package": {
+      "1MiB_solo": {
+        "rccl": {
+          "median_ms": 0.07664,
+          "p95_ms": 0.08144,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 0.02288,
+          "p95_ms": 0.02512,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 0.04224,
+          "p95_ms": 0.04304,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 0.04976,
+          "p95_ms": 0.05056,
+          "blocks": 256
+        }
+      },
+      "25MiB_solo": {
+        "rccl": {
+          "median_ms": 0.292,
+          "p95_ms": 0.29696,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 0.22736,
+          "p95_ms": 0.22896,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 0.2488,
+          "p95_ms": 0.25104,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 0.320479,
+          "p95_ms": 0.32208,
+          "blocks": 256
+        }
+      },
+      "147MiB_solo": {
+        "rccl": {
+          "median_ms": 1.374079,
+          "p95_ms": 1.386718,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 1.260639,
+          "p95_ms": 1.262879,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 1.289758,
+          "p95_ms": 1.296319,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 1.667679,
+          "p95_ms": 1.674238,
+          "blocks": 256
+        }
+      },
+      "1MiB_gemm": {
+        "compute": {
+          "median_ms": 1.428479,
+          "p95_ms": 1.443679,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 1.445119,
+          "p95_ms": 1.452319,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 1.432799,
+          "p95_ms": 1.452478,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 1.435359,
+          "p95_ms": 1.458559,
+          "blocks": 16
+        },
+        "peer-copy": {
+          "median_ms": 1.438719,
+          "p95_ms": 1.464479,
+          "blocks": 256
+        }
+      },
+      "25MiB_gemm": {
+        "compute": {
+          "median_ms": 1.433119,
+          "p95_ms": 1.465759,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 1.654878,
+          "p95_ms": 1.661758,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 1.694558,
+          "p95_ms": 1.983838,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 1.818558,
+          "p95_ms": 2.014718,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 1.930879,
+          "p95_ms": 2.083038,
+          "blocks": 256
+        }
+      },
+      "147MiB_gemm": {
+        "compute": {
+          "median_ms": 1.431999,
+          "p95_ms": 1.442719,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 2.721597,
+          "p95_ms": 2.727517,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 2.836478,
+          "p95_ms": 2.944637,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 3.089598,
+          "p95_ms": 3.208957,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 3.593917,
+          "p95_ms": 3.703997,
+          "blocks": 256
+        }
+      }
+    },
+    "cross-package": {
+      "1MiB_solo": {
+        "rccl": {
+          "median_ms": 0.0936,
+          "p95_ms": 0.09696,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 0.04496,
+          "p95_ms": 0.04592,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 0.0672,
+          "p95_ms": 0.06832,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 0.07472,
+          "p95_ms": 0.07664,
+          "blocks": 256
+        }
+      },
+      "25MiB_solo": {
+        "rccl": {
+          "median_ms": 0.839039,
+          "p95_ms": 0.842239,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 0.81952,
+          "p95_ms": 0.82304,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 0.8464,
+          "p95_ms": 0.85136,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 0.935039,
+          "p95_ms": 0.93664,
+          "blocks": 256
+        }
+      },
+      "147MiB_solo": {
+        "rccl": {
+          "median_ms": 4.663836,
+          "p95_ms": 4.679677,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 4.761918,
+          "p95_ms": 4.773919,
+          "blocks": 64
+        },
+        "two-shot": {
+          "median_ms": 4.788479,
+          "p95_ms": 4.812159,
+          "blocks": 64
+        },
+        "peer-copy": {
+          "median_ms": 5.641118,
+          "p95_ms": 5.675039,
+          "blocks": 256
+        }
+      },
+      "1MiB_gemm": {
+        "compute": {
+          "median_ms": 1.426079,
+          "p95_ms": 1.432639,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 1.441599,
+          "p95_ms": 1.448319,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 1.426719,
+          "p95_ms": 1.432159,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 1.430718,
+          "p95_ms": 1.440479,
+          "blocks": 16
+        },
+        "peer-copy": {
+          "median_ms": 1.432639,
+          "p95_ms": 1.444799,
+          "blocks": 256
+        }
+      },
+      "25MiB_gemm": {
+        "compute": {
+          "median_ms": 1.427519,
+          "p95_ms": 1.432799,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 2.180959,
+          "p95_ms": 2.18896,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 1.917439,
+          "p95_ms": 1.952318,
+          "blocks": 16
+        },
+        "two-shot": {
+          "median_ms": 2.085278,
+          "p95_ms": 2.249279,
+          "blocks": 64
+        },
+        "peer-copy": {
+          "median_ms": 2.59088,
+          "p95_ms": 2.788158,
+          "blocks": 256
+        }
+      },
+      "147MiB_gemm": {
+        "compute": {
+          "median_ms": 1.433598,
+          "p95_ms": 1.475039,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 5.989436,
+          "p95_ms": 6.009595,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 5.435999,
+          "p95_ms": 5.527679,
+          "blocks": 64
+        },
+        "two-shot": {
+          "median_ms": 5.355196,
+          "p95_ms": 5.410396,
+          "blocks": 64
+        },
+        "peer-copy": {
+          "median_ms": 8.179033,
+          "p95_ms": 8.299033,
+          "blocks": 256
+        }
+      }
+    },
+    "four": {
+      "1MiB_solo": {
+        "rccl": {
+          "median_ms": 0.126721,
+          "p95_ms": 0.138081,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 0.08464,
+          "p95_ms": 0.08576,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 0.07872,
+          "p95_ms": 0.090721,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 0.115201,
+          "p95_ms": 0.128162,
+          "blocks": 256
+        }
+      },
+      "25MiB_solo": {
+        "rccl": {
+          "median_ms": 0.72656,
+          "p95_ms": 0.73248,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 1.692655,
+          "p95_ms": 1.697934,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 0.90416,
+          "p95_ms": 0.90976,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 1.07776,
+          "p95_ms": 1.08448,
+          "blocks": 256
+        }
+      },
+      "147MiB_solo": {
+        "rccl": {
+          "median_ms": 3.846559,
+          "p95_ms": 3.859679,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 9.859518,
+          "p95_ms": 9.864157,
+          "blocks": 256
+        },
+        "two-shot": {
+          "median_ms": 5.010443,
+          "p95_ms": 5.029804,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 5.800158,
+          "p95_ms": 5.827199,
+          "blocks": 256
+        }
+      },
+      "1MiB_gemm": {
+        "compute": {
+          "median_ms": 1.424319,
+          "p95_ms": 1.426092,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 1.483519,
+          "p95_ms": 1.488319,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 1.43504,
+          "p95_ms": 1.478719,
+          "blocks": 64
+        },
+        "two-shot": {
+          "median_ms": 1.423519,
+          "p95_ms": 1.42496,
+          "blocks": 256
+        },
+        "peer-copy": {
+          "median_ms": 1.425292,
+          "p95_ms": 1.42704,
+          "blocks": 256
+        }
+      },
+      "25MiB_gemm": {
+        "compute": {
+          "median_ms": 1.422092,
+          "p95_ms": 1.4248,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 2.064159,
+          "p95_ms": 2.06832,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 2.342239,
+          "p95_ms": 2.454239,
+          "blocks": 64
+        },
+        "two-shot": {
+          "median_ms": 2.01696,
+          "p95_ms": 2.215379,
+          "blocks": 64
+        },
+        "peer-copy": {
+          "median_ms": 2.389781,
+          "p95_ms": 2.535062,
+          "blocks": 256
+        }
+      },
+      "147MiB_gemm": {
+        "compute": {
+          "median_ms": 1.424479,
+          "p95_ms": 1.438893,
+          "blocks": 16
+        },
+        "rccl": {
+          "median_ms": 5.197439,
+          "p95_ms": 5.222239,
+          "blocks": 16
+        },
+        "one-shot": {
+          "median_ms": 10.935454,
+          "p95_ms": 11.051197,
+          "blocks": 64
+        },
+        "two-shot": {
+          "median_ms": 5.872639,
+          "p95_ms": 5.984478,
+          "blocks": 64
+        },
+        "peer-copy": {
+          "median_ms": 6.862718,
+          "p95_ms": 7.0191,
+          "blocks": 256
+        }
+      }
+    }
+  }
+}

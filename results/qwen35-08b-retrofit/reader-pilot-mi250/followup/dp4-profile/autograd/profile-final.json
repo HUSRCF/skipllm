@@ -1,0 +1,244 @@
+{
+  "checkpoint_step": 36864,
+  "design": {
+    "arm": "dynamic",
+    "model": "../models/Qwen3.5-0.8B",
+    "config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "data_manifest_sha256": "92f54fbbe5a2d4d1b5110835b5cc19624ac1e6ef0918ba77f61d91d911db5a2c",
+    "context": 512,
+    "world": 4,
+    "batch": 1,
+    "accumulate": 2,
+    "topk": 64,
+    "chunk": 128,
+    "lr": 0.0001,
+    "deep_warmup": 50,
+    "short_ramp": 100,
+    "kl_direction": "student-teacher",
+    "gdn_kernel": "fla.ops.gated_delta_rule.chunk",
+    "reader_sources": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "torch": "2.12.0a0+git78258b9",
+    "hip": "7.14.60850",
+    "device": "AMD Instinct MI250X / MI250",
+    "params": 711507873
+  },
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "effective_tokens_per_step": 4096,
+  "steady_ms_per_step": 632.6165513331338,
+  "steady_tokens_per_second": 6474.696230075492,
+  "cpu_packed_batch_ms_median": 0.013385589852532576,
+  "phase_stream_ms_per_step_median": {
+    "data_and_copy": 0.18934416584670544,
+    "fla_chunk_forward": 76.72031239668527,
+    "teacher_backbone": 114.10587978363037,
+    "student_writer": 84.98805077870688,
+    "student_readers": 41.67741982142131,
+    "vocab_projection_forward_or_recompute": 67.80406365791956,
+    "vocab_and_kl_forward": 61.61492967605591,
+    "vocab_projection_backward": 38.60825057824452,
+    "fla_chunk_backward": 10.06692678729693,
+    "backward_with_ddp": 410.49735260009766,
+    "clip_and_adam": 42.378637949625656
+  },
+  "phases_by_rank": [
+    {
+      "data_and_copy": {
+        "stream_ms_per_step": 0.17149099955956137,
+        "host_ms_per_step": 79.71407249957944
+      },
+      "fla_chunk_forward": {
+        "stream_ms_per_step": 58.10495933890339,
+        "host_ms_per_step": 59.6928548366123
+      },
+      "teacher_backbone": {
+        "stream_ms_per_step": 115.29286638895672,
+        "host_ms_per_step": 115.32917883293219
+      },
+      "student_writer": {
+        "stream_ms_per_step": 66.85010019938152,
+        "host_ms_per_step": 66.89476316751097
+      },
+      "student_readers": {
+        "stream_ms_per_step": 42.324069738388054,
+        "host_ms_per_step": 42.37886483618543
+      },
+      "vocab_projection_forward_or_recompute": {
+        "stream_ms_per_step": 67.81003522872929,
+        "host_ms_per_step": 8.165703001698907
+      },
+      "vocab_and_kl_forward": {
+        "stream_ms_per_step": 61.689954121907554,
+        "host_ms_per_step": 19.99846783352647
+      },
+      "vocab_projection_backward": {
+        "stream_ms_per_step": 38.647210518519074,
+        "host_ms_per_step": 3.5996403360816953
+      },
+      "fla_chunk_backward": {
+        "stream_ms_per_step": 10.085203786691027,
+        "host_ms_per_step": 26.393376002185203
+      },
+      "backward_with_ddp": {
+        "stream_ms_per_step": 425.40053558349615,
+        "host_ms_per_step": 218.36824800023652
+      },
+      "clip_and_adam": {
+        "stream_ms_per_step": 42.58326721191406,
+        "host_ms_per_step": 203.24124283373143
+      }
+    },
+    {
+      "data_and_copy": {
+        "stream_ms_per_step": 0.2429303328196208,
+        "host_ms_per_step": 79.97248033401169
+      },
+      "fla_chunk_forward": {
+        "stream_ms_per_step": 133.12103135387096,
+        "host_ms_per_step": 134.70506966101922
+      },
+      "teacher_backbone": {
+        "stream_ms_per_step": 115.48240979512532,
+        "host_ms_per_step": 115.51680733343045
+      },
+      "student_writer": {
+        "stream_ms_per_step": 141.92820103963217,
+        "host_ms_per_step": 141.97075049924024
+      },
+      "student_readers": {
+        "stream_ms_per_step": 41.95554045836131,
+        "host_ms_per_step": 42.018575833935756
+      },
+      "vocab_projection_forward_or_recompute": {
+        "stream_ms_per_step": 67.80798226594924,
+        "host_ms_per_step": 8.258996165144099
+      },
+      "vocab_and_kl_forward": {
+        "stream_ms_per_step": 61.551581700642906,
+        "host_ms_per_step": 19.81556849871898
+      },
+      "vocab_projection_backward": {
+        "stream_ms_per_step": 38.56929063796997,
+        "host_ms_per_step": 3.7225148383489186
+      },
+      "fla_chunk_backward": {
+        "stream_ms_per_step": 10.116082787513731,
+        "host_ms_per_step": 26.239002000996457
+      },
+      "backward_with_ddp": {
+        "stream_ms_per_step": 351.0028991699218,
+        "host_ms_per_step": 216.23002516632067
+      },
+      "clip_and_adam": {
+        "stream_ms_per_step": 42.29535039265951,
+        "host_ms_per_step": 131.2336048334449
+      }
+    },
+    {
+      "data_and_copy": {
+        "stream_ms_per_step": 0.2044504980246226,
+        "host_ms_per_step": 84.02472149949367
+      },
+      "fla_chunk_forward": {
+        "stream_ms_per_step": 95.33566545446716,
+        "host_ms_per_step": 96.88739633384098
+      },
+      "teacher_backbone": {
+        "stream_ms_per_step": 112.91889317830403,
+        "host_ms_per_step": 112.95642166684652
+      },
+      "student_writer": {
+        "stream_ms_per_step": 103.12600135803223,
+        "host_ms_per_step": 103.16999033360237
+      },
+      "student_readers": {
+        "stream_ms_per_step": 39.250233729680374,
+        "host_ms_per_step": 39.30306716695971
+      },
+      "vocab_projection_forward_or_recompute": {
+        "stream_ms_per_step": 67.80014504988989,
+        "host_ms_per_step": 7.959818334105266
+      },
+      "vocab_and_kl_forward": {
+        "stream_ms_per_step": 61.609103520711265,
+        "host_ms_per_step": 19.340264500594152
+      },
+      "vocab_projection_backward": {
+        "stream_ms_per_step": 38.422003388404825,
+        "host_ms_per_step": 3.509525168434873
+      },
+      "fla_chunk_backward": {
+        "stream_ms_per_step": 10.048649787902834,
+        "host_ms_per_step": 25.05597249849718
+      },
+      "backward_with_ddp": {
+        "stream_ms_per_step": 395.5941696166992,
+        "host_ms_per_step": 205.40667133415508
+      },
+      "clip_and_adam": {
+        "stream_ms_per_step": 41.646230697631836,
+        "host_ms_per_step": 182.20314700071563
+      }
+    },
+    {
+      "data_and_copy": {
+        "stream_ms_per_step": 0.17423783366878828,
+        "host_ms_per_step": 81.8825268324872
+      },
+      "fla_chunk_forward": {
+        "stream_ms_per_step": 57.077050517002725,
+        "host_ms_per_step": 58.6236101656444
+      },
+      "teacher_backbone": {
+        "stream_ms_per_step": 112.51967175801595,
+        "host_ms_per_step": 112.55188116653397
+      },
+      "student_writer": {
+        "stream_ms_per_step": 64.50890604654948,
+        "host_ms_per_step": 64.55670066679886
+      },
+      "student_readers": {
+        "stream_ms_per_step": 41.39929918448131,
+        "host_ms_per_step": 41.45268249885703
+      },
+      "vocab_projection_forward_or_recompute": {
+        "stream_ms_per_step": 67.75899946689611,
+        "host_ms_per_step": 8.002081332354765
+      },
+      "vocab_and_kl_forward": {
+        "stream_ms_per_step": 61.62075583140055,
+        "host_ms_per_step": 18.836647500089992
+      },
+      "vocab_projection_backward": {
+        "stream_ms_per_step": 38.77095993359883,
+        "host_ms_per_step": 3.5981359966778337
+      },
+      "fla_chunk_backward": {
+        "stream_ms_per_step": 10.018780956665674,
+        "host_ms_per_step": 25.494648668730715
+      },
+      "backward_with_ddp": {
+        "stream_ms_per_step": 431.82552083333337,
+        "host_ms_per_step": 213.5845596664391
+      },
+      "clip_and_adam": {
+        "stream_ms_per_step": 42.4619255065918,
+        "host_ms_per_step": 213.7928345000546
+      }
+    }
+  ],
+  "method": "Warmed ordinary DP4 updates, then stream events and GDN/vocabulary autograd node hooks"
+}

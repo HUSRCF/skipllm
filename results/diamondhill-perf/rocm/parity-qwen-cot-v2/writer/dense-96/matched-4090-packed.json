@@ -1,0 +1,53 @@
+[
+  {
+    "warm_steps": [
+      11,
+      24
+    ],
+    "reference": {
+      "path": "results/diamondhill-perf/rocm/parity-qwen-cot-v2/4090/packed/pack-writer-b8-x12",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "batch": 8,
+      "accumulate": 12,
+      "effective_tokens": 178080,
+      "computed_writer_slots": 317583,
+      "effective_tokens_per_second": 7284.127647081878,
+      "warm_seconds": 24.447677007876337,
+      "peak_reserved_gib": 22.494140625,
+      "first_loss": 2.71696138381958,
+      "dev": {
+        "deep_ce": 1.5535069704055786,
+        "deep_kl": 1.6821292638778687,
+        "teacher_topk_mass": 0.999121904373169,
+        "short_ce": 1.6540862321853638,
+        "short_kl": 1.8332953453063965,
+        "route_loss": 0.6979702115058899,
+        "route_spearman": 0.1916079138590453,
+        "route_top25_recall": 0.4924812030075188
+      }
+    },
+    "candidate": {
+      "path": "results/diamondhill-perf/rocm/parity-qwen-cot-v2/writer/dense-96/pack-vocab-dense-writer-b48-x2",
+      "gpu": "AMD Instinct MI250X / MI250",
+      "batch": 48,
+      "accumulate": 2,
+      "effective_tokens": 178080,
+      "computed_writer_slots": 317583,
+      "effective_tokens_per_second": 8330.855610969926,
+      "warm_seconds": 21.375955642000008,
+      "peak_reserved_gib": 52.6484375,
+      "first_loss": 2.7166881561279297,
+      "dev": {
+        "deep_ce": 1.5530790090560913,
+        "deep_kl": 1.6848483085632324,
+        "teacher_topk_mass": 0.999121904373169,
+        "short_ce": 1.655034065246582,
+        "short_kl": 1.833984375,
+        "route_loss": 0.6983739733695984,
+        "route_spearman": 0.18570739185586518,
+        "route_top25_recall": 0.49624060150375937
+      }
+    },
+    "speedup": 1.1436998381415489
+  }
+]

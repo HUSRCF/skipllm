@@ -1,0 +1,63 @@
+{
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "tuning": "runs/parity-ffn32-workspace-gcd4/hipblaslt-256m.csv",
+  "rows": [
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        32768,
+        768,
+        4096
+      ],
+      "direction": "dw",
+      "baseline_us": 1599.5328426361084,
+      "tuned_us": 1570.6504583358765,
+      "relative_l2": 6.629083509324118e-05,
+      "baseline_fp32_relative_l2": 0.00176199187990278,
+      "tuned_fp32_relative_l2": 0.00176199187990278
+    },
+    {
+      "shape": "gate-up",
+      "dimensions": [
+        32768,
+        768,
+        4096
+      ],
+      "direction": "dx",
+      "baseline_us": 1574.150562286377,
+      "tuned_us": 1547.029972076416,
+      "relative_l2": 3.517291770549491e-05,
+      "baseline_fp32_relative_l2": 0.0015937791904434562,
+      "tuned_fp32_relative_l2": 0.0015937794232740998
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        32768,
+        2048,
+        768
+      ],
+      "direction": "dw",
+      "baseline_us": 805.6555986404419,
+      "tuned_us": 803.955614566803,
+      "relative_l2": 4.8756020987639204e-05,
+      "baseline_fp32_relative_l2": 0.0016785699408501387,
+      "tuned_fp32_relative_l2": 0.0016785699408501387
+    },
+    {
+      "shape": "down",
+      "dimensions": [
+        32768,
+        2048,
+        768
+      ],
+      "direction": "dx",
+      "baseline_us": 886.0971331596375,
+      "tuned_us": 840.2562737464905,
+      "relative_l2": 2.727458195295185e-05,
+      "baseline_fp32_relative_l2": 0.0016651959158480167,
+      "tuned_fp32_relative_l2": 0.0016651959158480167
+    }
+  ]
+}

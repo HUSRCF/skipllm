@@ -1,0 +1,77 @@
+--- a/native_reader_wave64_attention.py
++++ b/native_reader_wave64_attention.py
+@@ -181,7 +181,7 @@
+ def serial_heads_dkv(q, k, v, upstream, lse, delta, dk, dv, q_s: tl.constexpr,
+                      k_s: tl.constexpr, v_s: tl.constexpr, u_s: tl.constexpr,
+                      dk_s: tl.constexpr, dv_s: tl.constexpr, group: tl.constexpr,
+-                     single_loop: tl.constexpr):
++                     single_loop: tl.constexpr, rope_cos=None, rope_sin=None):
+     tile, pair = attention_tile(32, group, False)
+     batch, kv = pair // 3, pair % 3
+     start_key = tile * 32
+@@ -208,28 +208,47 @@
+                                    start, keypos, q_s, u_s, False)
+             ak, av = dkv_block(q, upstream, lse, delta, key, value, ak, av, batch, head,
+                                diagonal, keypos, q_s, u_s, True)
+-    tl.store(dk + tile_offsets(batch, kv, keypos, dim, dk_s), ak * .125)
++    gradient = ak * .125
++    if rope_cos is not None:
++        rounded = gradient.to(tl.bfloat16).to(tl.float32)
++        first, second = tl.split(rounded.reshape(32, 2, 32).permute(0, 2, 1))
++        phases = keypos[:, None] * 32 + tl.arange(0, 32)[None, :]
++        c = tl.load(rope_cos + phases).to(tl.float32)
++        s = tl.load(rope_sin + phases).to(tl.float32)
++        first_grad = second * s + first * c
++        second_grad = second * c + (-first) * s
++        gradient = tl.join(first_grad, second_grad).permute(0, 2, 1).reshape(32, 64)
++    tl.store(dk + tile_offsets(batch, kv, keypos, dim, dk_s), gradient)
+     tl.store(dv + tile_offsets(batch, kv, keypos, dim, dv_s), av)
+ 
+ 
+ def packed_backward(q, k, v, out, upstream, lse, *, pipeline=True, side_stream=None, serial_kv=False,
+-                    query_rope=None, rope_first_fma=False):
++                    query_rope=None, rope_first_fma=False, key_rope=None):
+     """Dispatch tiled gradients for dense 12Q/3KV, T=1024, head width 64."""
+     batch = q.size(0)
+     if serial_kv and batch not in SERIAL_KV_SCHEDULE:
+         raise ValueError("No serial-head dK/dV schedule is configured for this microbatch")
++    if key_rope is not None and (not serial_kv or query_rope is None):
++        raise ValueError("Packing Key RoPE gradients requires serial KV and fused Query RoPE")
+     if upstream.stride(-1) != 1:
+         upstream = upstream.contiguous()
+     length, width = 1024, 64
+     lse_scale = math.log2(math.e)
+     delta = torch.empty_like(lse)
+     if query_rope is None:
+-        dq, dk, dv = map(torch.empty_like, (q, k, v))
++        dq = torch.empty_like(q)
+         cos = sin = None
+     else:
+         cos, sin = query_rope
+         dq = q.new_empty((batch, length, 12, width)).transpose(1, 2)
++    packed = None
++    if key_rope is None:
+         dk, dv = map(torch.empty_like, (k, v))
++        key_cos = key_sin = None
++    else:
++        key_cos, key_sin = key_rope
++        packed = k.new_empty((batch, length, 6 * width))
++        dk, dv = (part.reshape(batch, length, 3, width).transpose(1, 2) for part in packed.chunk(2, -1))
+     make_delta[(length // 32, batch * 12)](
+         out, upstream, delta, length, width, out.stride(), upstream.stride(), 32, num_warps=4,
+     )
+@@ -248,7 +267,7 @@
+         if serial_kv:
+             serial_heads_dkv[(32, batch * 3)](
+                 *common, dk, dv, *strides, dk.stride(), dv.stride(),
+-                *SERIAL_KV_SCHEDULE[batch],
++                *SERIAL_KV_SCHEDULE[batch], key_cos, key_sin,
+                 num_warps=2, num_stages=1, matrix_instr_nonkdim=32, kpack=1, waves_per_eu=2,
+             )
+             return
+@@ -273,4 +292,4 @@
+         launch_kv()
+     else:
+         primary.wait_stream(side_stream)
+-    return dq, dk, dv
++    return (dq, dk, dv) if packed is None else (dq, packed, None)

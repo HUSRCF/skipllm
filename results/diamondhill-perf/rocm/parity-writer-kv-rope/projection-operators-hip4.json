@@ -1,0 +1,516 @@
+{
+  "device": "AMD Instinct MI250X / MI250",
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "cuda": null,
+  "compact_head": false,
+  "operators": [
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "query-forward",
+      "us": 177.2415041923523,
+      "tflops": 109.04529906846697,
+      "fp32_sample_relative_l2": 0.0016117579070851207,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "query-dx",
+      "us": 198.5616236925125,
+      "tflops": 97.33679888682744,
+      "fp32_sample_relative_l2": 0.0017167769838124514,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "query-dw",
+      "us": 210.18174290657043,
+      "tflops": 91.9554313553835,
+      "fp32_sample_relative_l2": 0.0017018321668729186,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "kv-forward",
+      "us": 105.74087500572205,
+      "tflops": 91.39016880158276,
+      "fp32_sample_relative_l2": 0.0016678106039762497,
+      "leading_dimensions": [
+        768,
+        768,
+        384
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "kv-dx",
+      "us": 112.08099871873856,
+      "tflops": 86.22047025339678,
+      "fp32_sample_relative_l2": 0.0017056269571185112,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "kv-dw",
+      "us": 106.66099935770035,
+      "tflops": 90.60178016513527,
+      "fp32_sample_relative_l2": 0.0015928428620100021,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "gate-up-forward",
+      "us": 978.0081510543823,
+      "tflops": 105.39709203125881,
+      "fp32_sample_relative_l2": 0.0017039852682501078,
+      "leading_dimensions": [
+        768,
+        768,
+        4096
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "gate-up-dx",
+      "us": 845.4471230506897,
+      "tflops": 121.92272265597357,
+      "fp32_sample_relative_l2": 0.001662050373852253,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "gate-up-dw",
+      "us": 808.3067536354065,
+      "tflops": 127.52487176482846,
+      "fp32_sample_relative_l2": 0.0016251681372523308,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "down-forward",
+      "us": 452.6638686656952,
+      "tflops": 113.85845241839576,
+      "fp32_sample_relative_l2": 0.0016332519007846713,
+      "leading_dimensions": [
+        2048,
+        2048,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "down-dx",
+      "us": 458.9438736438751,
+      "tflops": 112.30045875281252,
+      "fp32_sample_relative_l2": 0.0016222132835537195,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "projection",
+      "direction": "down-dw",
+      "us": 411.10336780548096,
+      "tflops": 125.36897429744884,
+      "fp32_sample_relative_l2": 0.0016256941016763449,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "query-forward",
+      "us": 324.52261447906494,
+      "tflops": 119.11251770866534,
+      "fp32_sample_relative_l2": 0.0017048063455149531,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "query-dx",
+      "us": 322.1626281738281,
+      "tflops": 119.98507053134425,
+      "fp32_sample_relative_l2": 0.0017375588649883866,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "query-dw",
+      "us": 351.74286365509033,
+      "tflops": 109.89478297391635,
+      "fp32_sample_relative_l2": 0.0016440951731055975,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "kv-forward",
+      "us": 181.84149265289307,
+      "tflops": 106.28681358711067,
+      "fp32_sample_relative_l2": 0.0016595186898484826,
+      "leading_dimensions": [
+        768,
+        768,
+        384
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "kv-dx",
+      "us": 173.46137762069702,
+      "tflops": 111.42164957471145,
+      "fp32_sample_relative_l2": 0.0016585103003308177,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "kv-dw",
+      "us": 186.8014931678772,
+      "tflops": 103.46465921785027,
+      "fp32_sample_relative_l2": 0.0016607831930741668,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "gate-up-forward",
+      "us": 1728.2944917678833,
+      "tflops": 119.2843182628669,
+      "fp32_sample_relative_l2": 0.001741482992656529,
+      "leading_dimensions": [
+        768,
+        768,
+        4096
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "gate-up-dx",
+      "us": 1538.8327836990356,
+      "tflops": 133.97065125714164,
+      "fp32_sample_relative_l2": 0.0017408420098945498,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "gate-up-dw",
+      "us": 1579.3131589889526,
+      "tflops": 130.53676469078422,
+      "fp32_sample_relative_l2": 0.0016632186016067863,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "down-forward",
+      "us": 805.1666021347046,
+      "tflops": 128.0222190422583,
+      "fp32_sample_relative_l2": 0.001696811174042523,
+      "leading_dimensions": [
+        2048,
+        2048,
+        768
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "down-dx",
+      "us": 817.3268437385559,
+      "tflops": 126.11749619344776,
+      "fp32_sample_relative_l2": 0.001567656290717423,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 32768,
+      "workload": "projection",
+      "direction": "down-dw",
+      "us": 804.1467666625977,
+      "tflops": 128.18457945407593,
+      "fp32_sample_relative_l2": 0.001712641678750515,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "query-forward",
+      "us": 470.50386667251587,
+      "tflops": 123.23396809904894,
+      "fp32_sample_relative_l2": 0.0016861915355548263,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "query-dx",
+      "us": 478.303998708725,
+      "tflops": 121.22428132011,
+      "fp32_sample_relative_l2": 0.001610561739653349,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "query-dw",
+      "us": 499.48424100875854,
+      "tflops": 116.08385958063344,
+      "fp32_sample_relative_l2": 0.0017423543613404036,
+      "leading_dimensions": [
+        768,
+        768,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "kv-forward",
+      "us": 256.222128868103,
+      "tflops": 113.14803048461081,
+      "fp32_sample_relative_l2": 0.001624835655093193,
+      "leading_dimensions": [
+        768,
+        768,
+        384
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "kv-dx",
+      "us": 251.6421377658844,
+      "tflops": 115.20737148947543,
+      "fp32_sample_relative_l2": 0.0016385114286094904,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "kv-dw",
+      "us": 259.12225246429443,
+      "tflops": 111.88166578628672,
+      "fp32_sample_relative_l2": 0.0016197181539610028,
+      "leading_dimensions": [
+        768,
+        384,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "gate-up-forward",
+      "us": 2509.6609592437744,
+      "tflops": 123.21889304329828,
+      "fp32_sample_relative_l2": 0.0017268044175580144,
+      "leading_dimensions": [
+        768,
+        768,
+        4096
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "gate-up-dx",
+      "us": 2320.099353790283,
+      "tflops": 133.28638051935442,
+      "fp32_sample_relative_l2": 0.0016014507273212075,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "gate-up-dw",
+      "us": 2318.439245223999,
+      "tflops": 133.38181966554944,
+      "fp32_sample_relative_l2": 0.001690582954324782,
+      "leading_dimensions": [
+        768,
+        4096,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "down-forward",
+      "us": 1203.3699750900269,
+      "tflops": 128.4881838974191,
+      "fp32_sample_relative_l2": 0.0016421615146100521,
+      "leading_dimensions": [
+        2048,
+        2048,
+        768
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "down-dx",
+      "us": 1224.890112876892,
+      "tflops": 126.23077044262173,
+      "fp32_sample_relative_l2": 0.0015482050366699696,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 49152,
+      "workload": "projection",
+      "direction": "down-dw",
+      "us": 1201.1499404907227,
+      "tflops": 128.72566316977162,
+      "fp32_sample_relative_l2": 0.001680151792243123,
+      "leading_dimensions": [
+        2048,
+        768,
+        2048
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "vocabulary",
+      "direction": "forward",
+      "us": 11397.65453338623,
+      "tflops": 110.96658642032394,
+      "fp32_sample_relative_l2": 0.0016303497832268476,
+      "leading_dimensions": [
+        768,
+        768,
+        50304
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "vocabulary",
+      "direction": "dh",
+      "us": 9547.200202941895,
+      "tflops": 132.47431601761892,
+      "fp32_sample_relative_l2": 0.0016580650117248297,
+      "leading_dimensions": [
+        768,
+        50304,
+        768
+      ]
+    },
+    {
+      "rows": 16384,
+      "workload": "vocabulary",
+      "direction": "dw",
+      "us": 9603.19995880127,
+      "tflops": 131.70181004185557,
+      "fp32_sample_relative_l2": 0.0016990016447380185,
+      "leading_dimensions": [
+        768,
+        50304,
+        768
+      ]
+    }
+  ]
+}

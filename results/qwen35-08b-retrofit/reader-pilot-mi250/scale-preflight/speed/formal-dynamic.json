@@ -1,0 +1,170 @@
+{
+  "world": 4,
+  "arm": "dynamic",
+  "checkpoint_step": 36864,
+  "batch": 8,
+  "accumulate": 1,
+  "chunk": 512,
+  "vocab_checkpoint": false,
+  "compile_vocab": false,
+  "route_objective": "teacher-boundary",
+  "route_writer_grad": true,
+  "effective_tokens_per_step": 16384,
+  "steps": 8,
+  "ms_per_step": 932.6964030001363,
+  "tokens_per_second": 17566.273384671353,
+  "max_reserved_gib": 36.7421875,
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "ranks": [
+    {
+      "rank": 0,
+      "elapsed": 7.461571224001091,
+      "memory_gib": 36.7421875,
+      "grad_norm": 0.9883894324302673,
+      "loss": 1.7116761207580566,
+      "deep_ce": 3.501506805419922,
+      "parity": {
+        "reference": {
+          "loss": 1.7640379667282104,
+          "grad_norm": 2.0978097915649414,
+          "deep_ce": 3.603566884994507,
+          "deep_kl": 0.41670089960098267,
+          "teacher_ce": 3.0309534072875977,
+          "teacher_topk_mass": 0.915387749671936,
+          "short_ce": 3.695366859436035,
+          "short_kl": 0.45542699098587036,
+          "route_loss": 0.6884999871253967
+        },
+        "candidate": {
+          "loss": 1.7640390396118164,
+          "grad_norm": 2.098552942276001,
+          "deep_ce": 3.6035666465759277,
+          "deep_kl": 0.4167022407054901,
+          "teacher_ce": 3.0309557914733887,
+          "teacher_topk_mass": 0.915388286113739,
+          "short_ce": 3.695366859436035,
+          "short_kl": 0.45542818307876587,
+          "route_loss": 0.6885002255439758
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.005537796765565872,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.006016649771481752
+      }
+    },
+    {
+      "rank": 1,
+      "elapsed": 7.461214533999737,
+      "memory_gib": 36.7421875,
+      "grad_norm": 0.9883894324302673,
+      "loss": 1.5309116840362549,
+      "deep_ce": 3.1165084838867188,
+      "parity": {
+        "reference": {
+          "loss": 1.7091374397277832,
+          "grad_norm": 2.0812253952026367,
+          "deep_ce": 3.3915672302246094,
+          "deep_kl": 0.4427723288536072,
+          "teacher_ce": 2.8181991577148438,
+          "teacher_topk_mass": 0.9299602508544922,
+          "short_ce": 3.4969093799591064,
+          "short_kl": 0.48751184344291687,
+          "route_loss": 0.6828744411468506
+        },
+        "candidate": {
+          "loss": 1.7091330289840698,
+          "grad_norm": 2.0807201862335205,
+          "deep_ce": 3.3915722370147705,
+          "deep_kl": 0.442765474319458,
+          "teacher_ce": 2.818207025527954,
+          "teacher_topk_mass": 0.9299605488777161,
+          "short_ce": 3.4969089031219482,
+          "short_kl": 0.4875066876411438,
+          "route_loss": 0.6828727722167969
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.006046873517334461,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.005242006853222847
+      }
+    },
+    {
+      "rank": 2,
+      "elapsed": 7.461257843999192,
+      "memory_gib": 36.7421875,
+      "grad_norm": 0.9883894324302673,
+      "loss": 1.686134696006775,
+      "deep_ce": 3.3705196380615234,
+      "parity": {
+        "reference": {
+          "loss": 1.7228138446807861,
+          "grad_norm": 1.9995265007019043,
+          "deep_ce": 3.529059410095215,
+          "deep_kl": 0.4019262194633484,
+          "teacher_ce": 2.954082489013672,
+          "teacher_topk_mass": 0.9206182360649109,
+          "short_ce": 3.6166577339172363,
+          "short_kl": 0.4402959942817688,
+          "route_loss": 0.6889298558235168
+        },
+        "candidate": {
+          "loss": 1.7228139638900757,
+          "grad_norm": 1.9988272190093994,
+          "deep_ce": 3.5290589332580566,
+          "deep_kl": 0.40192657709121704,
+          "teacher_ce": 2.954082489013672,
+          "teacher_topk_mass": 0.9206185340881348,
+          "short_ce": 3.616657257080078,
+          "short_kl": 0.44029635190963745,
+          "route_loss": 0.6889297962188721
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.008135560899972916,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.004858079366385937
+      }
+    },
+    {
+      "rank": 3,
+      "elapsed": 7.461297494999599,
+      "memory_gib": 36.7421875,
+      "grad_norm": 0.9883894324302673,
+      "loss": 1.562557339668274,
+      "deep_ce": 3.1192076206207275,
+      "parity": {
+        "reference": {
+          "loss": 1.592889428138733,
+          "grad_norm": 1.890407919883728,
+          "deep_ce": 3.100090980529785,
+          "deep_kl": 0.43721652030944824,
+          "teacher_ce": 2.495878219604492,
+          "teacher_topk_mass": 0.933059811592102,
+          "short_ce": 3.187568187713623,
+          "short_kl": 0.4793005883693695,
+          "route_loss": 0.677306056022644
+        },
+        "candidate": {
+          "loss": 1.592885971069336,
+          "grad_norm": 1.8902404308319092,
+          "deep_ce": 3.1000900268554688,
+          "deep_kl": 0.4372130036354065,
+          "teacher_ce": 2.495870590209961,
+          "teacher_topk_mass": 0.9330596327781677,
+          "short_ce": 3.1875667572021484,
+          "short_kl": 0.4792976379394531,
+          "route_loss": 0.677304208278656
+        },
+        "auxiliary": {
+          "writer_grad_norm": 0.0064163729548454285,
+          "reader_grad_present": false
+        },
+        "sampled_gradient_relative_l2": 0.004670992493629456
+      }
+    }
+  ]
+}

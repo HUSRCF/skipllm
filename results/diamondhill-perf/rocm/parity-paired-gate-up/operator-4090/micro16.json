@@ -1,0 +1,322 @@
+{
+  "compilation_only": false,
+  "target": "NVIDIA GeForce RTX 4090",
+  "triton": "3.6.0",
+  "weight_stride": 768,
+  "measurements": [
+    {
+      "rows": 16384,
+      "baseline_us": [
+        884.4559788703918,
+        884.6079707145691
+      ],
+      "weight_repack_us": 24.692000821232796,
+      "candidates": [
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 1053.2920360565186,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 725.8880138397217,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 663.2959842681885,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 705.6800127029419,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 664.8600101470947,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 678.5280108451843,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": false,
+          "us": 666.2399768829346,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": false,
+          "us": 682.8799843788147,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            32,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 1053.3119440078735,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 723.583996295929,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 664.0639901161194,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 704.6399712562561,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            32,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 664.9600267410278,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            32,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 678.1359910964966,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            128,
+            64,
+            64,
+            4,
+            2
+          ],
+          "paired_weight": true,
+          "us": 666.6240096092224,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        },
+        {
+          "config": [
+            64,
+            64,
+            32,
+            8,
+            2
+          ],
+          "paired_weight": true,
+          "us": 679.1840195655823,
+          "epilogue_bitwise_equal": true,
+          "projection_bitwise_equal": true,
+          "dx_bitwise_equal": true,
+          "dw_bitwise_equal": true,
+          "activation_relative_l2": 0.0,
+          "packed_fp32_sample_relative_l2": 0.0016676817322149873,
+          "dx_relative_l2": 0.0,
+          "dw_relative_l2": 0.0
+        }
+      ]
+    }
+  ]
+}

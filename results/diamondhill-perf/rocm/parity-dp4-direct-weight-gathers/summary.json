@@ -1,0 +1,110 @@
+{
+  "dp4_sharded_weight_gathers": {
+    "audit": {
+      "complete_state_exact": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "measured_update": 3,
+      "world": 4,
+      "steps": 8,
+      "matching_training": true,
+      "matching_holdout": true,
+      "candidate_direct_weight_gathers_by_audit": 3
+    },
+    "default_first": {
+      "timed_steps": 16,
+      "steady_tps": 163920.7816821912,
+      "steady_wall_tps": 149887.50606672015,
+      "max_allocated_gib": 48.3195915222168
+    },
+    "default_last": {
+      "timed_steps": 16,
+      "steady_tps": 163859.79314293148,
+      "steady_wall_tps": 149958.99906854265,
+      "max_allocated_gib": 48.3195915222168
+    },
+    "default_repeat_audit": {
+      "complete_state_exact": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "measured_update": 3,
+      "world": 4,
+      "steps": 20,
+      "matching_training": true,
+      "matching_holdout": true,
+      "candidate_direct_weight_gathers_by_audit": null
+    },
+    "sharded_vs_default_audit": {
+      "complete_state_exact": {
+        "gradient_sha256": false,
+        "before_sha256": false,
+        "after_sha256": false,
+        "moment_sha256": false
+      },
+      "measured_update": 3,
+      "world": 4,
+      "steps": 20,
+      "matching_training": false,
+      "matching_holdout": false,
+      "candidate_direct_weight_gathers_by_audit": 2
+    },
+    "original_gather_tps": 164460.56397358584,
+    "direct_gather_tps": 164103.2478468592,
+    "relative_change": -0.002172655365477394,
+    "relative_direct_versus_default": 0.001299408510778477,
+    "paired_block_savings_ms": [
+      -25.033960497239605,
+      0.2438094888930209,
+      -2.83286099875113,
+      -0.14236500283004716
+    ],
+    "median_paired_savings_ms": -1.4876130007905886,
+    "updates_per_mode": 8,
+    "holdout_versus_default": {
+      "deep_bpb": -0.002222986286093409,
+      "short_bpb": -0.003989838983529115,
+      "threshold0_bpb": -0.003989838983529115
+    }
+  },
+  "dp2_metric_reduction": {
+    "audit": {
+      "complete_state_exact": {
+        "gradient_sha256": true,
+        "before_sha256": true,
+        "after_sha256": true,
+        "moment_sha256": true
+      },
+      "measured_update": 3,
+      "world": 2,
+      "steps": 24,
+      "matching_training": true,
+      "matching_holdout": true,
+      "candidate_direct_weight_gathers_by_audit": null
+    },
+    "default_first": {
+      "timed_steps": 20,
+      "steady_tps": 79264.31950297988,
+      "steady_wall_tps": 72207.98205133768,
+      "max_allocated_gib": 34.7635498046875
+    },
+    "overlap": {
+      "timed_steps": 20,
+      "steady_tps": 78798.03119391335,
+      "steady_wall_tps": 71532.1732824867,
+      "max_allocated_gib": 34.7635498046875
+    },
+    "default_last": {
+      "timed_steps": 20,
+      "steady_tps": 79446.36753091139,
+      "steady_wall_tps": 72050.26724936393,
+      "max_allocated_gib": 34.7635498046875
+    },
+    "relative_overlap_wall_tps_change": -0.008276148792292215
+  }
+}

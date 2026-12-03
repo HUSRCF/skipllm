@@ -1,0 +1,442 @@
+[
+  {
+    "batch": 8,
+    "layout": "existing",
+    "input_strides": [
+      [
+        786432,
+        65536,
+        64,
+        1
+      ],
+      [
+        196608,
+        65536,
+        64,
+        1
+      ],
+      [
+        393216,
+        64,
+        384,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      65536,
+      64,
+      1
+    ],
+    "flatten_is_view": false,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0020039216615259647,
+      0.002494438551366329,
+      0.002464009914547205,
+      0.0023108709137886763
+    ],
+    "forward_backward_us": 1433.6856603622437
+  },
+  {
+    "batch": 8,
+    "layout": "query-sequence-major",
+    "input_strides": [
+      [
+        786432,
+        64,
+        768,
+        1
+      ],
+      [
+        196608,
+        65536,
+        64,
+        1
+      ],
+      [
+        393216,
+        64,
+        384,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "flatten_is_view": true,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0020039216615259647,
+      0.0024944383185356855,
+      0.002464009914547205,
+      0.0023108709137886763
+    ],
+    "forward_backward_us": 1443.7862634658813
+  },
+  {
+    "batch": 8,
+    "layout": "query-key-sequence-major",
+    "input_strides": [
+      [
+        786432,
+        64,
+        768,
+        1
+      ],
+      [
+        196608,
+        64,
+        192,
+        1
+      ],
+      [
+        393216,
+        64,
+        384,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "flatten_is_view": true,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0020039216615259647,
+      0.0024944383185356855,
+      0.002464009914547205,
+      0.0023108709137886763
+    ],
+    "forward_backward_us": 1443.1662559509277
+  },
+  {
+    "batch": 8,
+    "layout": "all-sequence-major",
+    "input_strides": [
+      [
+        786432,
+        64,
+        768,
+        1
+      ],
+      [
+        196608,
+        64,
+        192,
+        1
+      ],
+      [
+        196608,
+        64,
+        192,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "flatten_is_view": true,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0020039216615259647,
+      0.0024944383185356855,
+      0.002464009914547205,
+      0.0023108709137886763
+    ],
+    "forward_backward_us": 1439.3259286880493
+  },
+  {
+    "batch": 8,
+    "layout": "all-head-major",
+    "input_strides": [
+      [
+        786432,
+        65536,
+        64,
+        1
+      ],
+      [
+        196608,
+        65536,
+        64,
+        1
+      ],
+      [
+        196608,
+        65536,
+        64,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      65536,
+      64,
+      1
+    ],
+    "flatten_is_view": false,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0020039216615259647,
+      0.002494438551366329,
+      0.002464009914547205,
+      0.0023108709137886763
+    ],
+    "forward_backward_us": 1441.3259029388428
+  },
+  {
+    "batch": 32,
+    "layout": "existing",
+    "input_strides": [
+      [
+        786432,
+        65536,
+        64,
+        1
+      ],
+      [
+        196608,
+        65536,
+        64,
+        1
+      ],
+      [
+        393216,
+        64,
+        384,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      65536,
+      64,
+      1
+    ],
+    "flatten_is_view": false,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0019970156718045473,
+      0.002501801121979952,
+      0.0024667291436344385,
+      0.00230087386444211
+    ],
+    "forward_backward_us": 4661.132335662842
+  },
+  {
+    "batch": 32,
+    "layout": "query-sequence-major",
+    "input_strides": [
+      [
+        786432,
+        64,
+        768,
+        1
+      ],
+      [
+        196608,
+        65536,
+        64,
+        1
+      ],
+      [
+        393216,
+        64,
+        384,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "flatten_is_view": true,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0019970156718045473,
+      0.0025018013548105955,
+      0.0024667291436344385,
+      0.00230087386444211
+    ],
+    "forward_backward_us": 4753.3769607543945
+  },
+  {
+    "batch": 32,
+    "layout": "query-key-sequence-major",
+    "input_strides": [
+      [
+        786432,
+        64,
+        768,
+        1
+      ],
+      [
+        196608,
+        64,
+        192,
+        1
+      ],
+      [
+        393216,
+        64,
+        384,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "flatten_is_view": true,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0019970156718045473,
+      0.0025018013548105955,
+      0.0024667291436344385,
+      0.00230087386444211
+    ],
+    "forward_backward_us": 4747.517108917236
+  },
+  {
+    "batch": 32,
+    "layout": "all-sequence-major",
+    "input_strides": [
+      [
+        786432,
+        64,
+        768,
+        1
+      ],
+      [
+        196608,
+        64,
+        192,
+        1
+      ],
+      [
+        196608,
+        64,
+        192,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      64,
+      768,
+      1
+    ],
+    "flatten_is_view": true,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0019970156718045473,
+      0.0025018013548105955,
+      0.0024667291436344385,
+      0.00230087386444211
+    ],
+    "forward_backward_us": 4749.236583709717
+  },
+  {
+    "batch": 32,
+    "layout": "all-head-major",
+    "input_strides": [
+      [
+        786432,
+        65536,
+        64,
+        1
+      ],
+      [
+        196608,
+        65536,
+        64,
+        1
+      ],
+      [
+        196608,
+        65536,
+        64,
+        1
+      ]
+    ],
+    "output_stride": [
+      786432,
+      65536,
+      64,
+      1
+    ],
+    "flatten_is_view": false,
+    "bitwise_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fp32_relative_l2": [
+      0.0019970156718045473,
+      0.002501801121979952,
+      0.0024667291436344385,
+      0.00230087386444211
+    ],
+    "forward_backward_us": 4658.89310836792
+  }
+]

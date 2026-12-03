@@ -1,0 +1,23 @@
+{
+  "traced_update": 3,
+  "micro_rows": [
+    48,
+    16
+  ],
+  "counts": {
+    "ck_forward": 39,
+    "wave64_dq": 39,
+    "wave64_dkv": 39,
+    "aotriton_forward": 39,
+    "aotriton_dq": 39,
+    "aotriton_dkv": 39
+  },
+  "representative_kernels": {
+    "ck_forward": "void ck_tile::kentry<256, 3, ck_tile::FmhaFwdKernel<ck_tile::BlockFmhaPipelineQRKSVSAsync<ck_tile::BlockFmhaPipelineProblem<unsigned short, unsigned short, unsi",
+    "wave64_dq": "tiled_dq",
+    "wave64_dkv": "packed_dkv",
+    "aotriton_forward": "attn_fwd",
+    "aotriton_dkv": "bwd_kernel_dk_dv",
+    "aotriton_dq": "bwd_kernel_dq"
+  }
+}
