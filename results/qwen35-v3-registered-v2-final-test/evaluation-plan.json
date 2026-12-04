@@ -1,0 +1,139 @@
+{
+  "created_utc": "2026-12-04T14:07:22.857345+00:00",
+  "partition": "registered-v2/test",
+  "questions": 6101,
+  "qwen_reserved_263": 263,
+  "registry_plan_sha256": "697cbba0bc34373dbfd0cbf1f9b90ca6c190986519eb8471b21f5db5463131dc",
+  "test_sha256": {
+    "test-prompts.jsonl": "725d01f0f2ae9cb59956652849f37236696525102fcf271f2c392c8ca972c962",
+    "test-key.jsonl": "50cfac8be6e966ccec5349ae0c6b3034726e711a9a08bfaf641918b3127e4347"
+  },
+  "pilot_report_sha256": "15245237add80603d60813ab3e71f32c3af87ec2640efc8e11b2254b93f6899a",
+  "four_arm_timing_sha256": "f91c33dad7fc45069a57aec95a9a3253118dfefde0a8d174149d77b789e69979",
+  "pilot_decision_sha256": "f7f8038a4c639a7d77be07ab597e423589f334937a27035e7f9749f1f96d7b67",
+  "threshold_lock_sha256": {
+    "08b": "387fbce938412333c2fd16918e355fcfa48e6b9e12374532a91963ede5da555e",
+    "4b": "4db2797af065202327720440252e90b90059ce911336be06190bae2fe84cf71d"
+  },
+  "training": {
+    "math_questions": 62964,
+    "math_train_grouped_sha256": "ac9f2a829c9a87b01535f5878fd1861b7546bacfa9d9547dc216da452eeeb5ee",
+    "08b_math_rows_per_rank_per_microbatch": 4,
+    "08b_math_microbatches_per_step": 4,
+    "4b_math_rows_per_rank_per_microbatch": 2,
+    "4b_math_microbatches_per_step": 8,
+    "replay_bank_rows_by_source": {
+      "08b": {
+        "finemath-4plus": 6144,
+        "fineweb-edu": 2048
+      },
+      "4b": {
+        "finemath-4plus": 3932,
+        "fineweb-edu": 3932
+      }
+    }
+  },
+  "decode": {
+    "strategy": "greedy",
+    "enable_thinking": false,
+    "batch_size": 1,
+    "max_new_tokens": 384,
+    "router": "joint",
+    "shards_per_arm": 32
+  },
+  "scales": {
+    "08b": {
+      "model": "/data/zhuoxu/models/qwen3.5/Qwen3.5-0.8B",
+      "arms": {
+        "dynamic-online": {
+          "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-v3-endgame/sft/dyn15_24_cot_warmup/best.pt",
+          "sha256": "1d9c18b5cf8a46644cdf34757e0e4a98e5a91d562a4ce1c4cb51514d4e17cb0a",
+          "mode": "dynamic-online",
+          "threshold": 2.40625
+        },
+        "static18": {
+          "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-v3-endgame/sft/static18/best.pt",
+          "sha256": "4b8dd16321c6f27a0e7fdc0177f84aff6ce9ae4a35b451448ca6784e8c1719e0",
+          "mode": "static18"
+        },
+        "dynamic-full": {
+          "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-v3-endgame/sft/dyn15_24_cot_warmup/best.pt",
+          "sha256": "1d9c18b5cf8a46644cdf34757e0e4a98e5a91d562a4ce1c4cb51514d4e17cb0a",
+          "mode": "dynamic-full"
+        },
+        "native24": {
+          "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-08b-v3-endgame/sft/native24/best.pt",
+          "sha256": "6fa0afe06179e1270cba52a1c1d8fa0c6b2a7b050cdf1e3aeaf4635da9ea4400",
+          "mode": "native24"
+        }
+      },
+      "config_and_tokenizer_sha256": {
+        "config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+        "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+      }
+    },
+    "4b": {
+      "model": "/data/zhuoxu/models/qwen3.5/Qwen3.5-4B",
+      "arms": {
+        "dynamic-online": {
+          "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-v3-seam-20261204t055845z/checkpoints/dyn20_32.pt",
+          "sha256": "99a524f487599b72cf2c52622bf2b56b639954d67c6a45fb0799b21d9cb2c56a",
+          "mode": "dynamic-online",
+          "threshold": 2.875
+        },
+        "static24": {
+          "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-v3-seam-20261204t055845z/checkpoints/static24.pt",
+          "sha256": "29d83a586a5a11bea98dfadbc02aa0fb37f7c48a60daf877a0d23ec513c79fa2",
+          "mode": "static18"
+        },
+        "dynamic-full": {
+          "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-v3-seam-20261204t055845z/checkpoints/dyn20_32.pt",
+          "sha256": "99a524f487599b72cf2c52622bf2b56b639954d67c6a45fb0799b21d9cb2c56a",
+          "mode": "dynamic-full"
+        },
+        "native32": {
+          "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-v3-seam-20261204t055845z/checkpoints/native32.pt",
+          "sha256": "22c81b9fbb324a800c7e104a5dc5251220e81115c1e90cb648c2f2dad4c6af43",
+          "mode": "native24"
+        }
+      },
+      "config_and_tokenizer_sha256": {
+        "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      }
+    }
+  },
+  "runtime_sha256": {
+    "adaptive29_data.py": "90ff682bc173cf3bc6c57e20af2331ddadd01374a2ed64767a080de9ccd251e0",
+    "adaptive29_router.py": "9118d71895e7d115e79fcb6c8acaf12ffca21aa43752460ddc275bb6ebea7f7d",
+    "check_trained_decode.py": "ed58efdbeb755f7a0a6ba0a47bbdbc883c6189996f3dde9f0f9a056a2e426796",
+    "depth_study.py": "1344cdaa6cccb7d0729bf9db5797f84bfcd466b365c35c1d4b09e66624a5f7a7",
+    "experiment.py": "9df960c5d6ca21365366366d6b1cec57ea06dd542526406f0c226bb1f0a074e1",
+    "fixed_depth.py": "b944d0dfefcb4f6e06d3422d7a40db7a03979b43c3cde5032ad6a2ff33bc429b",
+    "front_three_data.py": "a205db9c017dd99e89b20d218875e76397546549cf0b3f54f4b7dd2a508067ab",
+    "gemma_depth.py": "ee0ef9a6b0857e90329a2236bedc20dbfc81dac7baeec52ff00f2b90cf4b5e26",
+    "math_budget.py": "e7b0ec0d625d5d5db1ef7e306f9a109a98d6e359d79caaf0a8aa5fa7ffd782b6",
+    "native_reader_gpu_availability.py": "e2773ea4fc416f65577c43e9213be08a280e067914dd73adf34084ef93cd5863",
+    "native_reader_qwen35.py": "648f35927de47e974fee99fa69648ed372c72d743969ed07c6d45e3e18872cad",
+    "native_reader_qwen35_cached.py": "9982c18a00915952e97383adca07f6eb2585a087d65e0fcc35080445728cceff",
+    "native_reader_qwen35_pilot.py": "a1f91b150a8f98053c9da76c7e689edfb43c371b147410085d3150e201c7d25b",
+    "native_reader_qwen_teacher_topk.py": "fb098b47b4443fbd52e749d49bf72bab29fd89c1aacb129d82ccf321cc53679a",
+    "qwen_math_cot_eval.py": "b124099de02f910c862c62d2e907fd80c6fb9891c8436c5819f149e65efd3a29",
+    "qwen_math_cot_rollout.py": "9c8944462d582a7d8e6a1b8c22fdc21209d2fc0b4c7dbaa36e48937e5af0ed8a",
+    "qwen_math_cot_sft.py": "54566478144c0c9b4ae80887ae77df5c407d878e48563ccd8c760abcedbc0f61",
+    "qwen_math_cot_v2.py": "fcd71c1ebb1ef4ffe28264e928b5612e1940c4e471801c0f2ace51400e50d57e",
+    "qwen_native_skip.py": "12d90d57688adbae23fed6fe8957e3f954bbb12284366291352c7f9230cb1ed6",
+    "qwen_native_skip_eval.py": "8e3a806d72fee821605a6710eaaa335bd49503480cf20e5fe2fa20894da197f3",
+    "qwen_native_skip_sft.py": "2808695f6cac2a59468b1d823f911ce93e9df028996c9ea42acac244ffb31458",
+    "second_skip.py": "b16d3d5b2dde2f8c640808dc191654879062be685e767a0ee7c494f0ed0aaed8",
+    "teacher_rollouts.py": "25d8f3423218757a3d83dc0b448610b0e1d4a7f092cc524cefe1b98a028b085a",
+    "train_depth.py": "04e1098836f1f30ccbe3f9c7a9d7f2608977af61028c5ec29ae51f3ba561f94a",
+    "trained_depth.py": "47d7c6dbe6642db2873935fcc19f9bd91ac0ec65af1f173e2e9b1a71c3527265",
+    "whole_block.py": "7c6e50a457c56136578929351612e521dd5bb10643f98a59674d9a08966d77cc"
+  },
+  "coordinator_sha256": "a0011e56e015eceed4fc17fdd22e32329bfacdc2eceeae83af7d4de78783374e"
+}

@@ -1,0 +1,61 @@
+{
+  "scale": "Qwen3.5-4B",
+  "registry": "registered-v3 (62,964 questions, 2 epochs, 1,966 SFT steps)",
+  "winning_arm": "seam/stage2",
+  "router_head": "joint",
+  "locked_tau_star": 2.875,
+  "target_subval_deep_rate": 0.3,
+  "realized_subval_deep_rate": 0.2999,
+  "selection_protocol": "Select the dynamic arm by terminal sub-val inter CE with deep CE as tie-break. Use the joint head threshold at the sub-val 70th score percentile.",
+  "calibration_data": "sub-val-300",
+  "calibration_comparisons": {
+    "seam": {
+      "subval_math_tokens": 33123,
+      "subval_deep_ce": 0.173513,
+      "fineweb_1024_ce": 2.289411,
+      "subval_inter_ce": 0.192984,
+      "subval_short_ce": 0.271157,
+      "subval_short_kl": 0.097935,
+      "subval_inter_gap_recovered": 0.80059,
+      "subval_realized_decode_deep_rate": 0.2999,
+      "subval_tau": 2.875,
+      "subval_route_spearman_kl": 0.89436,
+      "subval_route_spearman_ce": 0.49373,
+      "done_sha256": "562f8531a8106ed50055e86a8610acd42bca07c40c26fe817381f70690fe3024"
+    },
+    "controls/direct": {
+      "subval_math_tokens": 33123,
+      "subval_deep_ce": 0.174197,
+      "fineweb_1024_ce": 2.301288,
+      "subval_inter_ce": 0.193017,
+      "subval_short_ce": 0.273478,
+      "subval_short_kl": 0.10075,
+      "subval_inter_gap_recovered": 0.81043,
+      "subval_realized_decode_deep_rate": 0.2995,
+      "subval_tau": 2.953125,
+      "subval_route_spearman_kl": 0.89321,
+      "subval_route_spearman_ce": 0.49104,
+      "done_sha256": "56989d9e1b5cb71faffdc5615d6797f7993a8ff4331a445dd83e85bcd7cd1881"
+    }
+  },
+  "source_selection_sha256": "8e81e42ff523738c979863aee7c10bf7fd6c575e63784742288870bd8908379d",
+  "checkpoint_path": "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-v3-seam-20261204t055845z/checkpoints/dyn20_32.pt",
+  "checkpoint_sha256": "99a524f487599b72cf2c52622bf2b56b639954d67c6a45fb0799b21d9cb2c56a",
+  "static24_checkpoint_path": "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-v3-seam-20261204t055845z/checkpoints/static24.pt",
+  "static24_checkpoint_sha256": "29d83a586a5a11bea98dfadbc02aa0fb37f7c48a60daf877a0d23ec513c79fa2",
+  "model": "/data/zhuoxu/models/qwen3.5/Qwen3.5-4B",
+  "pilot_sha256": {
+    "pilot-prompts.jsonl": "757bdae3dce62ba7f63abe1ad8d076147ca653ac054beb7d71c1381e4dfa2a8e",
+    "pilot-key.jsonl": "aab93e241fa0898cb334363130cf0e33d7953a0cace1ee8704e179ca9fa80d3e"
+  },
+  "max_new_tokens": 384,
+  "timing_questions": 48,
+  "timing_seed": 719,
+  "acceptance": {
+    "pilot_full_correct_at_least": 280,
+    "pilot_online_minus_static_correct_at_least": 60,
+    "pilot_questions": 400
+  },
+  "test_set_unsealed": false,
+  "locked_utc": "2026-12-04T11:24:37.390650+00:00"
+}

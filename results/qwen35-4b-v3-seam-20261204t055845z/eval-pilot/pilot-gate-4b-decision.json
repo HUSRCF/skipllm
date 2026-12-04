@@ -1,0 +1,79 @@
+{
+  "decision": "proceed_with_locked_models_after_native32_pilot_and_timing",
+  "approved_after_observing_pilot": true,
+  "decision_utc": "2026-12-04T12:01:44.607159+00:00",
+  "original_gate_sha256": "051cc72e01331bc176652113a75c39a789e7d6171cbbfd58cc682445c72f779b",
+  "original_gate_outcome": {
+    "full_correct": 320,
+    "online_correct": 267,
+    "static24_correct": 225,
+    "online_minus_static_pp": 10.5,
+    "passes_full": true,
+    "passes_margin": false,
+    "passes": false
+  },
+  "original_margin_threshold_pp": 15.0,
+  "locked_4b_sha256": "4db2797af065202327720440252e90b90059ce911336be06190bae2fe84cf71d",
+  "locked_4b_checkpoint_sha256": "99a524f487599b72cf2c52622bf2b56b639954d67c6a45fb0799b21d9cb2c56a",
+  "locked_tau_star_4b": 2.875,
+  "locked_tau_star_08b": 2.40625,
+  "pilot_count": 400,
+  "corridor": {
+    "4b_v2": {
+      "full_correct": 256,
+      "online_correct": 188,
+      "static24_correct": 129,
+      "full_minus_static_pp": 31.75,
+      "online_minus_static_pp": 14.75,
+      "fraction_of_full_minus_static_captured": 0.4645669291338583,
+      "online_to_full_accuracy_ratio": 0.734375
+    },
+    "4b_v3": {
+      "full_correct": 320,
+      "online_correct": 267,
+      "static24_correct": 225,
+      "full_minus_static_pp": 23.75,
+      "online_minus_static_pp": 10.5,
+      "fraction_of_full_minus_static_captured": 0.4421052631578947,
+      "online_to_full_accuracy_ratio": 0.834375
+    }
+  },
+  "rationale": "The full-depth minus static24 pilot gap shrank from 31.75 to 23.75 pp while online accuracy rose. The original +15 pp rule was missed by 18 questions. The user approved the unchanged, sub-val-selected checkpoint and threshold after reviewing the pilot. The pilot comparison is descriptive; the registered-v2 final test remains independent.",
+  "required_before_release": [
+    "native32 400-question pilot",
+    "single-card four-arm 48-question interleaved timing",
+    "Git seal"
+  ],
+  "test_scope": [
+    "0.8B registered-v3 four arms",
+    "4B registered-v3 four arms"
+  ],
+  "other_runs_scope": {
+    "onpolicy-ablation": "sub-val and pilot"
+  },
+  "corridor_by_source_and_level_correct_counts": {
+    "math/Level 1": {
+      "v2": 4,
+      "v3": 4
+    },
+    "math/Level 2": {
+      "v2": 30,
+      "v3": 14
+    },
+    "math/Level 3": {
+      "v2": 41,
+      "v3": 27
+    },
+    "mathqa": {
+      "v2": 52,
+      "v3": 50
+    }
+  },
+  "pilot_timing_panel_check": {
+    "paired_length_matches": 48,
+    "online_only_correct": 8,
+    "static24_only_correct": 8,
+    "online_only_correct_median_generated_token_difference": -8.5,
+    "scope": "The paired sample supports the timing comparison. The reason for the median difference has not been established."
+  }
+}
