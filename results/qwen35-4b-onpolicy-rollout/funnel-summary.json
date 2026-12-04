@@ -1,0 +1,159 @@
+{
+  "core_summary": {
+    "total_questions": 20160,
+    "solved_questions_4b": 16767,
+    "solve_rate_4b": 0.8317,
+    "registered_v2_train": {
+      "questions": 18124,
+      "solved_4b": 15781,
+      "solve_rate_4b": 0.8707,
+      "paired_vs_v2_9b": {
+        "both_4b_and_9b": 15316,
+        "only_9b": 770,
+        "neither_4b_nor_9b": 1573,
+        "only_4b": 465
+      }
+    },
+    "math_level_5": {
+      "questions": 2036,
+      "solved_4b": 986,
+      "solve_rate_4b": 0.4843
+    },
+    "kept_onpolicy_traces": 32079,
+    "kept_completion_tokens": {
+      "n": 32079,
+      "sum": 3576605,
+      "p50": 95,
+      "p90": 192,
+      "p99": 332,
+      "max": 384
+    },
+    "sample_statuses": {
+      "answer_verified": 55711,
+      "wrong_answer": 15235,
+      "truncated": 6357,
+      "review_final_answer": 1245,
+      "duplicate_correct_trace": 1359,
+      "self_correction": 349,
+      "invalid_final_line": 296,
+      "chat_control_in_completion": 2,
+      "review_alternative": 85,
+      "review_timeout": 1
+    },
+    "by_stratum": {
+      "math_level_5/math/Level 5": {
+        "questions": 2036,
+        "solved_4b": 986,
+        "solved_2plus_4b": 723
+      },
+      "registered_v2_train/gsm8k/arithmetic_word": {
+        "questions": 7473,
+        "solved_4b": 7052,
+        "solved_2plus_4b": 6751
+      },
+      "registered_v2_train/math/Level 1": {
+        "questions": 492,
+        "solved_4b": 486,
+        "solved_2plus_4b": 478
+      },
+      "registered_v2_train/math/Level 2": {
+        "questions": 1163,
+        "solved_4b": 1093,
+        "solved_2plus_4b": 1035
+      },
+      "registered_v2_train/math/Level 3": {
+        "questions": 1353,
+        "solved_4b": 1189,
+        "solved_2plus_4b": 1070
+      },
+      "registered_v2_train/math/Level 4": {
+        "questions": 1540,
+        "solved_4b": 1196,
+        "solved_2plus_4b": 1034
+      },
+      "registered_v2_train/mathqa/gain": {
+        "questions": 822,
+        "solved_4b": 666,
+        "solved_2plus_4b": 608
+      },
+      "registered_v2_train/mathqa/general": {
+        "questions": 3076,
+        "solved_4b": 2357,
+        "solved_2plus_4b": 2092
+      },
+      "registered_v2_train/mathqa/geometry": {
+        "questions": 227,
+        "solved_4b": 174,
+        "solved_2plus_4b": 163
+      },
+      "registered_v2_train/mathqa/other": {
+        "questions": 422,
+        "solved_4b": 355,
+        "solved_2plus_4b": 333
+      },
+      "registered_v2_train/mathqa/physics": {
+        "questions": 1421,
+        "solved_4b": 1105,
+        "solved_2plus_4b": 969
+      },
+      "registered_v2_train/mathqa/probability": {
+        "questions": 135,
+        "solved_4b": 108,
+        "solved_2plus_4b": 93
+      }
+    }
+  },
+  "expansion_funnel_summary": {
+    "total_questions": 15360,
+    "solved_any_4b": 9477,
+    "solve_rate_any_4b": 0.617,
+    "solved_confident_2plus_4b": 6577,
+    "saved_from_27b_fraction": 0.4282,
+    "routed_to_27b_0or1of4": 8783,
+    "kept_onpolicy_traces": 15921,
+    "kept_completion_tokens": {
+      "n": 15921,
+      "sum": 2327398,
+      "p50": 131,
+      "p90": 252,
+      "p99": 362,
+      "max": 384
+    },
+    "sample_statuses": {
+      "answer_verified": 15921,
+      "duplicate_correct_trace": 133,
+      "wrong_answer": 12869,
+      "truncated": 9153,
+      "self_correction": 301,
+      "review_final_answer": 5549,
+      "invalid_final_line": 134,
+      "review_alternative": 39,
+      "review_timeout": 2,
+      "chat_control_in_completion": 1
+    }
+  },
+  "queues_for_27b_cap512": {
+    "quarantined_consensus_wrong_excluded": 234,
+    "core_unsolved_0of4": 3159,
+    "core_unsolved_0of4_by_bucket": {
+      "unsolved_other": 1256,
+      "partial_truncated": 1099,
+      "review_final_answer": 180,
+      "all_truncated_384": 624
+    },
+    "core_fragile_1of4": 1418,
+    "expansion_0or1of4": 8783
+  },
+  "sha256": {
+    "golden-4b-onpolicy/core-4b-verified-top2.jsonl": "cf751e1380ed6c89048e15e19fbe1dc09b493de28b5a8dabe5b6643f4f85f6e1",
+    "golden-4b-onpolicy/expansion-4b-verified-top2.jsonl": "79afde7d8176507810c8edf4ff97506214ae9187cac44337a5f472aba141efc7",
+    "golden-4b-onpolicy/v2-only9b-fallback-supplement.jsonl": "f6d748582a0cf6899adcca6bf74f63d3a76e00a6beec3e60724671efae05ec4e",
+    "missing-for-27b/quarantined-consensus-wrong.jsonl": "a719556c9dbd2180a46383dc818435fce23d42be05ba7e3e6f3eba0097933557",
+    "missing-for-27b/core-unsolved-0of4-prompts.jsonl": "125ff89e4fae0121f6b0827396357790c7992810836fa36f84c0813a23f62d24",
+    "missing-for-27b/core-unsolved-0of4-key.jsonl": "7a10e35d01ce01fd940b5ef49d150de9659841331e73ff542c62a3dc2598ff22",
+    "missing-for-27b/core-fragile-1of4-prompts.jsonl": "ef64b7fd0babc804e2010bb8fee3802ecb44353699f16b6332133890da6c6099",
+    "missing-for-27b/core-fragile-1of4-key.jsonl": "bcee4a95c05bb4daec7c20e8161635862d868b09d6b4e9dbc9c503c8e6128bb0",
+    "missing-for-27b/expansion-for-27b-prompts.jsonl": "8e8e4382f67fdc4c0a0b93a4a5980a1d33ec59483d618ed886c1d0f22e86c477",
+    "missing-for-27b/expansion-for-27b-key.jsonl": "c9a66b9d3c457d483a66bdc490b7222925dabffeb2d7a2eb69c1097f957ae9cc"
+  }
+}

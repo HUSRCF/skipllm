@@ -1,0 +1,205 @@
+{
+  "partition": "pilot",
+  "arch_mode": "dyn15_24",
+  "count": 400,
+  "accuracy": 0.3025,
+  "correct": 121,
+  "status_counts": {
+    "wrong_answer": 267,
+    "answer_verified": 121,
+    "review_final_answer": 6,
+    "truncated": 6
+  },
+  "truncation_rate": 0.015,
+  "completion_tokens": {
+    "n": 400,
+    "sum": 54509,
+    "p50": 125,
+    "p90": 205,
+    "p99": 384,
+    "max": 384,
+    "mean": 136.27
+  },
+  "slices": {
+    "all": {
+      "count": 400,
+      "correct": 121,
+      "accuracy": 0.3025
+    },
+    "math": {
+      "count": 200,
+      "correct": 59,
+      "accuracy": 0.295
+    },
+    "mathqa": {
+      "count": 200,
+      "correct": 62,
+      "accuracy": 0.31
+    },
+    "math/Level 1": {
+      "count": 30,
+      "correct": 17,
+      "accuracy": 0.5667
+    },
+    "math/Level 2": {
+      "count": 71,
+      "correct": 18,
+      "accuracy": 0.2535
+    },
+    "math/Level 3": {
+      "count": 99,
+      "correct": 24,
+      "accuracy": 0.2424
+    },
+    "math/algebra": {
+      "count": 140,
+      "correct": 46,
+      "accuracy": 0.3286
+    },
+    "math/geometry": {
+      "count": 60,
+      "correct": 13,
+      "accuracy": 0.2167
+    },
+    "mathqa/geometry": {
+      "count": 81,
+      "correct": 26,
+      "accuracy": 0.321
+    },
+    "mathqa/physics": {
+      "count": 21,
+      "correct": 6,
+      "accuracy": 0.2857
+    },
+    "mathqa/general": {
+      "count": 60,
+      "correct": 18,
+      "accuracy": 0.3
+    },
+    "mathqa/gain": {
+      "count": 30,
+      "correct": 8,
+      "accuracy": 0.2667
+    },
+    "all_geometry": {
+      "count": 141,
+      "correct": 39,
+      "accuracy": 0.2766
+    }
+  },
+  "routing": {
+    "short_depth": 15,
+    "decode_steps": 54109,
+    "decode_deep_steps": 54109,
+    "decode_deep_rate": 1.0,
+    "decode_skip_rate": 0.0,
+    "decode_mean_layers": 24.0,
+    "rollups": {
+      "rhs_and_final_value": {
+        "tokens": 14148,
+        "deep_tokens": 14148,
+        "deep_rate": 1.0
+      },
+      "all_math_eval_and_formula": {
+        "tokens": 24567,
+        "deep_tokens": 24567,
+        "deep_rate": 1.0
+      },
+      "structural_and_template": {
+        "tokens": 17777,
+        "deep_tokens": 17777,
+        "deep_rate": 1.0
+      },
+      "prose_words": {
+        "tokens": 11765,
+        "deep_tokens": 11765,
+        "deep_rate": 1.0
+      },
+      "rhs_vs_final_copy_ratio": 1.0
+    },
+    "by_category": {
+      "final_answer_value": {
+        "tokens": 1105,
+        "deep_tokens": 1105,
+        "deep_rate": 1.0
+      },
+      "lhs_number_or_formula": {
+        "tokens": 10419,
+        "deep_tokens": 10419,
+        "deep_rate": 1.0
+      },
+      "newline_or_ws": {
+        "tokens": 6344,
+        "deep_tokens": 6344,
+        "deep_rate": 1.0
+      },
+      "operator_or_punct": {
+        "tokens": 10645,
+        "deep_tokens": 10645,
+        "deep_rate": 1.0
+      },
+      "prose_word": {
+        "tokens": 11765,
+        "deep_tokens": 11765,
+        "deep_rate": 1.0
+      },
+      "rhs_result_value": {
+        "tokens": 13043,
+        "deep_tokens": 13043,
+        "deep_rate": 1.0
+      },
+      "stop_or_marker": {
+        "tokens": 788,
+        "deep_tokens": 788,
+        "deep_rate": 1.0
+      }
+    }
+  },
+  "pilot_head_thresholds": {
+    "joint": {
+      "deep_20": 2.78125,
+      "deep_22": 2.5625,
+      "deep_25": 2.265625,
+      "deep_28": 1.9765625,
+      "deep_30": 1.7890625,
+      "deep_32": 1.609375,
+      "deep_35": 1.34375
+    },
+    "refit_cold_bce": {
+      "deep_20": 3.375,
+      "deep_22": 3.125,
+      "deep_25": 2.78125,
+      "deep_28": 2.453125,
+      "deep_30": 2.234375,
+      "deep_32": 2.015625,
+      "deep_35": 1.7109375
+    },
+    "refit_cold_ce_bce": {
+      "deep_20": 3.828125,
+      "deep_22": 3.625,
+      "deep_25": 3.328125,
+      "deep_28": 3.0625,
+      "deep_30": 2.890625,
+      "deep_32": 2.703125,
+      "deep_35": 2.4375
+    },
+    "refit_warm_bce": {
+      "deep_20": 3.25,
+      "deep_22": 3.0,
+      "deep_25": 2.640625,
+      "deep_28": 2.328125,
+      "deep_30": 2.125,
+      "deep_32": 1.8984375,
+      "deep_35": 1.59375
+    },
+    "refit_warm_l1": {
+      "deep_20": 0.96484375,
+      "deep_22": 0.895468749999992,
+      "deep_25": 0.80859375,
+      "deep_28": 0.71484375,
+      "deep_30": 0.6640625,
+      "deep_32": 0.609375,
+      "deep_35": 0.53515625
+    }
+  }
+}

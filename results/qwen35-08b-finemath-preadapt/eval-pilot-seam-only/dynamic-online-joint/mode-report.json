@@ -1,0 +1,158 @@
+{
+  "partition": "pilot",
+  "arch_mode": "dyn15_24",
+  "count": 400,
+  "accuracy": 0.22,
+  "correct": 88,
+  "status_counts": {
+    "wrong_answer": 300,
+    "answer_verified": 88,
+    "review_final_answer": 7,
+    "truncated": 5
+  },
+  "truncation_rate": 0.0125,
+  "completion_tokens": {
+    "n": 400,
+    "sum": 53442,
+    "p50": 121,
+    "p90": 215,
+    "p99": 384,
+    "max": 384,
+    "mean": 133.6
+  },
+  "slices": {
+    "all": {
+      "count": 400,
+      "correct": 88,
+      "accuracy": 0.22
+    },
+    "math": {
+      "count": 200,
+      "correct": 49,
+      "accuracy": 0.245
+    },
+    "mathqa": {
+      "count": 200,
+      "correct": 39,
+      "accuracy": 0.195
+    },
+    "math/Level 1": {
+      "count": 30,
+      "correct": 14,
+      "accuracy": 0.4667
+    },
+    "math/Level 2": {
+      "count": 71,
+      "correct": 13,
+      "accuracy": 0.1831
+    },
+    "math/Level 3": {
+      "count": 99,
+      "correct": 22,
+      "accuracy": 0.2222
+    },
+    "math/algebra": {
+      "count": 140,
+      "correct": 36,
+      "accuracy": 0.2571
+    },
+    "math/geometry": {
+      "count": 60,
+      "correct": 13,
+      "accuracy": 0.2167
+    },
+    "mathqa/geometry": {
+      "count": 81,
+      "correct": 16,
+      "accuracy": 0.1975
+    },
+    "mathqa/physics": {
+      "count": 21,
+      "correct": 3,
+      "accuracy": 0.1429
+    },
+    "mathqa/general": {
+      "count": 60,
+      "correct": 15,
+      "accuracy": 0.25
+    },
+    "mathqa/gain": {
+      "count": 30,
+      "correct": 5,
+      "accuracy": 0.1667
+    },
+    "all_geometry": {
+      "count": 141,
+      "correct": 29,
+      "accuracy": 0.2057
+    }
+  },
+  "routing": {
+    "short_depth": 15,
+    "decode_steps": 53042,
+    "decode_deep_steps": 16243,
+    "decode_deep_rate": 0.3062,
+    "decode_skip_rate": 0.6938,
+    "decode_mean_layers": 17.756,
+    "rollups": {
+      "rhs_and_final_value": {
+        "tokens": 13472,
+        "deep_tokens": 4661,
+        "deep_rate": 0.346
+      },
+      "all_math_eval_and_formula": {
+        "tokens": 24074,
+        "deep_tokens": 7978,
+        "deep_rate": 0.3314
+      },
+      "structural_and_template": {
+        "tokens": 17207,
+        "deep_tokens": 2814,
+        "deep_rate": 0.1635
+      },
+      "prose_words": {
+        "tokens": 11761,
+        "deep_tokens": 5451,
+        "deep_rate": 0.4635
+      },
+      "rhs_vs_final_copy_ratio": 5.82
+    },
+    "by_category": {
+      "final_answer_value": {
+        "tokens": 1097,
+        "deep_tokens": 70,
+        "deep_rate": 0.0638
+      },
+      "lhs_number_or_formula": {
+        "tokens": 10602,
+        "deep_tokens": 3317,
+        "deep_rate": 0.3129
+      },
+      "newline_or_ws": {
+        "tokens": 6538,
+        "deep_tokens": 593,
+        "deep_rate": 0.0907
+      },
+      "operator_or_punct": {
+        "tokens": 9879,
+        "deep_tokens": 2139,
+        "deep_rate": 0.2165
+      },
+      "prose_word": {
+        "tokens": 11761,
+        "deep_tokens": 5451,
+        "deep_rate": 0.4635
+      },
+      "rhs_result_value": {
+        "tokens": 12375,
+        "deep_tokens": 4591,
+        "deep_rate": 0.371
+      },
+      "stop_or_marker": {
+        "tokens": 790,
+        "deep_tokens": 82,
+        "deep_rate": 0.1038
+      }
+    }
+  }
+}
