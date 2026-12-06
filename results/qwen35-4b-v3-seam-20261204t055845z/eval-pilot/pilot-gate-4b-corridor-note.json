@@ -1,0 +1,38 @@
+{
+  "scale": "Qwen3.5-4B",
+  "registry": "registered-v3 (62,964 questions, 2 epochs = 1,966 steps)",
+  "winning_arm": "seam/stage2",
+  "locked_tau_star": 2.875,
+  "tau_star_modified": false,
+  "gate_decision": "APPROVED_ZERO_MODIFICATION",
+  "corridor_normalization_note": {
+    "pilot_questions": 400,
+    "note": "pilot contains only MATH Level 1-3 and MathQA (no Level 4/5). Under registered-v3, 32L dynamic-full jumped from 64.00% (256/400) to 80.00% (320/400, surpassing stock Qwen3.5-4B 75.50% by +4.50 pp at 145.4 vs 255.9 tokens/prob), while static24 jumped from 32.25% (129/400) to 56.25% (225/400). This narrowed the [static24, dynamic-full] corridor from 31.75 pp (127 items in v2) to 23.75 pp (95 items in v3).",
+    "v2_corridor_pp": 31.75,
+    "v3_corridor_pp": 23.75,
+    "v3_online_accuracy": 0.6675,
+    "v3_online_correct": 267,
+    "v3_static24_accuracy": 0.5625,
+    "v3_static24_correct": 225,
+    "v3_full_accuracy": 0.8,
+    "v3_full_correct": 320,
+    "v3_short20_accuracy": 0.3675,
+    "v3_short20_correct": 147,
+    "online_minus_static24_pp": 10.5,
+    "wins_vs_static24": 65,
+    "losses_vs_static24": 23,
+    "mcnemar_exact_p_two_sided": 8.54e-06,
+    "paired_bootstrap_95_ci": [
+      0.06,
+      0.15
+    ],
+    "full_depth_retention_fraction": 0.8344,
+    "static_to_full_corridor_capture_fraction": 0.4421,
+    "short_to_full_gap_recovered_fraction": 0.6936,
+    "decode_mean_layers_pilot": 23.573,
+    "timing_4090_batch1_decode_ms_per_tok": 27.815,
+    "timing_4090_batch1_static24_decode_ms_per_tok": 28.075,
+    "timing_4090_batch1_mean_ms_per_prob": 3702.08,
+    "timing_4090_batch1_static24_mean_ms_per_prob": 3707.13
+  }
+}

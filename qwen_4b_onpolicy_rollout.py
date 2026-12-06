@@ -5,6 +5,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -14,13 +15,29 @@ from pathlib import Path
 
 from experiment import write_json
 from qwen_math_cot_rollout import STOP_TOKEN_IDS, build_messages, reserve_cards
-from qwen_math_cot_v2 import install_latex_parser, normalize, read_jsonl, sanitize_inline_breaks
+from qwen_math_cot_v2 import (
+    CONTROLS,
+    FINAL,
+    install_latex_parser,
+    normalize,
+    numeric_value,
+    read_jsonl,
+    sanitize_inline_breaks,
+    verify_math,
+)
 from qwen_math_cot_v3 import (
-     check_trace,
+    ALTERNATIVE,
+    NEW_ALTERNATIVE_LINE,
+    SELF_CORRECTION,
+    check_trace,
+    format_answer,
+    has_same_set,
     load_plan,
     question,
     reference_conflicts,
     sealed_rows,
+    split_components,
+    verify_answer,
 )
 from teacher_rollouts import digest, numeric_stats, write_jsonl
 
@@ -320,6 +337,14 @@ def run_worker(a):
                 ls.close()
 
 
+def reference_quarantine_ids(rollout_dir):
+    sources = (
+        (rollout_dir / "missing-for-27b/quarantined-consensus-wrong.jsonl", "id"),
+        (Path(__file__).resolve().parent / "tmp/mathqa-reference-conflicts-31/preliminary.jsonl", "source_id"),
+    )
+    return {row[key] for path, key in sources if path.is_file() for row in read_jsonl(path)}
+
+
 def assemble_funnel(a):
     from transformers import AutoTokenizer
 
@@ -536,8 +561,11 @@ def assemble_funnel(a):
             miss_dir / "expansion-for-27b-prompts.jsonl": exp_27b_prompts,
             miss_dir / "expansion-for-27b-key.jsonl": exp_27b_keys,
         }
+        blocked = reference_quarantine_ids(a.rollout_dir) | {row["id"] for row in quarantined_rows}
         shas = {}
         for fpath, rows in out_files.items():
+            if fpath.name != "quarantined-consensus-wrong.jsonl":
+                rows[:] = [row for row in rows if row["id"] not in blocked]
             write_jsonl(fpath, rows)
             shas[str(fpath.relative_to(a.rollout_dir))] = digest(fpath)
 
@@ -654,6 +682,552 @@ def run_launch(a):
     )
 
 
+_BASE_WORDS = {
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
+    "eleven": "11",
+    "twelve": "12",
+}
+_NUM_WORDS = {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
+}
+
+
+def _unwrap_text_box(s: str) -> str:
+    s = s.strip().strip("$").strip().removesuffix(".").strip()
+    m = re.fullmatch(r"\\(?:text|mathrm|mbox)\{([^{}]+)\}", s)
+    return m.group(1).strip() if m else s
+
+
+def _canonicalize_latex_shorthand(s: str) -> str:
+    out = s.strip().strip("$").strip().removesuffix(".").strip()
+    out = out.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac")
+    out = out.replace(r"\!", "")
+    prev = None
+    while prev != out:
+        prev = out
+        out = re.sub(r"(\d)(?:\{,\}|,)(\d{3})(?!\d)", r"\1\2", out)
+    out = re.sub(r"^\\\$\s*", "", out)
+    out = re.sub(
+        r"\s*(?:\\\s*)?\\(?:text|mathrm|mbox)\{\s*(?:USD|hours?|minutes?|days?|meters?|seconds?)\s*\}\.?$",
+        "",
+        out,
+        flags=re.I,
+    )
+    out = re.sub(r"\\sqrt\s*([0-9A-Za-z])(?![0-9A-Za-z{])", r"\\sqrt{\1}", out)
+    out = re.sub(r"\\frac\s*([0-9A-Za-z])\s*([0-9A-Za-z])(?![0-9A-Za-z])", r"\\frac{\1}{\2}", out)
+    out = re.sub(r"\\frac\s*(\{[^{}]+\})\s*([0-9A-Za-z])(?![0-9A-Za-z])", r"\\frac\1{\2}", out)
+    out = re.sub(r"\\frac\s*([0-9A-Za-z])\s*(\{[^{}]+\})", r"\\frac{\1}\2", out)
+    return out.strip()
+
+
+def _prompt_mentions_base(prompt: str, base_str: str) -> bool:
+    words_for_base = [w for w, d in _BASE_WORDS.items() if d == base_str]
+    alts = [re.escape(base_str), *[re.escape(w) for w in words_for_base]]
+    pat = rf"\bbase[-\s]+(?:\$?\{{?(?:{'|'.join(alts)})\}}?\$?)\b"
+    return bool(re.search(pat, prompt, flags=re.I))
+
+
+def _check_scalar_pmatrix_equal(pred: str, gold: str, prompt: str) -> bool:
+    def _parse_scaled_pmatrix(expr: str):
+        expr = expr.strip().removesuffix(".").strip()
+        m = re.fullmatch(
+            r"(.*?)\s*\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}",
+            expr,
+            flags=re.S,
+        )
+        if not m:
+            return None
+        scalar_str = m.group(1).strip() or "1"
+        body = m.group(2).strip()
+        rows = [[c.strip() for c in r.split("&")] for r in re.split(r"\\\\", body) if r.strip()]
+        return scalar_str, rows
+
+    pa = _parse_scaled_pmatrix(pred)
+    gb = _parse_scaled_pmatrix(gold)
+    if not pa or not gb:
+        return False
+    sa, ra = pa
+    sb, rb = gb
+    if len(ra) != len(rb) or any(len(x) != len(y) for x, y in zip(ra, rb)):
+        return False
+    for row_a, row_b in zip(ra, rb):
+        for ca, cb in zip(row_a, row_b):
+            lhs = ca if sa == "1" else f"({sa})*({ca})"
+            rhs = cb if sb == "1" else f"({sb})*({cb})"
+            if verify_math(lhs, rhs, prompt) is not True:
+                return False
+    return True
+
+
+def verify_equiv_rescue(pred: str, gold: str, prompt: str):
+    """Strict, zero-false-positive equivalence rules for 4B review_final_answer rescue.
+    Returns (True, rule_name) when mathematically/canonically equivalent, else (False, None).
+    """
+    # 1. Canonicalize harmless LaTeX shorthand (\sqrt5, \frac1b, 20,\!000, 335{,}670, \$23,000, trailing unit)
+    ca = _canonicalize_latex_shorthand(pred)
+    cb = _canonicalize_latex_shorthand(gold)
+    if (ca, cb) != (pred, gold) and verify_answer(ca, cb, prompt, strict=False) is True:
+        return True, "latex_shorthand_or_thousands_unit"
+
+    # 2. Dual-form gold key (e.g. '0.56 = 56\%' or '\$\dfrac23 \approx \$0.67')
+    for sep in (r"\approx", "="):
+        if sep in gold and not re.search(r"[a-zA-Z]", _canonicalize_latex_shorthand(gold).replace(r"\frac", "").replace(r"\approx", "")):
+            rhs_gold = _canonicalize_latex_shorthand(gold.split(sep)[-1])
+            if verify_answer(ca, rhs_gold, prompt, strict=False) is True:
+                return True, "dual_form_gold_key"
+
+    # 3. Choice letter or text-wrapped comma list or number word
+    ua = _unwrap_text_box(pred)
+    ub = _unwrap_text_box(gold)
+    ma = re.fullmatch(r"\(?([A-Z])\)?", ua)
+    mb = re.fullmatch(r"\(?([A-Z])\)?", ub)
+    if ma and mb and ma.group(1) == mb.group(1):
+        return True, "option_letter_wrapper"
+    if ub.lower() in _NUM_WORDS and ua == _NUM_WORDS[ub.lower()]:
+        return True, "number_word_box"
+    if "," in ub and (r"\text" in gold or r"\mbox" in gold or r"\mathrm" in gold):
+        toks_a = [t.strip() for t in ua.split(",") if t.strip()]
+        toks_b = [t.strip() for t in ub.split(",") if t.strip()]
+        if len(toks_a) == len(toks_b) >= 2:
+            if all(len(t) == 1 and t.isalpha() for t in toks_b):
+                if toks_a == toks_b:
+                    return True, "multi_choice_letter_list"
+            elif [t.casefold() for t in toks_a] == [t.casefold() for t in toks_b]:
+                return True, "text_comma_list"
+
+    # 4. Explicit base subscript omitted when prompt explicitly requests that base (or base 10)
+    gb_sub = re.fullmatch(r"\\?(?:text\{)?([0-9A-Fa-f]+)\}?_(?:\{([0-9]+)\}|([0-9]+))", format_answer(gold))
+    if gb_sub:
+        digits_g = gb_sub.group(1)
+        base_g = gb_sub.group(2) or gb_sub.group(3)
+        if ua == digits_g and (base_g == "10" or _prompt_mentions_base(prompt, base_g)):
+            return True, "explicit_base_subscript"
+
+    # 5. Multi-value solution list ('-2 \text{ or } -12', '2, 3, \text{ and } 4', '-71, -27, -11, 9')
+    if re.search(
+        r"\b(?:possible values|all solutions|all values|separated by commas|enter all)\b",
+        prompt,
+        flags=re.I,
+    ):
+        norm_list = lambda x: split_components(
+            re.sub(
+                r",?\s*\\(?:text|mathrm|mbox)\{\s*,?\s*(?:and|or)\s*\}\s*|,?\s+\b(?:and|or)\b\s+",
+                ",",
+                _canonicalize_latex_shorthand(x),
+            )
+        )
+        la, lb = norm_list(pred), norm_list(gold)
+        if la and lb and len(la) == len(lb) and has_same_set(la, lb, prompt):
+            if re.search(r"increasing order", prompt, flags=re.I):
+                vals = [numeric_value(v) for v in la]
+                if all(v is not None for v in vals) and vals == sorted(vals):
+                    return True, "ordered_comma_and_list"
+            else:
+                return True, "unordered_solution_set"
+
+    # 6. 2D coordinate ordered pair '(x, y)' vs 'x, y' when prompt asks for coordinates / point / ordered pair
+    if re.search(r"\b(?:coordinates|ordered pair|point of intersection)\b", prompt, flags=re.I):
+        fg = format_answer(cb)
+        fp = format_answer(ca)
+        if fg.startswith("(") and fg.endswith(")") and not fp.startswith("("):
+            ga_parts = split_components(fg[1:-1])
+            pa_parts = split_components(fp)
+            if len(ga_parts) == len(pa_parts) == 2 and all(
+                verify_math(x, y, prompt) is True for x, y in zip(pa_parts, ga_parts)
+            ):
+                return True, "coordinate_pair_parens"
+
+    # 7. Canonical set / interval / scalar-matrix equivalence
+    fg_nospace = re.sub(r"\s+", "", format_answer(cb).replace(r"\left", "").replace(r"\right", ""))
+    fp_nospace = re.sub(r"\s+", "", format_answer(ca).replace(r"\left", "").replace(r"\right", ""))
+    if fg_nospace in (r"(-\infty,\infty)", r"(-\infty,+\infty)") and fp_nospace in (r"\mathbb{R}", r"\mathbf{R}"):
+        return True, "real_line_domain"
+    m_ug = re.fullmatch(r"\(-\\infty,([^\]]+)\]\\cup\[([^,]+),\\infty\)", fg_nospace)
+    m_up = re.fullmatch(r"\\mathbb\{R\}\\setminus\(([^,]+),([^)]+)\)", fp_nospace)
+    if m_ug and m_up:
+        if (
+            verify_math(m_up.group(1), m_ug.group(1), prompt) is True
+            and verify_math(m_up.group(2), m_ug.group(2), prompt) is True
+        ):
+            return True, "set_minus_open_interval"
+    m_ig = re.fullmatch(r"\(-\\infty,([^)]+)\)", fg_nospace)
+    m_ip = re.fullmatch(r"([a-zA-Z])<(.+)", fp_nospace)
+    if m_ig and m_ip:
+        var = m_ip.group(1)
+        if re.search(rf"\${re.escape(var)}\$|\bvalues of\s+{re.escape(var)}\b", prompt) and (
+            verify_math(m_ip.group(2), m_ig.group(1), prompt) is True
+        ):
+            return True, "open_ray_inequality"
+    if _check_scalar_pmatrix_equal(ca, cb, prompt):
+        return True, "scalar_factored_pmatrix"
+
+    # 8. Exact SymPy integer/rational power fraction (e.g. 1998^2/1997^2 == 3992004/3988009)
+    m_pow = re.fullmatch(r"(?:\\frac\{)?(\d+)\^\{?(\d+)\}?(?:\}\{|\s*/\s*)(\d+)\^\{?(\d+)\}?\}?", fp_nospace)
+    m_rat = re.fullmatch(r"(?:\\frac\{)?(\d+)(?:\}\{|\s*/\s*)(\d+)\}?", fg_nospace)
+    if m_pow and m_rat:
+        b1, e1, b2, e2 = (int(m_pow.group(i)) for i in range(1, 5))
+        n_g, d_g = int(m_rat.group(1)), int(m_rat.group(2))
+        if e1 <= 12 and e2 <= 12 and (b1**e1) * d_g == (b2**e2) * n_g:
+            return True, "exact_integer_power_fraction"
+
+    # 9. Clock hour '8 a.m.' / '12 p.m.' / '12:00' when prompt asks 'what time' and gold is integer 1..12
+    if re.search(r"\bwhat time\b", prompt, flags=re.I) and re.fullmatch(r"(?:[1-9]|1[0-2])", ub):
+        m_clk = re.fullmatch(r"(\d{1,2})(?::00)?\s*(?:a\.?m\.?|p\.?m\.?)?", ua, flags=re.I)
+        if m_clk and m_clk.group(1) == ub and ua != ub:
+            return True, "clock_hour_am_pm"
+
+    return False, None
+
+
+def _check_trace_with_rescue(row, prompt, gold):
+    st, comp = check_trace(row, prompt, gold, strict=False)
+    if st != "review_final_answer":
+        return st, comp, None
+    body, _, last = row["text"].strip().rpartition("\n")
+    final = FINAL.fullmatch(last.strip())
+    if not final or not body.strip() or "####" in body or CONTROLS.search(row["text"]) or SELF_CORRECTION.search(body):
+        return st, None, None
+    ans = final[1].strip()
+    ok, rule = verify_equiv_rescue(ans, gold, prompt)
+    if not ok:
+        return st, None, None
+    alternatives = list(ALTERNATIVE.finditer(body))
+    if alternatives:
+        split = NEW_ALTERNATIVE_LINE.search(body)
+        if len(alternatives) != 1 or not split:
+            return "review_alternative", None, None
+        primary = body[: split.start()].rstrip()
+        rhs = primary.rsplit("\n", 1)[-1].rsplit("=", 1)
+        if len(rhs) != 2:
+            return "review_alternative", None, None
+        cand_rhs = format_answer(rhs[1])
+        if verify_answer(cand_rhs, gold, prompt, strict=False) is not True and not verify_equiv_rescue(cand_rhs, gold, prompt)[0]:
+            return "review_alternative", None, None
+        body = primary
+    return "answer_verified_rescue", body.rstrip() + "\n#### " + ans, rule
+
+
+def rescue_and_prioritize(a):
+    from transformers import AutoTokenizer
+
+    def _on_alarm(*_):
+        raise TimeoutError
+
+    install_latex_parser()
+    prev_sig = signal.signal(signal.SIGALRM, _on_alarm)
+    try:
+        tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
+        miss_dir = a.rollout_dir / "missing-for-27b"
+        out_dir = a.out if a.out is not None else a.rollout_dir / "queues-27b-prioritized"
+        gold_dir = out_dir if a.out is not None else a.rollout_dir / "golden-4b-onpolicy"
+        out_dir.mkdir(parents=True, exist_ok=a.out is None)
+
+        core_0of4_prompts = read_jsonl(miss_dir / "core-unsolved-0of4-prompts.jsonl")
+        core_0of4_keys = {r["id"]: r for r in read_jsonl(miss_dir / "core-unsolved-0of4-key.jsonl")}
+        core_1of4_prompts = read_jsonl(miss_dir / "core-fragile-1of4-prompts.jsonl")
+        core_1of4_keys = {r["id"]: r for r in read_jsonl(miss_dir / "core-fragile-1of4-key.jsonl")}
+        exp_27b_prompts = read_jsonl(miss_dir / "expansion-for-27b-prompts.jsonl")
+        exp_27b_keys = {r["id"]: r for r in read_jsonl(miss_dir / "expansion-for-27b-key.jsonl")}
+
+        review_ids = {r["id"] for r in core_0of4_prompts if r.get("4b_failure_bucket") == "review_final_answer"}
+        raw_core_review = defaultdict(list)
+        for s_idx in range(a.num_shards):
+            st_dir = a.rollout_dir / f"shard-{s_idx}-of-{a.num_shards}" / "core"
+            for bf in sorted(st_dir.glob("batch-*.jsonl")):
+                for r in read_jsonl(bf):
+                    if r["id"] in review_ids:
+                        raw_core_review[r["id"]].append(r)
+
+        # Load subval-300 & active Precision 1299 queue for cross-reference
+        subval_ids = set()
+        subval_f = a.rollout_dir / "sft-splits-locked-subval300" / "subval-300.jsonl"
+        if subval_f.is_file():
+            subval_ids = {r["id"] for r in read_jsonl(subval_f)}
+
+        precision_active_ids = set()
+        prec_active_f = a.rollout_dir / "precision-core-cap512" / "rollout-prompts.jsonl"
+        if prec_active_f.is_file():
+            precision_active_ids = {r["id"] for r in read_jsonl(prec_active_f)}
+
+        rescued_ids = set()
+        quarantine_ids = reference_quarantine_ids(a.rollout_dir)
+        rescued_top2 = []
+        rescued_train_top2 = []
+        rescue_rules = Counter()
+        rescue_by_dataset = Counter()
+        rescue_audit_details = []
+
+        for p_row in core_0of4_prompts:
+            if p_row["id"] in quarantine_ids:
+                continue
+            if p_row.get("4b_failure_bucket") != "review_final_answer":
+                continue
+            qid = p_row["id"]
+            p_len = len(
+                tok.apply_chat_template(
+                    p_row["messages"],
+                    tokenize=True,
+                    return_dict=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                )
+            )
+            q_str = question(p_row)
+            gold_ans = core_0of4_keys[qid]["answer"]
+            samples = sorted(raw_core_review[qid], key=lambda x: x["sample"])
+
+            valid_for_q = []
+            seen_norm = set()
+            n_pass_raw = 0
+            q_rules = []
+            for s in samples:
+                if s["completion_tokens"] > CAP_4B:
+                    continue
+                signal.alarm(2)
+                try:
+                    st, comp, rule = _check_trace_with_rescue(s, q_str, gold_ans)
+                except TimeoutError:
+                    st, comp, rule = "review_timeout", None, None
+                finally:
+                    signal.alarm(0)
+                if comp:
+                    c_toks = len(tok.encode(comp, add_special_tokens=False)) + 1
+                    if p_len + c_toks <= STUDENT_CONTEXT:
+                        n_pass_raw += 1
+                        q_rules.append(rule or "base_v3")
+                        norm_body = normalize(comp)
+                        if norm_body not in seen_norm:
+                            seen_norm.add(norm_body)
+                            valid_for_q.append((c_toks, s["sample"], comp, rule or "base_v3"))
+
+            # Enforce >=2/4 agreement on MathQA to prevent rescuing noisy single-hit MathQA keys
+            min_req = 2 if p_row["dataset"] == "mathqa" else 1
+            if n_pass_raw >= min_req and valid_for_q:
+                rescued_ids.add(qid)
+                valid_for_q.sort(key=lambda x: (x[0], x[1]))
+                kept = valid_for_q[:2]
+                w = round(1.0 / len(kept), 6)
+                primary_rule = kept[0][3]
+                rescue_rules[primary_rule] += 1
+                rescue_by_dataset[p_row["dataset"]] += 1
+                rescue_audit_details.append(
+                    {
+                        "id": qid,
+                        "dataset": p_row["dataset"],
+                        "funnel_pool": p_row["funnel_pool"],
+                        "gold": gold_ans,
+                        "rescued_final": kept[0][2].rsplit("\n#### ", 1)[-1],
+                        "rule": primary_rule,
+                        "pass_count_of_4": n_pass_raw,
+                        "kept_traces": len(kept),
+                        "in_locked_subval300": qid in subval_ids,
+                        "in_precision_active_1299": qid in precision_active_ids,
+                    }
+                )
+                for c_toks, s_i, comp, r_name in kept:
+                    rec = {
+                        "id": qid,
+                        "dataset": p_row["dataset"],
+                        "category": p_row["category"],
+                        "level": p_row.get("level"),
+                        "funnel_pool": p_row["funnel_pool"],
+                        "sample": s_i,
+                        "messages": p_row["messages"],
+                        "completion": comp,
+                        "completion_tokens": c_toks,
+                        "pass_count_of_4": n_pass_raw,
+                        "kept_for_question": len(kept),
+                        "question_weight": w,
+                        "rescue_rule": r_name,
+                        "origin": "qwen35_4b_onpolicy_cap384_equiv_rescue",
+                    }
+                    rescued_top2.append(rec)
+                    if qid not in subval_ids:
+                        rescued_train_top2.append(rec)
+
+        # Audit X570 (complete 5,432 lines) and Precision prior snapshot (2,042 lines)
+        v3_plan = load_plan(a.v3_dir / "plan.json")
+        v3_prompts = {r["id"]: r for r in sealed_rows(a.v3_dir, v3_plan, "rollout-prompts.jsonl")}
+        v3_keys = {r["id"]: r for r in sealed_rows(a.v3_dir, v3_plan, "rollout-key.jsonl")}
+
+        def _audit_27b_raw(raw_paths):
+            by_q = defaultdict(list)
+            total_lines = 0
+            for rp in raw_paths:
+                for r in read_jsonl(rp):
+                    total_lines += 1
+                    by_q[r["id"]].append(r)
+            complete_4of4_ids = {qid for qid, rows in by_q.items() if len({x["sample"] for x in rows}) >= 4}
+            solved_cap512 = set()
+            by_pool = defaultdict(lambda: Counter())
+            for qid in complete_4of4_ids:
+                if qid not in v3_prompts:
+                    continue
+                pr = v3_prompts[qid]
+                pool = pr["v3_pool"]
+                by_pool[pool]["complete_questions"] += 1
+                n_ok = 0
+                for s in by_q[qid]:
+                    signal.alarm(2)
+                    try:
+                        st, comp = check_trace(s, question(pr), v3_keys[qid]["answer"], strict=False)
+                    except TimeoutError:
+                        st, comp = "review_timeout", None
+                    finally:
+                        signal.alarm(0)
+                    if comp and s["completion_tokens"] <= 512:
+                        n_ok += 1
+                req = 2 if pr["dataset"] == "mathqa" else 1
+                if n_ok >= req:
+                    solved_cap512.add(qid)
+                    by_pool[pool]["solved_cap512"] += 1
+            return {
+                "raw_samples": total_lines,
+                "distinct_questions_seen": len(by_q),
+                "complete_4of4_questions": len(complete_4of4_ids),
+                "solved_cap512_questions": len(solved_cap512),
+                "by_pool": {k: dict(v) for k, v in sorted(by_pool.items())},
+            }, complete_4of4_ids
+
+        x570_stats, x570_done_ids = _audit_27b_raw([a.x570_raw])
+        prec_stats, prec_done_ids = _audit_27b_raw(a.precision_raws)
+        prior_27b_done_ids = x570_done_ids | prec_done_ids
+
+        # Build prioritized P0 / P1 / P2 queues
+        # P0: core-unsolved-0of4 excluding rescued_ids AND prior 27B 4/4 completed items (and subval_ids)
+        p0_prompts, p0_keys = [], []
+        p0_unscheduled_prompts, p0_unscheduled_keys = [], []
+        p0_excl = Counter()
+        for p_row in core_0of4_prompts:
+            qid = p_row["id"]
+            if qid in quarantine_ids:
+                p0_excl["quarantined_reference_conflict"] += 1
+                continue
+            if qid in subval_ids:
+                p0_excl["locked_subval300"] += 1
+                continue
+            if qid in rescued_ids:
+                p0_excl["rescued_4b_equiv"] += 1
+                continue
+            if qid in x570_done_ids:
+                p0_excl["already_completed_27b_x570"] += 1
+                continue
+            if qid in prec_done_ids:
+                p0_excl["already_completed_27b_precision_snapshot"] += 1
+                continue
+            p0_prompts.append(p_row)
+            p0_keys.append(core_0of4_keys[qid])
+            if qid not in precision_active_ids:
+                p0_unscheduled_prompts.append(p_row)
+                p0_unscheduled_keys.append(core_0of4_keys[qid])
+
+        # P1: exact 0/4 unsolved questions in expansion-for-27b (5,883 items)
+        p1_prompts, p1_keys = [], []
+        exp_1of4_prompts = []
+        for p_row in exp_27b_prompts:
+            qid = p_row["id"]
+            if qid in quarantine_ids:
+                continue
+            if p_row.get("4b_pass_count", 0) == 0:
+                p1_prompts.append(p_row)
+                p1_keys.append(exp_27b_keys[qid])
+            else:
+                exp_1of4_prompts.append(p_row)
+
+        # P2: optional 1/4 fragile items (external 2,900 + core 1,418 excluding subval)
+        p2_prompts, p2_keys = [], []
+        for p_row in exp_1of4_prompts:
+            qid = p_row["id"]
+            p2_prompts.append({**p_row, "p2_source": "expansion_1of4"})
+            p2_keys.append(exp_27b_keys[qid])
+        for p_row in core_1of4_prompts:
+            qid = p_row["id"]
+            if qid in subval_ids or qid in quarantine_ids:
+                continue
+            p2_prompts.append({**p_row, "p2_source": "core_1of4"})
+            p2_keys.append(core_1of4_keys[qid])
+
+        files_to_write = {
+            gold_dir / "core-4b-rescued-equiv-top2.jsonl": rescued_top2,
+            out_dir / "core-4b-rescued-equiv-train-only-top2.jsonl": rescued_train_top2,
+            out_dir / "p0-core-unsolved-0of4-prompts.jsonl": p0_prompts,
+            out_dir / "p0-core-unsolved-0of4-key.jsonl": p0_keys,
+            out_dir / "p1-expansion-unsolved-0of4-prompts.jsonl": p1_prompts,
+            out_dir / "p1-expansion-unsolved-0of4-key.jsonl": p1_keys,
+            out_dir / "p2-optional-fragile-1of4-prompts.jsonl": p2_prompts,
+            out_dir / "p2-optional-fragile-1of4-key.jsonl": p2_keys,
+        }
+        shas = {}
+        for fp, rows in files_to_write.items():
+            write_jsonl(fp, rows)
+            relative = fp.relative_to(a.rollout_dir) if fp.is_relative_to(a.rollout_dir) else fp
+            shas[str(relative)] = digest(fp)
+
+        write_json(out_dir / "equiv-rescue-audit.json", {"rescued_count": len(rescued_ids), "items": rescue_audit_details})
+
+        manifest = {
+            "equiv_rescue_180_summary": {
+                "inspected_review_final_answer_questions": len(review_ids),
+                "rescued_questions_total": len(rescued_ids),
+                "rescued_traces_total": len(rescued_top2),
+                "rescued_train_questions_excl_subval300": sum(1 for x in rescue_audit_details if not x["in_locked_subval300"]),
+                "rescued_train_traces_excl_subval300": len(rescued_train_top2),
+                "rescued_overlap_with_active_precision_1299": sum(
+                    1 for x in rescue_audit_details if x["in_precision_active_1299"]
+                ),
+                "by_rule": dict(rescue_rules),
+                "by_dataset": dict(rescue_by_dataset),
+            },
+            "amd_27b_rollout_live_audit": {
+                "x570_r9700_complete": x570_stats,
+                "precision_2xw7900_prior_snapshot": prec_stats,
+                "precision_active_core_cap512_job_questions": len(precision_active_ids),
+            },
+            "prioritized_queues_cap512": {
+                "P0_core_unsolved_0of4": {
+                    "original_core_0of4": len(core_0of4_prompts),
+                    "exclusions": dict(p0_excl),
+                    "remaining_p0_questions": len(p0_prompts),
+                    "already_running_in_precision_1299": sum(1 for r in p0_prompts if r["id"] in precision_active_ids),
+                    "not_in_precision_1299_because_9b_fallback_exists": len(p0_unscheduled_prompts),
+                    "by_failure_bucket": dict(Counter(r["4b_failure_bucket"] for r in p0_prompts)),
+                },
+                "P1_expansion_unsolved_0of4": {
+                    "questions": len(p1_prompts),
+                    "note": "Exact 0/4 external NuminaMath-1.5 blind-spot items; highest net-new question yield for idle R9700 / W7900",
+                },
+                "P2_optional_fragile_1of4": {
+                    "questions": len(p2_prompts),
+                    "expansion_1of4": len(exp_1of4_prompts),
+                    "core_1of4_excl_subval300": len(p2_prompts) - len(exp_1of4_prompts),
+                    "note": "Already have 1 verified 4B on-policy trace; lowest priority / skip unless idle",
+                },
+            },
+            "sha256": shas,
+        }
+        write_json(out_dir / "priority-manifest.json", manifest)
+        print(json.dumps(manifest, indent=2), flush=True)
+    finally:
+        signal.signal(signal.SIGALRM, prev_sig)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -700,6 +1274,28 @@ def main():
     asb.add_argument("--model", type=Path, default=Path("/data/zhuoxu/models/qwen3.5/Qwen3.5-4B"))
     asb.add_argument("--num-shards", type=int, default=4)
     asb.set_defaults(run=assemble_funnel)
+
+    rp = sub.add_parser("rescue-and-prioritize")
+    rp.add_argument("--out", type=Path, help="Write a separate revalidated queue and rescue export")
+    rp.add_argument("--rollout-dir", type=Path, default=Path("/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-onpolicy-rollout"))
+    rp.add_argument("--v3-dir", type=Path, default=Path("/data/zhuoxu/datasets/skipllm-math-cot/registered-v3"))
+    rp.add_argument("--model", type=Path, default=Path("/data/zhuoxu/models/qwen3.5/Qwen3.5-4B"))
+    rp.add_argument(
+        "--x570-raw",
+        type=Path,
+        default=Path("/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-onpolicy-rollout/x570-live-pull/x570-raw-gpu-0.jsonl"),
+    )
+    rp.add_argument(
+        "--precision-raws",
+        type=Path,
+        nargs="+",
+        default=[
+            Path("/data/zhuoxu/hipfire/skipllm/results/qwen35-math-cot-v3/amd-rollout-snapshots/20261203174245Z/Precision-20261203174245Z/raw-gpu-0.jsonl"),
+            Path("/data/zhuoxu/hipfire/skipllm/results/qwen35-math-cot-v3/amd-rollout-snapshots/20261203174245Z/Precision-20261203174245Z/raw-gpu-1.jsonl"),
+        ],
+    )
+    rp.add_argument("--num-shards", type=int, default=4)
+    rp.set_defaults(run=rescue_and_prioritize)
 
     args = p.parse_args()
     args.run(args)

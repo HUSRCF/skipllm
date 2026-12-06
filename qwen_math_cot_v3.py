@@ -258,7 +258,7 @@ def verify_answer(pred, gold, prompt, *, strict):
     return None
 
 
-def check_trace(row, prompt, gold, *, strict):
+def check_trace(row, prompt, gold, *, strict, max_tokens=ACCEPTANCE_CAP):
     finish = row["finish_reason"]
     body, _, last = row["text"].strip().rpartition("\n")
     final = FINAL.fullmatch(last.strip())
@@ -268,8 +268,8 @@ def check_trace(row, prompt, gold, *, strict):
         return "incomplete", None
     if (not isinstance(row.get("completion_tokens"), int) or row["completion_tokens"] < 1):
         return "missing_length", None
-    if row["completion_tokens"] > ACCEPTANCE_CAP:
-        return "over_512", None
+    if row["completion_tokens"] > max_tokens:
+        return f"over_{max_tokens}", None
     if CONTROLS.search(row["text"]) or row.get("reasoning_content"):
         return "chat_control_in_completion", None
     if not final or not body.strip() or "####" in body:
@@ -325,12 +325,26 @@ def verify(args):
     from transformers import AutoTokenizer
 
     plan = load_plan(args.data / "plan.json")
+    rollout_origin = plan.get("rollout_origin", "v3_27b")
+    cap = plan.get("acceptance_cap", ACCEPTANCE_CAP)
+    if type(cap) is not int or cap < 1:
+        raise ValueError("Acceptance cap must be a positive integer")
     prompts = {row["id"]: row for row in sealed_rows(args.data, plan, "rollout-prompts.jsonl")}
     keys = {row["id"]: row for row in sealed_rows(args.data, plan, "rollout-key.jsonl")}
+    excluded_name = "excluded-questions.jsonl"
+    excluded = {}
+    if excluded_name in plan["sha256"]:
+        excluded = {row["id"]: row["reason"] for row in sealed_rows(args.data, plan, excluded_name)}
+    if prompts.keys() != keys.keys() or excluded.keys() & keys.keys():
+        raise ValueError("The locked prompts, keys, and exclusions disagree")
     by_id = defaultdict(list)
+    excluded_samples = Counter()
     for path in args.raw:
         for row in read_jsonl(path):
-            by_id[row["id"]].append(row)
+            if row["id"] in excluded:
+                excluded_samples[excluded[row["id"]]] += 1
+            else:
+                by_id[row["id"]].append(row)
     if not by_id.keys() <= keys.keys():
         raise ValueError("Completion belongs to a question outside the locked supplement")
     if args.raw and not args.allow_partial:
@@ -371,18 +385,18 @@ def verify(args):
             prompt, key = prompts[qid], keys[qid]
             strict = key.get("legacy_bucket") == "wrong_answer"
             is_high_risk = strict and prompt["dataset"] == "mathqa"
-            new_rows = [row for row in rows if row.get("origin", "v3_27b") == "v3_27b"]
+            new_rows = [row for row in rows if row.get("origin", rollout_origin) == rollout_origin]
             if is_high_risk:
                 if qid not in legacy_audit:
                     raise ValueError("High-risk MathQA verification requires the registered v2 audit")
                 if sorted(row["sample"] for row in new_rows) != list(range(SAMPLES)):
-                    audit.extend({"id": qid, "sample": row["sample"], "origin": "v3_27b",
+                    audit.extend({"id": qid, "sample": row["sample"], "origin": rollout_origin,
                                   "status": "incomplete_mathqa_panel", "completion_tokens": row["completion_tokens"]}
                                  for row in new_rows)
                     continue
                 if reference_conflicts(new_rows, legacy_audit[qid], question(prompt), key["answer"]):
                     conflicts.append(qid)
-                    audit.extend({"id": qid, "sample": row["sample"], "origin": "v3_27b",
+                    audit.extend({"id": qid, "sample": row["sample"], "origin": rollout_origin,
                                   "status": "reference_conflict", "completion_tokens": row["completion_tokens"]}
                                  for row in new_rows)
                     continue
@@ -390,14 +404,16 @@ def verify(args):
             p_len = len(tokenizer.apply_chat_template(prompt["messages"], tokenize=True, return_dict=False,
                                                      add_generation_prompt=True, enable_thinking=False))
             for row in rows:
-                origin = row.get("origin", "v3_27b")
+                origin = row.get("origin", rollout_origin)
                 ident = origin, row["sample"]
                 if ident in seen:
                     raise ValueError(f"Repeated completion {qid}/{ident}")
                 seen.add(ident)
                 signal.alarm(3)
                 try:
-                    status, completion = check_trace(row, question(prompt), key["answer"], strict=strict)
+                    status, completion = check_trace(
+                        row, question(prompt), key["answer"], strict=strict, max_tokens=cap,
+                    )
                 except TimeoutError:
                     status, completion = "review_timeout", None
                 finally:
@@ -428,8 +444,11 @@ def verify(args):
     args.out.mkdir(parents=True, exist_ok=False)
     write_jsonl(args.out / "audit.jsonl", audit)
     write_jsonl(args.out / "answer-verified.jsonl", accepted)
-    summary = {"latex_backend": backend, "questions_seen": len(by_id),
+    summary = {"latex_backend": backend, "acceptance_cap": cap, "questions_seen": len(by_id),
                "questions_accepted": len({r["id"] for r in accepted}), "kept_traces": len(accepted),
+               "excluded_raw_samples": dict(excluded_samples),
+               "registry_plan_sha256": digest(args.data / "plan.json"),
+               "answer_verified_sha256": digest(args.out / "answer-verified.jsonl"),
                "quarantined_reference_conflicts": conflicts,
                "by_origin": {source: dict(Counter(r["status"] for r in audit if r["origin"] == source))
                              for source in sorted({r["origin"] for r in audit})},

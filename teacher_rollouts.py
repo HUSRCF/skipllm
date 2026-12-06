@@ -19,14 +19,15 @@ def digest(path):
 
 
 def read_jsonl(path):
-    return [json.loads(line) for line in path.read_text().splitlines()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def write_jsonl(path, records):
     temporary = path.with_suffix(".jsonl.tmp")
-    with temporary.open("w") as f:
+    with temporary.open("w", encoding="utf-8") as f:
         for record in records:
-            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            serialized = json.dumps(record, ensure_ascii=False).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+            f.write(serialized + "\n")
     temporary.replace(path)
 
 

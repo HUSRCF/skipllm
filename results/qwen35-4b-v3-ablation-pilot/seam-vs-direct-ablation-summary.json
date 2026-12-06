@@ -1,0 +1,83 @@
+{
+  "experiment": "qwen35-4b-registered-v3-seam-vs-direct-pilot-400",
+  "partition": "pilot",
+  "questions": 400,
+  "arms": {
+    "seam_full_32L": {
+      "accuracy": 0.8,
+      "correct": 320,
+      "math": 0.91,
+      "mathqa": 0.69,
+      "all_geometry": 0.8085,
+      "decode_mean_layers": 32.0,
+      "mean_tokens": 145.4,
+      "truncation_rate": 0.0275
+    },
+    "direct_full_32L": {
+      "accuracy": 0.79,
+      "correct": 316,
+      "math": 0.9,
+      "mathqa": 0.68,
+      "all_geometry": 0.7872,
+      "decode_mean_layers": 32.0,
+      "mean_tokens": 146.86,
+      "truncation_rate": 0.0275
+    },
+    "seam_online_subval_tau_2p875": {
+      "tau": 2.875,
+      "accuracy": 0.6675,
+      "correct": 267,
+      "math": 0.77,
+      "mathqa": 0.565,
+      "all_geometry": 0.6667,
+      "decode_mean_layers": 23.573,
+      "decode_deep_rate": 0.2978,
+      "full_depth_retention": 0.8344,
+      "gap_recovered_over_short20": 0.6936,
+      "rhs_vs_final_copy_ratio": 5.27,
+      "mean_tokens": 144.6,
+      "truncation_rate": 0.025
+    },
+    "direct_online_subval_tau_2p953125": {
+      "tau": 2.953125,
+      "accuracy": 0.65,
+      "correct": 260,
+      "math": 0.785,
+      "mathqa": 0.515,
+      "all_geometry": 0.6454,
+      "decode_mean_layers": 23.572,
+      "decode_deep_rate": 0.2977,
+      "full_depth_retention": 0.8228,
+      "rhs_vs_final_copy_ratio": 7.42,
+      "mean_tokens": 145.1,
+      "truncation_rate": 0.025
+    },
+    "static24_v3": {
+      "accuracy": 0.5625,
+      "correct": 225,
+      "math": 0.685,
+      "mathqa": 0.44,
+      "all_geometry": 0.5957,
+      "decode_mean_layers": 24.0,
+      "mean_tokens": 149.35,
+      "truncation_rate": 0.05
+    },
+    "seam_short_20L": {
+      "accuracy": 0.3675,
+      "correct": 147,
+      "math": 0.51,
+      "mathqa": 0.225,
+      "all_geometry": 0.3546,
+      "decode_mean_layers": 20.0,
+      "mean_tokens": 151.38,
+      "truncation_rate": 0.0625
+    }
+  },
+  "key_deltas_pp": {
+    "seam_online_minus_static24": 10.5,
+    "direct_online_minus_static24": 8.75,
+    "seam_online_minus_direct_online_at_23p57L": 1.75,
+    "seam_full_minus_direct_full_at_32L": 1.0,
+    "seam_full_minus_stock_4b_verbose": 4.5
+  }
+}

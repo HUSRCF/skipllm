@@ -1,0 +1,116 @@
+[timing] Isolated on GPU index=7 uuid=GPU-61ec7eb6-6f2b-cae8-52d3-15e79671b27a
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 590/723 [00:00<00:00, 5898.29it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 5910.05it/s]
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  81%|████████▏ | 588/723 [00:00<00:00, 5850.84it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 5855.10it/s]
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 595/723 [00:00<00:00, 5907.12it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 5950.85it/s]
+[timing] completed 16/48 interleaved problems
+[timing] completed 32/48 interleaved problems
+[timing] completed 48/48 interleaved problems
+{
+  "arms": {
+    "static24": {
+      "problems": 48,
+      "mean_ms_per_problem": 3699.4,
+      "median_ms_per_problem": 3322.19,
+      "mean_prefill_ms": 49.57,
+      "mean_decode_ms": 3649.83,
+      "overall_ms_per_token": 28.181,
+      "decode_only_ms_per_token": 28.017,
+      "mean_generated_tokens": 131.27,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 6301,
+        "p50": 118,
+        "p90": 199,
+        "p99": 384,
+        "max": 384
+      },
+      "truncation_rate": 0.0208,
+      "realized_decode_deep_rate": null,
+      "decode_mean_layers": 24.0
+    },
+    "dynamic-online": {
+      "problems": 48,
+      "mean_ms_per_problem": 3696.66,
+      "median_ms_per_problem": 3406.84,
+      "mean_prefill_ms": 63.07,
+      "mean_decode_ms": 3633.59,
+      "overall_ms_per_token": 28.045,
+      "decode_only_ms_per_token": 27.777,
+      "mean_generated_tokens": 131.81,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 6327,
+        "p50": 123,
+        "p90": 193,
+        "p99": 292,
+        "max": 292
+      },
+      "truncation_rate": 0.0,
+      "realized_decode_deep_rate": 0.2997,
+      "decode_mean_layers": 23.597
+    },
+    "dynamic-full": {
+      "problems": 48,
+      "mean_ms_per_problem": 4987.12,
+      "median_ms_per_problem": 4483.3,
+      "mean_prefill_ms": 60.18,
+      "mean_decode_ms": 4926.94,
+      "overall_ms_per_token": 36.942,
+      "decode_only_ms_per_token": 36.768,
+      "mean_generated_tokens": 135.0,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 6480,
+        "p50": 122,
+        "p90": 197,
+        "p99": 294,
+        "max": 294
+      },
+      "truncation_rate": 0.0,
+      "realized_decode_deep_rate": 1.0,
+      "decode_mean_layers": 32.0
+    },
+    "native32": {
+      "problems": 48,
+      "mean_ms_per_problem": 5220.91,
+      "median_ms_per_problem": 4420.82,
+      "mean_prefill_ms": 63.64,
+      "mean_decode_ms": 5157.28,
+      "overall_ms_per_token": 36.979,
+      "decode_only_ms_per_token": 36.788,
+      "mean_generated_tokens": 141.19,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 6777,
+        "p50": 121,
+        "p90": 225,
+        "p99": 384,
+        "max": 384
+      },
+      "truncation_rate": 0.0417,
+      "realized_decode_deep_rate": null,
+      "decode_mean_layers": 32.0
+    }
+  },
+  "speedups": {
+    "dynamic_online_vs_static24": {
+      "per_token_speedup_x": 1.0048,
+      "decode_per_token_speedup_x": 1.0086,
+      "per_problem_speedup_x": 1.0007,
+      "per_problem_delta_ms": -2.74
+    },
+    "dynamic_online_vs_dynamic-full": {
+      "per_token_speedup_x": 1.3172,
+      "decode_per_token_speedup_x": 1.3237,
+      "per_problem_speedup_x": 1.3491,
+      "per_problem_delta_ms": -1290.46
+    },
+    "dynamic_online_vs_native32": {
+      "per_token_speedup_x": 1.3186,
+      "decode_per_token_speedup_x": 1.3244,
+      "per_problem_speedup_x": 1.4123,
+      "per_problem_delta_ms": -1524.25
+    }
+  }
+}

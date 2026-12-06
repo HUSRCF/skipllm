@@ -1,0 +1,103 @@
+{
+  "partition": "pilot",
+  "arch_mode": "native24",
+  "count": 134,
+  "accuracy": 0.9179,
+  "correct": 123,
+  "status_counts": {
+    "answer_verified": 123,
+    "wrong_answer": 8,
+    "truncated": 3
+  },
+  "truncation_rate": 0.0224,
+  "completion_tokens": {
+    "n": 134,
+    "sum": 21283,
+    "p50": 141,
+    "p90": 245,
+    "p99": 384,
+    "max": 384,
+    "mean": 158.83
+  },
+  "slices": {
+    "all": {
+      "count": 134,
+      "correct": 123,
+      "accuracy": 0.9179
+    },
+    "gsm8k": {
+      "count": 134,
+      "correct": 123,
+      "accuracy": 0.9179
+    }
+  },
+  "routing": {
+    "short_depth": 32,
+    "full_depth": 32,
+    "decode_steps": 21149,
+    "decode_deep_steps": 21149,
+    "decode_deep_rate": 1.0,
+    "decode_skip_rate": 0.0,
+    "decode_mean_layers": 32.0,
+    "rollups": {
+      "rhs_and_final_value": {
+        "tokens": 4032,
+        "deep_tokens": 4032,
+        "deep_rate": 1.0
+      },
+      "all_math_eval_and_formula": {
+        "tokens": 7296,
+        "deep_tokens": 7296,
+        "deep_rate": 1.0
+      },
+      "structural_and_template": {
+        "tokens": 6051,
+        "deep_tokens": 6051,
+        "deep_rate": 1.0
+      },
+      "prose_words": {
+        "tokens": 7802,
+        "deep_tokens": 7802,
+        "deep_rate": 1.0
+      },
+      "rhs_vs_final_copy_ratio": 1.0
+    },
+    "by_category": {
+      "final_answer_value": {
+        "tokens": 311,
+        "deep_tokens": 311,
+        "deep_rate": 1.0
+      },
+      "lhs_number_or_formula": {
+        "tokens": 3264,
+        "deep_tokens": 3264,
+        "deep_rate": 1.0
+      },
+      "newline_or_ws": {
+        "tokens": 2412,
+        "deep_tokens": 2412,
+        "deep_rate": 1.0
+      },
+      "operator_or_punct": {
+        "tokens": 3377,
+        "deep_tokens": 3377,
+        "deep_rate": 1.0
+      },
+      "prose_word": {
+        "tokens": 7802,
+        "deep_tokens": 7802,
+        "deep_rate": 1.0
+      },
+      "rhs_result_value": {
+        "tokens": 3721,
+        "deep_tokens": 3721,
+        "deep_rate": 1.0
+      },
+      "stop_or_marker": {
+        "tokens": 262,
+        "deep_tokens": 262,
+        "deep_rate": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "equiv_rescue_180_summary": {
+    "inspected_review_final_answer_questions": 180,
+    "rescued_questions_total": 63,
+    "rescued_traces_total": 120,
+    "rescued_train_questions_excl_subval300": 63,
+    "rescued_train_traces_excl_subval300": 120,
+    "rescued_overlap_with_active_precision_1299": 34,
+    "by_rule": {
+      "base_v3": 36,
+      "clock_hour_am_pm": 5,
+      "explicit_base_subscript": 10,
+      "dual_form_gold_key": 2,
+      "unordered_solution_set": 2,
+      "real_line_domain": 1,
+      "coordinate_pair_parens": 4,
+      "open_ray_inequality": 1,
+      "set_minus_open_interval": 1,
+      "scalar_factored_pmatrix": 1
+    },
+    "by_dataset": {
+      "math": 58,
+      "mathqa": 4,
+      "gsm8k": 1
+    }
+  },
+  "amd_27b_rollout_live_audit": {
+    "x570_r9700_complete": {
+      "raw_samples": 5432,
+      "distinct_questions_seen": 1358,
+      "complete_4of4_questions": 1358,
+      "solved_cap512_questions": 648,
+      "by_pool": {
+        "math_level_5": {
+          "complete_questions": 656,
+          "solved_cap512": 426
+        },
+        "unresolved_v2": {
+          "complete_questions": 702,
+          "solved_cap512": 222
+        }
+      }
+    },
+    "precision_2xw7900_prior_snapshot": {
+      "raw_samples": 2042,
+      "distinct_questions_seen": 512,
+      "complete_4of4_questions": 510,
+      "solved_cap512_questions": 261,
+      "by_pool": {
+        "math_level_5": {
+          "complete_questions": 265,
+          "solved_cap512": 186
+        },
+        "unresolved_v2": {
+          "complete_questions": 245,
+          "solved_cap512": 75
+        }
+      }
+    },
+    "precision_active_core_cap512_job_questions": 1299
+  },
+  "prioritized_queues_cap512": {
+    "P0_core_unsolved_0of4": {
+      "original_core_0of4": 3159,
+      "exclusions": {
+        "already_completed_27b_x570": 783,
+        "already_completed_27b_precision_snapshot": 276,
+        "rescued_4b_equiv": 63,
+        "quarantined_reference_conflict": 31,
+        "locked_subval300": 8
+      },
+      "remaining_p0_questions": 1998,
+      "already_running_in_precision_1299": 1234,
+      "not_in_precision_1299_because_9b_fallback_exists": 764,
+      "by_failure_bucket": {
+        "unsolved_other": 902,
+        "partial_truncated": 661,
+        "review_final_answer": 77,
+        "all_truncated_384": 358
+      }
+    },
+    "P1_expansion_unsolved_0of4": {
+      "questions": 5883,
+      "note": "Exact 0/4 external NuminaMath-1.5 blind-spot items; highest net-new question yield for idle R9700 / W7900"
+    },
+    "P2_optional_fragile_1of4": {
+      "questions": 4298,
+      "expansion_1of4": 2900,
+      "core_1of4_excl_subval300": 1398,
+      "note": "Already have 1 verified 4B on-policy trace; lowest priority / skip unless idle"
+    }
+  },
+  "sha256": {
+    "results/qwen35-4b-onpolicy-rollout/queues-27b-prioritized-audit-clean/core-4b-rescued-equiv-top2.jsonl": "d9bccd77200cddcd1d50f93fb14cc65b38c826488c42ba687be84373ad5e4a6f",
+    "results/qwen35-4b-onpolicy-rollout/queues-27b-prioritized-audit-clean/core-4b-rescued-equiv-train-only-top2.jsonl": "d9bccd77200cddcd1d50f93fb14cc65b38c826488c42ba687be84373ad5e4a6f",
+    "results/qwen35-4b-onpolicy-rollout/queues-27b-prioritized-audit-clean/p0-core-unsolved-0of4-prompts.jsonl": "c2247b7b11b539a40718f173968370e470b1de7ba14d3dd169a6c60036d3f01e",
+    "results/qwen35-4b-onpolicy-rollout/queues-27b-prioritized-audit-clean/p0-core-unsolved-0of4-key.jsonl": "54c6eb290e3657caf59c86336337800b32295323b86588599a86670d9af8dc4b",
+    "results/qwen35-4b-onpolicy-rollout/queues-27b-prioritized-audit-clean/p1-expansion-unsolved-0of4-prompts.jsonl": "5f3b5a1226528110a09ecfeea391b3c065ed621d647a05934a44e5f95b6af45c",
+    "results/qwen35-4b-onpolicy-rollout/queues-27b-prioritized-audit-clean/p1-expansion-unsolved-0of4-key.jsonl": "53bd49aa432af36e239cf45e2599f301d8af227c4456be12e85c521a329235d6",
+    "results/qwen35-4b-onpolicy-rollout/queues-27b-prioritized-audit-clean/p2-optional-fragile-1of4-prompts.jsonl": "a9ae4288842a50f25e651056395fad8183429d6144303b30d64ac12bde5f88df",
+    "results/qwen35-4b-onpolicy-rollout/queues-27b-prioritized-audit-clean/p2-optional-fragile-1of4-key.jsonl": "3f48749d12177c53df3f4274ab514878e6579ff8b2296bdb8ab0c7b282c3683e"
+  }
+}

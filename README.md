@@ -2,6 +2,8 @@
 
 第一次使用 SkipLLM，可從模型結構、本機試跑與 DiamondHill 跑分入口開始。[SkipLLM 快速入門](docs/quickstart.md)
 
+Qwen3.5-0.8B／4B 數學 CoT 原生先驗跳層已完成封存 `registered-v2/test`（6,101 題）雙尺度八臂終測、`4B-v4-ScaleMax`（`86,636` 題）未見公開競賽集（`Minerva 1,624` + `OlympiadBench 2,673` + `AMC 2023`）雙軌終測、RTX 4090 單卡獨占帕累托與長推導計時，以及同權重五臂反事實路由證偽。[Qwen3.5 數學 CoT 原生跳層報告](docs/qwen35-native-skip-math-cot.md) · [4B 自蒸餾與 ZeRO-1 吞吐](docs/qwen35-4b-self-distill.md) · [MI250 訓練吞吐與算子對齊](docs/diamondhill-training-throughput.md)
+
 12.8 Mbit 報告實驗已彙整多種子結果、母權重格式稽核、逐層探針、路由適配協議與 RTX 4090 計時。[閉卷報告複驗](docs/native-reader-12p8-report-replication.md) · [從頭混合權重的電路定位報告](docs/native-reader-circuit-localization.md)
 
 使用本地 `models/gemma-4-E2B-it` 進行無訓練的文字推理實驗。Gemma 4 E2B-IT 的前 15 層皆寫入各自的 KV 快取。後 20 層的滑動視窗與全注意力分別讀取第 13、14 層的 KV，層索引從 0 起算。跳層以恆等映射略過整個共享層，包括 Attention、FFN、PLE 與層縮放。固定前綴始終完整執行。

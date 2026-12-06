@@ -29,6 +29,7 @@ from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
 
 from native_reader_qwen35_pilot import (
     Student,
+    adamw_decay_groups,
     average_ranks,
     configure_delta_kernel,
     grouped_log_probs,
@@ -144,6 +145,16 @@ def soft_route_loss(scores_valid, delta_kl, deep_rate, world, device, *, sizes=N
     return (bce * weights).mean() / mean_w
 
 
+def encode_cot_trace(tokenizer, messages, completion):
+    prompt_ids = tokenizer.apply_chat_template(
+        messages, tokenize=True, add_generation_prompt=True, enable_thinking=False, return_dict=False,
+    )
+    tail = tokenizer.decode(prompt_ids[-12:], skip_special_tokens=False)
+    if "<think>\n\n</think>\n\n" not in tail:
+        raise ValueError(f"Missing non-thinking assistant prefix in {tail!r}")
+    return prompt_ids, tokenizer.encode(completion, add_special_tokens=False) + [IM_END_ID]
+
+
 def prepare_data(args):
     from qwen_math_cot_v2 import read_jsonl
 
@@ -166,17 +177,7 @@ def prepare_data(args):
         over_limit = 0
         prompt_lens, resp_lens, total_lens = [], [], []
         for r in rows:
-            p_ids = tok.apply_chat_template(
-                r["messages"],
-                tokenize=True,
-                add_generation_prompt=True,
-                enable_thinking=False,
-                return_dict=False,
-            )
-            tail = tok.decode(p_ids[-12:], skip_special_tokens=False)
-            if "<think>\n\n</think>\n\n" not in tail:
-                raise ValueError(f"Missing non-thinking assistant prefix in {tail!r}")
-            r_ids = tok.encode(r["completion"], add_special_tokens=False) + [IM_END_ID]
+            p_ids, r_ids = encode_cot_trace(tok, r["messages"], r["completion"])
             full = p_ids + r_ids
             if len(full) > max_full_len:
                 over_limit += 1
@@ -261,6 +262,8 @@ def prepare_data(args):
     if "replay_sources" in replay_meta:
         meta["replay_sources"] = replay_meta["replay_sources"]
         meta["replay_bank_meta_sha256"] = digest(args.replay_bank / "sft-data-manifest.json")
+        if "replay_fineweb_period" in replay_meta:
+            meta["replay_fineweb_period"] = replay_meta["replay_fineweb_period"]
     write_json(args.out / "sft-data-manifest.json", meta)
     print(json.dumps(meta, indent=2), flush=True)
 
@@ -335,9 +338,11 @@ def build_replay_schedule(manifest, steps, global_batch, seed):
         raise ValueError("Replay source row counts do not match the bank")
     flat = schedules.reshape(-1)
     slots = np.arange(flat.size)
-    # Each four consecutive slots has one FineWeb row. Rotate its position
-    # across groups to distribute both sources over the DDP ranks.
-    use_web = (slots % 4) == (slots // 4 % 4)
+    # Rotate the FineWeb slot across groups. Legacy banks use one in four.
+    period = manifest.get("replay_fineweb_period", 4)
+    if period < 2:
+        raise ValueError("The FineWeb period must leave at least one slot for FineMath")
+    use_web = (slots % period) == (slots // period % period)
     for mask, offset, size in ((~use_web, 0, math_rows), (use_web, math_rows, web_rows)):
         count = int(mask.sum())
         if count:
@@ -672,10 +677,9 @@ def run_worker(a):
 
     raw_model = raw_model.requires_grad_(True).to(device=device, dtype=torch.float32).train()
     opt = torch.optim.AdamW(
-        raw_model.parameters(),
+        adamw_decay_groups(raw_model.parameters(), a.weight_decay),
         lr=a.lr,
         betas=(0.9, 0.95),
-        weight_decay=a.weight_decay,
         fused=True,
     )
 
@@ -709,6 +713,7 @@ def run_worker(a):
         "lr_max": a.lr,
         "lr_min": a.lr_min,
         "weight_decay": a.weight_decay,
+        "weight_decay_min_ndim": 2,
         "short_weight_start": a.short_start if a.arm == "dynamic" else 0.0,
         "short_weight_end": a.short_end if a.arm == "dynamic" else 0.0,
         "route_weight": a.route_weight if a.arm == "dynamic" else 0.0,
@@ -738,7 +743,8 @@ def run_worker(a):
 
     for step in range(1, total_steps + 1):
         lr_now = cosine_lr(step, total_steps, warmup_steps, a.lr, a.lr_min)
-        opt.param_groups[0]["lr"] = lr_now
+        for group in opt.param_groups:
+            group["lr"] = lr_now
         short_w = (
             a.short_start + (a.short_end - a.short_start) * ((step - 1) / max(total_steps - 1, 1))
             if a.arm == "dynamic"

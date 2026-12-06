@@ -84,10 +84,30 @@ UNIT_SYNONYMS = {
 }
 
 
+_LATEX_BACKEND: str | None = None
+_LATEX_FRAC_INT = re.compile(r"([+-]?)\s*\\(?:d|t)?frac\s*\{\s*([+-]?\d+)\s*\}\s*\{\s*([+-]?[1-9]\d*)\s*\}\Z")
+
+
+def _strip_thousands_and_spacing(text: str) -> str:
+    prev = None
+    s = text
+    while prev != s:
+        prev = s
+        s = re.sub(r"(?<=\d)(?:,\s*\\!|\{,\}|\\,)(?=\d{3}(?!\d))", "", s)
+    s = s.replace("\\!", "").replace("\\;", "").replace("\\:", "")
+    if re.fullmatch(r"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?", s.strip()):
+        s = s.replace(",", "")
+    return s
+
+
 def install_latex_parser():
+    global _LATEX_BACKEND
+    if _LATEX_BACKEND is not None:
+        return _LATEX_BACKEND
     try:
         sympy_latex.parse_latex(r"\frac{1}{2}", strict=True)
-        return "antlr"
+        _LATEX_BACKEND = "antlr"
+        return _LATEX_BACKEND
     except ImportError:
         from lark.exceptions import LarkError
         from sympy.parsing.latex import LaTeXParsingError
@@ -102,7 +122,8 @@ def install_latex_parser():
                 raise LaTeXParsingError(str(exc)) from exc
 
         sympy_latex.parse_latex = _parse_with_lark
-        return "lark"
+        _LATEX_BACKEND = "lark"
+        return _LATEX_BACKEND
 
 
 def normalize(text):
@@ -110,9 +131,12 @@ def normalize(text):
 
 
 def numeric_value(text):
-    text = text.strip().replace(" ", "")
-    if re.fullmatch(r"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?", text):
-        text = text.replace(",", "")
+    text = _strip_thousands_and_spacing(text.strip()).replace("−", "-")
+    m_frac = _LATEX_FRAC_INT.fullmatch(text)
+    if m_frac:
+        sign = -1 if m_frac.group(1) == "-" else 1
+        return sign * Fraction(int(m_frac.group(2)), int(m_frac.group(3)))
+    text = text.replace(" ", "")
     if not NUMERIC.fullmatch(text) or len(text) > 64:
         return None
     try:
@@ -327,8 +351,16 @@ def eval_mathqa_formula(formula):
 def unit_mentioned_in_question(unit, question):
     if unit is None:
         return True
-    q_low = " " + question.lower() + " "
-    return any(tok in q_low for tok in UNIT_SYNONYMS.get(unit, (unit,)))
+    for tok in UNIT_SYNONYMS.get(unit, (unit,)):
+        pat = tok.strip()
+        if not pat:
+            continue
+        if pat[0].isalpha() or pat[-1].isalpha():
+            if re.search(rf"(?<![a-zA-Z]){re.escape(pat)}(?![a-zA-Z])", question, flags=re.I):
+                return True
+        elif pat in question.lower():
+            return True
+    return False
 
 
 def has_unstated_conversion(used_consts, question):
@@ -386,6 +418,8 @@ def mathqa_open_example(row, split, index, *, strict_eval_unit_safety):
     if strict_eval_unit_safety:
         if not formula_ok:
             return None, "program_unverified_for_eval"
+        if not re.search(r"\d", question):
+            return None, "numberless_or_constant_only_stem"
         if not unit_mentioned_in_question(gold_unit, question):
             return None, "unit_missing_in_question"
         if has_unstated_conversion(used_consts, question):
@@ -409,7 +443,10 @@ def last_boxed(solution):
         start = boxes[-1].end()
         depth = 1
         for index in range(start, len(solution)):
-            if index and solution[index - 1] == "\\":
+            bs = 0
+            while index - 1 - bs >= start and solution[index - 1 - bs] == "\\":
+                bs += 1
+            if bs % 2 == 1:
                 continue
             depth += (solution[index] == "{") - (solution[index] == "}")
             if depth == 0:
@@ -504,7 +541,7 @@ def dedup_exact(rows, excluded, counter):
 
 def strip_math_units_and_formatting(text, *, strip_pct):
     s = unicodedata.normalize("NFKC", text).strip()
-    s = s.strip("$").strip()
+    s = s.strip("$").strip().removesuffix(".").strip()
     if s.startswith("\\$"):
         s = s[2:].strip()
     if s.startswith(("\\boxed", "\\fbox")):
@@ -513,13 +550,24 @@ def strip_math_units_and_formatting(text, *, strip_pct):
             s = inner.strip()
     s = s.replace("\\left", "").replace("\\right", "")
     s = s.replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac").replace("−", "-")
-    # Strip trailing \text{...} / \mathrm{...} / \mbox{...} unit annotations
-    s = re.sub(r"\s*\\(?:text|mathrm|mbox|textbf)\s*\{[^{}\d]*\}\s*(?:\^[0-9]+)?\s*\Z", "", s)
-    # Strip trailing plain unit words after a number/expression (e.g. '20 miles', '80 cents', '30 seconds')
+    s = _strip_thousands_and_spacing(s)
+    # Unwrap standalone \text{...} / \mathrm{...} / \mbox{...} / \textbf{...} answers (e.g. \text{odd}, \text{(C)})
+    m_standalone_txt = re.fullmatch(r"\\(?:text|mathrm|mbox|textbf)\s*\{([^{}]+)\}", s)
+    if m_standalone_txt:
+        s = m_standalone_txt.group(1).strip()
+    elif not s.startswith(("\\text", "\\mathrm", "\\mbox", "\\textbf")):
+        # Strip trailing \text{...} unit annotations when preceded by a value/symbol/delimiter (e.g. 99\pi \text{ square inches})
+        s = re.sub(
+            r"(?<=[0-9A-Za-z\}\)])\s*(?:\\\s*)?\\(?:text|mathrm|mbox|textbf)\s*\{[^{}\d]*\}\s*(?:\^[0-9]+)?\s*\Z",
+            "",
+            s,
+        )
+    # Strip trailing plain unit words after a number/expression (e.g. '20 miles', '80 cents', '99\pi square inches')
     s = re.sub(
-        r"(?<=[\d\}\)])\s+(?:miles?|inches|inch|feet|foot|ft|yards?|meters?|metres?|cm|mm|km|"
-        r"seconds?|sec|minutes?|min|hours?|hrs?|days?|years?|cents?|dollars?|pounds?|lbs?|kg|grams?|"
-        r"liters?|litres?|units?|square\s+units?|cubic\s+units?|degrees?|rupees?|rs\.?)\s*\Z",
+        r"(?:(?<=[\d\}\)])|(?<=\\pi))\s+(?:miles?|inches|inch|feet|foot|ft|yards?|meters?|metres?|cm|mm|km|"
+        r"seconds?|sec|minutes?|min|hours?|hrs?|days?|years?|cents?|dollars?|usd|pounds?|lbs?|kg|grams?|"
+        r"liters?|litres?|units?|(?:square|cubic)\s+(?:inches|inch|feet|foot|ft|yards?|meters?|metres?|cm|mm|km|miles?|units?)|"
+        r"degrees?|rupees?|rs\.?)\s*\Z",
         "",
         s,
         flags=re.I,
@@ -529,8 +577,12 @@ def strip_math_units_and_formatting(text, *, strip_pct):
     if strip_pct:
         s = re.sub(r"(?:\\%|%)\s*\Z", "", s)
     s = s.strip().strip("$").strip()
-    if re.fullmatch(r"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?", s):
-        s = s.replace(",", "")
+    s = _strip_thousands_and_spacing(s)
+    # Canonicalize single-token LaTeX \sqrt5 -> \sqrt{5}, \frac12 -> \frac{1}{2}
+    s = re.sub(r"\\sqrt\s*([0-9A-Za-z])(?![0-9A-Za-z{])", r"\\sqrt{\1}", s)
+    s = re.sub(r"\\frac\s*([0-9A-Za-z])\s*([0-9A-Za-z])(?![0-9A-Za-z])", r"\\frac{\1}{\2}", s)
+    s = re.sub(r"\\frac\s*(\{[^{}]+\})\s*([0-9A-Za-z])(?![0-9A-Za-z])", r"\\frac\1{\2}", s)
+    s = re.sub(r"\\frac\s*([0-9A-Za-z])\s*(\{[^{}]+\})", r"\\frac{\1}\2", s)
     return re.sub(r"\s+", "", s)
 
 
@@ -542,14 +594,14 @@ def verify_math(pred, gold, question=""):
     asks_pct = bool(PCT_QUESTION_RE.search(question))
     a = strip_math_units_and_formatting(pred, strip_pct=(gold_has_pct or asks_pct))
     b = strip_math_units_and_formatting(gold, strip_pct=gold_has_pct)
-    if not a:
+    if not a or not b:
         return False
-    if a == b:
+    if a == b or (re.fullmatch(r"[A-Za-z]{2,}", a) and a.casefold() == b.casefold()):
         return True
     sa, sb = numeric_value(a), numeric_value(b)
     if sa is not None and sb is not None:
         return sa == sb
-    if any(len(s) > 120 or re.search(r"\d{7,}|[,=<>]|\\(?:begin|end)", s) for s in (a, b)):
+    if any(len(s) > 120 or re.search(r"\^\s*\{?\d{5,}|[,=<>]|\\(?:begin|end)", s) for s in (a, b)):
         return None
     try:
         pa_expr, pb_expr = (sympy_latex.parse_latex(s, strict=True) for s in (a, b))
@@ -568,6 +620,25 @@ def verify_math(pred, gold, question=""):
         return False if not (pa_expr.free_symbols ^ pb_expr.free_symbols) else False
     except (LaTeXParsingError, ValueError, TypeError, AttributeError, OverflowError, NotImplementedError):
         return None
+
+
+def verify_unified_eval_answer(pred, gold, question=""):
+    """Unified train-eval verifier covering v2 SymPy/Fraction + v3 tuples/sets/bases + 4B canonical equivalences."""
+    res = verify_math(pred, gold, question=question)
+    if res is True:
+        return True
+    from qwen_math_cot_v3 import verify_answer
+    from qwen_4b_onpolicy_rollout import verify_equiv_rescue
+
+    res_v3 = verify_answer(pred, gold, question, strict=False)
+    if res_v3 is True:
+        return True
+    ok_rescue, _ = verify_equiv_rescue(pred, gold, question)
+    if ok_rescue:
+        return True
+    if res is False or res_v3 is False:
+        return False
+    return None
 
 
 def prepare(args):
@@ -828,7 +899,7 @@ def verify_completions(args):
                 result = match[1].strip()
                 signal.alarm(2)
                 try:
-                    correct = verify_math(result, gold, question=q_text)
+                    correct = verify_unified_eval_answer(result, gold, question=q_text)
                 except TimeoutError:
                     correct = None
                 finally:

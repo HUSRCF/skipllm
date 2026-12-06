@@ -24,6 +24,7 @@ from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
 
 from native_reader_qwen35_pilot import (
     FP32MasterAdamW,
+    adamw_decay_groups,
     average_ranks,
     clip_bf16_grad_norm,
     configure_delta_kernel,
@@ -51,7 +52,9 @@ def prepare_preadapt_data(a):
     min_doc_tokens = a.min_doc_tokens
 
     fm_train, fm_dev = [], []
-    contaminated_windows = 0
+    finemath_docs_excluded = 0
+    finemath_windows_excluded = 0
+    fineweb_docs_excluded = 0
     short_docs = 0
     total_docs_seen = 0
 
@@ -71,7 +74,12 @@ def prepare_preadapt_data(a):
                     short_docs += 1
                     continue
                 h0 = hashlib.blake2b(txt.encode("utf-8"), digest_size=16).digest()[0]
-                sp = "dev" if h0 == 0 else "train"
+                sp = "dev" if h0 == 0 else "test" if h0 == 1 else "train"
+                if sp == "test":
+                    continue
+                if holdouts.overlap(txt) is not None:
+                    finemath_docs_excluded += 1
+                    continue
                 clean_texts.append(txt)
                 splits.append(sp)
             if not clean_texts:
@@ -105,7 +113,7 @@ def prepare_preadapt_data(a):
                 decoded_windows = tok.batch_decode(cand_windows, skip_special_tokens=False)
                 for w_ids, w_txt, (w_kind, w_len) in zip(cand_windows, decoded_windows, cand_meta, strict=True):
                     if holdouts.overlap(w_txt) is not None:
-                        contaminated_windows += 1
+                        finemath_windows_excluded += 1
                         continue
                     if w_kind == "dev":
                         if len(fm_dev) < a.finemath_dev_rows:
@@ -141,6 +149,11 @@ def prepare_preadapt_data(a):
                     continue
                 h0 = hashlib.blake2b(txt.encode("utf-8"), digest_size=16).digest()[0]
                 sp = "dev" if h0 == 0 else "test" if h0 == 1 else "train"
+                if sp not in ("train", "dev"):
+                    continue
+                if holdouts.overlap(txt) is not None:
+                    fineweb_docs_excluded += 1
+                    continue
                 if sp == "train" and need_tr:
                     c_texts.append(txt)
                     c_splits.append("train")
@@ -185,7 +198,9 @@ def prepare_preadapt_data(a):
         "row_width": row_width,
         "min_doc_tokens": min_doc_tokens,
         "finemath_docs_scanned": total_docs_seen,
-        "finemath_windows_holdout_excluded": contaminated_windows,
+        "finemath_docs_holdout_excluded": finemath_docs_excluded,
+        "finemath_windows_holdout_excluded": finemath_windows_excluded,
+        "fineweb_docs_holdout_excluded": fineweb_docs_excluded,
         "finemath_docs_short_skipped": short_docs,
         "finemath_train_rows": len(fm_train),
         "finemath_train_valid_tokens": fm_valid_tokens,
@@ -368,31 +383,27 @@ def run_preadapt_worker(a):
     if a.seam_only:
         if not raw_model.is_dynamic:
             raise ValueError("--seam-only requires a dynamic NativeSkipLM mode")
-        raw_model.requires_grad_(False)
-        raw_model.tail.requires_grad_(True)
-        raw_model.norm.requires_grad_(True)
-        raw_model.route.requires_grad_(True)
+        raw_model.freeze_for_seam()
     else:
         raw_model.requires_grad_(True)
 
     trainable_params = [p for p in raw_model.parameters() if p.requires_grad]
+    groups = adamw_decay_groups(trainable_params, a.weight_decay)
     if use_bf16_zero:
         from torch.distributed.optim import ZeroRedundancyOptimizer
 
         opt = ZeroRedundancyOptimizer(
-            trainable_params,
+            groups,
             optimizer_class=FP32MasterAdamW,
             parameters_as_bucket_view=True,
             lr=a.lr,
             betas=(0.9, 0.95),
-            weight_decay=a.weight_decay,
         )
     else:
         opt = torch.optim.AdamW(
-            trainable_params,
+            groups,
             lr=a.lr,
             betas=(0.9, 0.95),
-            weight_decay=a.weight_decay,
             fused=True,
         )
     student = (
@@ -442,7 +453,7 @@ def run_preadapt_worker(a):
 
     fm_rng = np.random.default_rng([a.seed, 101])
     fw_rng = np.random.default_rng([a.seed, 202])
-    mask_rng = np.random.default_rng([a.seed, 303, rank])
+    mask_rng = np.random.default_rng([a.seed, 303])
     fm_perm = fm_rng.permutation(len(fm_train))
     fw_perm = fw_rng.permutation(len(fw_train))
     fm_cursor = 0
@@ -455,7 +466,8 @@ def run_preadapt_worker(a):
 
     for step in range(1, a.steps + 1):
         lr_now = cosine_lr(step, a.steps, warmup_steps, a.lr, a.lr_min)
-        opt.param_groups[0]["lr"] = lr_now
+        for group in opt.param_groups:
+            group["lr"] = lr_now
         opt.zero_grad(set_to_none=True)
 
         # Gather FineMath microbatches for this step
@@ -691,10 +703,9 @@ def run_sft_from_preadapt_worker(a):
 
     raw_model = raw_model.requires_grad_(True).to(device=device, dtype=torch.float32).train()
     opt = torch.optim.AdamW(
-        raw_model.parameters(),
+        adamw_decay_groups(raw_model.parameters(), a.weight_decay),
         lr=a.lr,
         betas=(0.9, 0.95),
-        weight_decay=a.weight_decay,
         fused=True,
     )
     student = (
@@ -751,7 +762,8 @@ def run_sft_from_preadapt_worker(a):
 
     for step in range(1, total_steps + 1):
         lr_now = cosine_lr(step, total_steps, warmup_steps, a.lr, a.lr_min)
-        opt.param_groups[0]["lr"] = lr_now
+        for group in opt.param_groups:
+            group["lr"] = lr_now
         opt.zero_grad(set_to_none=True)
 
         local_batches = []

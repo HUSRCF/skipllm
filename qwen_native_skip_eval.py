@@ -1,12 +1,15 @@
 """Scheme A Evaluation: sub-val router probe refit, sharded pilot 400-question decode, and 4090 batch=1 timing."""
 
 import argparse
+import fcntl
 import json
 import os
+import re
 import subprocess
 import sys
 import time
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -79,6 +82,7 @@ import torch
 from torch.nn import functional as F
 from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
 
+import qwen_math_cot_v2 as math_verifier
 from native_reader_qwen35_pilot import (
     average_ranks,
     configure_delta_kernel,
@@ -103,8 +107,9 @@ from teacher_rollouts import digest, numeric_stats, write_jsonl
 
 
 def load_native_skip_ckpt(base_model_path, ckpt_path, device):
+    is_hf_directory = Path(ckpt_path).is_dir()
     source = Qwen3_5ForConditionalGeneration.from_pretrained(
-        base_model_path,
+        ckpt_path if is_hf_directory else base_model_path,
         local_files_only=True,
         dtype=torch.bfloat16,
         attn_implementation="sdpa",
@@ -114,21 +119,46 @@ def load_native_skip_ckpt(base_model_path, ckpt_path, device):
     if kernel != "fla.ops.gated_delta_rule.chunk":
         raise RuntimeError(f"Expected FLA chunk kernel, got {kernel}")
 
-    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True, mmap=True)
-    design = ckpt.get("design", {})
-    sd = ckpt["model"]
-    if "mode" in design:
-        arch_mode = design["mode"]
-    elif design.get("arm") == "native24":
-        arch_mode = "native24"
-        sd = { (k[5:] if k.startswith("text.") else k): v for k, v in sd.items() }
+    if is_hf_directory:
+        n_layers = len(text_backbone.layers)
+        if n_layers == 32:
+            arch_mode = "native32"
+        elif n_layers == 24:
+            arch_mode = "native24"
+        else:
+            raise ValueError(f"Unsupported HF directory layer count {n_layers} in {ckpt_path}")
+        model = NativeSkipLM(text_backbone, mode=arch_mode, route_writer_grad=False)
+        del source
     else:
-        raise ValueError(f"Unrecognized checkpoint design in {ckpt_path}: {design}")
+        ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True, mmap=True)
+        design = ckpt.get("design", {})
+        sd = ckpt["model"]
+        if "mode" in design:
+            arch_mode = design["mode"]
+        elif design.get("arm") == "native24":
+            arch_mode = "native24"
+            sd = {(k[5:] if k.startswith("text.") else k): v for k, v in sd.items()}
+        else:
+            raise ValueError(f"Unrecognized checkpoint design in {ckpt_path}: {design}")
 
-    model = NativeSkipLM(text_backbone, mode=arch_mode, route_writer_grad=False)
-    model.load_state_dict(sd)
-    del ckpt, source
-    return model.eval().requires_grad_(False).to(device=device, dtype=torch.float32), kernel, arch_mode
+        model = NativeSkipLM(text_backbone, mode=arch_mode, route_writer_grad=False)
+        model.load_state_dict(sd)
+        del ckpt, source
+    param_dtype = torch.bfloat16 if sum(p.numel() for p in model.parameters()) > 2_000_000_000 else torch.float32
+    return model.eval().requires_grad_(False).to(device=device, dtype=param_dtype), kernel, arch_mode
+
+
+def checkpoint_revision(path):
+    if not path.is_dir():
+        stat = path.stat()
+        return {"checkpoint_bytes": stat.st_size, "checkpoint_mtime_ns": stat.st_mtime_ns}
+    weights = sorted(p for p in path.rglob("*") if p.is_file() and p.suffix in (".safetensors", ".bin"))
+    if not weights:
+        raise ValueError(f"No weights found in HF checkpoint directory {path}")
+    revisions = {str(file.relative_to(path)): digest(file) for file in weights}
+    index_and_config = [path / "config.json", *sorted(path.glob("*.index.json"))]
+    return {"checkpoint_files": revisions,
+            "checkpoint_config_sha256": {file.name: digest(file) for file in index_and_config}}
 
 
 @torch.inference_mode()
@@ -385,9 +415,44 @@ def greedy_decode_native(model, eval_mode, prompt_ids, max_new_tokens, device, *
     }
 
 
-def summarize_native_routing_roles(tok, raw_rows, short_depth=15):
+SIMPLE_NUMBER = r"[+\-−]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
+NUMBER_IN_TEXT = re.compile(rf"(?<![\w.]){SIMPLE_NUMBER}(?!\w|\.\d)")
+TERMINAL_RHS_NUMBER = re.compile(rf"\s*(?:\$+\s*)?(?:\\boxed\{{\s*)?(?P<number>{SIMPLE_NUMBER})\s*[}}$%.°\s]*")
+ARITHMETIC_OPERATOR = re.compile(r"[+*/^×÷−]|(?<=\d)\s*-\s*(?=\d)|\\(?:times|cdot|div|frac)\b")
+
+
+def first_rhs_and_final_copy_spans(text):
+    """Find newly emitted scalar results and matching final-line copies using only the completion."""
+    first_rhs, final_copy = [], []
+    seen = set()
+    offset = 0
+
+    def number_value(value):
+        return Decimal(value.replace(",", "").replace("−", "-"))
+
+    for line in text.splitlines(keepends=True):
+        marker = re.match(r"\s*####\s*", line)
+        if marker:
+            for match in NUMBER_IN_TEXT.finditer(line, marker.end()):
+                if number_value(match.group()) in seen:
+                    final_copy.append((offset + match.start(), offset + match.end()))
+        else:
+            lhs, equal, rhs = line.rpartition("=")
+            match = TERMINAL_RHS_NUMBER.fullmatch(rhs) if equal and ARITHMETIC_OPERATOR.search(lhs) else None
+            earlier = {number_value(item.group()) for item in NUMBER_IN_TEXT.finditer(lhs)}
+            if match and number_value(match.group("number")) not in seen | earlier:
+                start, end = match.span("number")
+                first_rhs.append((offset + len(lhs) + 1 + start, offset + len(lhs) + 1 + end))
+            seen.update(number_value(item.group()) for item in NUMBER_IN_TEXT.finditer(line))
+        offset += len(line)
+    return first_rhs, final_copy
+
+
+def summarize_native_routing_roles(tok, raw_rows, short_depth=15, full_depth=24, *, first_numeric=False):
     counts = Counter()
     deep_counts = Counter()
+    numeric_counts = Counter()
+    numeric_deep_counts = Counter()
     total_dec = 0
     deep_dec = 0
     for r in raw_rows:
@@ -396,11 +461,25 @@ def summarize_native_routing_roles(tok, raw_rows, short_depth=15):
         dec_routes = r.get("decode_routes", routes[1:])
         total_dec += len(dec_routes)
         deep_dec += sum(int(x) for x in dec_routes)
-        roles = classify_generated_tokens(tok, tids)
+        pieces = [tok.decode([tid], skip_special_tokens=False) for tid in tids] if first_numeric else None
+        roles = classify_generated_tokens(tok, tids, pieces=pieces)
         # Skip index 0 (emitted unconditionally by 24L prefill) when measuring router role selectivity!
         for role, rt in zip(roles[1:], dec_routes, strict=True):
             counts[role] += 1
             deep_counts[role] += int(rt)
+        if pieces is not None:
+            spans = first_rhs_and_final_copy_spans("".join(pieces))
+            start = len(pieces[0]) if pieces else 0
+            for piece, route in zip(pieces[1:], dec_routes, strict=True):
+                end = start + len(piece)
+                for role, intervals in zip(("first_rhs_number", "copied_final_number"), spans, strict=True):
+                    if any(
+                        any(ch.isdigit() for ch in piece[max(0, left - start):right - start])
+                        for left, right in intervals if left < end and right > start
+                    ):
+                        numeric_counts[role] += 1
+                        numeric_deep_counts[role] += int(route)
+                start = end
 
     by_role = {
         role: {
@@ -420,10 +499,11 @@ def summarize_native_routing_roles(tok, raw_rows, short_depth=15):
     g_eval = group_stat(("rhs_result_value", "final_answer_value", "lhs_number_or_formula"))
     g_struct = group_stat(("operator_or_punct", "newline_or_ws", "stop_or_marker"))
     dec_rate = deep_dec / max(total_dec, 1)
-    span = 24.0 - float(short_depth)
+    span = float(full_depth) - float(short_depth)
 
-    return {
+    report = {
         "short_depth": short_depth,
+        "full_depth": full_depth,
         "decode_steps": total_dec,
         "decode_deep_steps": deep_dec,
         "decode_deep_rate": round(dec_rate, 4),
@@ -446,6 +526,24 @@ def summarize_native_routing_roles(tok, raw_rows, short_depth=15):
         },
         "by_category": by_role,
     }
+    if first_numeric:
+        numeric = {
+            role: {
+                "tokens": numeric_counts[role],
+                "deep_tokens": numeric_deep_counts[role],
+                "deep_rate": numeric_deep_counts[role] / numeric_counts[role] if numeric_counts[role] else None,
+            }
+            for role in ("first_rhs_number", "copied_final_number")
+        }
+        first = numeric["first_rhs_number"]["deep_rate"]
+        copy = numeric["copied_final_number"]["deep_rate"]
+        report["numeric_result_roles"] = {
+            **numeric,
+            "rhs_vs_final_copy_ratio": first / copy if first is not None and copy else None,
+            "method": "A terminal scalar on the RHS of an arithmetic line, newly present in the derivation, "
+                      "versus a numeric span after #### that matches a value already emitted in the derivation.",
+        }
+    return report
 
 
 def run_shard_decode(a):
@@ -455,7 +553,59 @@ def run_shard_decode(a):
         raise ValueError(f"{prompt_file.name} SHA256 mismatch")
     all_prompts = read_jsonl(prompt_file)
     shard_prompts = all_prompts[a.shard_index :: a.num_shards]
+    shard_dir = a.out / f"shard-{a.shard_index}-of-{a.num_shards}"
+    shard_dir.mkdir(parents=True, exist_ok=True)
+    if not getattr(a, "resume_shard", False):
+        decode_native_shard(a, shard_prompts, shard_dir, [])
+        return
 
+    with (shard_dir / "write.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        recipe = dict(
+            model=str(a.model.resolve()), checkpoint=str(a.ckpt.resolve()),
+            **checkpoint_revision(a.ckpt),
+            prompts_sha256=plan["sha256"][prompt_file.name], partition=a.partition,
+            mode=a.mode, threshold=a.threshold, max_tokens=a.max_tokens,
+            probe_file=str(a.probe_file.resolve()) if a.probe_file else None,
+            record_probes_dir=str(a.record_probes_dir.resolve()) if a.record_probes_dir else None,
+            num_shards=a.num_shards, shard_index=a.shard_index,
+        )
+        recipe_file = shard_dir / "decode-recipe.json"
+        raw = shard_dir / "raw.jsonl"
+        partial = shard_dir / "in-progress.jsonl"
+        if recipe_file.exists():
+            if json.loads(recipe_file.read_text()) != recipe:
+                raise ValueError(f"Decode recipe differs in {shard_dir}")
+        else:
+            if raw.exists() or partial.exists():
+                raise ValueError(f"Existing decode rows have no saved recipe in {shard_dir}")
+            write_json(recipe_file, recipe)
+
+        if raw.exists():
+            rows = read_jsonl(raw)
+            if [r["id"] for r in rows] != [r["id"] for r in shard_prompts]:
+                raise ValueError(f"Finished shard has different question IDs in {shard_dir}")
+            return
+
+        rows = []
+        if partial.exists():
+            data = partial.read_bytes()
+            end = data.rfind(b"\n") + 1
+            rows = [json.loads(line) for line in data[:end].splitlines()]
+            if end != len(data):
+                with partial.open("r+b") as stream:
+                    stream.truncate(end)
+        if [r["id"] for r in rows] != [r["id"] for r in shard_prompts[:len(rows)]]:
+            raise ValueError(f"Partial shard has different question IDs in {shard_dir}")
+        if len(rows) == len(shard_prompts):
+            write_jsonl(raw, rows)
+        else:
+            with partial.open("a", encoding="utf-8", buffering=1) as stream:
+                decode_native_shard(a, shard_prompts[len(rows):], shard_dir, rows, stream=stream)
+        partial.unlink(missing_ok=True)
+
+
+def decode_native_shard(a, shard_prompts, shard_dir, rows, *, stream=None):
     tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
     pids = [
         tok.apply_chat_template(
@@ -482,7 +632,6 @@ def run_shard_decode(a):
         for pt_file in sorted(a.record_probes_dir.glob("*.pt")):
             extra_heads[pt_file.stem] = load_probe_head(width, pt_file, device)
 
-    rows = []
     for row, prompt_ids in zip(shard_prompts, pids, strict=True):
         res = greedy_decode_native(
             model,
@@ -508,15 +657,26 @@ def run_shard_decode(a):
             "decode_routes": res["decode_routes"],
             "arch_mode": arch_mode,
             "short_depth": short_depth,
+            "full_depth": model.full_depth,
         }
         if res["head_scores"]:
             rec["head_scores"] = res["head_scores"]
         rows.append(rec)
+        if stream is not None:
+            stream.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    shard_dir = a.out / f"shard-{a.shard_index}-of-{a.num_shards}"
-    shard_dir.mkdir(parents=True, exist_ok=True)
     write_jsonl(shard_dir / "raw.jsonl", rows)
     print(f"[{a.mode} shard {a.shard_index}/{a.num_shards}] wrote {len(rows)} completions", flush=True)
+
+
+def geometry_level_slices():
+    return {
+        f"math/geometry/Level {number}": (
+            lambda row, level=f"Level {number}": row["dataset"] == "math"
+            and row["category"] == "geometry" and row.get("level") == level
+        )
+        for number in range(1, 6)
+    }
 
 
 def merge_and_score_native_mode(data_dir, partition, mode_dir, num_shards, tok):
@@ -534,6 +694,8 @@ def merge_and_score_native_mode(data_dir, partition, mode_dir, num_shards, tok):
             raise ValueError(f"Expected {len(prompts)} {partition} rows in {mode_dir}, got {len(merged)}")
         merged.sort(key=lambda r: order[r["id"]])
         write_jsonl(raw_path, merged)
+    if len(merged) != len(order) or {r["id"] for r in merged} != order.keys():
+        raise ValueError(f"Decoded IDs do not cover {partition} exactly once in {mode_dir}")
 
     verify_completions(
         SimpleNamespace(
@@ -551,12 +713,15 @@ def merge_and_score_native_mode(data_dir, partition, mode_dir, num_shards, tok):
 
     slice_defs = {
         "all": lambda r: True,
+        "gsm8k": lambda r: r["dataset"] == "gsm8k",
+        "qwen_reserved_263": lambda r: bool(r.get("qwen_reserved_263")),
         "math": lambda r: r["dataset"] == "math",
         "mathqa": lambda r: r["dataset"] == "mathqa",
         "math/Level 1": lambda r: r["dataset"] == "math" and r.get("level") == "Level 1",
         "math/Level 2": lambda r: r["dataset"] == "math" and r.get("level") == "Level 2",
         "math/Level 3": lambda r: r["dataset"] == "math" and r.get("level") == "Level 3",
         "math/Level 4": lambda r: r["dataset"] == "math" and r.get("level") == "Level 4",
+        "math/Level 5": lambda r: r["dataset"] == "math" and r.get("level") == "Level 5",
         "math/algebra": lambda r: r["dataset"] == "math" and r["category"] == "algebra",
         "math/geometry": lambda r: r["dataset"] == "math" and r["category"] == "geometry",
         "mathqa/geometry": lambda r: r["dataset"] == "mathqa" and r["category"] == "geometry",
@@ -565,6 +730,8 @@ def merge_and_score_native_mode(data_dir, partition, mode_dir, num_shards, tok):
         "mathqa/gain": lambda r: r["dataset"] == "mathqa" and r["category"] == "gain",
         "all_geometry": lambda r: r["category"] == "geometry",
     }
+    if partition == "test":
+        slice_defs.update(geometry_level_slices())
     slices = {}
     for sname, pred in slice_defs.items():
         ids = [r["id"] for r in prompts if pred(r)]
@@ -578,9 +745,15 @@ def merge_and_score_native_mode(data_dir, partition, mode_dir, num_shards, tok):
         }
 
     short_depth = int(merged[0].get("short_depth", 15)) if merged else 15
-    routing = summarize_native_routing_roles(tok, merged, short_depth=short_depth)
+    full_depth = int(merged[0].get("full_depth", 24)) if merged else 24
+    routing = summarize_native_routing_roles(
+        tok, merged, short_depth=short_depth, full_depth=full_depth, first_numeric=True
+    )
     summary = {
         "partition": partition,
+        "grader_sha256": digest(Path(math_verifier.__file__)),
+        "raw_sha256": digest(raw_path),
+        "audit_sha256": digest(mode_dir / "audit.jsonl"),
         "arch_mode": merged[0].get("arch_mode") if merged else None,
         "count": len(prompts),
         "accuracy": slices["all"]["accuracy"],
@@ -600,7 +773,10 @@ def merge_and_score_native_mode(data_dir, partition, mode_dir, num_shards, tok):
                 f"deep_{int(rate * 100)}": float(np.quantile(all_sc, 1.0 - rate))
                 for rate in (0.20, 0.22, 0.25, 0.28, 0.30, 0.32, 0.35)
             }
-        summary["pilot_head_thresholds"] = head_quantiles
+        summary["diagnostic_pilot_score_quantiles"] = {
+            "warning": "Oracle post-hoc pilot quantiles; NEVER use for online routing threshold calibration (use sub-val).",
+            "heads": head_quantiles,
+        }
 
     write_json(mode_dir / "mode-report.json", summary)
     return summary, correct_map
@@ -628,6 +804,8 @@ def run_merge_mode(a):
 
 
 def run_timing(a):
+    if not a.skip_native_arm and a.native24_ckpt is None:
+        raise ValueError("Pass --native24-ckpt for this run or explicitly use --skip-native-arm")
     plan = json.loads((a.data / "plan.json").read_text())
     prompt_file = a.data / "pilot-prompts.jsonl"
     if digest(prompt_file) != plan["sha256"][prompt_file.name]:
@@ -656,20 +834,27 @@ def run_timing(a):
 
     dyn, kernel, dyn_arch = load_native_skip_ckpt(a.model, a.dynamic_ckpt, device)
     st18, _, st18_arch = load_native_skip_ckpt(a.model, a.static18_ckpt, device)
-    nat24, _, _ = load_native_skip_ckpt(a.model, a.native24_ckpt, device)
     short_depth = dyn.short_depth
-    span = 24.0 - float(short_depth)
+    full_depth = float(dyn.full_depth)
+    static_depth = float(st18.short_depth)
+    static_name = "static24" if static_depth == 24 else "static18"
+    span = full_depth - float(short_depth)
 
     if a.probe_file is not None:
         width = dyn.route[0].in_features
         dyn.route = load_probe_head(width, a.probe_file, device)
 
     arms = {
-        "static18": (st18, "static18", None),
+        static_name: (st18, "static18", None),
         "dynamic-online": (dyn, "dynamic-online", a.threshold),
-        "dynamic-full": (dyn, "dynamic-full", None),
-        "native24": (nat24, "native24", None),
     }
+    if a.threshold_alt is not None:
+        arms["dynamic-online-d32"] = (dyn, "dynamic-online", a.threshold_alt)
+    arms["dynamic-full"] = (dyn, "dynamic-full", None)
+    if not a.skip_native_arm:
+        nat24, _, _ = load_native_skip_ckpt(a.model, a.native24_ckpt, device)
+        native_name = "native32" if nat24.full_depth == 32 else "native24"
+        arms[native_name] = (nat24, "native24", None)
 
     for w_pids in panel_pids[:2]:
         for m_obj, m_mode, m_th in arms.values():
@@ -693,10 +878,10 @@ def run_timing(a):
             n_dec = len(dec_r)
             n_deep_dec = sum(dec_r)
             mean_l = (
-                18.0
-                if name == "static18"
-                else 24.0
-                if name in ("native24", "dynamic-full")
+                static_depth
+                if name == static_name
+                else full_depth
+                if name in ("native24", "native32", "dynamic-full")
                 else short_depth + span * (n_deep_dec / max(n_dec, 1))
             )
             records[name].append(
@@ -734,10 +919,10 @@ def run_timing(a):
         sum_dec_steps = sum(t["decode_steps"] for t in trials)
         sum_deep_dec = sum(t["decode_deep_steps"] for t in trials)
         mean_layers = (
-            18.0
-            if name == "static18"
-            else 24.0
-            if name in ("native24", "dynamic-full")
+            static_depth
+            if name == static_name
+            else full_depth
+            if name in ("native24", "native32", "dynamic-full")
             else short_depth + span * (sum_deep_dec / max(sum_dec_steps, 1))
         )
         summary_arms[name] = {
@@ -757,18 +942,24 @@ def run_timing(a):
             "decode_mean_layers": round(mean_layers, 3),
         }
 
-    dyn_on = summary_arms["dynamic-online"]
     speedups = {}
-    for ref in ("static18", "dynamic-full", "native24"):
-        r_stat = summary_arms[ref]
-        speedups[f"dynamic_online_vs_{ref}"] = {
-            "per_token_speedup_x": round(r_stat["overall_ms_per_token"] / dyn_on["overall_ms_per_token"], 4),
-            "decode_per_token_speedup_x": round(
-                r_stat["decode_only_ms_per_token"] / dyn_on["decode_only_ms_per_token"], 4
-            ),
-            "per_problem_speedup_x": round(r_stat["mean_ms_per_problem"] / dyn_on["mean_ms_per_problem"], 4),
-            "per_problem_delta_ms": round(dyn_on["mean_ms_per_problem"] - r_stat["mean_ms_per_problem"], 2),
-        }
+    for dyn_arm_name in ("dynamic-online", "dynamic-online-d32"):
+        if dyn_arm_name not in summary_arms:
+            continue
+        dyn_on = summary_arms[dyn_arm_name]
+        prefix = dyn_arm_name.replace("-", "_")
+        for ref in (static_name, "dynamic-full", "native24", "native32"):
+            if ref not in summary_arms:
+                continue
+            r_stat = summary_arms[ref]
+            speedups[f"{prefix}_vs_{ref}"] = {
+                "per_token_speedup_x": round(r_stat["overall_ms_per_token"] / dyn_on["overall_ms_per_token"], 4),
+                "decode_per_token_speedup_x": round(
+                    r_stat["decode_only_ms_per_token"] / dyn_on["decode_only_ms_per_token"], 4
+                ),
+                "per_problem_speedup_x": round(r_stat["mean_ms_per_problem"] / dyn_on["mean_ms_per_problem"], 4),
+                "per_problem_delta_ms": round(dyn_on["mean_ms_per_problem"] - r_stat["mean_ms_per_problem"], 2),
+            }
 
     out_data = {
         "gpu_index": int(chosen_idx),
@@ -776,10 +967,11 @@ def run_timing(a):
         "device_name": torch.cuda.get_device_name(device),
         "gdn_kernel": kernel,
         "dynamic_arch": dyn_arch,
-        "static18_arch": st18_arch,
+        f"{static_name}_arch": st18_arch,
         "batch_size": 1,
         "max_new_tokens": a.max_tokens,
         "threshold": a.threshold,
+        "threshold_alt": a.threshold_alt,
         "probe_file": str(a.probe_file) if a.probe_file else "joint",
         "num_problems": len(panel),
         "arms": summary_arms,
@@ -794,53 +986,76 @@ def run_timing(a):
 def run_build_report(a):
     tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
     prompts = read_jsonl(a.data / f"{a.partition}-prompts.jsonl")
+    prompt_ids = {row["id"] for row in prompts}
     mode_reports = {}
     correct_maps = {}
+    grader_sha256 = digest(Path(math_verifier.__file__))
 
     for name in a.modes:
         mdir = a.eval_root / name
         if name == "native24" and not mdir.exists() and a.existing_native24_dir and a.existing_native24_dir.is_dir():
             mdir = a.existing_native24_dir
-            rep = json.loads((mdir / "mode-report.json").read_text())
-            audit_rows = read_jsonl(mdir / "audit.jsonl")
+        cached_report = mdir / "mode-report.json"
+        cached_audit = mdir / "audit.jsonl"
+        if not getattr(a, "rescore", False) and cached_report.is_file() and cached_audit.is_file():
+            rep = json.loads(cached_report.read_text())
+            raw = mdir / "raw.jsonl"
+            if (rep.get("grader_sha256") != grader_sha256 or rep.get("audit_sha256") != digest(cached_audit)
+                    or not raw.is_file() or rep.get("raw_sha256") != digest(raw)):
+                raise ValueError(f"Stale or unaudited scores in {mdir}. Use --rescore to grade the saved completions.")
+            audit_rows = read_jsonl(cached_audit)
             cmap = {r["id"]: (r["status"] in ("answer_verified", "duplicate_correct_trace")) for r in audit_rows}
         else:
             rep, cmap = merge_and_score_native_mode(a.data, a.partition, mdir, a.num_shards, tok)
+        if rep["partition"] != a.partition or cmap.keys() != prompt_ids:
+            raise ValueError(f"Report for {name} does not match the requested partition")
         mode_reports[name] = rep
         correct_maps[name] = cmap
 
     slice_preds = {
         "all": lambda r: True,
+        "gsm8k": lambda r: r["dataset"] == "gsm8k",
+        "qwen_reserved_263": lambda r: bool(r.get("qwen_reserved_263")),
         "math": lambda r: r["dataset"] == "math",
         "mathqa": lambda r: r["dataset"] == "mathqa",
+        "math/Level 1": lambda r: r["dataset"] == "math" and r.get("level") == "Level 1",
+        "math/Level 2": lambda r: r["dataset"] == "math" and r.get("level") == "Level 2",
         "math/Level 3": lambda r: r["dataset"] == "math" and r.get("level") == "Level 3",
+        "math/Level 4": lambda r: r["dataset"] == "math" and r.get("level") == "Level 4",
+        "math/Level 5": lambda r: r["dataset"] == "math" and r.get("level") == "Level 5",
+        "math/geometry": lambda r: r["dataset"] == "math" and r["category"] == "geometry",
         "all_geometry": lambda r: r["category"] == "geometry",
         "mathqa/physics": lambda r: r["dataset"] == "mathqa" and r["category"] == "physics",
         "mathqa/general": lambda r: r["dataset"] == "mathqa" and r["category"] == "general",
     }
+    if a.partition == "test":
+        slice_preds.update(geometry_level_slices())
 
     def compare_pair(b_name, a_name):
         if b_name not in correct_maps or a_name not in correct_maps:
             return None
-        return {
-            sname: paired_accuracy_comparison(
-                correct_maps[b_name],
-                correct_maps[a_name],
-                [r["id"] for r in prompts if pred(r)],
+        out_cmp = {}
+        for sname, pred in slice_preds.items():
+            ids = [r["id"] for r in prompts if pred(r)]
+            if not ids:
+                continue
+            out_cmp[sname] = paired_accuracy_comparison(
+                correct_maps[b_name], correct_maps[a_name], ids, full_precision=a.partition == "test"
             )
-            for sname, pred in slice_preds.items()
-        }
+        return out_cmp
 
+    static_name = "static24" if "static24" in mode_reports else "static18"
+    native_name = "native32" if "native32" in mode_reports else "native24"
     comparisons = {
-        "dynamic_full_vs_static18": compare_pair("dynamic-full", "static18"),
-        "dynamic_full_vs_native24": compare_pair("dynamic-full", "native24"),
-        "static18_vs_native24": compare_pair("static18", "native24"),
+        f"dynamic_full_vs_{static_name}": compare_pair("dynamic-full", static_name),
+        f"dynamic_full_vs_{native_name}": compare_pair("dynamic-full", native_name),
+        f"{static_name}_vs_{native_name}": compare_pair(static_name, native_name),
     }
     for mname in a.modes:
         if mname.startswith("dynamic-online"):
-            comparisons[f"{mname}_vs_static18"] = compare_pair(mname, "static18")
+            comparisons[f"{mname}_vs_{static_name}"] = compare_pair(mname, static_name)
             comparisons[f"{mname}_vs_dynamic_full"] = compare_pair(mname, "dynamic-full")
-            comparisons[f"{mname}_vs_native24"] = compare_pair(mname, "native24")
+            comparisons[f"{mname}_vs_{native_name}"] = compare_pair(mname, native_name)
             full_acc = mode_reports["dynamic-full"]["accuracy"]
             on_acc = mode_reports[mname]["accuracy"]
             mode_reports[mname]["fraction_of_full_depth_retained"] = round(on_acc / max(full_acc, 1e-6), 4)
@@ -884,9 +1099,10 @@ def run_decode_mode(a):
         _, _, leases = reserve_cards(len(a.devices), a.devices)
 
     free_map = _query_free_mib(a.devices)
+    per_worker_mib = 10500 if ("4b" in str(a.model).lower()) else 4100
     slot_devices = []
     for dev in a.devices:
-        max_fit = max(0, (free_map[dev] - 2048) // 4100)
+        max_fit = max(0, (free_map[dev] - 2048) // per_worker_mib)
         k_dev = min(a.workers_per_gpu, max_fit)
         if k_dev <= 0:
             raise RuntimeError(f"GPU {dev} only has {free_map[dev]} MiB free; cannot safely stack worker without OOM")
@@ -1011,6 +1227,7 @@ def main():
     sd.add_argument("--max-tokens", type=int, default=384)
     sd.add_argument("--shard-index", type=int, required=True)
     sd.add_argument("--num-shards", type=int, default=8)
+    sd.add_argument("--resume-shard", action="store_true", help="Save completed questions before the shard finishes")
     sd.add_argument("--devices", type=int, nargs="+", required=True)
     sd.add_argument("--out", type=Path, required=True)
     sd.set_defaults(run=run_shard_decode)
@@ -1051,10 +1268,12 @@ def main():
     tm.add_argument(
         "--native24-ckpt",
         type=Path,
-        default=Path("/data/zhuoxu/hipfire/skipllm/results/qwen35-math-cot-v2-sft/native24/best.pt"),
+        help="Native full-depth checkpoint from this run",
     )
     tm.add_argument("--probe-file", type=Path)
     tm.add_argument("--threshold", type=float, required=True)
+    tm.add_argument("--threshold-alt", type=float)
+    tm.add_argument("--skip-native-arm", action="store_true")
     tm.add_argument("--num-prompts", type=int, default=48)
     tm.add_argument("--max-tokens", type=int, default=384)
     tm.add_argument("--seed", type=int, default=719)
@@ -1070,10 +1289,11 @@ def main():
     br.add_argument("--modes", nargs="+", required=True)
     br.add_argument("--num-shards", type=int, default=8)
     br.add_argument("--timing-json", type=Path)
+    br.add_argument("--rescore", action="store_true", help="Grade the saved completions using this run's verifier")
     br.add_argument(
         "--existing-native24-dir",
         type=Path,
-        default=Path("/data/zhuoxu/hipfire/skipllm/results/qwen35-math-cot-v2-eval/native24"),
+        default=None,
     )
     br.set_defaults(run=run_build_report)
 

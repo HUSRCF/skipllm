@@ -1,0 +1,126 @@
+{
+  "checked_utc": "2026-12-06T15:34:51.471163+00:00",
+  "preregistration_and_pool_boundary": {
+    "preregistration_intact": true,
+    "files_verified": 47,
+    "preregistration_sha256": "727cb47033d5e9c2d9e28e52cf286a015386b5e20210a528f5edb9814e0ce766",
+    "locked_v4_pool": {
+      "split_plan": "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-v4-scalemax-20261205/audited-split/sft-split-plan.json",
+      "train_questions": 86636,
+      "train_traces": 151407,
+      "train_sft_top2_sha256": "1fe920946d59dd46d271f94b359a86fc0339939e49c57a55683b3f2eb6212b0a",
+      "tokenized_data_manifest_sha256": "fd579ae50da0513bfee09482390a0df6a9c6a4635d6e3cf4498c650bd5b7101c",
+      "public_exact_overlap": {
+        "math500": 0,
+        "minerva_math": 0,
+        "amc2023": 0,
+        "olympiadbench": 0
+      },
+      "future_08b_v4_scaling_alignment": "Lock to this exact 86,636-question manifest for 100% cross-scale homology"
+    },
+    "isolated_rebuilt_92k_pool": {
+      "path": "/data/zhuoxu/hipfire/skipllm/results/qwen35-v3-tonight-pipeline/stage3-p0-and-v4-stream/v4-rebuilt-template-aware/sft-split-plan.json",
+      "train_questions": 89562,
+      "train_traces": 156805,
+      "dedup_policy": "public-math-template-aware-v2",
+      "role": "open_source_cleaning_recipe_or_internal_pilot_subval_ablation_only",
+      "used_in_public_v4_eval": false
+    }
+  },
+  "v4_eval_complete": true,
+  "v4_eval_controller_holding_lock": false,
+  "v3_disjoint_baseline": {
+    "complete": true,
+    "math500": {
+      "max_new_tokens": 384,
+      "questions": 162,
+      "arms": {
+        "dynamic-online": {
+          "correct": 37,
+          "accuracy": 0.228395,
+          "truncation_rate": 0.37037,
+          "median_tokens": 285,
+          "mean_tokens": 275.65,
+          "decode_mean_layers": 24.1
+        },
+        "dynamic-full": {
+          "correct": 44,
+          "accuracy": 0.271605,
+          "truncation_rate": 0.376543,
+          "median_tokens": 303,
+          "mean_tokens": 281.69,
+          "decode_mean_layers": 32.0
+        },
+        "static24": {
+          "correct": 24,
+          "accuracy": 0.148148,
+          "truncation_rate": 0.314815,
+          "median_tokens": 273,
+          "mean_tokens": 267.88,
+          "decode_mean_layers": 24.0
+        },
+        "native32": {
+          "correct": 39,
+          "accuracy": 0.240741,
+          "truncation_rate": 0.364198,
+          "median_tokens": 273,
+          "mean_tokens": 274.81,
+          "decode_mean_layers": 32.0
+        }
+      }
+    },
+    "minerva_math": {
+      "max_new_tokens": 384,
+      "questions": 1624,
+      "arms": {
+        "dynamic-online": {
+          "correct": 346,
+          "accuracy": 0.213054,
+          "truncation_rate": 0.340517,
+          "median_tokens": 275,
+          "mean_tokens": 273.29,
+          "decode_mean_layers": 24.067
+        },
+        "dynamic-full": {
+          "correct": 483,
+          "accuracy": 0.297414,
+          "truncation_rate": 0.338054,
+          "median_tokens": 276,
+          "mean_tokens": 273.73,
+          "decode_mean_layers": 32.0
+        },
+        "static24": {
+          "correct": 248,
+          "accuracy": 0.152709,
+          "truncation_rate": 0.33436,
+          "median_tokens": 274,
+          "mean_tokens": 271.63,
+          "decode_mean_layers": 24.0
+        },
+        "native32": {
+          "correct": 474,
+          "accuracy": 0.291872,
+          "truncation_rate": 0.320813,
+          "median_tokens": 269,
+          "mean_tokens": 270.29,
+          "decode_mean_layers": 32.0
+        }
+      }
+    }
+  },
+  "diamondhill_training_snapshot": {
+    "checked_utc": "2026-12-05T21:47:44.283696+00:00",
+    "complete": true,
+    "controller_alive": false,
+    "arms_done": {
+      "seam": true,
+      "dyn-kl0": true,
+      "dyn-kl020": true,
+      "static24": true,
+      "native32": true
+    },
+    "native32_last_step": 2706,
+    "native32_recovery_step": 2400,
+    "native32_recovery_worker_alive": false
+  }
+}

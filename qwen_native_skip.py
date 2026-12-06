@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import time
+from contextlib import ExitStack, nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -66,7 +67,13 @@ from torch.utils.checkpoint import checkpoint
 from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
 from transformers.cache_utils import DynamicCache
 
-from native_reader_qwen35_pilot import configure_delta_kernel, grouped_log_probs, teacher_terms, write_json
+from native_reader_qwen35_pilot import (
+    configure_delta_kernel,
+    grouped_log_probs,
+    supports_packed_delta,
+    teacher_terms,
+    write_json,
+)
 from native_reader_qwen35 import gated_attention, project_bank
 
 
@@ -110,8 +117,16 @@ def run_layer_range(layers, h, pos_emb, position_ids, *, cache=None, grad_ckpt=F
     return h
 
 
-def build_gather_scatter_indices(active_mask):
+def route_slot_count(decode_tokens, deep_rate):
+    if not decode_tokens:
+        return 0
+    return max(1, min(decode_tokens, int(round(deep_rate * decode_tokens))))
+
+
+def build_gather_scatter_indices(active_mask, *, active_width=None):
     """Build right-padded gather indices and sentinel-guarded scatter indices from boolean [B, T] active_mask.
+
+    If supplied, active_width is the known maximum active count, clamped to at least one.
 
     Returns:
       gather_pos: [B, K_max] int64 in [0, T-1]
@@ -121,7 +136,7 @@ def build_gather_scatter_indices(active_mask):
     bsz, seq_len = active_mask.shape
     device = active_mask.device
     counts = active_mask.sum(dim=1)
-    k_max = max(int(counts.max().item()), 1)
+    k_max = max(int(counts.max().item()), 1) if active_width is None else active_width
 
     # Sort ~active_mask stably so active_mask==True positions come first in exact chronological order!
     order = torch.argsort((~active_mask).to(torch.int32), dim=1, stable=True)
@@ -150,13 +165,22 @@ class NativeSkipLM(nn.Module):
         self.rotary_emb = text_model.rotary_emb
         self.norm = text_model.norm
         self.route_writer_grad = route_writer_grad
+        self.seam_only = False
         self.long_seq_ckpt_threshold = long_seq_ckpt_threshold
         self.pack_middle = False
+        self.prefetch_route_width = False
+        self.prefetched_route_widths = 0
+        self.online_tail_mode = "separate"
+        self.online_tail_batches = 0
+        self.online_tail_split_projections = 0
         self.checkpoint_middle = False
         self.checkpoint_middle_threshold = float("inf")
+        self.checkpoint_interleaved_middle = True
 
         all_layers = list(text_model.layers)
-        if mode == "native24":
+        if mode in ("native24", "native32"):
+            if mode == "native32" and len(all_layers) != 32:
+                raise ValueError(f"{mode} requires a 32-layer text backbone")
             self.is_dynamic = False
             self.keep_indices = tuple(range(len(all_layers)))
             self.layers = nn.ModuleList(all_layers)
@@ -203,31 +227,89 @@ class NativeSkipLM(nn.Module):
     def make_cache(self):
         return DynamicCache(config=self.config)
 
+    def freeze_for_seam(self):
+        """Train only the layers that consume the pruned residual stream."""
+        if not self.is_dynamic and self.mode != "static24_l1_16_l25_32":
+            raise ValueError(f"No seam-only boundary for {self.mode}")
+        self.seam_only = True
+        self.requires_grad_(False)
+        self.norm.requires_grad_(True)
+        if self.is_dynamic:
+            self.tail.requires_grad_(True)
+            self.route.requires_grad_(True)
+            self.route_writer_grad = False
+        else:
+            self.layers[16:].requires_grad_(True)
+
     def forward_static(self, ids):
         bsz, seq_len = ids.shape
-        h = self.embed_tokens(ids)
         pos_ids = torch.arange(seq_len, device=ids.device).unsqueeze(0).expand(bsz, seq_len)
-        pos_emb = self.rotary_emb(h, pos_ids)
+        with torch.no_grad() if self.seam_only else nullcontext():
+            h = self.embed_tokens(ids)
+            pos_emb = self.rotary_emb(h, pos_ids)
+            if self.seam_only:
+                h = run_layer_range(self.layers[:16], h, pos_emb, pos_ids)
         use_ckpt = self.training and seq_len > self.long_seq_ckpt_threshold
-        h = run_layer_range(self.layers, h, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt)
+        layers = self.layers[16:] if self.seam_only else self.layers
+        h = run_layer_range(layers, h, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt)
         return self.norm(h)
 
-    def forward_writer(self, ids):
+    def writer_inputs(self, ids):
         bsz, seq_len = ids.shape
         h = self.embed_tokens(ids)
         pos_ids = torch.arange(seq_len, device=ids.device).unsqueeze(0).expand(bsz, seq_len)
         pos_emb = self.rotary_emb(h, pos_ids)
-        use_ckpt = self.training and seq_len > self.long_seq_ckpt_threshold
-        h_w = run_layer_range(self.writer, h, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt)
+        return h, pos_emb, pos_ids
+
+    def writer_blocks(self, hidden, pos_emb, pos_ids):
+        use_ckpt = self.training and hidden.size(1) > self.long_seq_ckpt_threshold
+        return run_layer_range(self.writer, hidden, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt)
+
+    def writer_features(self, ids):
+        with torch.no_grad() if self.seam_only else nullcontext():
+            hidden, pos_emb, pos_ids = self.writer_inputs(ids)
+            return self.writer_blocks(hidden, pos_emb, pos_ids), pos_emb, pos_ids
+
+    def forward_writer(self, ids):
+        h_w, pos_emb, pos_ids = self.writer_features(ids)
         feat = h_w if self.route_writer_grad else h_w.detach()
         scores = self.route(feat).squeeze(-1)
         return h_w, pos_emb, pos_ids, scores
 
-    def forward_from_writer(self, h_w, pos_emb, pos_ids, *, dual=True, prompt_mask=None):
+    def paired_writer_features(self, first, second):
+        if first.shape != second.shape or first.size(1) > self.long_seq_ckpt_threshold:
+            raise ValueError("Paired Writer inputs must be equal in shape and run without Writer checkpointing")
+        rows, width = first.shape
+
+        def split_projection(forward):
+            def run(input):
+                if ((input.ndim == 3 and input.size(0) == 2 * rows)
+                        or (input.ndim == 2 and input.size(0) == 2 * rows * width)):
+                    return torch.cat([forward(part) for part in input.chunk(2)], dim=0)
+                return forward(input)
+            return run
+
+        with ExitStack() as stack:
+            for module in self.writer.modules():
+                if isinstance(module, nn.Linear):
+                    forward = module.forward
+                    if "forward" in module.__dict__:
+                        stack.callback(setattr, module, "forward", forward)
+                    else:
+                        stack.callback(delattr, module, "forward")
+                    module.forward = split_projection(forward)
+            return self.writer_features(torch.cat((first, second)))
+
+    def full_middle_features(self, h_w, pos_emb, pos_ids):
         seq_len = h_w.shape[1]
         use_ckpt = self.training and seq_len > self.long_seq_ckpt_threshold
-        h_mid_full = run_layer_range(self.middle, h_w, pos_emb, pos_ids, cache=None,
-                                     grad_ckpt=use_ckpt or self.should_checkpoint_middle(seq_len))
+        with torch.no_grad() if self.seam_only else nullcontext():
+            return run_layer_range(self.middle, h_w, pos_emb, pos_ids, cache=None,
+                                   grad_ckpt=use_ckpt or self.should_checkpoint_middle(seq_len))
+
+    def forward_from_writer(self, h_w, pos_emb, pos_ids, *, dual=True, prompt_mask=None):
+        use_ckpt = self.training and h_w.size(1) > self.long_seq_ckpt_threshold
+        h_mid_full = self.full_middle_features(h_w, pos_emb, pos_ids)
         h_deep = self.norm(run_layer_range(self.tail, h_mid_full, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt))
         if not dual:
             return h_deep, None
@@ -235,72 +317,121 @@ class NativeSkipLM(nn.Module):
         h_short = self.norm(run_layer_range(self.tail, h_short_in, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt))
         return h_deep, h_short
 
-    def should_checkpoint_middle(self, sequence_length):
-        return self.training and (self.checkpoint_middle or sequence_length > self.checkpoint_middle_threshold)
+    def should_checkpoint_middle(self, sequence_length, *, interleaved=False):
+        return (
+            self.training
+            and (not interleaved or self.checkpoint_interleaved_middle)
+            and (self.checkpoint_middle or sequence_length > self.checkpoint_middle_threshold)
+        )
 
-    def forward_interleaved_from_writer(self, h_w, pos_emb, pos_ids, active_mask):
+    def forward_interleaved_from_writer(self, h_w, pos_emb, pos_ids, active_mask, *, active_width=None):
         """Exact Gather -> Parallel Middle -> Sentinel Scatter -> Parallel Tail."""
+        merged = self.interleaved_middle_features(h_w, pos_emb, pos_ids, active_mask, active_width=active_width)
+        use_ckpt = not self.pack_middle and self.training and h_w.size(1) > self.long_seq_ckpt_threshold
+        return self.norm(run_layer_range(self.tail, merged, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt))
+
+    def interleaved_middle_features(self, h_w, pos_emb, pos_ids, active_mask, *, active_width=None):
         if self.pack_middle:
-            merged = self.run_packed_middle(h_w, pos_emb, pos_ids, active_mask)
-            return self.norm(run_layer_range(self.tail, merged, pos_emb, pos_ids))
+            return self.run_packed_middle(h_w, pos_emb, pos_ids, active_mask, active_width=active_width)
+        return self.run_rectangular_middle(h_w, pos_emb, pos_ids, active_mask, active_width=active_width)
+
+    def run_rectangular_middle(self, h_w, pos_emb, pos_ids, active_mask, *, active_width=None):
         bsz, seq_len, dim = h_w.shape
         cos_full, sin_full = pos_emb
         rot_dim = cos_full.shape[-1]
 
-        gather_pos, scatter_pos, valid_k = build_gather_scatter_indices(active_mask)
+        gather_pos, scatter_pos, valid_k = build_gather_scatter_indices(active_mask, active_width=active_width)
         h_mid_in = h_w.gather(1, gather_pos.unsqueeze(-1).expand(-1, -1, dim))
         cos_mid = cos_full.gather(1, gather_pos.unsqueeze(-1).expand(-1, -1, rot_dim))
         sin_mid = sin_full.gather(1, gather_pos.unsqueeze(-1).expand(-1, -1, rot_dim))
 
         use_ckpt = self.training and seq_len > self.long_seq_ckpt_threshold
-        h_mid_out = run_layer_range(
-            self.middle,
-            h_mid_in,
-            (cos_mid, sin_mid),
-            gather_pos,
-            cache=None,
-            grad_ckpt=use_ckpt or self.should_checkpoint_middle(seq_len),
-        )
+        with torch.no_grad() if self.seam_only else nullcontext():
+            h_mid_out = run_layer_range(
+                self.middle,
+                h_mid_in,
+                (cos_mid, sin_mid),
+                gather_pos,
+                cache=None,
+                grad_ckpt=use_ckpt or self.should_checkpoint_middle(seq_len, interleaved=True),
+            )
         # Zero out padded slots and scatter them into sentinel index `seq_len` so real slots are never overwritten
         h_mid_clean = h_mid_out * valid_k.unsqueeze(-1).to(h_mid_out.dtype)
         canvas = torch.cat([h_w, h_w[:, :1].detach() * 0.0], dim=1)
-        merged = canvas.scatter(1, scatter_pos.unsqueeze(-1).expand(-1, -1, dim), h_mid_clean)[:, :seq_len, :]
+        return canvas.scatter(1, scatter_pos.unsqueeze(-1).expand(-1, -1, dim), h_mid_clean)[:, :seq_len, :]
 
-        h_out = run_layer_range(self.tail, merged, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt)
-        return self.norm(h_out)
+    def forward_packed_tails(self, h_w, deep, pos_emb, pos_ids, active_mask, prompt_mask, *, active_width=None):
+        short = torch.where(prompt_mask.unsqueeze(-1), deep, h_w) if prompt_mask is not None else h_w
+        inter = self.interleaved_middle_features(h_w, pos_emb, pos_ids, active_mask, active_width=active_width)
+        rows, length = h_w.shape[:2]
 
-    def run_packed_middle(self, h_w, position, pos_ids, active_mask):
+        def split_projection(forward):
+            def run(hidden, *args, **kwargs):
+                if ((hidden.ndim == 3 and hidden.shape[:2] == (3 * rows, length))
+                        or (hidden.ndim == 2 and hidden.size(0) == 3 * rows * length)):
+                    self.online_tail_split_projections += 1
+                    return torch.cat([forward(part, *args, **kwargs) for part in hidden.chunk(3)])
+                return forward(hidden, *args, **kwargs)
+
+            return run
+
+        with ExitStack() as stack:
+            if self.online_tail_mode == "split-projections":
+                for module in self.tail.modules():
+                    if isinstance(module, nn.Linear):
+                        forward = module.forward
+                        if "forward" in module.__dict__:
+                            stack.callback(setattr, module, "forward", forward)
+                        else:
+                            stack.callback(delattr, module, "forward")
+                        module.forward = split_projection(forward)
+            checkpoint_tail = (self.training and length > self.long_seq_ckpt_threshold
+                               and self.online_tail_mode != "split-projections")
+            packed = run_layer_range(self.tail, torch.cat((deep, short, inter)),
+                                     tuple(torch.cat((part,) * 3) for part in pos_emb),
+                                     torch.cat((pos_ids,) * 3), cache=None,
+                                     grad_ckpt=checkpoint_tail)
+        self.online_tail_batches += 1
+        return self.norm(packed).chunk(3)
+
+    def run_packed_middle(self, h_w, position, pos_ids, active_mask, *, active_width=None):
         _, length, width = h_w.shape
         indices = active_mask.flatten().nonzero(as_tuple=True)[0]
         if not indices.numel():
             return h_w
+        # Only the known FLA adapter interprets the cumulative offsets
+        # passed through seq_idx. Rectangular batches reset the stock
+        # convolution and the recurrence at each sample boundary.
+        for layer in self.middle:
+            delta = getattr(layer, "linear_attn", None)
+            if delta is not None and not supports_packed_delta(delta):
+                return self.run_rectangular_middle(h_w, position, pos_ids, active_mask, active_width=active_width)
         lengths = active_mask.sum(1, dtype=torch.int32).cpu()
         offsets_cpu = F.pad(lengths[lengths > 0].cumsum(0, dtype=torch.int32), (1, 0))
         offsets = offsets_cpu.to(h_w.device)
         maximum = int(lengths.max())
         packed = SimpleNamespace(query_offsets=offsets, key_offsets=offsets, max_queries=maximum,
                                  max_keys=maximum, query_bank_indices=None)
-        hidden = h_w.reshape(-1, width).index_select(0, indices)[None]
         packed_position = tuple(x.flatten(0, 1).index_select(0, indices)[None] for x in position)
         packed_ids = pos_ids.flatten().index_select(0, indices)[None]
 
         def apply_layer(layer, hidden):
             if hasattr(layer, "linear_attn"):
-                convolution = ({"seq_idx": (offsets, offsets_cpu)}
-                               if hasattr(layer.linear_attn, "chunk_gated_delta_rule") else {})
                 return layer(hidden, position_embeddings=packed_position, position_ids=packed_ids,
-                             cu_seq_lens_q=offsets, cu_seqlens_cpu=offsets_cpu, **convolution)
+                             cu_seq_lens_q=offsets, cu_seqlens_cpu=offsets_cpu, seq_idx=(offsets, offsets_cpu))
             normed = layer.input_layernorm(hidden)
             bank = tuple(value[0].transpose(0, 1).contiguous()
                          for value in project_bank(layer.self_attn, normed, packed_position))
             hidden = hidden + gated_attention(layer.self_attn, normed, bank, packed_position, None, packed)
             return hidden + layer.mlp(layer.post_attention_layernorm(hidden))
 
-        for layer in self.middle:
-            if self.should_checkpoint_middle(length):
-                hidden = checkpoint(apply_layer, layer, hidden, use_reentrant=False)
-            else:
-                hidden = apply_layer(layer, hidden)
+        with torch.no_grad() if self.seam_only else nullcontext():
+            hidden = h_w.reshape(-1, width).index_select(0, indices)[None]
+            for layer in self.middle:
+                if not self.seam_only and self.should_checkpoint_middle(length, interleaved=True):
+                    hidden = checkpoint(apply_layer, layer, hidden, use_reentrant=False)
+                else:
+                    hidden = apply_layer(layer, hidden)
         return h_w.reshape(-1, width).index_copy(0, indices, hidden[0]).view_as(h_w)
 
     @torch.no_grad()
@@ -312,16 +443,23 @@ class NativeSkipLM(nn.Module):
         chunk = int(cfg.get("chunk", 256))
 
         active_mask = prompt_mask.clone()
-        decode_mask = (labels != -100) & (~prompt_mask)
-        dec_idx = decode_mask.reshape(-1).nonzero(as_tuple=False).squeeze(-1)
+        dec_idx = cfg.get("decode_indices")
+        if dec_idx is None:
+            decode_mask = (labels != -100) & (~prompt_mask)
+            dec_idx = decode_mask.reshape(-1).nonzero(as_tuple=True)[0]
         n_dec = int(dec_idx.numel())
         if n_dec == 0:
             return active_mask
 
         if use_router:
             sc_dec = scores.detach().reshape(-1).index_select(0, dec_idx).float()
-            std = sc_dec.std().clamp_min(1e-4)
-            metric = sc_dec + noise_std * std * torch.randn_like(sc_dec)
+            std = sc_dec.std(correction=0).clamp_min(1e-4)
+            noise = cfg.get("router_noise")
+            if noise is None:
+                noise = torch.randn_like(sc_dec)
+            elif noise.shape != sc_dec.shape:
+                raise ValueError("Supplied router noise must match the selected decode positions")
+            metric = sc_dec + noise_std * std * noise
         elif oracle_kl is not None:
             metric = oracle_kl.detach()
         else:
@@ -339,7 +477,7 @@ class NativeSkipLM(nn.Module):
                 kl_parts.append(kl_s)
             metric = torch.cat(kl_parts, dim=0)
 
-        k_keep = max(1, min(n_dec, int(round(deep_rate * n_dec))))
+        k_keep = route_slot_count(n_dec, deep_rate)
         top_local = torch.topk(metric, k=k_keep, largest=True, sorted=False).indices
         chosen_flat = dec_idx.index_select(0, top_local)
         active_flat = active_mask.reshape(-1)
@@ -347,21 +485,66 @@ class NativeSkipLM(nn.Module):
         return active_flat.view_as(active_mask)
 
     def forward(self, ids, *, dual=True, active_mask=None, prompt_mask=None,
-                auto_interleave_cfg=None, prepare_oracle_kl=None):
+                auto_interleave_cfg=None, prepare_oracle_kl=None, writer_features=None,
+                return_active_mask=False):
         if not self.is_dynamic:
-            return self.forward_static(ids), None, None, None
-        h_w, pos_emb, pos_ids, scores = self.forward_writer(ids)
-        h_deep, h_short = self.forward_from_writer(h_w, pos_emb, pos_ids, dual=dual, prompt_mask=prompt_mask)
+            paths = self.forward_static(ids), None, None, None
+            return (*paths, None) if return_active_mask else paths
+        if writer_features is None:
+            h_w, pos_emb, pos_ids, scores = self.forward_writer(ids)
+        else:
+            h_w, pos_emb, pos_ids = writer_features
+            scores = self.route(h_w if self.route_writer_grad else h_w.detach()).squeeze(-1)
+        gather_options = {}
+        route_width = None
+        if (self.prefetch_route_width and h_w.is_cuda and h_w.size(0) > 1
+                and active_mask is None and auto_interleave_cfg is not None
+                and auto_interleave_cfg["use_router"] and "decode_indices" in auto_interleave_cfg
+                and auto_interleave_cfg.get("active_width") is None
+                and prepare_oracle_kl is None and not self.pack_middle):
+            active_mask = self.build_auto_active_mask(None, None, scores, prompt_mask, auto_interleave_cfg)
+            route_width = torch.empty((), dtype=torch.int64, device="cpu", pin_memory=True)
+            route_width.copy_(active_mask.sum(dim=1).amax(), non_blocking=True)
+            route_ready = torch.cuda.current_stream(h_w.device).record_event()
+
+        pack_tail = (self.training and self.online_tail_mode != "separate" and dual and not self.pack_middle
+                     and prepare_oracle_kl is None and auto_interleave_cfg is not None
+                     and auto_interleave_cfg["use_router"]
+                     and (self.online_tail_mode == "packed" or h_w.size(1) <= self.long_seq_ckpt_threshold))
+        if pack_tail:
+            if active_mask is None:
+                active_mask = self.build_auto_active_mask(None, None, scores, prompt_mask, auto_interleave_cfg)
+                active_width = auto_interleave_cfg.get("active_width")
+                if active_width is not None:
+                    gather_options["active_width"] = active_width
+            h_mid_full = self.full_middle_features(h_w, pos_emb, pos_ids)
+        else:
+            h_deep, h_short = self.forward_from_writer(h_w, pos_emb, pos_ids, dual=dual, prompt_mask=prompt_mask)
+        if route_width is not None:
+            # The online decision only uses Writer scores. Wait for the scalar
+            # copied before the Reader work, rather than draining that work.
+            route_ready.synchronize()
+            gather_options["active_width"] = max(1, int(route_width))
+            self.prefetched_route_widths += 1
+        if pack_tail:
+            h_deep, h_short, h_inter = self.forward_packed_tails(
+                h_w, h_mid_full, pos_emb, pos_ids, active_mask, prompt_mask, **gather_options)
+            paths = h_deep, h_short, h_inter, scores
+            return (*paths, active_mask) if return_active_mask else paths
         if active_mask is None and auto_interleave_cfg is not None:
             oracle_kl = prepare_oracle_kl(h_deep, h_short) if prepare_oracle_kl is not None else None
             active_mask = self.build_auto_active_mask(h_deep, h_short, scores, prompt_mask,
                                                       auto_interleave_cfg, oracle_kl=oracle_kl)
+            active_width = auto_interleave_cfg.get("active_width")
+            if active_width is not None:
+                gather_options["active_width"] = active_width
         h_inter = (
-            self.forward_interleaved_from_writer(h_w, pos_emb, pos_ids, active_mask)
+            self.forward_interleaved_from_writer(h_w, pos_emb, pos_ids, active_mask, **gather_options)
             if active_mask is not None
             else None
         )
-        return h_deep, h_short, h_inter, scores
+        paths = h_deep, h_short, h_inter, scores
+        return (*paths, active_mask) if return_active_mask else paths
 
     @torch.inference_mode()
     def prefill_and_first_token(self, prompt_ids_tensor, cache):

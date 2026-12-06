@@ -1,0 +1,427 @@
+{
+  "selected_tau": 2.453125,
+  "calibration_trace": {
+    "calibration_split": "gsm8k-train-calib-128 (unseen by v3 & Step B, 100% disjoint from sub-val/pilot/test)",
+    "selection_metric": "min |decode_mean_layers - 23.85| (label-blind)",
+    "selected_candidate": "d31_5",
+    "locked_tau": 2.453125,
+    "calib128_points": {
+      "d31_5": {
+        "tau": 2.453125,
+        "decode_deep_rate": 0.3416,
+        "decode_mean_layers": 24.099
+      },
+      "d32_08_isolat": {
+        "tau": 2.34375,
+        "decode_deep_rate": 0.3507,
+        "decode_mean_layers": 24.209
+      },
+      "d33_33_isolayer": {
+        "tau": 2.145836,
+        "decode_deep_rate": 0.3619,
+        "decode_mean_layers": 24.343
+      }
+    }
+  },
+  "subval_gsm8k_134": {
+    "partition": "pilot",
+    "arch_mode": "dyn20_32",
+    "count": 134,
+    "accuracy": 0.7537,
+    "correct": 101,
+    "status_counts": {
+      "answer_verified": 101,
+      "wrong_answer": 33
+    },
+    "truncation_rate": 0.0,
+    "completion_tokens": {
+      "n": 134,
+      "sum": 11968,
+      "p50": 81,
+      "p90": 126,
+      "p99": 210,
+      "max": 334,
+      "mean": 89.31
+    },
+    "slices": {
+      "all": {
+        "count": 134,
+        "correct": 101,
+        "accuracy": 0.7537
+      },
+      "gsm8k": {
+        "count": 134,
+        "correct": 101,
+        "accuracy": 0.7537
+      }
+    },
+    "routing": {
+      "short_depth": 20,
+      "full_depth": 32,
+      "decode_steps": 11834,
+      "decode_deep_steps": 3706,
+      "decode_deep_rate": 0.3132,
+      "decode_skip_rate": 0.6868,
+      "decode_mean_layers": 23.758,
+      "rollups": {
+        "rhs_and_final_value": {
+          "tokens": 3322,
+          "deep_tokens": 720,
+          "deep_rate": 0.2167
+        },
+        "all_math_eval_and_formula": {
+          "tokens": 4724,
+          "deep_tokens": 1163,
+          "deep_rate": 0.2462
+        },
+        "structural_and_template": {
+          "tokens": 4340,
+          "deep_tokens": 816,
+          "deep_rate": 0.188
+        },
+        "prose_words": {
+          "tokens": 2770,
+          "deep_tokens": 1727,
+          "deep_rate": 0.6235
+        },
+        "rhs_vs_final_copy_ratio": 15.27
+      },
+      "by_category": {
+        "final_answer_value": {
+          "tokens": 320,
+          "deep_tokens": 5,
+          "deep_rate": 0.0156
+        },
+        "lhs_number_or_formula": {
+          "tokens": 1402,
+          "deep_tokens": 443,
+          "deep_rate": 0.316
+        },
+        "newline_or_ws": {
+          "tokens": 1977,
+          "deep_tokens": 198,
+          "deep_rate": 0.1002
+        },
+        "operator_or_punct": {
+          "tokens": 2095,
+          "deep_tokens": 593,
+          "deep_rate": 0.2831
+        },
+        "prose_word": {
+          "tokens": 2770,
+          "deep_tokens": 1727,
+          "deep_rate": 0.6235
+        },
+        "rhs_result_value": {
+          "tokens": 3002,
+          "deep_tokens": 715,
+          "deep_rate": 0.2382
+        },
+        "stop_or_marker": {
+          "tokens": 268,
+          "deep_tokens": 25,
+          "deep_rate": 0.0933
+        }
+      },
+      "numeric_result_roles": {
+        "first_rhs_number": {
+          "tokens": 519,
+          "deep_tokens": 169,
+          "deep_rate": 0.325626204238921
+        },
+        "copied_final_number": {
+          "tokens": 311,
+          "deep_tokens": 2,
+          "deep_rate": 0.006430868167202572
+        },
+        "rhs_vs_final_copy_ratio": 50.63487475915222,
+        "method": "A terminal scalar on the RHS of an arithmetic line, newly present in the derivation, versus a numeric span after #### that matches a value already emitted in the derivation."
+      }
+    }
+  },
+  "pilot_400": {
+    "partition": "pilot",
+    "arch_mode": "dyn20_32",
+    "count": 400,
+    "accuracy": 0.6725,
+    "correct": 269,
+    "status_counts": {
+      "answer_verified": 269,
+      "wrong_answer": 116,
+      "review_final_answer": 4,
+      "truncated": 11
+    },
+    "truncation_rate": 0.0275,
+    "completion_tokens": {
+      "n": 400,
+      "sum": 57881,
+      "p50": 128,
+      "p90": 231,
+      "p99": 384,
+      "max": 384,
+      "mean": 144.7
+    },
+    "slices": {
+      "all": {
+        "count": 400,
+        "correct": 269,
+        "accuracy": 0.6725
+      },
+      "math": {
+        "count": 200,
+        "correct": 153,
+        "accuracy": 0.765
+      },
+      "mathqa": {
+        "count": 200,
+        "correct": 116,
+        "accuracy": 0.58
+      },
+      "math/Level 1": {
+        "count": 30,
+        "correct": 26,
+        "accuracy": 0.8667
+      },
+      "math/Level 2": {
+        "count": 71,
+        "correct": 61,
+        "accuracy": 0.8592
+      },
+      "math/Level 3": {
+        "count": 99,
+        "correct": 66,
+        "accuracy": 0.6667
+      },
+      "math/algebra": {
+        "count": 140,
+        "correct": 110,
+        "accuracy": 0.7857
+      },
+      "math/geometry": {
+        "count": 60,
+        "correct": 43,
+        "accuracy": 0.7167
+      },
+      "mathqa/geometry": {
+        "count": 81,
+        "correct": 52,
+        "accuracy": 0.642
+      },
+      "mathqa/physics": {
+        "count": 21,
+        "correct": 9,
+        "accuracy": 0.4286
+      },
+      "mathqa/general": {
+        "count": 60,
+        "correct": 36,
+        "accuracy": 0.6
+      },
+      "mathqa/gain": {
+        "count": 30,
+        "correct": 16,
+        "accuracy": 0.5333
+      },
+      "all_geometry": {
+        "count": 141,
+        "correct": 95,
+        "accuracy": 0.6738
+      }
+    },
+    "routing": {
+      "short_depth": 20,
+      "full_depth": 32,
+      "decode_steps": 57481,
+      "decode_deep_steps": 18824,
+      "decode_deep_rate": 0.3275,
+      "decode_skip_rate": 0.6725,
+      "decode_mean_layers": 23.93,
+      "rollups": {
+        "rhs_and_final_value": {
+          "tokens": 12972,
+          "deep_tokens": 3488,
+          "deep_rate": 0.2689
+        },
+        "all_math_eval_and_formula": {
+          "tokens": 25467,
+          "deep_tokens": 7681,
+          "deep_rate": 0.3016
+        },
+        "structural_and_template": {
+          "tokens": 18094,
+          "deep_tokens": 3706,
+          "deep_rate": 0.2048
+        },
+        "prose_words": {
+          "tokens": 13920,
+          "deep_tokens": 7437,
+          "deep_rate": 0.5343
+        },
+        "rhs_vs_final_copy_ratio": 4.1
+      },
+      "by_category": {
+        "final_answer_value": {
+          "tokens": 1111,
+          "deep_tokens": 78,
+          "deep_rate": 0.0702
+        },
+        "lhs_number_or_formula": {
+          "tokens": 12495,
+          "deep_tokens": 4193,
+          "deep_rate": 0.3356
+        },
+        "newline_or_ws": {
+          "tokens": 6427,
+          "deep_tokens": 751,
+          "deep_rate": 0.1169
+        },
+        "operator_or_punct": {
+          "tokens": 10889,
+          "deep_tokens": 2862,
+          "deep_rate": 0.2628
+        },
+        "prose_word": {
+          "tokens": 13920,
+          "deep_tokens": 7437,
+          "deep_rate": 0.5343
+        },
+        "rhs_result_value": {
+          "tokens": 11861,
+          "deep_tokens": 3410,
+          "deep_rate": 0.2875
+        },
+        "stop_or_marker": {
+          "tokens": 778,
+          "deep_tokens": 93,
+          "deep_rate": 0.1195
+        }
+      },
+      "numeric_result_roles": {
+        "first_rhs_number": {
+          "tokens": 938,
+          "deep_tokens": 412,
+          "deep_rate": 0.43923240938166314
+        },
+        "copied_final_number": {
+          "tokens": 869,
+          "deep_tokens": 19,
+          "deep_rate": 0.02186421173762946
+        },
+        "rhs_vs_final_copy_ratio": 20.089103355403434,
+        "method": "A terminal scalar on the RHS of an arithmetic line, newly present in the derivation, versus a numeric span after #### that matches a value already emitted in the derivation."
+      }
+    }
+  },
+  "timing_4090_batch1": {
+    "static24": {
+      "problems": 48,
+      "mean_ms_per_problem": 2763.18,
+      "median_ms_per_problem": 2485.81,
+      "mean_prefill_ms": 49.94,
+      "mean_decode_ms": 2713.24,
+      "overall_ms_per_token": 28.915,
+      "decode_only_ms_per_token": 28.693,
+      "mean_generated_tokens": 95.56,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 4587,
+        "p50": 86,
+        "p90": 141,
+        "p99": 384,
+        "max": 384
+      },
+      "truncation_rate": 0.0208,
+      "realized_decode_deep_rate": null,
+      "decode_mean_layers": 24.0
+    },
+    "dynamic-online": {
+      "problems": 48,
+      "mean_ms_per_problem": 2614.5,
+      "median_ms_per_problem": 2436.74,
+      "mean_prefill_ms": 63.37,
+      "mean_decode_ms": 2551.13,
+      "overall_ms_per_token": 29.178,
+      "decode_only_ms_per_token": 28.792,
+      "mean_generated_tokens": 89.6,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 4301,
+        "p50": 87,
+        "p90": 126,
+        "p99": 208,
+        "max": 208
+      },
+      "truncation_rate": 0.0,
+      "realized_decode_deep_rate": 0.3252,
+      "decode_mean_layers": 23.902
+    },
+    "dynamic-full": {
+      "problems": 48,
+      "mean_ms_per_problem": 3338.63,
+      "median_ms_per_problem": 3343.09,
+      "mean_prefill_ms": 60.74,
+      "mean_decode_ms": 3277.88,
+      "overall_ms_per_token": 37.921,
+      "decode_only_ms_per_token": 37.659,
+      "mean_generated_tokens": 88.04,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 4226,
+        "p50": 91,
+        "p90": 129,
+        "p99": 171,
+        "max": 171
+      },
+      "truncation_rate": 0.0,
+      "realized_decode_deep_rate": 1.0,
+      "decode_mean_layers": 32.0
+    },
+    "native32": {
+      "problems": 48,
+      "mean_ms_per_problem": 3602.93,
+      "median_ms_per_problem": 3407.59,
+      "mean_prefill_ms": 63.51,
+      "mean_decode_ms": 3539.42,
+      "overall_ms_per_token": 37.942,
+      "decode_only_ms_per_token": 37.67,
+      "mean_generated_tokens": 94.96,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 4558,
+        "p50": 90,
+        "p90": 130,
+        "p99": 384,
+        "max": 384
+      },
+      "truncation_rate": 0.0208,
+      "realized_decode_deep_rate": null,
+      "decode_mean_layers": 32.0
+    }
+  },
+  "paired_vs_locked_tau2875_on_gsm8k_134": {
+    "count": 134,
+    "arm_a_acc": 0.7388,
+    "arm_b_acc": 0.7537,
+    "diff_b_minus_a": 0.0149,
+    "paired_ci95": [
+      -0.0224,
+      0.0597
+    ],
+    "b_only_wins": 5,
+    "a_only_wins": 3,
+    "mcnemar_exact_p": 0.726562
+  },
+  "paired_vs_v3_static24_on_gsm8k_134": {
+    "count": 134,
+    "arm_a_acc": 0.6493,
+    "arm_b_acc": 0.7537,
+    "diff_b_minus_a": 0.1045,
+    "paired_ci95": [
+      0.0224,
+      0.1866
+    ],
+    "b_only_wins": 24,
+    "a_only_wins": 10,
+    "mcnemar_exact_p": 0.024307
+  }
+}

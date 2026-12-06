@@ -1,0 +1,147 @@
+{
+  "completed_utc": "2026-12-05T20:15:05.183974+00:00",
+  "registered_v2_test_contacted_for_eval_or_sampling": false,
+  "p0_queue_summary": {
+    "input_p0_questions": 1998,
+    "eligible_after_audit": 1724,
+    "excluded_by_reason": {
+      "template_stripped_13gram@MATH-500": 39,
+      "anchored_8gram_sim60@registered-v2/test": 2,
+      "template_stripped_13gram@sft-subval-300": 16,
+      "template_stripped_13gram@Minerva Math (MATH test)": 136,
+      "choice_question": 11,
+      "anchored_8gram_sim60@Minerva Math (MATH test)": 32,
+      "template_stripped_13gram@registered-v2/test": 10,
+      "template_stripped_13gram@OlympiadBench (text only)": 10,
+      "anchored_8gram_sim60@sft-subval-300": 2,
+      "anchored_8gram_sim60@MATH-500": 2,
+      "anchored_8gram_sim60@registered-v1/pilot": 1,
+      "template_stripped_13gram@AMC-2023": 13
+    },
+    "pass1_9b_solved_cap448": 537,
+    "pass1_9b_solved_cap512": 596,
+    "pass2_27b_fp8": {
+      "attempted": false,
+      "unsolved_input": 1187,
+      "rescued_cap448": 0,
+      "rescued_cap512": 0
+    },
+    "total_p0_solved_cap448": 537,
+    "total_p0_traces_cap448": 939,
+    "total_p0_solved_cap512": 596,
+    "total_p0_traces_cap512": 1056,
+    "solved_cap448_by_dataset": {
+      "gsm8k": 214,
+      "mathqa": 252,
+      "math": 71
+    },
+    "solved_cap512_by_dataset": {
+      "gsm8k": 215,
+      "mathqa": 276,
+      "math": 105
+    }
+  },
+  "v4_rebuilt_template_aware_stream": {
+    "stage": "v4+P0 ScaleMax training split with template-aware boilerplate-stripped public+internal dedup",
+    "created_utc": "2026-12-05T20:15:04.999131+00:00",
+    "dedup_policy": "public-math-template-aware-v2",
+    "open_answer_trace_audit": "shared_with_audited_split",
+    "question_weighting": "each_question_totals_one_across_unique_top2",
+    "protected_panels": {
+      "MATH-500": 500,
+      "AMC-2023": 40,
+      "Minerva Math (MATH test)": 5000,
+      "OlympiadBench (text only)": 3607,
+      "registered-v1/pilot": 400,
+      "registered-v2/pilot": 400,
+      "registered-v2/test": 6101,
+      "sub-val-gsm8k-134": 134,
+      "sft-subval-300": 300
+    },
+    "post_assembly_zero_leak_verified": true,
+    "post_assembly_leaks": 0,
+    "previous_assembled_questions": 89372,
+    "previous_assembled_traces": 155878,
+    "train_questions": 89562,
+    "train_traces": 156805,
+    "net_questions_gained_vs_prev_v4": 190,
+    "net_traces_gained_vs_prev_v4": 927,
+    "dataset_question_counts": {
+      "gsm8k": 7199,
+      "math": 4488,
+      "mathqa": 4655,
+      "numina": 62056,
+      "deepscaler": 5137,
+      "dapo": 1561,
+      "nemotron": 4466
+    },
+    "pool_ingestion_breakdown": {
+      "v35_clean_base_template_deduped": {
+        "accepted_questions": 59876,
+        "accepted_traces": 107142,
+        "excluded_template_stripped_13gram@registered-v2/test": 90,
+        "excluded_anchored_8gram_sim60@registered-v2/test": 77,
+        "excluded_template_stripped_13gram@sub-val-gsm8k-134": 2,
+        "excluded_template_stripped_13gram@Minerva Math (MATH test)": 749,
+        "excluded_template_stripped_13gram@registered-v1/pilot": 11,
+        "excluded_anchored_8gram_sim60@Minerva Math (MATH test)": 375,
+        "excluded_template_stripped_13gram@sft-subval-300": 196,
+        "excluded_anchored_8gram_sim60@registered-v1/pilot": 19,
+        "excluded_template_stripped_13gram@MATH-500": 146,
+        "excluded_anchored_8gram_sim60@MATH-500": 56,
+        "choice_reference_or_residual_options": 4299,
+        "excluded_template_stripped_13gram@OlympiadBench (text only)": 821,
+        "excluded_anchored_8gram_sim60@OlympiadBench (text only)": 14,
+        "excluded_template_stripped_13gram@AMC-2023": 11,
+        "excluded_canonical_exact@Minerva Math (MATH test)": 4,
+        "excluded_canonical_exact@OlympiadBench (text only)": 1,
+        "choice_only_answer": 2,
+        "excluded_anchored_8gram_sim60@sft-subval-300": 23,
+        "duplicate_question_or_stem": 494,
+        "excluded_anchored_8gram_sim60@registered-v2/pilot": 5,
+        "excluded_canonical_exact@sft-subval-300": 4
+      },
+      "core_4b_equiv_rescued_63": {
+        "choice_reference_or_residual_options": 7,
+        "duplicate_question_or_stem": 35,
+        "excluded_template_stripped_13gram@Minerva Math (MATH test)": 13,
+        "excluded_anchored_8gram_sim60@Minerva Math (MATH test)": 6,
+        "excluded_template_stripped_13gram@MATH-500": 4,
+        "accepted_questions": 1,
+        "accepted_traces": 2
+      },
+      "v4_verified_initial": {
+        "accepted_questions": 22892,
+        "accepted_traces": 40031,
+        "choice_reference_or_residual_options": 174,
+        "duplicate_question_or_stem": 481,
+        "labeled_traces_revalidated": 61,
+        "labeled_answer_without_verified_derivation": 37
+      },
+      "v4_verified_supplement": {
+        "accepted_questions": 6769,
+        "accepted_traces": 9596,
+        "choice_reference_or_residual_options": 4
+      },
+      "stage3_p0_rescued_cap448": {
+        "duplicate_question_or_stem": 513,
+        "accepted_questions": 24,
+        "accepted_traces": 34
+      }
+    },
+    "quarantine_sources": {
+      "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-onpolicy-rollout/missing-for-27b/quarantined-consensus-wrong.jsonl": {
+        "questions": 234,
+        "sha256": "a719556c9dbd2180a46383dc818435fce23d42be05ba7e3e6f3eba0097933557"
+      },
+      "/data/zhuoxu/hipfire/skipllm/tmp/mathqa-reference-conflicts-31/preliminary.jsonl": {
+        "questions": 31,
+        "sha256": "d6c81150a8537a6653b1a0f70f14d71d80cc125c02f97cb724cca068178e1077"
+      }
+    },
+    "sha256": {
+      "train-sft-top2.jsonl": "e6a4a995751a81357be056f41439389e46eebbd497764cd3c3404fb7f6bb3b9b",
+      "subval-300.jsonl": "f20e472c529b78f7a8d34397386594c4007acde7ce71f80be61131f9aac95e55"
+    }
+  }
+}

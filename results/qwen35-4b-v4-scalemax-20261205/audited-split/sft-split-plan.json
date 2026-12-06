@@ -1,0 +1,59 @@
+{
+  "stage": "v4 training split from an audited base and verified expansion",
+  "prior_split_sha256": "9abe365748899c474aa9b0578c30b7d1f989d8ac00dc6ee51ec393e79e6e81b5",
+  "verified_sources": [
+    {
+      "registry_sha256": "f1e9ef3a884bfc84656e54e273f925ae855e75fdf4d2a011eaedd9eef9c9efe5",
+      "verify_summary_sha256": "5b149cf4f254e5c408637581593de6461f9baa1ba4b8a614b91e14817758e45b",
+      "traces_sha256": "6393dffeda581dc5e9fa9d66cd5c7f15839a0a91d56e24f34c9f40d54d39f88b"
+    },
+    {
+      "registry_sha256": "ec2c7c2dba3fa3940665a44700e3a9b31181e322a72839fff5ccdbfd2c36cc8a",
+      "verify_summary_sha256": "10b92b333c7a27417434b0551a43624a0e597c6303308e216a67c37448c73839",
+      "traces_sha256": "a8bdb69af225edc3a79344d616327a41c450cdf56c9821d139d75d0c500f395f"
+    }
+  ],
+  "added_questions": {
+    "deepscaler": 5147,
+    "numina": 18608,
+    "dapo": 1561,
+    "nemotron": 4467
+  },
+  "train_questions": 86636,
+  "train_traces": 151407,
+  "sft_comparison": {
+    "initialization": "original Qwen3.5-4B",
+    "arms": [
+      "dyn20_32",
+      "static24_l1_16_l25_32",
+      "native32"
+    ],
+    "common_data": "same final ordered training and replay manifests and sampling seeds",
+    "eval_every": 500,
+    "keep_eval_checkpoints": true
+  },
+  "quarantine_sources": {
+    "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-onpolicy-rollout/missing-for-27b/quarantined-consensus-wrong.jsonl": {
+      "questions": 234,
+      "sha256": "a719556c9dbd2180a46383dc818435fce23d42be05ba7e3e6f3eba0097933557"
+    },
+    "/data/zhuoxu/hipfire/skipllm/tmp/mathqa-reference-conflicts-31/preliminary.jsonl": {
+      "questions": 31,
+      "sha256": "d6c81150a8537a6653b1a0f70f14d71d80cc125c02f97cb724cca068178e1077"
+    }
+  },
+  "sha256": {
+    "train-sft-top2.jsonl": "1fe920946d59dd46d271f94b359a86fc0339939e49c57a55683b3f2eb6212b0a",
+    "subval-300.jsonl": "f20e472c529b78f7a8d34397386594c4007acde7ce71f80be61131f9aac95e55",
+    "excluded-traces.jsonl": "16a75208756ebf3850584c6acbcef65261ca3f73516095dd71f83c8e8b32f8f3"
+  },
+  "parent_split_sha256": "91d9d36c0e073734bf16b27e7a21d435f5293106b0c2670ac5dc7ccba50aeb5a",
+  "question_exclusions": 2736,
+  "trace_checks": {
+    "choice_reference_or_residual_options": 4432,
+    "choice_only_answer": 2,
+    "labeled_traces_revalidated": 61,
+    "labeled_answer_without_verified_derivation": 37
+  },
+  "quarantine_count": 265
+}

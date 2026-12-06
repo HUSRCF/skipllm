@@ -1,0 +1,42 @@
+{
+  "supersedes_for_v4_only_sha256": "a2c484d6049c939c3159dc17e1758a1566c117e3aaf78941f14b25fc8c03bbfc",
+  "panel_manifest_sha256": "e46740da38148248b2b90f2406fd9207d735282e51d60bdd8e43369a57f1f6aa",
+  "registry_plan_sha256": {
+    "panels-v4-final/amc2023/plan.json": "68f28cc2cbe4d51d3494bc77ec903c2be4b9551373ee1d366e9b87b4e1f74c9c",
+    "panels-v4-final/hendrycks-nonoverlap/plan.json": "a944c5497647f4b117e3be7e17b5a91ab53f3bbb38408d2894821a35b35da381",
+    "panels-v4-final/hendrycks-seen/plan.json": "c8c9d8680f3a9450707a7c7ffeb85b51c101ca7c6f7fce7707c5c73d4c8cce73",
+    "panels-v4-final/math500/plan.json": "83847fca88dae4a9ef4f2b741ec3b4fee3dfd5c4b3b66dd1ba846ffc5ddb0041",
+    "panels-v4-final/minerva_math/plan.json": "6ee4bcc74f7a2e3ae15d8b7ef8264580f817a6955cfc3af1f69312bb8797b647",
+    "panels-v4-final/nonoverlap/math500/plan.json": "bbe99a332cc2f68b2af52d02d2a71ac8a2992b0dd6e9810bee71bcdace2640bb",
+    "panels-v4-final/nonoverlap/minerva_math/plan.json": "93dbab20aee82b12d03504b34a9496c870e990dd6e9904254815db7d884de723",
+    "panels-v4-final/olympiadbench/plan.json": "4779b34ab6f0d13f4ef535654eab0af7017a4a3a5a60476504b17e365d1da27b",
+    "panels-v4-final/olympiadbench-proofs/plan.json": "6d5b6cb53811a4f3a7d83b36063b1b66432209c15b1965b3f3e84854c67d8732",
+    "panels-v4-final/pilot/plan.json": "52f47d8c24ffbd927a02d4965fab281457074da9264192b46e94228069c253c5",
+    "panels-v4-final/subval-gsm8k/plan.json": "8ba20601fd81789b42fce1e5549842986200b0a19b6e57dfe414d0d2dc5bd81c"
+  },
+  "pinned_inputs_sha256": {
+    "prepare-v4-final.py": "61eca9f7374e3692bfc7ecacfe861c173fa4e74906b7538104de2882f1fa0c7b",
+    "run-v4-final-evaluation.py": "ebb5ed6670a59cccf66e2e955a4608fcd3a4c049bcde7df59b281dc5ae2f7991",
+    "run-locked-evaluation.py": "8c59034767bebeae4acfe482c3356ee37e192552f099f9f09101cf3463ecd45b",
+    "v4_evaluation.py": "b59c4eeb73ac0189c2723ffea977ca0507ccd42563229dfdd72d4da5b133dfc5",
+    "olympiadbench_eval.py": "a92a5f424ce1707a2ff7454e9501e4036d0dd4dc01cda33d80ac2bf78144a6fc",
+    "v4-support/qwen_4b_onpolicy_rollout.py": "c4e7e3091456b57b36a68e74eb09aab17a243a51332ab3a519084d716c91916e",
+    "select-clean-subval.py": "792393e34f685f10952d05a5398ad8453b4ce31b329030d3984bf17991961b1b",
+    "eval-code/SHA256SUMS": "d85f7f43f549733ca0b739aa83002d2187dd50c37273c7260ac9165cd4ee0576",
+    "v4-public-overlap-recheck.json": "a48750852be77fe7e1efd15e09e6d23b1a0c9a8913d62599d6212cd55d38f1d6",
+    "training-plan.json": "c49e42c739b140fb4529cacfdcb71d4bdf927830d8475c13f9360e48ca2e085c"
+  },
+  "selection": "Terminal KL arms scored only on 286 filtered rows of original subval, interleaved CE then deep CE",
+  "route_calibration": "Joint head, exact 70th percentile from the same 286 selected rows",
+  "public_cap": 512,
+  "development_cap": 384,
+  "public_dynamic_arms": "Only the candidate selected on the sealed clean sub-val",
+  "kl_ablation_scope": [
+    "pilot",
+    "subval-gsm8k"
+  ],
+  "proof_reporting": "Generation, truncation and route statistics only, after scored answers",
+  "primary_significance": "Nonoverlap benchmark shares, computed within each benchmark",
+  "canonical_scores": "Descriptive full and previously evaluated cohort scores",
+  "sealed_utc": "2026-12-05T15:15:06.635669+00:00"
+}

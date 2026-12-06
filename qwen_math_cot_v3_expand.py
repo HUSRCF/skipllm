@@ -31,8 +31,8 @@ from teacher_rollouts import digest, numeric_stats, write_jsonl
 
 WORD = re.compile(r"[\u3400-\u9fff]|\\[a-z]+|\d+(?:\.\d+)?|[^\W\d_]+|[^\s\w]", re.I)
 PROOF = re.compile(r"\b(?:prove|show that|demonstrate that)\b|证明", re.I)
-CHOICES = re.compile(r"\b(?:which of the following|select (?:the|an|one) option|multiple choice)\b", re.I)
-OPTION = re.compile(r"(?:^|\n|\s{2,})\s*\(?([A-Ea-e])\s*[).]\s+")
+CHOICES = re.compile(r"\b(?:which of the following|select (?:the|an|one) option|multiple choice)\b|[①②③④⑤⑥⑦⑧⑨⑩]", re.I)
+OPTION = re.compile(r"(?:^|\n|\s{2,})\s*\(?([A-Ea-e])\s*[).:]\s+")
 SOURCE_NUMINA = {"synthetic_math", "cn_k12", "amc_aime"}
 REPLAY_TRAIN = "fineweb-train-1024.u32"
 REPLAY_DEV = "fineweb-dev-1024.u32"
@@ -136,14 +136,17 @@ def plain_key(answer):
     if not isinstance(answer, str) or not answer.strip():
         return None
     value = last_boxed(answer)[0] or answer.strip()
+    unwrapped = re.sub(r"^\\(?:text|mathrm|mbox|textbf)\s*\{([^{}]*)\}\Z", r"\1", value.strip()).strip()
+    if re.match(r"^\(?[A-Ea-e]\s*[:.)]", unwrapped) or re.search(r"[①②③④⑤⑥⑦⑧⑨⑩]", unwrapped):
+        return None
     normal = strip_math_units_and_formatting(value, strip_pct=False)
     unescaped = re.sub(r"\\[a-zA-Z]+", "", normal)
-    if len(normal) > 120 or re.search(r"[=<>]|\\(?:begin|end)|[\n\r]", normal) or re.search(r"[a-zA-Z]{2,}", unescaped):
+    if len(normal) > 120 or re.search(r"[=<>]|\\(?:begin|end)|[\n\r]|[①②③④⑤⑥⑦⑧⑨⑩]", normal) or re.search(r"[a-zA-Z]{2,}", unescaped):
         return None
     return value if re.search(r"\d|\\pi\b|[π∞]", normal) else None
 
 
-def candidate(row, source):
+def candidate(row, source, *, normalize_boxed=None):
     subset = str(row["source"] or "").lower()
     text = str(row["problem"] or "").strip()
     key = plain_key(row.get("answer"))
@@ -163,6 +166,8 @@ def candidate(row, source):
         if "proof" in kind or "multiple" in kind or "true/false" in kind:
             return None, "source_proof_or_choices"
         boxed = last_boxed(str(row.get("solution") or ""))[0]
+        if boxed and normalize_boxed is not None:
+            boxed = normalize_boxed(boxed)
         if not boxed or not plain_key(boxed):
             return None, "missing_closed_boxed_key"
         a, b = (strip_math_units_and_formatting(x, strip_pct=False) for x in (key, boxed))

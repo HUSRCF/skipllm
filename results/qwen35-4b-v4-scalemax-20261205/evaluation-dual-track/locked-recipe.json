@@ -1,0 +1,60 @@
+{
+  "selection": {
+    "winning_arm": "dyn-kl020",
+    "router_head": "joint",
+    "calibration_questions": 286,
+    "calibration_plan_sha256": "6af7fd366a715fe589f1195e4ec79311653d1d906c44d053947048858ba1777e",
+    "filtered_from_questions": 300,
+    "candidate_subval": {
+      "dyn-kl0": {
+        "subval_math_tokens": 30576,
+        "subval_deep_ce": 0.200542,
+        "fineweb_1024_ce": 2.195792,
+        "subval_inter_ce": 0.222218,
+        "subval_short_ce": 0.316499,
+        "subval_short_kl": 0.114063,
+        "subval_inter_gap_recovered": 0.81307,
+        "subval_realized_decode_deep_rate": 0.2999,
+        "subval_tau": 2.796875,
+        "subval_route_spearman_kl": 0.89006,
+        "subval_route_spearman_ce": 0.50693
+      },
+      "dyn-kl020": {
+        "subval_math_tokens": 30576,
+        "subval_deep_ce": 0.199381,
+        "fineweb_1024_ce": 2.194742,
+        "subval_inter_ce": 0.219724,
+        "subval_short_ce": 0.313602,
+        "subval_short_kl": 0.11284,
+        "subval_inter_gap_recovered": 0.8219,
+        "subval_realized_decode_deep_rate": 0.2996,
+        "subval_tau": 2.75,
+        "subval_route_spearman_kl": 0.8894,
+        "subval_route_spearman_ce": 0.50383
+      }
+    },
+    "locked_tau_star": 2.75,
+    "threshold_exact": true,
+    "target_deep_rate": 0.3,
+    "primary_selection_metric": "subval_inter_ce",
+    "selection_rule": "terminal interleaved CE, then deep CE, then lower KL coefficient",
+    "device": "NVIDIA GeForce RTX 4090",
+    "checkpoint_sha256": "c0d5b6b34afb81d95af3ab5f93d36f1e61cf1e313197f6ca533d0e489c4f8456",
+    "candidate_checkpoints_sha256": {
+      "dyn-kl0": "feece5f39c1a5de2e4ecc2a1f2a16030e2f3e8e98fa1ae06f08876d8709aea20",
+      "dyn-kl020": "c0d5b6b34afb81d95af3ab5f93d36f1e61cf1e313197f6ca533d0e489c4f8456"
+    }
+  },
+  "decode_threshold": 2.75,
+  "public_cap": 512,
+  "development_cap": 384,
+  "checkpoint_sha256": {
+    "dyn-kl0": "feece5f39c1a5de2e4ecc2a1f2a16030e2f3e8e98fa1ae06f08876d8709aea20",
+    "dyn-kl020": "c0d5b6b34afb81d95af3ab5f93d36f1e61cf1e313197f6ca533d0e489c4f8456",
+    "static24": "da490048da04ae5d6ea9879b8338de78b58e240886cfd4a6ca7d1d361c1a9340",
+    "native32": "21662d00e3e8421b0d1e6740f25fe2bf36892477e3e3254886fb414b1d471e63"
+  },
+  "public_dynamic_checkpoint": "dyn-kl020",
+  "preregistration_sha256": "727cb47033d5e9c2d9e28e52cf286a015386b5e20210a528f5edb9814e0ce766",
+  "private_test_inference": false
+}

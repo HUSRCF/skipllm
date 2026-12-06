@@ -1,0 +1,107 @@
+{
+  "equiv_rescue_180_summary": {
+    "inspected_review_final_answer_questions": 180,
+    "rescued_questions_total": 63,
+    "rescued_traces_total": 120,
+    "rescued_train_questions_excl_subval300": 63,
+    "rescued_train_traces_excl_subval300": 120,
+    "rescued_overlap_with_active_precision_1299": 33,
+    "by_rule": {
+      "option_letter_wrapper": 16,
+      "clock_hour_am_pm": 5,
+      "text_comma_list": 1,
+      "explicit_base_subscript": 10,
+      "multi_choice_letter_list": 4,
+      "latex_shorthand_or_thousands_unit": 13,
+      "dual_form_gold_key": 2,
+      "unordered_solution_set": 2,
+      "real_line_domain": 1,
+      "number_word_box": 1,
+      "coordinate_pair_parens": 4,
+      "exact_integer_power_fraction": 1,
+      "open_ray_inequality": 1,
+      "set_minus_open_interval": 1,
+      "scalar_factored_pmatrix": 1
+    },
+    "by_dataset": {
+      "math": 58,
+      "mathqa": 4,
+      "gsm8k": 1
+    }
+  },
+  "amd_27b_rollout_live_audit": {
+    "x570_r9700_complete": {
+      "raw_samples": 5432,
+      "distinct_questions_seen": 1358,
+      "complete_4of4_questions": 1358,
+      "solved_cap512_questions": 635,
+      "by_pool": {
+        "math_level_5": {
+          "complete_questions": 656,
+          "solved_cap512": 423
+        },
+        "unresolved_v2": {
+          "complete_questions": 702,
+          "solved_cap512": 212
+        }
+      }
+    },
+    "precision_2xw7900_prior_snapshot": {
+      "raw_samples": 2042,
+      "distinct_questions_seen": 512,
+      "complete_4of4_questions": 510,
+      "solved_cap512_questions": 254,
+      "by_pool": {
+        "math_level_5": {
+          "complete_questions": 265,
+          "solved_cap512": 182
+        },
+        "unresolved_v2": {
+          "complete_questions": 245,
+          "solved_cap512": 72
+        }
+      }
+    },
+    "precision_active_core_cap512_job_questions": 1299
+  },
+  "prioritized_queues_cap512": {
+    "P0_core_unsolved_0of4": {
+      "original_core_0of4": 3159,
+      "exclusions": {
+        "already_completed_27b_x570": 782,
+        "already_completed_27b_precision_snapshot": 276,
+        "rescued_4b_equiv": 63,
+        "locked_subval300": 8
+      },
+      "remaining_p0_questions": 2030,
+      "already_running_in_precision_1299": 1266,
+      "not_in_precision_1299_because_9b_fallback_exists": 764,
+      "by_failure_bucket": {
+        "unsolved_other": 928,
+        "partial_truncated": 664,
+        "review_final_answer": 80,
+        "all_truncated_384": 358
+      }
+    },
+    "P1_expansion_unsolved_0of4": {
+      "questions": 5883,
+      "note": "Exact 0/4 external NuminaMath-1.5 blind-spot items; highest net-new question yield for idle R9700 / W7900"
+    },
+    "P2_optional_fragile_1of4": {
+      "questions": 4298,
+      "expansion_1of4": 2900,
+      "core_1of4_excl_subval300": 1398,
+      "note": "Already have 1 verified 4B on-policy trace; lowest priority / skip unless idle"
+    }
+  },
+  "sha256": {
+    "golden-4b-onpolicy/core-4b-rescued-equiv-top2.jsonl": "32696a01bf142c371afa6aa77c4130ebfa31f0ddd25e81c94573d13e9f228529",
+    "queues-27b-prioritized/core-4b-rescued-equiv-train-only-top2.jsonl": "32696a01bf142c371afa6aa77c4130ebfa31f0ddd25e81c94573d13e9f228529",
+    "queues-27b-prioritized/p0-core-unsolved-0of4-prompts.jsonl": "fcd66a5fe510db7d9079577031f9c8fdae3b3403d89e3ccbc2280a13b25f7e8e",
+    "queues-27b-prioritized/p0-core-unsolved-0of4-key.jsonl": "94019bf0d4f1363c3ae273e9d47f0da626fcdeda725b83e33fc463de95a88f83",
+    "queues-27b-prioritized/p1-expansion-unsolved-0of4-prompts.jsonl": "5f3b5a1226528110a09ecfeea391b3c065ed621d647a05934a44e5f95b6af45c",
+    "queues-27b-prioritized/p1-expansion-unsolved-0of4-key.jsonl": "53bd49aa432af36e239cf45e2599f301d8af227c4456be12e85c521a329235d6",
+    "queues-27b-prioritized/p2-optional-fragile-1of4-prompts.jsonl": "a9ae4288842a50f25e651056395fad8183429d6144303b30d64ac12bde5f88df",
+    "queues-27b-prioritized/p2-optional-fragile-1of4-key.jsonl": "3f48749d12177c53df3f4274ab514878e6579ff8b2296bdb8ab0c7b282c3683e"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "data_manifest_sha256": "fd579ae50da0513bfee09482390a0df6a9c6a4635d6e3cf4498c650bd5b7101c",
+  "questions": 86636,
+  "math_questions_per_step": 64,
+  "stage2_steps": 2706,
+  "stage2_lr_max": 2.5e-05,
+  "stage2_lr_min": 2.5e-06,
+  "stage2_warmup_steps": 120,
+  "stage2_router_mask_warmup": 100,
+  "stage2_seed": 3417,
+  "stage1_seam_steps": 300,
+  "stage1_applies_to_dynamic_only": true,
+  "checkpoint_steps": [
+    1200,
+    2000,
+    2706
+  ],
+  "resume_interval": 800,
+  "safe_rectangular_convolution": true,
+  "wave1": {
+    "HIP0-3": "dyn-kl0",
+    "HIP4-7": "dyn-kl020"
+  },
+  "wave2": {
+    "HIP0-3": "static24",
+    "HIP4-7": "native32"
+  },
+  "selection": "Terminal sub-val interleaved CE, then deep CE, then lower KL weight"
+}

@@ -13,6 +13,7 @@ from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
 
 from native_reader_qwen35_cached import CACHE_FORMAT, CachedBatches
 from native_reader_qwen35_pilot import configure_delta_kernel, configure_fla_convolution, write_json
+from qwen_math_cot_sft import IM_END_ID, encode_cot_trace
 
 
 def digest(path):
@@ -21,6 +22,8 @@ def digest(path):
 
 
 def encode(path, tokenizer, context, *, training):
+    if tokenizer.convert_tokens_to_ids("<|im_end|>") != IM_END_ID:
+        raise ValueError("Unexpected Qwen3.5 assistant stop token")
     rows, seen, rejected = [], set(), 0
     with path.open() as stream:
         for line in stream:
@@ -32,17 +35,15 @@ def encode(path, tokenizer, context, *, training):
             if identity in seen:
                 raise ValueError(f"Repeated trace: {identity}")
             seen.add(identity)
-            prompt = row["student_prompt"] + "\n"
             answer = row["completion"]
             if not answer.strip():
                 raise ValueError(f"Missing completion: {identity}")
-            encoded = tokenizer(prompt + answer, add_special_tokens=False, return_offsets_mapping=True)
-            tokens = encoded["input_ids"]
-            boundary = next((i for i, (_, end) in enumerate(encoded["offset_mapping"])
-                             if end > len(prompt)), len(tokens))
-            if boundary == 0 or boundary == len(tokens):
-                raise ValueError(f"Missing causal context or supervised position: {identity}")
-            tokens.append(tokenizer.eos_token_id)
+            messages = row.get("messages")
+            if messages is None:
+                content = row["student_prompt"].rstrip().removesuffix("\nSolution:")
+                messages = [{"role": "user", "content": content}]
+            prompt_ids, answer_ids = encode_cot_trace(tokenizer, messages, answer)
+            tokens, boundary = prompt_ids + answer_ids, len(prompt_ids)
             if len(tokens) > context + 1:
                 rejected += 1
             else:
@@ -182,8 +183,9 @@ def main():
         return
     weight = output.weight
     manifest = {"format": CACHE_FORMAT, "context": args.context, "splits": {},
+                "prompt_encoding": "qwen35-chat-no-thinking",
                 "tokenizer_sha256": teacher_hash, "teacher_config_sha256": digest(args.teacher / "config.json"),
-                "eos": tokenizer.eos_token_id, "pad": tokenizer.pad_token_id,
+                "eos": IM_END_ID, "pad": tokenizer.pad_token_id,
                 "source_sha256": {k: digest(getattr(args, k)) for k in splits}}
     report = {"teacher": str(args.teacher), "kernel": kernel, "model_load_seconds": time.monotonic() - start,
               "splits": {}}

@@ -414,9 +414,41 @@ def greedy_decode_one(model, mode, prompt_ids, max_new_tokens, device, *, thresh
     }
 
 
-def classify_generated_tokens(tok, token_ids):
+_CLAUSE_SPLIT_RE = re.compile(
+    r";|,\s+(?=[A-Za-z]{2,}\b)|\s+\b(?:and|or|so|then|where|which|while|since|because|thus|hence|therefore|giving|gives)\b|\\implies|=>",
+    re.I,
+)
+
+
+def _line_rhs_intervals(line: str, l_start: int) -> list[tuple[int, int]]:
+    """Return character intervals [rhs_start, rhs_end) strictly covering RHS expressions per equation clause."""
+    spans: list[tuple[int, int]] = []
+    pos = 0
+    for m in _CLAUSE_SPLIT_RE.finditer(line):
+        seg = line[pos : m.start()]
+        if "=" in seg:
+            eq_idx = seg.find("=")
+            spans.append((l_start + pos + eq_idx + 1, l_start + m.start()))
+        pos = m.end()
+    tail = line[pos:]
+    if "=" in tail:
+        eq_idx = tail.find("=")
+        spans.append((l_start + pos + eq_idx + 1, l_start + len(line)))
+    return spans
+
+
+def _is_single_letter_english_article(full_text: str, c_start: int, c_end: int, stripped: str) -> bool:
+    if stripped not in ("a", "I"):
+        return False
+    prev_ch = full_text[c_start - 1] if c_start > 0 else " "
+    next_rest = full_text[c_end : c_end + 12]
+    return prev_ch.isspace() and bool(re.match(r"\s+[a-z]{2,}", next_rest))
+
+
+def classify_generated_tokens(tok, token_ids, *, pieces=None):
     """Classify each generated token into math evaluation/formula vs structural/template categories."""
-    pieces = [tok.decode([tid], skip_special_tokens=False) for tid in token_ids]
+    if pieces is None:
+        pieces = [tok.decode([tid], skip_special_tokens=False) for tid in token_ids]
     roles = []
     # Reconstruct character positions excluding final stop token
     body_end = len(token_ids) - (1 if token_ids and token_ids[-1] in STOP_SET else 0)
@@ -433,8 +465,8 @@ def classify_generated_tokens(tok, token_ids):
         if is_final:
             m = re.search(r"####\s*", line)
             marker_end = l_start + m.end() if m else l_start + 4
-        first_eq = l_start + line.find("=") if "=" in line and not is_final else -1
-        line_spans.append((l_start, l_end, is_final, marker_end, first_eq))
+        rhs_ivs = [] if is_final else _line_rhs_intervals(line, l_start)
+        line_spans.append((l_start, l_end, is_final, marker_end, rhs_ivs))
         pos = l_end + 1  # +1 for '\n'
 
     cursor = 0
@@ -454,12 +486,12 @@ def classify_generated_tokens(tok, token_ids):
         mid = (c_start + c_end - 1) // 2
         in_final = False
         marker_end = -1
-        first_eq = -1
-        for ls, le, is_f, m_end, f_eq in line_spans:
+        rhs_ivs = ()
+        for ls, le, is_f, m_end, r_ivs in line_spans:
             if ls <= mid <= le:
                 in_final = is_f
                 marker_end = m_end
-                first_eq = f_eq
+                rhs_ivs = r_ivs
                 break
 
         stripped = piece.strip()
@@ -474,21 +506,20 @@ def classify_generated_tokens(tok, token_ids):
 
         if "#" in stripped and stripped.startswith("#"):
             roles.append("stop_or_marker")
-        elif OP_PUNCT_RE.fullmatch(stripped):
+            continue
+        if OP_PUNCT_RE.fullmatch(stripped):
             roles.append("operator_or_punct")
-        elif first_eq != -1 and c_start >= first_eq:
-            # RHS of equation!
-            if any(ch.isdigit() for ch in stripped) or "\\" in stripped or not PROSE_WORD_RE.fullmatch(stripped) or len(stripped) <= 2:
-                roles.append("rhs_result_value")
-            else:
-                roles.append("prose_word")
+            continue
+
+        is_prose = (PROSE_WORD_RE.fullmatch(stripped) is not None and len(stripped) >= 2) or _is_single_letter_english_article(
+            full_text, c_start, c_end, stripped
+        )
+        if is_prose:
+            roles.append("prose_word")
+        elif any(rs <= mid < re_end for rs, re_end in rhs_ivs):
+            roles.append("rhs_result_value")
         else:
-            if any(ch.isdigit() for ch in stripped) or "\\" in stripped or len(stripped) == 1:
-                roles.append("lhs_number_or_formula")
-            elif PROSE_WORD_RE.fullmatch(stripped):
-                roles.append("prose_word")
-            else:
-                roles.append("lhs_number_or_formula")
+            roles.append("lhs_number_or_formula")
     return roles
 
 
@@ -616,7 +647,7 @@ def run_shard_decode(a):
         print(f"[{a.mode} shard {a.shard_index}/{a.num_shards}] wrote {len(rows)} completions", flush=True)
 
 
-def paired_accuracy_comparison(arm_b_correct, arm_a_correct, ids, seed=129):
+def paired_accuracy_comparison(arm_b_correct, arm_a_correct, ids, seed=129, *, full_precision=False):
     """Compare arm B vs arm A (returns B - A, paired 95% bootstrap CI, exact McNemar p)."""
     paired = [(int(arm_a_correct[qid]), int(arm_b_correct[qid])) for qid in ids]
     n_items = len(paired)
@@ -630,12 +661,10 @@ def paired_accuracy_comparison(arm_b_correct, arm_a_correct, ids, seed=129):
     b_only = sum(a == 0 and b == 1 for a, b in paired)
     a_only = sum(a == 1 and b == 0 for a, b in paired)
     disc = b_only + a_only
-    p_mcnemar = (
-        min(1.0, 2.0 * sum(math.comb(disc, k) for k in range(min(b_only, a_only) + 1)) / (2**disc))
-        if disc > 0
-        else 1.0
-    )
-    return {
+    numerator = min(1 << disc, 2 * sum(math.comb(disc, k) for k in range(min(b_only, a_only) + 1)))
+    denominator = 1 << disc
+    p_mcnemar = numerator / denominator
+    out = {
         "count": n_items,
         "arm_a_acc": round(float(arr_a.mean()), 4),
         "arm_b_acc": round(float(arr_b.mean()), 4),
@@ -643,8 +672,11 @@ def paired_accuracy_comparison(arm_b_correct, arm_a_correct, ids, seed=129):
         "paired_ci95": [round(ci[0], 4), round(ci[1], 4)],
         "b_only_wins": b_only,
         "a_only_wins": a_only,
-        "mcnemar_exact_p": round(p_mcnemar, 6),
+        "mcnemar_exact_p": p_mcnemar if full_precision else round(p_mcnemar, 6),
     }
+    if full_precision:
+        out["mcnemar_log10_p"] = math.log10(numerator) - math.log10(denominator)
+    return out
 
 
 def merge_and_score_mode(data_dir, mode_dir, num_shards, tok):
@@ -725,7 +757,10 @@ def merge_and_score_mode(data_dir, mode_dir, num_shards, tok):
                 f"deep_{int(rate * 100)}": float(np.quantile(all_sc, 1.0 - rate))
                 for rate in (0.25, 0.28, 0.30, 0.32, 0.35)
             }
-        summary["pilot_head_thresholds"] = head_quantiles
+        summary["diagnostic_pilot_score_quantiles"] = {
+            "warning": "Oracle post-hoc pilot quantiles; NEVER use for online routing threshold calibration (use sub-val).",
+            "heads": head_quantiles,
+        }
 
     write_json(mode_dir / "mode-report.json", summary)
     return summary, correct_map
