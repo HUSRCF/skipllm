@@ -1,6 +1,7 @@
 """Opt-in split attention backward for the tested gfx90a AOTriton runtime."""
 
 import ctypes as ct
+from threading import Lock
 from unittest.mock import patch
 
 import torch
@@ -83,57 +84,78 @@ def split_backward(library, q, k, v, out, dout, lse, scale):
     return dq, dk, dv
 
 
+_split_backend_lock = Lock()
+_split_backend_ids = {}
+_split_backends = []
+
+
+def use_wave64(q, k, scale, variant):
+    if variant is None:
+        return False
+    from native_reader_wave64_attention import SERIAL_KV_SCHEDULE
+
+    batch = q.size(0)
+    return (batch in (SERIAL_KV_SCHEDULE if variant == "wave64-serial-kv" else (32, 48))
+            and scale == .125 and q.shape == (batch, 12, 1024, 64) and k.shape == (batch, 3, 1024, 64)
+            and (variant != "wave64-serial-kv"
+                 or (torch.version.hip and torch.cuda.get_device_properties(q.device).gcnArchName.split(":")[0]
+                     == "gfx90a")))
+
+
+@torch.library.custom_op("diamondhill::aotriton_sequence_output", mutates_args=(), device_types="cuda")
+def forward_op(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, scale: float,
+               backend: int) -> tuple[torch.Tensor, torch.Tensor]:
+    library, variant = _split_backends[backend]
+    if variant == "ck-wave64" and use_wave64(q, k, scale, variant):
+        return ck_sequence_forward(library, q, k, v, scale, sequence_output=True)
+    return direct_forward(library, q, k, v, scale, sequence_output=True)
+
+
+@forward_op.register_fake
+def fake_forward(q, k, v, scale, backend):
+    batch, heads, length, _ = q.shape
+    return sequence_attention_output(q), q.new_empty((batch * heads, length), dtype=torch.float32)
+
+
+@torch.library.custom_op("diamondhill::aotriton_split_backward", mutates_args=(), device_types="cuda")
+def backward_op(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor,
+                grad: torch.Tensor, lse: torch.Tensor, scale: float, backend: int
+                ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    library, variant = _split_backends[backend]
+    if use_wave64(q, k, scale, variant):
+        from native_reader_wave64_attention import packed_backward
+
+        return packed_backward(q, k, v, out, grad, lse, serial_kv=variant == "wave64-serial-kv")
+    return split_backward(library, q, k, v, out, grad, lse, scale)
+
+
+@backward_op.register_fake
+def fake_backward(q, k, v, out, grad, lse, scale, backend):
+    return torch.empty_like(q), torch.empty_like(k), torch.empty_like(v)
+
+
 def split_attention_scope(path, *, sequence_output=False, gfx90a_attention=None):
     """Select the split backward and optional output layout for dense causal BF16 attention."""
-    library = load_library(path)
+    if gfx90a_attention is not None and (
+        gfx90a_attention not in ("wave64", "ck-wave64", "wave64-serial-kv") or not sequence_output
+    ):
+        raise ValueError("The gfx90a attention overrides require sequence-major output")
+    key = (path.resolve(), sequence_output, gfx90a_attention)
+    with _split_backend_lock:
+        if key not in _split_backend_ids:
+            library = load_library(path)
+            if sequence_output:
+                setup_forward(library)
+            _split_backend_ids[key] = len(_split_backends)
+            _split_backends.append((library, gfx90a_attention))
+        backend = _split_backend_ids[key]
     original = F.scaled_dot_product_attention
-    if gfx90a_attention is not None:
-        if gfx90a_attention not in ("wave64", "ck-wave64", "wave64-serial-kv") or not sequence_output:
-            raise ValueError("The gfx90a attention overrides require sequence-major output")
-        from native_reader_wave64_attention import SERIAL_KV_SCHEDULE, packed_backward
-
-    def use_wave64(q, k, scale):
-        batch = q.size(0)
-        return (gfx90a_attention is not None
-                and batch in (SERIAL_KV_SCHEDULE if gfx90a_attention == "wave64-serial-kv" else (32, 48))
-                and scale == .125
-                and q.shape == (batch, 12, 1024, 64) and k.shape == (batch, 3, 1024, 64)
-                and (gfx90a_attention != "wave64-serial-kv"
-                     or (torch.version.hip and torch.cuda.get_device_properties(q.device).gcnArchName.split(":")[0]
-                         == "gfx90a")))
-
-    if sequence_output:
-        setup_forward(library)
-
-        @torch.library.custom_op("diamondhill::aotriton_sequence_output", mutates_args=(), device_types="cuda")
-        def forward_op(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor,
-                       scale: float) -> tuple[torch.Tensor, torch.Tensor]:
-            if gfx90a_attention == "ck-wave64" and use_wave64(q, k, scale):
-                return ck_sequence_forward(library, q, k, v, scale, sequence_output=True)
-            return direct_forward(library, q, k, v, scale, sequence_output=True)
-
-        @forward_op.register_fake
-        def fake_forward(q, k, v, scale):
-            batch, heads, length, _ = q.shape
-            return sequence_attention_output(q), q.new_empty((batch * heads, length), dtype=torch.float32)
-
-    @torch.library.custom_op("diamondhill::aotriton_split_backward", mutates_args=(), device_types="cuda")
-    def backward_op(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, out: torch.Tensor,
-                    grad: torch.Tensor, lse: torch.Tensor, scale: float
-                    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        if use_wave64(q, k, scale):
-            return packed_backward(q, k, v, out, grad, lse, serial_kv=gfx90a_attention == "wave64-serial-kv")
-        return split_backward(library, q, k, v, out, grad, lse, scale)
-
-    @backward_op.register_fake
-    def fake_backward(q, k, v, out, grad, lse, scale):
-        return torch.empty_like(q), torch.empty_like(k), torch.empty_like(v)
 
     class SplitAttention(torch.autograd.Function):
         @staticmethod
         def forward(ctx, q, k, v, scale):
             if sequence_output:
-                out, lse = forward_op(q, k, v, scale)
+                out, lse = forward_op(q, k, v, scale, backend)
             else:
                 out, lse, *_ = torch.ops.aten._scaled_dot_product_flash_attention(
                     q, k, v, is_causal=True, scale=scale,
@@ -145,7 +167,7 @@ def split_attention_scope(path, *, sequence_output=False, gfx90a_attention=None)
         @staticmethod
         def backward(ctx, grad):
             q, k, v, out, lse = ctx.saved_tensors
-            return *backward_op(q, k, v, out, grad, lse, ctx.scale), None
+            return *backward_op(q, k, v, out, grad, lse, ctx.scale, backend), None
 
     def attention(q, k, v, attn_mask=None, dropout_p=0., is_causal=False, *, scale=None, enable_gqa=False):
         if (q.is_cuda and q.dtype == torch.bfloat16 and is_causal and attn_mask is None and dropout_p == 0

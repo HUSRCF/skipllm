@@ -1,0 +1,126 @@
+{
+  "source_sha256": "d5334e3c70ad775b349fd0abd8f01703dfc82373521ac927b3bbd5ec76d961a6",
+  "trials": [
+    {
+      "shape": "math",
+      "batch": 2,
+      "context": 256,
+      "offsets": null,
+      "initial_state": false,
+      "baseline_us": [
+        2704.0226459503174,
+        2571.4595317840576
+      ],
+      "candidates": {
+        "all": {
+          "microseconds": 2106.76908493042,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0
+          }
+        },
+        "state": {
+          "microseconds": 2063.7075901031494,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0
+          }
+        }
+      }
+    },
+    {
+      "shape": "packed-short-and-tail",
+      "batch": 1,
+      "context": 193,
+      "offsets": [
+        0,
+        1,
+        4,
+        71,
+        193
+      ],
+      "initial_state": false,
+      "baseline_us": [
+        2768.162488937378,
+        2825.0434398651123
+      ],
+      "candidates": {
+        "all": {
+          "microseconds": 2616.5390014648438,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0
+          }
+        },
+        "state": {
+          "microseconds": 2254.07075881958,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0
+          }
+        }
+      }
+    },
+    {
+      "shape": "fineweb-with-state",
+      "batch": 1,
+      "context": 1024,
+      "offsets": null,
+      "initial_state": true,
+      "baseline_us": [
+        2631.398916244507,
+        2387.9334926605225
+      ],
+      "candidates": {
+        "all": {
+          "microseconds": 2145.967960357666,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0,
+            "dinitial": 0
+          }
+        },
+        "state": {
+          "microseconds": 2107.5870990753174,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0,
+            "dinitial": 0
+          }
+        }
+      }
+    }
+  ],
+  "run": "screen-qwen-retained-gva-20261203t221403z",
+  "hip": 4
+}

@@ -1,0 +1,418 @@
+{
+  "run": "screen-reader-bank-layout-20261203t213049z",
+  "reader_uses_per_bank": 21,
+  "reports": [
+    {
+      "batch": 32,
+      "baseline_stride": [
+        [
+          196608,
+          65536,
+          64,
+          1
+        ],
+        [
+          393216,
+          64,
+          384,
+          1
+        ]
+      ],
+      "baseline": [
+        {
+          "forward_us": 754.618227481842,
+          "backward_us": 2302.4749755859375
+        },
+        {
+          "forward_us": 753.3582448959351,
+          "backward_us": 2302.774667739868
+        }
+      ],
+      "variants": [
+        {
+          "layout": "paired-head-major",
+          "k_stride": [
+            393216,
+            131072,
+            128,
+            1
+          ],
+          "v_stride": [
+            393216,
+            131072,
+            128,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 66.69987738132477,
+          "forward_us": 752.0983815193176,
+          "backward_us": 2300.3149032592773
+        },
+        {
+          "layout": "sequence-pitch-256",
+          "k_stride": [
+            262144,
+            64,
+            256,
+            1
+          ],
+          "v_stride": [
+            262144,
+            64,
+            256,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 61.619874089956284,
+          "forward_us": 753.2182335853577,
+          "backward_us": 2314.2549991607666
+        },
+        {
+          "layout": "sequence-pitch-192",
+          "k_stride": [
+            196608,
+            64,
+            192,
+            1
+          ],
+          "v_stride": [
+            196608,
+            64,
+            192,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 61.639875173568726,
+          "forward_us": 752.9383897781372,
+          "backward_us": 2314.0950202941895
+        },
+        {
+          "layout": "head-pitch-160",
+          "k_stride": [
+            491520,
+            163840,
+            160,
+            1
+          ],
+          "v_stride": [
+            491520,
+            163840,
+            160,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 64.53987210988998,
+          "forward_us": 762.478232383728,
+          "backward_us": 2302.57511138916
+        },
+        {
+          "layout": "head-pitch-128",
+          "k_stride": [
+            393216,
+            131072,
+            128,
+            1
+          ],
+          "v_stride": [
+            393216,
+            131072,
+            128,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 65.63987582921982,
+          "forward_us": 751.9582509994507,
+          "backward_us": 2323.1146335601807
+        },
+        {
+          "layout": "head-pitch-96",
+          "k_stride": [
+            294912,
+            98304,
+            96,
+            1
+          ],
+          "v_stride": [
+            294912,
+            98304,
+            96,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 61.45987659692764,
+          "forward_us": 759.0182423591614,
+          "backward_us": 2286.555051803589
+        },
+        {
+          "layout": "head-major",
+          "k_stride": [
+            196608,
+            65536,
+            64,
+            1
+          ],
+          "v_stride": [
+            196608,
+            65536,
+            64,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 33.9798741042614,
+          "forward_us": 749.1983771324158,
+          "backward_us": 2295.994997024536
+        }
+      ],
+      "hip": 6,
+      "rows": 32768
+    },
+    {
+      "batch": 48,
+      "baseline_stride": [
+        [
+          196608,
+          65536,
+          64,
+          1
+        ],
+        [
+          393216,
+          64,
+          384,
+          1
+        ]
+      ],
+      "baseline": [
+        {
+          "forward_us": 1110.2324724197388,
+          "backward_us": 3481.0197353363037
+        },
+        {
+          "forward_us": 1113.7723922729492,
+          "backward_us": 3482.5384616851807
+        }
+      ],
+      "variants": [
+        {
+          "layout": "head-major",
+          "k_stride": [
+            196608,
+            65536,
+            64,
+            1
+          ],
+          "v_stride": [
+            196608,
+            65536,
+            64,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 47.100625932216644,
+          "forward_us": 1103.5321950912476,
+          "backward_us": 3483.659029006958
+        },
+        {
+          "layout": "head-pitch-96",
+          "k_stride": [
+            294912,
+            98304,
+            96,
+            1
+          ],
+          "v_stride": [
+            294912,
+            98304,
+            96,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 84.16099846363068,
+          "forward_us": 1116.4923906326294,
+          "backward_us": 3490.7588958740234
+        },
+        {
+          "layout": "head-pitch-128",
+          "k_stride": [
+            393216,
+            131072,
+            128,
+            1
+          ],
+          "v_stride": [
+            393216,
+            131072,
+            128,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 89.00099992752075,
+          "forward_us": 1106.9722175598145,
+          "backward_us": 3508.5790157318115
+        },
+        {
+          "layout": "head-pitch-160",
+          "k_stride": [
+            491520,
+            163840,
+            160,
+            1
+          ],
+          "v_stride": [
+            491520,
+            163840,
+            160,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 87.36087381839752,
+          "forward_us": 1121.3523149490356,
+          "backward_us": 3520.798921585083
+        },
+        {
+          "layout": "sequence-pitch-192",
+          "k_stride": [
+            196608,
+            64,
+            192,
+            1
+          ],
+          "v_stride": [
+            196608,
+            64,
+            192,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 83.50087702274323,
+          "forward_us": 1107.2123050689697,
+          "backward_us": 3510.7789039611816
+        },
+        {
+          "layout": "sequence-pitch-256",
+          "k_stride": [
+            262144,
+            64,
+            256,
+            1
+          ],
+          "v_stride": [
+            262144,
+            64,
+            256,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 84.20087397098541,
+          "forward_us": 1107.052206993103,
+          "backward_us": 3523.578882217407
+        },
+        {
+          "layout": "paired-head-major",
+          "k_stride": [
+            393216,
+            131072,
+            128,
+            1
+          ],
+          "v_stride": [
+            393216,
+            131072,
+            128,
+            1
+          ],
+          "exact": {
+            "out": true,
+            "lse": true,
+            "dq": true,
+            "dk": true,
+            "dv": true
+          },
+          "copy_us": 89.80099856853485,
+          "forward_us": 1107.552170753479,
+          "backward_us": 3488.518476486206
+        }
+      ],
+      "hip": 4,
+      "rows": 49152
+    }
+  ]
+}

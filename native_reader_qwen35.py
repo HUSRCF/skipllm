@@ -173,7 +173,22 @@ class Qwen35ReaderLM(nn.Module):
             h = reader(h, bank, position, mask, packed)
         return self.norm(h)
 
+    def pack_rectangular_writer(self, state, packed, query_indices):
+        h, bank, position, mask = state
+        h = h.flatten(0, 1).index_select(0, query_indices).unsqueeze(0)
+        bank = tuple(value.transpose(1, 2)[packed.key_rows, packed.key_columns] for value in bank)
+        position = tuple(value.index_select(1, packed.query_columns) for value in position)
+        return h, bank, position, mask
+
     def write_packed(self, tokens, packed):
+        from native_reader_qwen35_pilot import supports_packed_delta
+
+        for layer in self.writer:
+            delta = getattr(layer, "linear_attn", None)
+            if delta is not None and not supports_packed_delta(delta):
+                rows = packed.key_rows.index_select(0, packed.query_bank_indices)
+                query_indices = rows * tokens.size(1) + packed.query_columns
+                return self.pack_rectangular_writer(self.write(tokens), packed, query_indices)
         h = self.embed(tokens[packed.key_rows, packed.key_columns].unsqueeze(0))
         positions = packed.key_columns.unsqueeze(0)
         position = self.rotary(h, positions)
@@ -181,11 +196,9 @@ class Qwen35ReaderLM(nn.Module):
                                query_bank_indices=None)
         for layer in self.writer:
             if hasattr(layer, "linear_attn"):
-                # Older Transformers forwards only seq_idx to the convolution.
-                conv_offsets = ({"seq_idx": (packed.key_offsets, packed.key_offsets_cpu)}
-                                if hasattr(layer.linear_attn, "chunk_gated_delta_rule") else {})
                 h = layer(h, position_embeddings=position, position_ids=positions,
-                          cu_seq_lens_q=packed.key_offsets, cu_seqlens_cpu=packed.key_offsets_cpu, **conv_offsets)
+                          cu_seq_lens_q=packed.key_offsets, cu_seqlens_cpu=packed.key_offsets_cpu,
+                          seq_idx=(packed.key_offsets, packed.key_offsets_cpu))
             else:
                 x = layer.input_layernorm(h)
                 bank = tuple(value[0].transpose(0, 1).contiguous()
@@ -201,14 +214,11 @@ class Qwen35ReaderLM(nn.Module):
 
     def forward(self, tokens, *, dual=True, packed=None, query_indices=None):
         if packed is not None and self.pack_writer:
-            h, bank, position, mask = self.write_packed(tokens, packed)
+            state = self.write_packed(tokens, packed)
         else:
-            h, bank, position, mask = self.write(tokens)
-        if packed is not None and not self.pack_writer:
-            h = h.flatten(0, 1).index_select(0, query_indices).unsqueeze(0)
-            bank = tuple(value.transpose(1, 2)[packed.key_rows, packed.key_columns] for value in bank)
-            position = tuple(value.index_select(1, packed.query_columns) for value in position)
-        state = h, bank, position, mask
+            state = self.write(tokens)
+            if packed is not None:
+                state = self.pack_rectangular_writer(state, packed, query_indices)
         deep = self.read(*state, packed=packed)
         short = self.read(*state, short=True, packed=packed) if dual else None
         return deep, short, state[0]

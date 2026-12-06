@@ -1,0 +1,171 @@
+--- native_reader_wave64_attention.py
++++ attention_wave64_stats_variant.py
+@@ -31,7 +31,8 @@
+ 
+ @triton.jit
+ def make_delta(out, upstream, delta, length: tl.constexpr, width: tl.constexpr,
+-               out_s: tl.constexpr, up_s: tl.constexpr, rows: tl.constexpr, order: tl.constexpr = 0):
++               out_s: tl.constexpr, up_s: tl.constexpr, rows: tl.constexpr, order: tl.constexpr = 0,
++               source_lse=None, scaled_lse=None, stats_mode: tl.constexpr = 0):
+     if order == 0:
+         tile, pair = tl.program_id(0), tl.program_id(1)
+     elif order == 1:
+@@ -45,7 +46,33 @@
+     channel = tl.arange(0, width)
+     y = tl.load(out + tile_offsets(batch, head, position, channel, out_s)).to(tl.float32)
+     dy = tl.load(upstream + tile_offsets(batch, head, position, channel, up_s)).to(tl.float32)
+-    tl.store(delta + pair * length + position, tl.sum(y * dy, 1))
++    index = pair * length + position
++    dp = tl.sum(y * dy, 1)
++    if stats_mode:
++        norm = tl.load(source_lse + index) * 1.4426950408889634
++        if stats_mode == 2:
++            low = dp.to(tl.uint32, bitcast=True).to(tl.uint64)
++            high = norm.to(tl.uint32, bitcast=True).to(tl.uint64)
++            tl.store(delta + index, (low | (high << 32)).to(tl.int64, bitcast=True))
++        else:
++            tl.store(scaled_lse + index, norm)
++            tl.store(delta + index, dp)
++    else:
++        tl.store(delta + index, dp)
++
++
++@triton.jit
++def attention_stats(lse, delta, index, mode: tl.constexpr):
++    if mode == 2:
++        packed = tl.load(delta + index).to(tl.uint64, bitcast=True)
++        norm = (packed >> 32).to(tl.uint32).to(tl.float32, bitcast=True)
++        dp = packed.to(tl.uint32).to(tl.float32, bitcast=True)
++    else:
++        norm = tl.load(lse + index)
++        if mode == 0:
++            norm = norm * 1.4426950408889634
++        dp = tl.load(delta + index)
++    return norm, dp
+ 
+ 
+ @triton.jit
+@@ -165,14 +192,13 @@
+ @triton.jit
+ def dkv_block(q, upstream, lse, delta, key, value, ak, av, batch, head,
+               start, keypos, q_s: tl.constexpr, u_s: tl.constexpr, mask: tl.constexpr,
+-              query_rows: tl.constexpr = 64, pair_mma: tl.constexpr = 0):
++              query_rows: tl.constexpr = 64, pair_mma: tl.constexpr = 0, stats_mode: tl.constexpr = 0):
+     qpos = start + tl.arange(0, query_rows)
+     dim = tl.arange(0, 64)
+     q_tile = tl.load(q + tile_offsets(batch, head, qpos, dim, q_s))
+     grad = tl.load(upstream + tile_offsets(batch, head, qpos, dim, u_s))
+     idx = (batch * 12 + head) * 1024 + qpos
+-    lse2 = tl.load(lse + idx) * 1.4426950408889634
+-    delta_tile = tl.load(delta + idx)
++    lse2, delta_tile = attention_stats(lse, delta, idx, stats_mode)
+     qk = tl.full((query_rows, 32), 0., tl.float32)
+     if mask:
+         qk = tl.where(qpos[:, None] >= keypos[None, :], qk, -float("inf"))
+@@ -204,7 +230,8 @@
+ def serial_heads_dkv(q, k, v, upstream, lse, delta, dk, dv, q_s: tl.constexpr,
+                      k_s: tl.constexpr, v_s: tl.constexpr, u_s: tl.constexpr,
+                      dk_s: tl.constexpr, dv_s: tl.constexpr, group: tl.constexpr,
+-                     single_loop: tl.constexpr, pair_mma: tl.constexpr = 0, accumulate: tl.constexpr = False):
++                     single_loop: tl.constexpr, pair_mma: tl.constexpr = 0, accumulate: tl.constexpr = False,
++                     stats_mode: tl.constexpr = 0):
+     tile, pair = attention_tile(32, group, False)
+     batch, kv = pair // 3, pair % 3
+     start_key = tile * 32
+@@ -224,13 +251,13 @@
+                 at_diagonal = index == 1024
+                 start = tl.where(at_diagonal, diagonal, index)
+                 ak, av = dkv_block(q, upstream, lse, delta, key, value, ak, av, batch, head,
+-                                   start, keypos, q_s, u_s, True, pair_mma=pair_mma)
++                                   start, keypos, q_s, u_s, True, pair_mma=pair_mma, stats_mode=stats_mode)
+         else:
+             for start in range(diagonal + 64, 1024, 64):
+                 ak, av = dkv_block(q, upstream, lse, delta, key, value, ak, av, batch, head,
+-                                   start, keypos, q_s, u_s, False, pair_mma=pair_mma)
++                                   start, keypos, q_s, u_s, False, pair_mma=pair_mma, stats_mode=stats_mode)
+             ak, av = dkv_block(q, upstream, lse, delta, key, value, ak, av, batch, head,
+-                               diagonal, keypos, q_s, u_s, True, pair_mma=pair_mma)
++                               diagonal, keypos, q_s, u_s, True, pair_mma=pair_mma, stats_mode=stats_mode)
+     dk_slot = dk + tile_offsets(batch, kv, keypos, dim, dk_s)
+     dv_slot = dv + tile_offsets(batch, kv, keypos, dim, dv_s)
+     ak = ak * .125
+@@ -262,7 +289,8 @@
+ @triton.jit
+ def split_query(q, k, v, upstream, lse, delta, dq, cos, sin, qs: tl.constexpr, ks: tl.constexpr,
+                 vs: tl.constexpr, us: tl.constexpr, dqs: tl.constexpr, qm: tl.constexpr, kn: tl.constexpr,
+-                order: tl.constexpr, stages: tl.constexpr, out=None, os: tl.constexpr = None):
++                order: tl.constexpr, stages: tl.constexpr, out=None, os: tl.constexpr = None,
++                stats_mode: tl.constexpr = 0):
+     tokens: tl.constexpr = qm // 4
+     tile, pair = attention_tile(1024 // tokens, order, True)
+     batch, kv = pair // 3, pair % 3
+@@ -273,10 +301,10 @@
+     query = tl.load(q + tile_offsets(batch, head, qpos, dim, qs))
+     grad = tl.load(upstream + tile_offsets(batch, head, qpos, dim, us))
+     stat_pos = (batch * 12 + head) * 1024 + qpos
+-    norm = tl.load(lse + stat_pos) * 1.4426950408889634
+     if out is None:
+-        scale_grad = tl.load(delta + stat_pos)
++        norm, scale_grad = attention_stats(lse, delta, stat_pos, stats_mode)
+     else:
++        norm = tl.load(lse + stat_pos) * 1.4426950408889634
+         output = tl.load(out + tile_offsets(batch, head, qpos, dim, os)).to(tl.float32)
+         scale_grad = tl.sum(output * grad.to(tl.float32), 1)
+         tl.store(delta + stat_pos, scale_grad)
+@@ -301,7 +329,7 @@
+ 
+ def packed_backward(q, k, v, out, upstream, lse, *, pipeline=True, side_stream=None, serial_kv=False,
+                     query_rope=None, rope_first_fma=False, split_query_mask=False, fuse_query_delta=False,
+-                    schedule_delta=False, submit_kv=None):
++                    schedule_delta=False, submit_kv=None, stats_mode=0):
+     """Dispatch tiled gradients for dense 12Q/3KV, T=1024, head width 64."""
+     batch = q.size(0)
+     if serial_kv and batch not in SERIAL_KV_SCHEDULE:
+@@ -311,13 +339,16 @@
+         raise ValueError("Fused delta requires split-mask dQ followed by dK/dV on the same stream")
+     if schedule_delta and (fuse_query_delta or batch not in (32, 48)):
+         raise ValueError("The standalone delta schedule supports B32 and B48 with a separate dQ kernel")
++    if stats_mode not in (0, 1, 2) or (stats_mode and (not split_mask or fuse_query_delta)):
++        raise ValueError("Pre-scaled statistics require split-mask dQ with separate delta preparation")
+     if submit_kv is not None and side_stream is not None:
+         raise ValueError("Use either the per-call side stream or the shared-bank gradient queue")
+     if upstream.stride(-1) != 1:
+         upstream = upstream.contiguous()
+     length, width = 1024, 64
+     lse_scale = math.log2(math.e)
+-    delta = torch.empty_like(lse)
++    delta = torch.empty_like(lse, dtype=torch.int64 if stats_mode == 2 else lse.dtype)
++    scaled_lse = torch.empty_like(lse) if stats_mode == 1 else None
+     if query_rope is None:
+         dq, dk, dv = map(torch.empty_like, (q, k, v))
+         cos = sin = None
+@@ -329,8 +360,9 @@
+         rows = 64 if schedule_delta and batch == 48 else 32
+         grid = (12 * (length // rows), batch) if schedule_delta else (length // rows, batch * 12)
+         make_delta[grid](out, upstream, delta, length, width, out.stride(), upstream.stride(), rows,
+-                         2 if schedule_delta else 0, num_warps=4)
+-    common = q, k, v, upstream, lse, delta
++                         2 if schedule_delta else 0, source_lse=lse if stats_mode else None,
++                         scaled_lse=scaled_lse, stats_mode=stats_mode, num_warps=4)
++    common = q, k, v, upstream, scaled_lse if stats_mode == 1 else lse, delta
+     strides = q.stride(), k.stride(), v.stride(), upstream.stride()
+     query_rows, query_mfma, query_pack, query_active = (64, 32, 1, 3) if pipeline else (128, 16, 2, 2)
+     stages = 1 if pipeline else 2
+@@ -345,7 +377,7 @@
+         if serial_kv:
+             serial_heads_dkv[(32, batch * 3)](
+                 *common, key_gradient, value_gradient, *strides, key_gradient.stride(), value_gradient.stride(),
+-                *SERIAL_KV_SCHEDULE[batch], accumulate=accumulate,
++                *SERIAL_KV_SCHEDULE[batch], accumulate=accumulate, stats_mode=stats_mode,
+                 num_warps=2, num_stages=1, matrix_instr_nonkdim=32, kpack=1, waves_per_eu=2,
+             )
+             return
+@@ -367,7 +399,7 @@
+         split_query[(length // 32, batch * 3)](
+             *common, dq, cos, sin, *strides, dq.stride(), 128, 32, group, 1, num_warps=4,
+             num_stages=1, matrix_instr_nonkdim=32, kpack=1, waves_per_eu=3,
+-            out=out if fuse_query_delta else None, os=out.stride() if fuse_query_delta else None,
++            out=out if fuse_query_delta else None, os=out.stride() if fuse_query_delta else None, stats_mode=stats_mode,
+         )
+     else:
+         tiled_dq[(length // (query_rows // 4), batch * 3)](

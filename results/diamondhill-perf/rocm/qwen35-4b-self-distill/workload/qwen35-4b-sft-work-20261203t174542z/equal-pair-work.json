@@ -1,0 +1,82 @@
+{
+  "design_file": "/media/PM4500/skipllm/diamondhill-perf/runs/qwen35-4b-registered-sft-20261203t172147z/training/dyn20_32/design.json",
+  "data": "/media/PM4500/skipllm/diamondhill-perf/runs/qwen35-4b-registered-sft-20261203t172147z/training/registered",
+  "steps": 492,
+  "totals": {
+    "math_positions": 7939456,
+    "math_unpadded": 6894871,
+    "math_supervised": 3757824,
+    "sync_positions": 8283648,
+    "fineweb_positions": 2015232
+  },
+  "positions_per_step_percentiles": {
+    "p10": 18176.0,
+    "p50": 20096.0,
+    "p90": 22528.0
+  },
+  "curve_marks_verified": 0,
+  "active_alignment": 64,
+  "padding_sweep": [
+    {
+      "alignment": 64,
+      "math_positions": 7939456,
+      "total_positions": 9954688,
+      "distinct_math_lengths": 9
+    },
+    {
+      "alignment": 32,
+      "math_positions": 7430592,
+      "total_positions": 9445824,
+      "distinct_math_lengths": 18
+    },
+    {
+      "alignment": 16,
+      "math_positions": 7180320,
+      "total_positions": 9195552,
+      "distinct_math_lengths": 34
+    },
+    {
+      "alignment": 8,
+      "math_positions": 7054992,
+      "total_positions": 9070224,
+      "distinct_math_lengths": 65
+    },
+    {
+      "alignment": 1,
+      "math_positions": 6944982,
+      "total_positions": 8960214,
+      "distinct_math_lengths": 442
+    }
+  ],
+  "pair_sweep": [
+    {
+      "packed_positions_cap_per_rank": 768,
+      "pairs": 662,
+      "equal_width_pairs": 554,
+      "extra_math_positions": 41984,
+      "remaining_math_microbatches": 3274
+    },
+    {
+      "packed_positions_cap_per_rank": 1024,
+      "pairs": 1325,
+      "equal_width_pairs": 1010,
+      "extra_math_positions": 164736,
+      "remaining_math_microbatches": 2611
+    },
+    {
+      "packed_positions_cap_per_rank": 1280,
+      "pairs": 1628,
+      "equal_width_pairs": 1108,
+      "extra_math_positions": 252288,
+      "remaining_math_microbatches": 2308
+    },
+    {
+      "packed_positions_cap_per_rank": 1536,
+      "pairs": 1753,
+      "equal_width_pairs": 1118,
+      "extra_math_positions": 305536,
+      "remaining_math_microbatches": 2183
+    }
+  ],
+  "observed": []
+}

@@ -1,0 +1,555 @@
+{
+  "base_sha256": "855f891fa861dbdf7adabeb7fb3e7605f5a155f45a4377bbd450800adeabc761",
+  "candidate_sha256": "7594897435e52f057950a46c41bb324bf24acad7e7e21754527ad720394cf734",
+  "base_algorithms": 25,
+  "candidate_algorithms": 63,
+  "scans": {
+    "qwen-backbone-gemms-fineweb.json": {
+      "shapes": 18,
+      "found": 7,
+      "new_or_changed": 7,
+      "same_algorithm": 0,
+      "estimated_saved_ms": 2.658918424129486
+    },
+    "qwen-backbone-gemms-math192.json": {
+      "shapes": 18,
+      "found": 15,
+      "new_or_changed": 12,
+      "same_algorithm": 3,
+      "estimated_saved_ms": 3.967800825238228
+    },
+    "qwen-backbone-gemms-math256.json": {
+      "shapes": 18,
+      "found": 15,
+      "new_or_changed": 14,
+      "same_algorithm": 1,
+      "estimated_saved_ms": 6.069330783963203
+    },
+    "qwen-backbone-gemms-math320.json": {
+      "shapes": 18,
+      "found": 14,
+      "new_or_changed": 14,
+      "same_algorithm": 0,
+      "estimated_saved_ms": 5.90157339131832
+    }
+  },
+  "candidate_comparisons": [
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_4096_2560_1024_ld_4096_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-fineweb.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_129",
+      "calls": 40,
+      "estimated_saved_ms": 0.21719738483428955
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_4096_1024_2560_ld_4096_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-fineweb.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_1843",
+      "calls": 40,
+      "estimated_saved_ms": 0.18859496116638183
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_4096_1024_2560_ld_2560_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-fineweb.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4007",
+      "calls": 39,
+      "estimated_saved_ms": 0.18330008554458618
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_4096_1024_ld_2560_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-fineweb.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_129",
+      "calls": 30,
+      "estimated_saved_ms": 0.1525466287136078
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_9216_397_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-fineweb.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_129",
+      "calls": 24,
+      "estimated_saved_ms": 0.7477112102508545
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_1024_4096_ld_2560_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-fineweb.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_1843",
+      "calls": 30,
+      "estimated_saved_ms": 0.15750039696693421
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_397_9216_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-fineweb.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2282",
+      "calls": 24,
+      "estimated_saved_ms": 1.012067756652832
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_9216_384_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": "Gemm_Hipblaslt_129",
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 80,
+      "estimated_saved_ms": 0.41680052757263186
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_8192_384_ld_2560_8192_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": "Gemm_Hipblaslt_129",
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 40,
+      "estimated_saved_ms": 0.2914009714126587
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_8192_384_2560_ld_2560_2560_8192"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": "Gemm_Hipblaslt_4183",
+      "selected": "Gemm_Hipblaslt_4688",
+      "calls": 40,
+      "estimated_saved_ms": 0.18820286750793458
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_9216_384_2560_ld_9216_2560_9216"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2356",
+      "calls": 40,
+      "estimated_saved_ms": 0.18000103473663331
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_4096_2560_384_ld_4096_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_68",
+      "calls": 40,
+      "estimated_saved_ms": 0.1971997880935669
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_2560_384_4096_ld_4096_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4015",
+      "calls": 40,
+      "estimated_saved_ms": 0.19379992485046388
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_9216_244_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_248",
+      "calls": 24,
+      "estimated_saved_ms": 1.0096821355819703
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_4096_384_ld_2560_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 30,
+      "estimated_saved_ms": 0.15539986073970793
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_4096_384_2560_ld_4096_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_1895",
+      "calls": 40,
+      "estimated_saved_ms": 0.1282000207901001
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_9216_244_2560_ld_2560_2560_9216"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4335",
+      "calls": 24,
+      "estimated_saved_ms": 0.11975914478302002
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_384_4096_ld_2560_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2282",
+      "calls": 30,
+      "estimated_saved_ms": 0.9424535518884659
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_4096_384_2560_ld_2560_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-math192.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4150",
+      "calls": 30,
+      "estimated_saved_ms": 0.14490099728107453
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_9216_512_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": "Gemm_Hipblaslt_129",
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 80,
+      "estimated_saved_ms": 1.1047824954986571
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_9216_512_2560_ld_2560_2560_9216"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4139",
+      "calls": 80,
+      "estimated_saved_ms": 0.3915939998626709
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_9216_2560_512_ld_9216_2560_9216"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": "Gemm_Hipblaslt_129",
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 40,
+      "estimated_saved_ms": 0.37019227027893065
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_8192_512_ld_2560_8192_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": "Gemm_Hipblaslt_129",
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 40,
+      "estimated_saved_ms": 0.4995917892456055
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_9216_512_2560_ld_9216_2560_9216"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_1895",
+      "calls": 40,
+      "estimated_saved_ms": 0.4241937208175659
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_2560_512_4096_ld_4096_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4150",
+      "calls": 40,
+      "estimated_saved_ms": 0.17440154314041137
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_4096_2560_512_ld_4096_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_68",
+      "calls": 40,
+      "estimated_saved_ms": 0.1733989143371582
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_4096_512_ld_2560_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 30,
+      "estimated_saved_ms": 0.20459443151950837
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_9216_260_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_129",
+      "calls": 24,
+      "estimated_saved_ms": 0.6523144855499268
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_4096_512_2560_ld_4096_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2113",
+      "calls": 40,
+      "estimated_saved_ms": 0.512391381263733
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_9216_260_2560_ld_2560_2560_9216"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4007",
+      "calls": 24,
+      "estimated_saved_ms": 0.10763925647735596
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_4096_512_2560_ld_2560_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4069",
+      "calls": 30,
+      "estimated_saved_ms": 0.14024826049804687
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_260_9216_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2269",
+      "calls": 24,
+      "estimated_saved_ms": 0.9065901403427123
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_512_4096_ld_2560_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math256.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2567",
+      "calls": 30,
+      "estimated_saved_ms": 0.4073980951309204
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_9216_640_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": "Gemm_Hipblaslt_129",
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 80,
+      "estimated_saved_ms": 0.663602409362793
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_640_9216_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2079",
+      "calls": 80,
+      "estimated_saved_ms": 1.0647953796386718
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_8192_640_ld_2560_8192_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": "Gemm_Hipblaslt_129",
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 40,
+      "estimated_saved_ms": 0.3757974195480347
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_9216_2560_640_ld_9216_2560_9216"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": "Gemm_Hipblaslt_129",
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 40,
+      "estimated_saved_ms": 0.2640015888214111
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_2560_640_9216_ld_9216_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4396",
+      "calls": 40,
+      "estimated_saved_ms": 0.21499732494354248
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_640_8192_ld_2560_8192_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2706",
+      "calls": 40,
+      "estimated_saved_ms": 0.4872036027908325
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_2560_640_4096_ld_4096_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4396",
+      "calls": 40,
+      "estimated_saved_ms": 0.21620110273361207
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_9216_402_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_129",
+      "calls": 24,
+      "estimated_saved_ms": 0.6343208827972412
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_TN",
+        "tn_9216_402_2560_ld_2560_2560_9216"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_4538",
+      "calls": 24,
+      "estimated_saved_ms": 0.18252220344543457
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_4096_640_2560_ld_4096_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_1873",
+      "calls": 40,
+      "estimated_saved_ms": 0.19259966850280763
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_2560_4096_640_ld_2560_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_323",
+      "calls": 30,
+      "estimated_saved_ms": 0.1796998608112335
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NT",
+        "nt_4096_2560_640_ld_4096_2560_4096"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_68",
+      "calls": 40,
+      "estimated_saved_ms": 0.18860053539276123
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_402_9216_ld_2560_9216_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2282",
+      "calls": 24,
+      "estimated_saved_ms": 1.0246807050704956
+    },
+    {
+      "signature": [
+        "GemmTunableOp_BFloat16_NN",
+        "nn_2560_640_4096_ld_2560_4096_2560"
+      ],
+      "shape": "qwen-backbone-gemms-math320.json",
+      "previous": null,
+      "selected": "Gemm_Hipblaslt_2567",
+      "calls": 30,
+      "estimated_saved_ms": 0.21255070745944976
+    }
+  ]
+}

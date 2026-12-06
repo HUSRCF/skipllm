@@ -1,0 +1,117 @@
+{
+  "archive_sha256": "29bccfb2af19353b6d88627baec03858e7bb4d5d7f5c23e1fd633fc761ba3a77",
+  "job": "screen-qwen-route-width-stress-20261204t0243z",
+  "pairs": [
+    {
+      "arms": [
+        "qwen-middle-dp4-1-route-base",
+        "qwen-middle-dp4-2-route-cache"
+      ],
+      "audit": {
+        "input_tokens": true,
+        "supervised_tokens": true,
+        "timed_steps": true,
+        "writer_pairs": true,
+        "sampled_weights_sha256": true,
+        "design": true,
+        "schedule": true,
+        "records": true,
+        "initial": true,
+        "final": true,
+        "fla": true
+      },
+      "work": {
+        "input_tokens": 363648,
+        "supervised_tokens": 218647,
+        "timed_steps": 16,
+        "writer_pairs": 0
+      },
+      "positions_per_second": [
+        4128.298673110515,
+        4162.288536796224
+      ],
+      "speedup_pct": 0.8233382896227992,
+      "speedup_with_cache_setup_pct": 0.7860691233311679,
+      "peak_reserved_gib": [
+        56.818359375,
+        56.822265625
+      ],
+      "peak_allocated_gib": [
+        null,
+        null
+      ],
+      "candidate_lookup_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_route_width_reads": [
+        78,
+        79,
+        72,
+        79
+      ],
+      "cache_setup_seconds": [
+        0,
+        0.032307116001902614
+      ]
+    },
+    {
+      "arms": [
+        "qwen-middle-dp4-4-route-base",
+        "qwen-middle-dp4-3-route-cache"
+      ],
+      "audit": {
+        "input_tokens": true,
+        "supervised_tokens": true,
+        "timed_steps": true,
+        "writer_pairs": true,
+        "sampled_weights_sha256": true,
+        "design": true,
+        "schedule": true,
+        "records": true,
+        "initial": true,
+        "final": true,
+        "fla": true
+      },
+      "work": {
+        "input_tokens": 363648,
+        "supervised_tokens": 218647,
+        "timed_steps": 16,
+        "writer_pairs": 0
+      },
+      "positions_per_second": [
+        4121.428496716379,
+        4166.082751796617
+      ],
+      "speedup_pct": 1.0834654808597355,
+      "speedup_with_cache_setup_pct": 1.0465479143104472,
+      "peak_reserved_gib": [
+        56.818359375,
+        56.822265625
+      ],
+      "peak_allocated_gib": [
+        null,
+        null
+      ],
+      "candidate_lookup_calls": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_route_width_reads": [
+        78,
+        79,
+        72,
+        79
+      ],
+      "cache_setup_seconds": [
+        0,
+        0.03189076200214913
+      ]
+    }
+  ],
+  "exact": true
+}

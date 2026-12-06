@@ -1,0 +1,74 @@
+{
+  "arms": {
+    "oracle-first": {
+      "timed_steps": 9,
+      "seconds": 55.67461643899878,
+      "input_tokens": 186496,
+      "supervised_tokens": 110270,
+      "input_tokens_per_second": 3349.7491662890716,
+      "supervised_tokens_per_second": 1980.6153513571116,
+      "max_reserved_gib": 53.498046875,
+      "sampled_weights_sha256": "385b5816558005d0558f0e8ac276253208cc75d8e512a09ee606dc8536b3b6bb"
+    },
+    "oracle-reused-first": {
+      "timed_steps": 9,
+      "seconds": 55.81837372500013,
+      "input_tokens": 186496,
+      "supervised_tokens": 110270,
+      "input_tokens_per_second": 3341.12206347695,
+      "supervised_tokens_per_second": 1975.514380681641,
+      "max_reserved_gib": 53.333984375,
+      "sampled_weights_sha256": "dae04a711bc859756b71212bbe1e0e60f0fb16a511a96eb8acbc013f9cf13d18"
+    },
+    "oracle-reused-last": {
+      "timed_steps": 9,
+      "seconds": 55.25866203999976,
+      "input_tokens": 186496,
+      "supervised_tokens": 110270,
+      "input_tokens_per_second": 3374.9640891594922,
+      "supervised_tokens_per_second": 1995.5242477673364,
+      "max_reserved_gib": 53.333984375,
+      "sampled_weights_sha256": "dae04a711bc859756b71212bbe1e0e60f0fb16a511a96eb8acbc013f9cf13d18"
+    },
+    "oracle-last": {
+      "timed_steps": 9,
+      "seconds": 55.71729946399864,
+      "input_tokens": 186496,
+      "supervised_tokens": 110270,
+      "input_tokens_per_second": 3347.1830435806232,
+      "supervised_tokens_per_second": 1979.098072964757,
+      "max_reserved_gib": 53.498046875,
+      "sampled_weights_sha256": "385b5816558005d0558f0e8ac276253208cc75d8e512a09ee606dc8536b3b6bb"
+    }
+  },
+  "pairs": [
+    {
+      "reference": "oracle-first",
+      "candidate": "oracle-reused-first",
+      "speed_ratio": 0.9974245525907008,
+      "max_abs_loss_changes": {
+        "math_deep_ce": 0.005810000000000037,
+        "math_inter_ce": 0.008630000000000027,
+        "math_short_ce": 0.012539999999999996,
+        "fineweb_1024_ce": 0.0019000000000000128,
+        "route_loss": 0.0013100000000000334
+      },
+      "reserved_gib_change": -0.1640625,
+      "same_sampled_final_weights": false
+    },
+    {
+      "reference": "oracle-last",
+      "candidate": "oracle-reused-last",
+      "speed_ratio": 1.0082998286072669,
+      "max_abs_loss_changes": {
+        "math_deep_ce": 0.005810000000000037,
+        "math_inter_ce": 0.008630000000000027,
+        "math_short_ce": 0.012539999999999996,
+        "fineweb_1024_ce": 0.0019000000000000128,
+        "route_loss": 0.0013100000000000334
+      },
+      "reserved_gib_change": -0.1640625,
+      "same_sampled_final_weights": false
+    }
+  ]
+}

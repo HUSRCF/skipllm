@@ -1,0 +1,1304 @@
+{
+  "kind": "math",
+  "shape": [
+    2,
+    192
+  ],
+  "baseline": {
+    "forward_ms": 133.10330200195312,
+    "backward_ms": 241.49066162109375,
+    "loss": 1.5212786197662354,
+    "supervised": 109,
+    "traced": false,
+    "deep": 0.3792067711506415,
+    "short": 2.7595713204200116,
+    "inter": 1.9082448416893636
+  },
+  "traced": {
+    "forward_ms": 281.5034484863281,
+    "backward_ms": 474.5062255859375,
+    "loss": 1.5212786197662354,
+    "supervised": 109,
+    "traced": true,
+    "deep": 0.3792067711506415,
+    "short": 2.7595713204200116,
+    "inter": 1.9082448416893636
+  },
+  "gemms": [
+    {
+      "op": "aten.mm.default",
+      "left": [
+        9216,
+        384
+      ],
+      "left_stride": [
+        1,
+        9216
+      ],
+      "right": [
+        384,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 80,
+      "ms": 18.238157972693443
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        9216
+      ],
+      "left_stride": [
+        9216,
+        1
+      ],
+      "right": [
+        9216,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 80,
+      "ms": 18.076236963272095
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        9216
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        9216,
+        1
+      ],
+      "calls": 80,
+      "ms": 17.785036012530327
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        248320,
+        109
+      ],
+      "left_stride": [
+        1,
+        248320
+      ],
+      "right": [
+        109,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 3,
+      "ms": 12.026131391525269
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        8192,
+        384
+      ],
+      "left_stride": [
+        1,
+        8192
+      ],
+      "right": [
+        384,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 40,
+      "ms": 11.334130004048347
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        2560,
+        384
+      ],
+      "left_stride": [
+        1,
+        2560
+      ],
+      "right": [
+        384,
+        9216
+      ],
+      "right_stride": [
+        9216,
+        1
+      ],
+      "out_stride": [
+        9216,
+        1
+      ],
+      "calls": 40,
+      "ms": 10.897486969828606
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        8192
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        8192,
+        1
+      ],
+      "calls": 40,
+      "ms": 9.35700099170208
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        9216
+      ],
+      "left_stride": [
+        9216,
+        1
+      ],
+      "right": [
+        9216,
+        2560
+      ],
+      "right_stride": [
+        1,
+        9216
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 40,
+      "ms": 8.84995898604393
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        8192
+      ],
+      "left_stride": [
+        8192,
+        1
+      ],
+      "right": [
+        8192,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 40,
+      "ms": 8.582117959856987
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        109,
+        248320
+      ],
+      "left_stride": [
+        248320,
+        1
+      ],
+      "right": [
+        248320,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 3,
+      "ms": 8.53587794303894
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        9216
+      ],
+      "right_stride": [
+        9216,
+        1
+      ],
+      "out_stride": [
+        9216,
+        1
+      ],
+      "calls": 40,
+      "ms": 8.157637000083923
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        2560,
+        384
+      ],
+      "left_stride": [
+        1,
+        2560
+      ],
+      "right": [
+        384,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "calls": 40,
+      "ms": 6.61842293292284
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        2560
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 40,
+      "ms": 6.313780948519707
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        9216,
+        244
+      ],
+      "left_stride": [
+        1,
+        9216
+      ],
+      "right": [
+        244,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 24,
+      "ms": 6.207867056131363
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        109,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        248320
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        248320,
+        1
+      ],
+      "calls": 3,
+      "ms": 5.668184876441956
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        4096,
+        384
+      ],
+      "left_stride": [
+        1,
+        4096
+      ],
+      "right": [
+        384,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 30,
+      "ms": 5.20866097509861
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        32
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        32,
+        1
+      ],
+      "calls": 60,
+      "ms": 5.10787095874548
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "calls": 40,
+      "ms": 4.900342985987663
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        9216
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        9216,
+        1
+      ],
+      "calls": 24,
+      "ms": 4.797141999006271
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        9216
+      ],
+      "left_stride": [
+        9216,
+        1
+      ],
+      "right": [
+        9216,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 24,
+      "ms": 4.626901999115944
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        32,
+        384
+      ],
+      "left_stride": [
+        1,
+        32
+      ],
+      "right": [
+        384,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 60,
+      "ms": 4.6201790031045675
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        32
+      ],
+      "left_stride": [
+        32,
+        1
+      ],
+      "right": [
+        32,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 60,
+      "ms": 4.222259996458888
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 30,
+      "ms": 4.1636999398469925
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        4096
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "calls": 30,
+      "ms": 3.7996969670057297
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        2560,
+        244
+      ],
+      "left_stride": [
+        1,
+        2560
+      ],
+      "right": [
+        244,
+        9216
+      ],
+      "right_stride": [
+        9216,
+        1
+      ],
+      "out_stride": [
+        9216,
+        1
+      ],
+      "calls": 12,
+      "ms": 3.6342560052871704
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        8192,
+        244
+      ],
+      "left_stride": [
+        1,
+        8192
+      ],
+      "right": [
+        244,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 12,
+      "ms": 2.9644929617643356
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        9216
+      ],
+      "left_stride": [
+        9216,
+        1
+      ],
+      "right": [
+        9216,
+        2560
+      ],
+      "right_stride": [
+        1,
+        9216
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 12,
+      "ms": 2.4444910138845444
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        8192
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        8192,
+        1
+      ],
+      "calls": 12,
+      "ms": 2.3030499815940857
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        2560,
+        244
+      ],
+      "left_stride": [
+        1,
+        2560
+      ],
+      "right": [
+        244,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "calls": 12,
+      "ms": 2.174729973077774
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        8192
+      ],
+      "left_stride": [
+        8192,
+        1
+      ],
+      "right": [
+        8192,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 12,
+      "ms": 2.155368998646736
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        1024,
+        384
+      ],
+      "left_stride": [
+        1,
+        1024
+      ],
+      "right": [
+        384,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 20,
+      "ms": 2.1480079777538776
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        9216
+      ],
+      "right_stride": [
+        9216,
+        1
+      ],
+      "out_stride": [
+        9216,
+        1
+      ],
+      "calls": 12,
+      "ms": 1.9686480313539505
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        1024
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        1024,
+        1
+      ],
+      "calls": 20,
+      "ms": 1.8273660019040108
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        1024
+      ],
+      "left_stride": [
+        1024,
+        1
+      ],
+      "right": [
+        1024,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 20,
+      "ms": 1.8089640066027641
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        2560
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 12,
+      "ms": 1.7576069980859756
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        4096,
+        244
+      ],
+      "left_stride": [
+        1,
+        4096
+      ],
+      "right": [
+        244,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 9,
+      "ms": 1.705129012465477
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        32,
+        244
+      ],
+      "left_stride": [
+        1,
+        32
+      ],
+      "right": [
+        244,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 18,
+      "ms": 1.6160089820623398
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        32
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        32,
+        1
+      ],
+      "calls": 18,
+      "ms": 1.5675290152430534
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        32
+      ],
+      "left_stride": [
+        32,
+        1
+      ],
+      "right": [
+        32,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 18,
+      "ms": 1.3100839965045452
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "calls": 12,
+      "ms": 1.2918430045247078
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        4096
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "calls": 9,
+      "ms": 1.2598470151424408
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 9,
+      "ms": 1.0918440073728561
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        1024
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        1024,
+        1
+      ],
+      "calls": 6,
+      "ms": 0.564642995595932
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        1024,
+        244
+      ],
+      "left_stride": [
+        1,
+        1024
+      ],
+      "right": [
+        244,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 6,
+      "ms": 0.5641639903187752
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        244,
+        1024
+      ],
+      "left_stride": [
+        1024,
+        1
+      ],
+      "right": [
+        1024,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 6,
+      "ms": 0.4766409993171692
+    },
+    {
+      "op": "aten.addmm.default",
+      "left": [
+        384,
+        1280
+      ],
+      "left_stride": [
+        1280,
+        1
+      ],
+      "right": [
+        1280,
+        1
+      ],
+      "right_stride": [
+        1,
+        1280
+      ],
+      "out_stride": [
+        1,
+        1
+      ],
+      "calls": 1,
+      "ms": 0.12911999225616455
+    },
+    {
+      "op": "aten.addmm.default",
+      "left": [
+        384,
+        2560
+      ],
+      "left_stride": [
+        2560,
+        1
+      ],
+      "right": [
+        2560,
+        1280
+      ],
+      "right_stride": [
+        1,
+        2560
+      ],
+      "out_stride": [
+        1280,
+        1
+      ],
+      "calls": 1,
+      "ms": 0.12208099663257599
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        1280
+      ],
+      "left_stride": [
+        1280,
+        1
+      ],
+      "right": [
+        1280,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 1,
+      "ms": 0.10512000322341919
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        1280,
+        384
+      ],
+      "left_stride": [
+        1,
+        1280
+      ],
+      "right": [
+        384,
+        2560
+      ],
+      "right_stride": [
+        2560,
+        1
+      ],
+      "out_stride": [
+        2560,
+        1
+      ],
+      "calls": 1,
+      "ms": 0.10224100202322006
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        384,
+        1
+      ],
+      "left_stride": [
+        1,
+        1
+      ],
+      "right": [
+        1,
+        1280
+      ],
+      "right_stride": [
+        1280,
+        1
+      ],
+      "out_stride": [
+        1280,
+        1
+      ],
+      "calls": 1,
+      "ms": 0.07807999849319458
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        1,
+        384
+      ],
+      "left_stride": [
+        1,
+        1
+      ],
+      "right": [
+        384,
+        1280
+      ],
+      "right_stride": [
+        1280,
+        1
+      ],
+      "out_stride": [
+        1280,
+        1
+      ],
+      "calls": 1,
+      "ms": 0.07728099822998047
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "gpu": "AMD Instinct MI250X / MI250",
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "rows": [
+    49152,
+    32768
+  ],
+  "layers": 4,
+  "weight_first": true,
+  "reference_first": {
+    "median_ms": 53.21996307373047,
+    "samples_ms": [
+      53.16212463378906,
+      53.21764373779297,
+      53.19316482543945,
+      53.196044921875,
+      53.22228240966797,
+      53.21540451049805,
+      53.21124267578125,
+      53.23412322998047,
+      53.25636291503906,
+      53.24004364013672,
+      53.23844528198242,
+      53.22980499267578
+    ],
+    "peak_allocated_gib": 6.09375
+  },
+  "variants": [
+    {
+      "projections": "down",
+      "queue_depth": 4,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 52.978919982910156,
+      "samples_ms": [
+        52.773319244384766,
+        53.95828628540039,
+        52.76259994506836,
+        52.83012008666992,
+        53.052520751953125,
+        53.6749267578125,
+        52.681800842285156,
+        53.167564392089844,
+        52.672359466552734,
+        53.09764099121094,
+        52.90531921386719,
+        53.80228805541992
+      ],
+      "peak_allocated_gib": 8.41796875
+    },
+    {
+      "projections": "down",
+      "queue_depth": 2,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 53.236764907836914,
+      "samples_ms": [
+        53.294124603271484,
+        53.06148147583008,
+        53.20740509033203,
+        52.77988052368164,
+        53.2661247253418,
+        53.140838623046875,
+        53.57380294799805,
+        53.42516326904297,
+        53.61220932006836,
+        52.999725341796875,
+        53.79444885253906,
+        52.96339797973633
+      ],
+      "peak_allocated_gib": 7.3671875
+    },
+    {
+      "projections": "down",
+      "queue_depth": 1,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 53.50252342224121,
+      "samples_ms": [
+        52.867401123046875,
+        53.528682708740234,
+        53.00355911254883,
+        53.25140380859375,
+        52.958919525146484,
+        53.74420928955078,
+        54.33317184448242,
+        53.47636413574219,
+        53.63492202758789,
+        54.773014068603516,
+        53.96660614013672,
+        53.41876220703125
+      ],
+      "peak_allocated_gib": 6.87890625
+    },
+    {
+      "projections": "down",
+      "queue_depth": 4,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 50.99386787414551,
+      "samples_ms": [
+        50.58002471923828,
+        50.859867095947266,
+        50.8814697265625,
+        50.892826080322266,
+        51.328670501708984,
+        50.956668853759766,
+        51.03106689453125,
+        51.63123321533203,
+        50.82146453857422,
+        51.108028411865234,
+        51.19602966308594,
+        51.08738708496094
+      ],
+      "peak_allocated_gib": 6.390625
+    },
+    {
+      "projections": "down",
+      "queue_depth": 2,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 51.21442985534668,
+      "samples_ms": [
+        50.27938461303711,
+        50.83042907714844,
+        51.73731231689453,
+        51.33491134643555,
+        51.672672271728516,
+        50.918907165527344,
+        51.31059265136719,
+        51.450111389160156,
+        50.86482620239258,
+        51.11826705932617,
+        50.958106994628906,
+        51.71635055541992
+      ],
+      "peak_allocated_gib": 6.46484375
+    },
+    {
+      "projections": "down",
+      "queue_depth": 1,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 51.210269927978516,
+      "samples_ms": [
+        51.331871032714844,
+        51.3067512512207,
+        50.869789123535156,
+        51.73875427246094,
+        52.088836669921875,
+        51.04146957397461,
+        51.11378860473633,
+        51.076026916503906,
+        51.67875289916992,
+        51.33203125,
+        51.04290771484375,
+        51.091068267822266
+      ],
+      "peak_allocated_gib": 6.5390625
+    },
+    {
+      "projections": "gate-up",
+      "queue_depth": 4,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 57.62167167663574,
+      "samples_ms": [
+        57.60487365722656,
+        57.660552978515625,
+        57.6109504699707,
+        57.57319259643555,
+        57.64663314819336,
+        57.64423370361328,
+        57.623592376708984,
+        57.633514404296875,
+        57.60631561279297,
+        57.59239196777344,
+        57.62199020385742,
+        57.62135314941406
+      ],
+      "peak_allocated_gib": 8.86328125
+    },
+    {
+      "projections": "gate-up",
+      "queue_depth": 2,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 57.61687088012695,
+      "samples_ms": [
+        57.54151153564453,
+        57.598793029785156,
+        57.59095764160156,
+        57.62023162841797,
+        57.662315368652344,
+        57.61351013183594,
+        57.61159133911133,
+        57.62071228027344,
+        57.62071228027344,
+        57.631431579589844,
+        57.58247375488281,
+        57.63847732543945
+      ],
+      "peak_allocated_gib": 7.8125
+    },
+    {
+      "projections": "gate-up",
+      "queue_depth": 1,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 57.59535598754883,
+      "samples_ms": [
+        57.543270111083984,
+        57.66055679321289,
+        57.5821533203125,
+        57.62359619140625,
+        57.60199737548828,
+        57.583274841308594,
+        57.62391662597656,
+        57.58071517944336,
+        57.57447052001953,
+        57.61255645751953,
+        57.628395080566406,
+        57.588714599609375
+      ],
+      "peak_allocated_gib": 7.32421875
+    },
+    {
+      "projections": "gate-up",
+      "queue_depth": 4,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 52.72867965698242,
+      "samples_ms": [
+        52.64516067504883,
+        52.72052001953125,
+        52.70643997192383,
+        52.73155975341797,
+        52.7378044128418,
+        52.72755813598633,
+        52.70964050292969,
+        52.74692153930664,
+        52.729801177978516,
+        52.73524475097656,
+        52.70083999633789,
+        52.7742805480957
+      ],
+      "peak_allocated_gib": 6.8359375
+    },
+    {
+      "projections": "gate-up",
+      "queue_depth": 2,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 52.72908020019531,
+      "samples_ms": [
+        52.646278381347656,
+        52.7470817565918,
+        52.719398498535156,
+        52.739078521728516,
+        52.738922119140625,
+        52.71044158935547,
+        52.732200622558594,
+        52.778602600097656,
+        52.71427917480469,
+        52.722923278808594,
+        52.738441467285156,
+        52.72595977783203
+      ],
+      "peak_allocated_gib": 6.91015625
+    },
+    {
+      "projections": "gate-up",
+      "queue_depth": 1,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 52.746681213378906,
+      "samples_ms": [
+        52.6482048034668,
+        52.76084518432617,
+        52.73076248168945,
+        52.75156021118164,
+        52.7248420715332,
+        52.74180221557617,
+        52.766605377197266,
+        52.717002868652344,
+        52.78884506225586,
+        52.76404571533203,
+        52.7331657409668,
+        52.77604293823242
+      ],
+      "peak_allocated_gib": 6.984375
+    },
+    {
+      "projections": "both",
+      "queue_depth": 4,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 58.62152290344238,
+      "samples_ms": [
+        58.43576431274414,
+        58.68904495239258,
+        58.04808044433594,
+        58.81144332885742,
+        58.49560546875,
+        58.6346435546875,
+        58.81512451171875,
+        58.410484313964844,
+        58.817527770996094,
+        58.60184860229492,
+        58.608402252197266,
+        58.69320297241211
+      ],
+      "peak_allocated_gib": 9.30859375
+    },
+    {
+      "projections": "both",
+      "queue_depth": 2,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 58.6390438079834,
+      "samples_ms": [
+        58.770484924316406,
+        58.3839225769043,
+        58.849849700927734,
+        58.695281982421875,
+        58.699764251708984,
+        58.58280563354492,
+        58.74824905395508,
+        58.72408676147461,
+        58.018165588378906,
+        58.468082427978516,
+        58.39016342163086,
+        58.257198333740234
+      ],
+      "peak_allocated_gib": 8.2578125
+    },
+    {
+      "projections": "both",
+      "queue_depth": 1,
+      "staged": true,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 58.53224563598633,
+      "samples_ms": [
+        58.48456573486328,
+        58.69384765625,
+        58.37960433959961,
+        58.71864700317383,
+        62.312110900878906,
+        58.768409729003906,
+        58.46520233154297,
+        58.661048889160156,
+        58.55032730102539,
+        58.45496368408203,
+        58.506805419921875,
+        58.514163970947266
+      ],
+      "peak_allocated_gib": 7.76953125
+    },
+    {
+      "projections": "both",
+      "queue_depth": 4,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 51.56851577758789,
+      "samples_ms": [
+        50.73571014404297,
+        50.530433654785156,
+        51.58867645263672,
+        52.472042083740234,
+        51.52995681762695,
+        51.54835510253906,
+        52.15924072265625,
+        51.76483917236328,
+        52.15843963623047,
+        52.34836196899414,
+        50.801631927490234,
+        50.96099090576172
+      ],
+      "peak_allocated_gib": 7.28125
+    },
+    {
+      "projections": "both",
+      "queue_depth": 2,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 51.4901180267334,
+      "samples_ms": [
+        51.49187469482422,
+        50.69267272949219,
+        52.86100769042969,
+        51.48836135864258,
+        51.132354736328125,
+        52.605804443359375,
+        51.29571533203125,
+        50.98019027709961,
+        51.65555953979492,
+        51.51203918457031,
+        50.98579025268555,
+        51.89731979370117
+      ],
+      "peak_allocated_gib": 7.35546875
+    },
+    {
+      "projections": "both",
+      "queue_depth": 1,
+      "staged": false,
+      "bitwise_equal": {
+        "input_gradients": true,
+        "raw_weight_gradients": true,
+        "updated_weights": true,
+        "exp_avg": true,
+        "exp_avg_sq": true
+      },
+      "median_ms": 51.270437240600586,
+      "samples_ms": [
+        50.57155227661133,
+        51.20307540893555,
+        51.18771743774414,
+        51.22803497314453,
+        51.300201416015625,
+        51.32947540283203,
+        51.18867492675781,
+        51.45699691772461,
+        51.38547897338867,
+        51.475399017333984,
+        51.27779769897461,
+        51.26307678222656
+      ],
+      "peak_allocated_gib": 7.4296875
+    }
+  ],
+  "reference_last": {
+    "median_ms": 53.29045104980469,
+    "samples_ms": [
+      53.21061325073242,
+      53.3072509765625,
+      53.312530517578125,
+      53.308692932128906,
+      53.29397201538086,
+      53.25157165527344,
+      53.320213317871094,
+      53.306610107421875,
+      53.286930084228516,
+      53.245330810546875,
+      53.279090881347656,
+      53.27141189575195
+    ],
+    "peak_allocated_gib": 7.4296875
+  }
+}

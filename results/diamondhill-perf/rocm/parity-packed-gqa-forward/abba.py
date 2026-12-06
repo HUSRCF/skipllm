@@ -18,7 +18,20 @@ DESIGN_KEYS = ("compatible", "steps", "stable", "batch_tokens", "parameters", "p
 HASH_KEYS = ("before_sha256", "gradient_sha256", "after_sha256", "moment_sha256")
 TIME_KEYS = {"seconds", "active_seconds", "tps"}
 DISPATCH_KEYS = ("gate_up_dispatches", "fused_query_delta_dispatches", "scheduled_query_delta_dispatches",
-                 "persistent_kv_b48_calls")
+                 "persistent_kv_b48_calls", "ffn_deferred_gemms", "ffn_buffers_isolated", "ffn_deferred_down_only",
+                 "fused_vocab_rows", "column_vocab_projections", "column_vocab_refreshes", "vector_swiglu_batches",
+                 "ffn_weight_gemms_at_attention", "ffn_input_stream_priority", "ffn_weight_stream_priority",
+                 "ffn_weight_queue_depth", "ffn_input_before_wait", "ffn_gate_up_weight_solution",
+                 "ffn_gate_up_weight_calls", "ffn_partial_storage_bytes", "ffn_forward_reuse_graphs",
+                 "ffn_backward_reuse_graphs", "ffn_backward_guarded_buffers", "ffn_uses_shared_side_stream",
+                 "wide_swiglu_tile", "reciprocal_swiglu",
+                 "residual_boundary_mode", "residual_deferred_blocks",
+                 "vocab_stage_refreshes", "vocab_stage_uses", "vocab_logits_allocations", "vocab_unit_scale_checks",
+                 "mixed_gate_up_adds", "mixed_vocab_adds",
+                 "vocab_deferred_weight_gemms", "vocab_deferred_weight_joins", "vocab_early_deep_slabs",
+                 "reader_kv_mode", "reader_kv_dispatches", "reader_kv_completed_banks", "reader_kv_prequery_events",
+                 "reader_kv_shared_stream_requests", "reader_kv_writer_waits", "reader_kv_side_dispatches",
+                 "reader_kv_side_to_main")
 
 
 def read(path):
@@ -116,6 +129,94 @@ def verify_dispatch(candidate, mode):
         expected = {"scheduled_query_delta_dispatches": full}
     elif mode == "native-aot-kv-persistent":
         expected = {"persistent_kv_b48_calls": full.get("48")}
+    elif mode in {"native-aot-deferred-ffn-grad", "native-aot-deferred-down-grad",
+                  "native-aot-deferred-exact-stack", "native-aot-deferred-attention-grad",
+                  "native-aot-deferred-depth4-grad",
+                  "native-aot-deferred-priority-main-grad", "native-aot-deferred-priority-weight-grad"}:
+        shape = design["compatible"]["shape"]
+        batches = sum(full.values()) // (shape["layers"] + shape["keep_tail"])
+        projections = 1 if mode == "native-aot-deferred-down-grad" else 2
+        expected = {"ffn_deferred_gemms": projections * (shape["layers"] - shape["keep_tail"]) * batches,
+                    "ffn_buffers_isolated": True}
+        if projections == 1:
+            expected["ffn_deferred_down_only"] = True
+        if mode == "native-aot-deferred-exact-stack":
+            chunks = 2 * design["batch_tokens"] * design["steps"] // 16384
+            expected.update(fused_vocab_rows={"8192": 0, "16384": chunks}, column_vocab_projections=chunks,
+                            column_vocab_refreshes=design["steps"], vector_swiglu_batches=full)
+        if mode == "native-aot-deferred-attention-grad" and not trace.get("ffn_weight_gemms_at_attention"):
+            raise ValueError(f"No FFN GEMMs were submitted at an attention boundary in {candidate['path']}")
+        if mode == "native-aot-deferred-priority-main-grad":
+            expected["ffn_input_stream_priority"] = -1
+        if mode == "native-aot-deferred-priority-weight-grad":
+            expected["ffn_weight_stream_priority"] = -1
+        if mode == "native-aot-deferred-depth4-grad":
+            expected["ffn_weight_queue_depth"] = 4
+    elif mode.startswith("native-aot-reader-kv-"):
+        shape = design["compatible"]["shape"]
+        batches = sum(full.values()) // (shape["layers"] + shape["keep_tail"])
+        kv_mode = mode.removeprefix("native-aot-reader-kv-")
+        for suffix in ("-swiglu", "-reciprocal", "-early", "-input-first", "-dw670",
+                       "-residual-separate", "-residual-merged", "-reuse-partial", "-vocab-staged",
+                       "-vocab-unit-scale", "-vocab-staged-unit-scale", "-vocab-ce4", "-forward-reuse",
+                       "-vocab-ce4-staged-unit-scale", "-vocab-ce4-mixed-gradient", "-guarded-reuse", "-common-stream",
+                       "-vocab-ce4-defer-weight1", "-vocab-ce4-defer-weight2", "-vocab-ce4-deep-first",
+                       "-vocab-ce4-writer-wait", "-vocab-ce4-side-first6", "-vocab-ce4-side-middle14"):
+            kv_mode = kv_mode.removesuffix(suffix)
+        calls = (shape["layers"] - shape["split"] + shape["keep_tail"]) * batches
+        expected = dict(reader_kv_mode=kv_mode, reader_kv_completed_banks=batches, reader_kv_dispatches=calls)
+        if mode.endswith("-swiglu"):
+            expected.update(wide_swiglu_tile=True, vector_swiglu_batches=full)
+        elif mode.endswith("-reciprocal"):
+            expected.update(reciprocal_swiglu=True, vector_swiglu_batches=full)
+        elif mode.endswith("-early"):
+            expected["reader_kv_prequery_events"] = calls
+        elif mode.endswith(("-side-first6", "-side-middle14")):
+            count = 6 if mode.endswith("-side-first6") else 14
+            expected.update(reader_kv_side_dispatches=count * batches, reader_kv_side_to_main=batches)
+        elif mode.endswith("-common-stream"):
+            expected.update(ffn_uses_shared_side_stream=True, reader_kv_shared_stream_requests=1,
+                            ffn_deferred_gemms=2 * (shape["layers"] - shape["keep_tail"]) * batches)
+        elif mode.endswith("-input-first"):
+            expected["ffn_input_before_wait"] = True
+        elif mode.endswith("-dw670"):
+            layers, tail = shape["layers"], shape["keep_tail"]
+            weight_calls = full["48"] * (layers - tail) // (layers + tail)
+            expected.update(ffn_gate_up_weight_solution=670, ffn_gate_up_weight_calls=weight_calls)
+        elif mode.endswith("-residual-merged"):
+            expected.update(residual_boundary_mode="merged", residual_deferred_blocks=shape["layers"] - 2)
+        elif mode.endswith("-reuse-partial"):
+            expected["ffn_partial_storage_bytes"] = 4 * shape["ffn_hidden"] * shape["width"]
+        elif mode.endswith(("-forward-reuse", "-guarded-reuse")):
+            backward = mode.endswith("-guarded-reuse")
+            graph_key = "ffn_backward_reuse_graphs" if backward else "ffn_forward_reuse_graphs"
+            graphs = trace.get(graph_key) or {}
+            if not (graphs.get("forward") and graphs.get("backward")):
+                raise ValueError(f"Missing forward or backward compilation in {candidate['path']}")
+            if backward and not trace.get("ffn_backward_guarded_buffers"):
+                raise ValueError(f"No opaque operator storage was protected in {candidate['path']}")
+        elif mode.endswith(("-vocab-staged", "-vocab-staged-unit-scale", "-vocab-ce4-staged-unit-scale")):
+            expected.update(vocab_stage_refreshes=design["steps"], vocab_stage_uses=2 * batches,
+                            vocab_logits_allocations=1)
+            if mode.endswith("-unit-scale"):
+                expected["vocab_unit_scale_checks"] = batches
+        elif mode.endswith("-vocab-unit-scale"):
+            expected["vocab_unit_scale_checks"] = batches
+        if mode.endswith(("-vocab-ce4", "-vocab-ce4-staged-unit-scale", "-vocab-ce4-mixed-gradient",
+                          "-vocab-ce4-defer-weight1", "-vocab-ce4-defer-weight2", "-vocab-ce4-deep-first",
+                          "-vocab-ce4-writer-wait")):
+            chunks = 2 * design["batch_tokens"] * design["steps"] // 16384
+            expected["fused_vocab_rows"] = {"8192": 0, "16384": chunks}
+            if mode.endswith("-mixed-gradient"):
+                expected.update(mixed_gate_up_adds=(batches - design["steps"]) * (shape["layers"] - shape["keep_tail"]),
+                                mixed_vocab_adds=chunks - batches)
+            elif "-defer-weight" in mode:
+                expected.update(vocab_deferred_weight_gemms=batches * int(mode[-1]),
+                                vocab_deferred_weight_joins=batches)
+            elif mode.endswith("-deep-first"):
+                expected["vocab_early_deep_slabs"] = batches
+            elif mode.endswith("-writer-wait"):
+                expected["reader_kv_writer_waits"] = batches
     else:
         return
     if any(not count or trace.get(key) != count for key, count in expected.items()):
@@ -171,13 +272,17 @@ def run(args):
         prefix = f"{args.label}-{index}"
         output = WORKDIR / RUNS / f"{prefix}-{args.steps}-{args.seed}-hip{args.hip}-{mode}"
         if output.exists():
-            raise FileExistsError(output)
-        subprocess.run(["bash", "-s", "--", args.hip, mode], input=runner, check=True,
-                       env={**environment, "RUN_PREFIX": prefix, "STEPS": str(args.steps), "SEED": str(args.seed),
-                            "WARMUP": str(args.warmup), "MICRO_BATCH": "48"})
-        if device_identity(args.hip) != device or overlay_identity(overlay) != overlay_sources:
-            raise RuntimeError("The selected OAM or probe sources changed during the run")
-        (output / "timing-device.json").write_text(json.dumps(identity, indent=2) + "\n")
+            if not args.resume:
+                raise FileExistsError(output)
+            if artifact(output)["identity"] != identity:
+                raise ValueError(f"The finished arm used a different device, runner, or overlay in {output}")
+        else:
+            subprocess.run(["bash", "-s", "--", args.hip, mode], input=runner, check=True,
+                           env={**environment, "RUN_PREFIX": prefix, "STEPS": str(args.steps), "SEED": str(args.seed),
+                                "WARMUP": str(args.warmup), "MICRO_BATCH": "48"})
+            if device_identity(args.hip) != device or overlay_identity(overlay) != overlay_sources:
+                raise RuntimeError("The selected OAM or probe sources changed during the run")
+            (output / "timing-device.json").write_text(json.dumps(identity, indent=2) + "\n")
         paths.append(output)
         if len(paths) == 2:
             pair = report(paths, args.candidate)
@@ -204,6 +309,7 @@ def main():
     live.add_argument("--control", default="native-aot-shared-query")
     live.add_argument("--candidate", required=True)
     live.add_argument("--out", type=Path, required=True)
+    live.add_argument("--resume", action="store_true", help="Reuse verified complete arms from a stopped runner")
     args = parser.parse_args()
     if args.command == "run" and not (0 < args.warmup < args.steps <= 32
                                        and re.fullmatch(r"[a-zA-Z0-9_-]+", args.label)):

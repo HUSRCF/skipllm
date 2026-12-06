@@ -1,0 +1,215 @@
+{
+  "control": {
+    "trace": "195787_kernel_trace.csv",
+    "step_ms": 11285.151417,
+    "gpu_busy_ms": 11219.692917,
+    "gpu_span_ms": 11284.372778,
+    "all_categories": {
+      "gemm": {
+        "ms": 9768.943428000057,
+        "calls": 7122
+      },
+      "attention": {
+        "ms": 1881.7419850000003,
+        "calls": 1716
+      },
+      "swiglu": {
+        "ms": 710.9694100000007,
+        "calls": 858
+      },
+      "rms_norm": {
+        "ms": 671.4043229999995,
+        "calls": 1694
+      },
+      "other": {
+        "ms": 565.1522380000084,
+        "calls": 10184
+      },
+      "vocabulary_cross_entropy": {
+        "ms": 355.71391400000005,
+        "calls": 128
+      }
+    },
+    "queue_groups": {
+      "1": {
+        "gemm": {
+          "ms": 6986.04461100001,
+          "calls": 6396
+        },
+        "attention": {
+          "ms": 1881.7419850000003,
+          "calls": 1716
+        },
+        "swiglu": {
+          "ms": 710.9694100000007,
+          "calls": 858
+        },
+        "rms_norm": {
+          "ms": 671.4043229999995,
+          "calls": 1694
+        },
+        "other": {
+          "ms": 447.0277560000155,
+          "calls": 9458
+        },
+        "vocabulary_cross_entropy": {
+          "ms": 355.71391400000005,
+          "calls": 128
+        }
+      },
+      "4": {
+        "gemm": {
+          "ms": 2782.8988169999993,
+          "calls": 726
+        },
+        "other": {
+          "ms": 118.12448199999972,
+          "calls": 726
+        }
+      }
+    },
+    "primary_queue": "1",
+    "primary_ms": 11042.771076,
+    "secondary_ms": 2900.567115,
+    "queue_overlap_ms": 2723.645274,
+    "secondary_gemm_ms": 2782.898817,
+    "secondary_gemm_count": 726,
+    "secondary_gemm_overlapped_ms": 2611.127235,
+    "secondary_gemm_overlap_ms_by_category": {
+      "other": 0.415343,
+      "rms_norm": 306.203376,
+      "gemm": 1863.982916,
+      "attention": 0.0,
+      "swiglu": 441.318142,
+      "vocabulary_cross_entropy": 0.0
+    },
+    "reader_kv": {
+      "all_calls": 429,
+      "side_calls": 0,
+      "side_ms": 0.0,
+      "all_ms": 912.924042,
+      "overlap_with_main_ms": 0.0,
+      "overlap_with_ffn_weight_ms": 0.0,
+      "overlap_with_main_by_category": {
+        "other": 0.0,
+        "rms_norm": 0.0,
+        "gemm": 0.0,
+        "attention": 0.0,
+        "swiglu": 0.0,
+        "vocabulary_cross_entropy": 0.0
+      }
+    }
+  },
+  "candidate": {
+    "trace": "197086_kernel_trace.csv",
+    "step_ms": 11365.682221,
+    "gpu_busy_ms": 11300.128906,
+    "gpu_span_ms": 11364.723725,
+    "all_categories": {
+      "gemm": {
+        "ms": 10293.19840099999,
+        "calls": 7122
+      },
+      "attention": {
+        "ms": 2066.740064999996,
+        "calls": 1716
+      },
+      "rms_norm": {
+        "ms": 751.9632010000008,
+        "calls": 1694
+      },
+      "swiglu": {
+        "ms": 721.5872959999989,
+        "calls": 858
+      },
+      "other": {
+        "ms": 619.8765020000036,
+        "calls": 10184
+      },
+      "vocabulary_cross_entropy": {
+        "ms": 355.783081,
+        "calls": 128
+      }
+    },
+    "queue_groups": {
+      "4": {
+        "gemm": {
+          "ms": 7439.401747000035,
+          "calls": 6396
+        },
+        "attention": {
+          "ms": 1390.759580999999,
+          "calls": 1485
+        },
+        "rms_norm": {
+          "ms": 751.9632010000008,
+          "calls": 1694
+        },
+        "swiglu": {
+          "ms": 721.5872959999989,
+          "calls": 858
+        },
+        "other": {
+          "ms": 447.0159370000158,
+          "calls": 9018
+        },
+        "vocabulary_cross_entropy": {
+          "ms": 355.783081,
+          "calls": 128
+        }
+      },
+      "2": {
+        "gemm": {
+          "ms": 2853.7966540000048,
+          "calls": 726
+        },
+        "other": {
+          "ms": 118.71099699999976,
+          "calls": 726
+        }
+      },
+      "1": {
+        "attention": {
+          "ms": 675.9804839999998,
+          "calls": 231
+        },
+        "other": {
+          "ms": 54.14956799999991,
+          "calls": 440
+        }
+      }
+    },
+    "primary_queue": "4",
+    "primary_ms": 11098.113191,
+    "secondary_ms": 3702.09859,
+    "queue_overlap_ms": 3500.082875,
+    "secondary_gemm_ms": 2853.796654,
+    "secondary_gemm_count": 726,
+    "secondary_gemm_overlapped_ms": 2681.929049,
+    "secondary_gemm_overlap_ms_by_category": {
+      "other": 0.417008,
+      "rms_norm": 307.110803,
+      "gemm": 1922.649004,
+      "attention": 0.444642,
+      "swiglu": 451.768425,
+      "vocabulary_cross_entropy": 0.0
+    },
+    "reader_kv": {
+      "all_calls": 429,
+      "side_calls": 231,
+      "side_ms": 675.980484,
+      "all_ms": 1097.405962,
+      "overlap_with_main_ms": 652.044199,
+      "overlap_with_ffn_weight_ms": 0.0,
+      "overlap_with_main_by_category": {
+        "other": 26.711386,
+        "rms_norm": 171.90969,
+        "gemm": 453.735396,
+        "attention": 0.0,
+        "swiglu": 0.0,
+        "vocabulary_cross_entropy": 0.0
+      }
+    }
+  },
+  "remote_run": "screen-reader-kv-trace-20261203t211748z"
+}

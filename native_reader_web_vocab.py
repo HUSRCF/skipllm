@@ -45,6 +45,16 @@ class PackedVocabularyCE:
     def project(self, hidden, weight, logits):
         torch.mm(hidden, weight.T, out=logits)
 
+    def cast_weight(self, weight):
+        return weight.bfloat16()
+
+    def allocate_logits(self, hidden, rows):
+        return torch.empty_strided((rows, self.vocab), (self.stride, 1),
+                                   device=hidden.device, dtype=torch.bfloat16)
+
+    def add_weight_gradient(self, accumulator, partial):
+        accumulator.add_(partial)
+
     def advance(self, hidden, weight, labels, chunk, scale, weight_gradient):
         if (not hidden.is_cuda or not torch.is_autocast_enabled("cuda")
                 or torch.get_autocast_dtype("cuda") != torch.bfloat16
@@ -52,7 +62,7 @@ class PackedVocabularyCE:
                 or not labels.is_contiguous() or labels.dtype != torch.int64):
             return advance_ce(hidden, weight, labels, self.reference, chunk, scale, weight_gradient)
 
-        source, cast_weight = hidden.bfloat16(), weight.bfloat16()
+        source, cast_weight = hidden.bfloat16(), self.cast_weight(weight)
         nll = torch.empty_like(labels, dtype=torch.float32)
         hidden_gradient = torch.empty_like(hidden)
         coefficient = scale / labels.numel()
@@ -60,8 +70,7 @@ class PackedVocabularyCE:
         if forward_chunk < chunk or forward_chunk % chunk:
             raise ValueError("The vocabulary forward chunk must be a multiple of the gradient chunk")
         slab_rows = min(forward_chunk, labels.numel())
-        slab = torch.empty_strided((slab_rows, self.vocab), (self.stride, 1),
-                                   device=hidden.device, dtype=torch.bfloat16)
+        slab = self.allocate_logits(hidden, slab_rows)
         for start in reversed(range(0, labels.numel(), forward_chunk)):
             count = min(forward_chunk, labels.numel() - start)
             region = slice(start, start + count)
@@ -79,8 +88,7 @@ class PackedVocabularyCE:
                 if weight_gradient is None:
                     weight_gradient = dw.float()
                 else:
-                    # ATen promotes the BF16 partial in the FP32 add.
-                    weight_gradient.add_(dw)
+                    self.add_weight_gradient(weight_gradient, dw)
         return nll, hidden_gradient, weight_gradient
 
 

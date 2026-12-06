@@ -23,11 +23,42 @@ from transformers.models.qwen3_5 import modeling_qwen3_5 as qwen_kernels
 from native_reader_qwen35 import Qwen35ReaderLM
 
 
+def adamw_decay_groups(parameters, weight_decay):
+    """Keep affine and recurrence parameters out of AdamW weight decay."""
+    decay, no_decay = [], []
+    for parameter in parameters:
+        if parameter.requires_grad:
+            (decay if parameter.ndim >= 2 else no_decay).append(parameter)
+    return [
+        {"params": group, "weight_decay": rate}
+        for group, rate in ((decay, weight_decay), (no_decay, 0.0)) if group
+    ]
+
+
+def load_fp32_master_state_dict(optimizer, state_dict, *, offload_cpu=False):
+    """Restore parameter groups without letting Optimizer cast FP32 state to replica dtype."""
+    torch.optim.Optimizer.load_state_dict(optimizer, {**state_dict, "state": {}})
+    saved_states = state_dict["state"]
+    for saved_group, group in zip(state_dict["param_groups"], optimizer.param_groups, strict=True):
+        for index, parameter in zip(saved_group["params"], group["params"], strict=True):
+            if index not in saved_states:
+                continue
+            device = torch.device("cpu") if offload_cpu else parameter.device
+            optimizer.state[parameter] = {
+                name: value.detach().to(device=device, dtype=torch.float32, copy=True)
+                if torch.is_tensor(value) else value
+                for name, value in saved_states[index].items()
+            }
+
+
 class FP32MasterAdamW(torch.optim.Optimizer):
     """Update only the owning ZeRO rank's FP32 master from the BF16 replica's gradient."""
 
     def __init__(self, params, lr, betas, weight_decay=.01, eps=1e-8):
         super().__init__(params, dict(lr=lr, betas=betas, weight_decay=weight_decay, eps=eps))
+
+    def load_state_dict(self, state_dict):
+        load_fp32_master_state_dict(self, state_dict)
 
     @torch.no_grad()
     def step(self):
@@ -39,6 +70,10 @@ class FP32MasterAdamW(torch.optim.Optimizer):
                     state.update(master=p.float(), exp_avg=torch.zeros_like(p, dtype=torch.float32),
                                  exp_avg_sq=torch.zeros_like(p, dtype=torch.float32),
                                  step=torch.zeros((), device=p.device, dtype=torch.float32))
+                elif state["step"].device != p.device:
+                    # ZeRO restores scalar state on CPU; fused AdamW reads it on the parameter device.
+                    for name, value in state.items():
+                        state[name] = value.to(device=p.device, non_blocking=True)
             masters = [state["master"] for state in states]
             if masters:
                 adamw(masters, [p.grad.float() for p in replicas], [s["exp_avg"] for s in states],
@@ -183,17 +218,59 @@ def packed_fla_convolution(x, weight, bias, activation, offsets, offsets_cpu):
     return (F.silu(value) if activation else value).transpose(1, 2)
 
 
-def configure_fla_convolution(teacher, student):
+class StockForwardFlaBackward(torch.autograd.Function):
+    """Preserve the PyTorch Conv1d forward and use the FLA linear backward."""
+
+    @staticmethod
+    def forward(ctx, x, weight, bias):
+        value = F.conv1d(x, weight.unsqueeze(1), bias, padding=weight.shape[-1] - 1,
+                         groups=x.shape[1])[..., :x.shape[2]]
+        ctx.save_for_backward(x, weight, bias)
+        return value
+
+    @staticmethod
+    def backward(ctx, gradient):
+        from fla.modules.causal_conv1d.ops import causal_conv1d_bwd
+
+        x, weight, bias = ctx.saved_tensors
+        dx, dw, db, *_ = causal_conv1d_bwd(x.transpose(1, 2), gradient.transpose(1, 2),
+                                         None, weight=weight, bias=bias)
+        return dx.transpose(1, 2), dw, db
+
+
+def stock_forward_fla_backward(hidden_states=None, weight=None, bias=None, activation=None, *, x=None,
+                               seq_idx=None, cu_seq_lens_q=None, **kwargs):
+    if seq_idx is not None or cu_seq_lens_q is not None or activation not in (None, "silu", "swish"):
+        raise ValueError("FLA backward with stock forward expects rectangular convolution with optional SiLU")
+    x = hidden_states if x is None else x
+    value = StockForwardFlaBackward.apply(x, weight, bias)
+    return F.silu(value) if activation else value
+
+
+def configure_fla_convolution(teacher, student=None, *, implementation=fla_convolution):
     """Select FLA convolution and return the previous callables for parity checks."""
     swapped = []
-    for block in (*teacher.modules(), *student.modules()):
+    models = (teacher,) if student is None else (teacher, student)
+    for block in dict.fromkeys(block for model in models for block in model.modules()):
         if hasattr(block, "causal_conv1d_fn"):
             swapped.append((block, "causal_conv1d_fn", block.causal_conv1d_fn))
-            block.causal_conv1d_fn = fla_convolution
+            block.causal_conv1d_fn = implementation
     if not swapped:
         swapped.append((qwen_kernels, "causal_conv1d_fn", qwen_kernels.causal_conv1d_fn))
-        qwen_kernels.causal_conv1d_fn = fla_convolution
+        qwen_kernels.causal_conv1d_fn = implementation
     return swapped
+
+
+def supports_packed_delta(block):
+    """Check that convolution and recurrence both consume sequence boundaries."""
+    convolution = getattr(block, "causal_conv1d_fn", None)
+    recurrence = getattr(block, "chunk_gated_delta_rule", None)
+    if type(block) is qwen_kernels.Qwen3_5GatedDeltaNet and not hasattr(block, "chunk_gated_delta_rule"):
+        # Newer Transformers dispatches both kernels through module functions.
+        convolution = qwen_kernels.causal_conv1d_fn
+        recurrence = qwen_kernels.torch_chunk_gated_delta_rule
+    return (convolution is fla_convolution
+            and getattr(recurrence, "__module__", None) == "fla.ops.gated_delta_rule.chunk")
 
 
 def compile_delta_layers(layers, *, dynamic=False):

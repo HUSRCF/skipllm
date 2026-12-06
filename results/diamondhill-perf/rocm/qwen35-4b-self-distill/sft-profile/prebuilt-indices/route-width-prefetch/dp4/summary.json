@@ -1,0 +1,319 @@
+{
+  "archive_sha256": "d629bf26f3381178056c260768d3e36fb5bf885effd90073610f20054dc61e50",
+  "hip": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "route": [
+    {
+      "control": "qwen-middle-dp4-1-route-base",
+      "candidate": "qwen-middle-dp4-2-route-prefetch",
+      "work": {
+        "timed_steps": 14,
+        "input_tokens": 286080,
+        "supervised_tokens": 168601,
+        "writer_pairs": 0
+      },
+      "elapsed_seconds": [
+        72.37480598300317,
+        72.06216522400064
+      ],
+      "speedup_pct": 0.43384868887954564,
+      "speedup_counting_cache_setup_pct": 0.43384868887954564,
+      "positions_per_second": [
+        3952.756710217425,
+        3969.905693379301
+      ],
+      "peak_reserved_gib": [
+        54.748046875,
+        54.748046875
+      ],
+      "curves_equal": true,
+      "initial_and_final_evaluation_equal": true,
+      "sampled_weights_equal": true,
+      "prefetched_route_widths": [
+        68,
+        70,
+        67,
+        72
+      ],
+      "cached_batches": []
+    },
+    {
+      "control": "qwen-middle-dp4-6-route-base",
+      "candidate": "qwen-middle-dp4-5-route-prefetch",
+      "work": {
+        "timed_steps": 14,
+        "input_tokens": 286080,
+        "supervised_tokens": 168601,
+        "writer_pairs": 0
+      },
+      "elapsed_seconds": [
+        72.09677063099662,
+        72.08135904699884
+      ],
+      "speedup_pct": 0.021380817733640534,
+      "speedup_counting_cache_setup_pct": 0.021380817733640534,
+      "positions_per_second": [
+        3968.0001960726577,
+        3968.848586962251
+      ],
+      "peak_reserved_gib": [
+        54.748046875,
+        54.748046875
+      ],
+      "curves_equal": true,
+      "initial_and_final_evaluation_equal": true,
+      "sampled_weights_equal": true,
+      "prefetched_route_widths": [
+        68,
+        70,
+        67,
+        72
+      ],
+      "cached_batches": []
+    }
+  ],
+  "cache": [
+    {
+      "control": "qwen-middle-dp4-2-route-prefetch",
+      "candidate": "qwen-middle-dp4-3-route-cache",
+      "work": {
+        "timed_steps": 14,
+        "input_tokens": 286080,
+        "supervised_tokens": 168601,
+        "writer_pairs": 0
+      },
+      "elapsed_seconds": [
+        72.06216522400064,
+        71.19252163900092
+      ],
+      "speedup_pct": 1.2215378314726077,
+      "speedup_counting_cache_setup_pct": 1.179347185675872,
+      "positions_per_second": [
+        3969.905693379301,
+        4018.399593297714
+      ],
+      "peak_reserved_gib": [
+        54.748046875,
+        54.75
+      ],
+      "curves_equal": true,
+      "initial_and_final_evaluation_equal": true,
+      "sampled_weights_equal": true,
+      "prefetched_route_widths": [
+        68,
+        70,
+        67,
+        72
+      ],
+      "cached_batches": [
+        {
+          "rank": 0,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1721392,
+          "math_cache_build_seconds": 0.027527841994015034
+        },
+        {
+          "rank": 1,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1656688,
+          "math_cache_build_seconds": 0.028627685001993086
+        },
+        {
+          "rank": 2,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1589296,
+          "math_cache_build_seconds": 0.02935491199605167
+        },
+        {
+          "rank": 3,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1554752,
+          "math_cache_build_seconds": 0.029686477995710447
+        }
+      ]
+    },
+    {
+      "control": "qwen-middle-dp4-5-route-prefetch",
+      "candidate": "qwen-middle-dp4-4-route-cache",
+      "work": {
+        "timed_steps": 14,
+        "input_tokens": 286080,
+        "supervised_tokens": 168601,
+        "writer_pairs": 0
+      },
+      "elapsed_seconds": [
+        72.08135904699884,
+        71.11238775600214
+      ],
+      "speedup_pct": 1.3625914156073726,
+      "speedup_counting_cache_setup_pct": 1.319889573702926,
+      "positions_per_second": [
+        3968.848586962251,
+        4022.9277771066522
+      ],
+      "peak_reserved_gib": [
+        54.748046875,
+        54.75
+      ],
+      "curves_equal": true,
+      "initial_and_final_evaluation_equal": true,
+      "sampled_weights_equal": true,
+      "prefetched_route_widths": [
+        68,
+        70,
+        67,
+        72
+      ],
+      "cached_batches": [
+        {
+          "rank": 0,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1721392,
+          "math_cache_build_seconds": 0.027858397996169515
+        },
+        {
+          "rank": 1,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1656688,
+          "math_cache_build_seconds": 0.028542701998958364
+        },
+        {
+          "rank": 2,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1589296,
+          "math_cache_build_seconds": 0.02972697399673052
+        },
+        {
+          "rank": 3,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1554752,
+          "math_cache_build_seconds": 0.029970718998811208
+        }
+      ]
+    }
+  ],
+  "joint": [
+    {
+      "control": "qwen-middle-dp4-1-route-base",
+      "candidate": "qwen-middle-dp4-3-route-cache",
+      "work": {
+        "timed_steps": 14,
+        "input_tokens": 286080,
+        "supervised_tokens": 168601,
+        "writer_pairs": 0
+      },
+      "elapsed_seconds": [
+        72.37480598300317,
+        71.19252163900092
+      ],
+      "speedup_pct": 1.660686146218171,
+      "speedup_counting_cache_setup_pct": 1.6183124568577956,
+      "positions_per_second": [
+        3952.756710217425,
+        4018.399593297714
+      ],
+      "peak_reserved_gib": [
+        54.748046875,
+        54.75
+      ],
+      "curves_equal": true,
+      "initial_and_final_evaluation_equal": true,
+      "sampled_weights_equal": true,
+      "prefetched_route_widths": [
+        68,
+        70,
+        67,
+        72
+      ],
+      "cached_batches": [
+        {
+          "rank": 0,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1721392,
+          "math_cache_build_seconds": 0.027527841994015034
+        },
+        {
+          "rank": 1,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1656688,
+          "math_cache_build_seconds": 0.028627685001993086
+        },
+        {
+          "rank": 2,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1589296,
+          "math_cache_build_seconds": 0.02935491199605167
+        },
+        {
+          "rank": 3,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1554752,
+          "math_cache_build_seconds": 0.029686477995710447
+        }
+      ]
+    },
+    {
+      "control": "qwen-middle-dp4-6-route-base",
+      "candidate": "qwen-middle-dp4-4-route-cache",
+      "work": {
+        "timed_steps": 14,
+        "input_tokens": 286080,
+        "supervised_tokens": 168601,
+        "writer_pairs": 0
+      },
+      "elapsed_seconds": [
+        72.09677063099662,
+        71.11238775600214
+      ],
+      "speedup_pct": 1.3842635665280323,
+      "speedup_counting_cache_setup_pct": 1.3415525946206097,
+      "positions_per_second": [
+        3968.0001960726577,
+        4022.9277771066522
+      ],
+      "peak_reserved_gib": [
+        54.748046875,
+        54.75
+      ],
+      "curves_equal": true,
+      "initial_and_final_evaluation_equal": true,
+      "sampled_weights_equal": true,
+      "prefetched_route_widths": [
+        68,
+        70,
+        67,
+        72
+      ],
+      "cached_batches": [
+        {
+          "rank": 0,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1721392,
+          "math_cache_build_seconds": 0.027858397996169515
+        },
+        {
+          "rank": 1,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1656688,
+          "math_cache_build_seconds": 0.028542701998958364
+        },
+        {
+          "rank": 2,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1589296,
+          "math_cache_build_seconds": 0.02972697399673052
+        },
+        {
+          "rank": 3,
+          "math_cache_batches": 128,
+          "math_cache_bytes": 1554752,
+          "math_cache_build_seconds": 0.029970718998811208
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "target": "gfx90a",
+  "wave_size": 64,
+  "torch": "2.11.0+cu130",
+  "triton": "3.6.0",
+  "source_sha256": "178e8d3a33363c7c62615559b797d16c1a66061ce16e6afb7275ad05b91625bb",
+  "cases": [
+    {
+      "batch": 32,
+      "stock": {
+        "vgprs": 256,
+        "sgprs": 68,
+        "spills": 10,
+        "lds_bytes": 8192,
+        "mfma": 64
+      },
+      "outputs": [
+        {
+          "key_gradient": true,
+          "config": [
+            2,
+            2
+          ],
+          "vgprs": 198,
+          "sgprs": 57,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 48
+        },
+        {
+          "key_gradient": true,
+          "config": [
+            2,
+            3
+          ],
+          "vgprs": 168,
+          "sgprs": 64,
+          "spills": 43,
+          "lds_bytes": 8192,
+          "mfma": 48
+        },
+        {
+          "key_gradient": true,
+          "config": [
+            4,
+            2
+          ],
+          "vgprs": 184,
+          "sgprs": 57,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 48
+        },
+        {
+          "key_gradient": true,
+          "config": [
+            4,
+            3
+          ],
+          "vgprs": 168,
+          "sgprs": 32,
+          "spills": 8,
+          "lds_bytes": 8192,
+          "mfma": 48
+        },
+        {
+          "key_gradient": false,
+          "config": [
+            2,
+            2
+          ],
+          "vgprs": 164,
+          "sgprs": 57,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 32
+        },
+        {
+          "key_gradient": false,
+          "config": [
+            2,
+            3
+          ],
+          "vgprs": 164,
+          "sgprs": 57,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 32
+        },
+        {
+          "key_gradient": false,
+          "config": [
+            4,
+            2
+          ],
+          "vgprs": 151,
+          "sgprs": 57,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 32
+        },
+        {
+          "key_gradient": false,
+          "config": [
+            4,
+            3
+          ],
+          "vgprs": 151,
+          "sgprs": 57,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 32
+        }
+      ]
+    },
+    {
+      "batch": 48,
+      "stock": {
+        "vgprs": 240,
+        "sgprs": 62,
+        "spills": 0,
+        "lds_bytes": 8192,
+        "mfma": 32
+      },
+      "outputs": [
+        {
+          "key_gradient": true,
+          "config": [
+            2,
+            2
+          ],
+          "vgprs": 178,
+          "sgprs": 58,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 24
+        },
+        {
+          "key_gradient": true,
+          "config": [
+            2,
+            3
+          ],
+          "vgprs": 168,
+          "sgprs": 64,
+          "spills": 2,
+          "lds_bytes": 8192,
+          "mfma": 24
+        },
+        {
+          "key_gradient": true,
+          "config": [
+            4,
+            2
+          ],
+          "vgprs": 168,
+          "sgprs": 58,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 24
+        },
+        {
+          "key_gradient": true,
+          "config": [
+            4,
+            3
+          ],
+          "vgprs": 168,
+          "sgprs": 58,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 24
+        },
+        {
+          "key_gradient": false,
+          "config": [
+            2,
+            2
+          ],
+          "vgprs": 140,
+          "sgprs": 58,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 16
+        },
+        {
+          "key_gradient": false,
+          "config": [
+            2,
+            3
+          ],
+          "vgprs": 141,
+          "sgprs": 58,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 16
+        },
+        {
+          "key_gradient": false,
+          "config": [
+            4,
+            2
+          ],
+          "vgprs": 128,
+          "sgprs": 58,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 16
+        },
+        {
+          "key_gradient": false,
+          "config": [
+            4,
+            3
+          ],
+          "vgprs": 128,
+          "sgprs": 58,
+          "spills": 0,
+          "lds_bytes": 8192,
+          "mfma": 16
+        }
+      ]
+    }
+  ]
+}

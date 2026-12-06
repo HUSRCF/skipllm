@@ -8,8 +8,8 @@ from triton import language as tl
 DEFAULT_TILE = (8, 2, 16, True)
 
 
-@triton.jit
-def residual_rms_forward(xs, ds, ws, zs, ys, rs, m: tl.constexpr, n: tl.constexpr,
+@triton.jit(do_not_specialize=["m"])
+def residual_rms_forward(xs, ds, ws, zs, ys, rs, m, n: tl.constexpr,
                          rows: tl.constexpr, cols: tl.constexpr, add_residual: tl.constexpr):
     row = tl.program_id(0) * rows + tl.arange(0, rows)
     col = tl.arange(0, cols)
@@ -25,8 +25,8 @@ def residual_rms_forward(xs, ds, ws, zs, ys, rs, m: tl.constexpr, n: tl.constexp
     tl.store(ys + addr, x * inverse[:, None] * weight[None, :], mask)
 
 
-@triton.jit
-def residual_rms_backward(zs, ws, rs, gys, gzs, gxs, gds, parts, m: tl.constexpr, n: tl.constexpr,
+@triton.jit(do_not_specialize=["m"])
+def residual_rms_backward(zs, ws, rs, gys, gzs, gxs, gds, parts, m, n: tl.constexpr,
                           rows: tl.constexpr, cols: tl.constexpr, add_residual: tl.constexpr,
                           has_residual_grad: tl.constexpr):
     tile = tl.program_id(0)
@@ -50,12 +50,15 @@ def residual_rms_backward(zs, ws, rs, gys, gzs, gxs, gds, parts, m: tl.constexpr
     tl.store(parts + tile * n + col, tl.sum(grad_y * normalized, 0), col < n)
 
 
-@triton.jit
-def reduce_weight(parts, ws, m: tl.constexpr, n: tl.constexpr, rows: tl.constexpr, cols: tl.constexpr):
+@triton.jit(do_not_specialize=["m"])
+def reduce_weight(parts, ws, m, n: tl.constexpr, rows: tl.constexpr, cols: tl.constexpr):
     row = tl.arange(0, rows)
     col = tl.program_id(0) * cols + tl.arange(0, cols)
-    partial = tl.load(parts + row[:, None] * n + col[None, :],
-                      (row[:, None] < m) & (col[None, :] < n), 0)
+    partial = tl.full((rows, cols), 0, tl.float32)
+    for start in range(0, m, rows):
+        index = start + row
+        partial += tl.load(parts + index[:, None] * n + col[None, :],
+                           (index[:, None] < m) & (col[None, :] < n), 0)
     tl.store(ws + col, tl.sum(partial, 0), col < n)
 
 
@@ -94,7 +97,7 @@ class ResidualRMS(torch.autograd.Function):
                                         num_warps=warps, enable_fp_fusion=use_fma)
         grad_weight = torch.empty_like(weight)
         reduce_weight[(triton.cdiv(n, reduce_cols),)](partials, grad_weight, tiles, n,
-                                                      triton.next_power_of_2(tiles), reduce_cols, num_warps=4)
+                                                      256, reduce_cols, num_warps=4)
         return grad_x, grad_delta, grad_weight, None
 
 
@@ -102,13 +105,16 @@ def attach(model, tile=DEFAULT_TILE):
     """Use the specialized path on the contiguous FP32 residual stream."""
     fallback_rms, fallback_residual = model.rms, model.residual_rms
 
+    def can_use_rms(x, weight):
+        return x.dtype == torch.float32 and bool(x.numel()) and x.is_contiguous() and weight.is_contiguous()
+
     def rms(x, weight):
-        if x.dtype == torch.float32 and x.is_contiguous():
+        if can_use_rms(x, weight):
             return ResidualRMS.apply(x, None, weight, tile)[1]
         return fallback_rms(x, weight)
 
     def residual(x, delta, weight):
-        if x.dtype == torch.float32 and x.is_contiguous() and delta.is_contiguous():
+        if can_use_rms(x, weight) and delta.is_contiguous():
             return ResidualRMS.apply(x, delta, weight, tile)
         return fallback_residual(x, delta, weight)
 

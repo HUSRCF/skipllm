@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "kernels": "matched-hip2-kernels.csv.gz",
+    "markers": "matched-hip2-markers.csv.gz",
+    "global_tokens": 524288,
+    "micro_rows": [
+      48,
+      32
+    ],
+    "hip": 2
+  },
+  "main_queue": 4,
+  "weight_queue": 2,
+  "kernels": {
+    "gate_up_weight": {
+      "calls": 363,
+      "sum_kernel_ms": 1737.771169,
+      "exclusive_gpu_ms": 0.540422,
+      "any_main_overlap_ms": 1737.230747,
+      "main_overlap_ms_by_category": {
+        "gemm": 1428.427523,
+        "rms_norm": 308.90856,
+        "other": 0.415241
+      }
+    },
+    "down_weight": {
+      "calls": 363,
+      "sum_kernel_ms": 1039.085493,
+      "exclusive_gpu_ms": 172.169492,
+      "any_main_overlap_ms": 866.671013,
+      "main_overlap_ms_by_category": {
+        "swiglu": 442.820493,
+        "gemm": 424.104397
+      }
+    }
+  }
+}

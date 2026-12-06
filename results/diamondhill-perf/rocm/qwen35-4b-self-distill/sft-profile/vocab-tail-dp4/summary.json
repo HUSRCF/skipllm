@@ -1,0 +1,72 @@
+{
+  "order": [
+    "baseline-first",
+    "tuned-first",
+    "tuned-last",
+    "baseline-last"
+  ],
+  "tuning_table_sha256": {
+    "baseline.csv": "855f891fa861dbdf7adabeb7fb3e7605f5a155f45a4377bbd450800adeabc761",
+    "tuning.csv": "19dc84fc14c1cbda0e69d3cdc54724958fdbdf7ce62f32287a76dca210088726"
+  },
+  "arms": {
+    "baseline-first": {
+      "timed_steps": 12,
+      "seconds": 64.94524417499997,
+      "input_tokens": 246912,
+      "supervised_tokens": 145421,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 3801.8488210572673,
+      "supervised_tokens_per_second": 2239.132392945539,
+      "max_reserved_gib": 53.607421875,
+      "sampled_weights_sha256": "f85c8914c580b3c49d0a3df0d66b33e280019a5db03cfa21313e34fc9bed6e78"
+    },
+    "tuned-first": {
+      "timed_steps": 12,
+      "seconds": 65.50713224699939,
+      "input_tokens": 246912,
+      "supervised_tokens": 145421,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 3769.238425351921,
+      "supervised_tokens_per_second": 2219.9262127928237,
+      "max_reserved_gib": 53.607421875,
+      "sampled_weights_sha256": "f85c8914c580b3c49d0a3df0d66b33e280019a5db03cfa21313e34fc9bed6e78"
+    },
+    "tuned-last": {
+      "timed_steps": 12,
+      "seconds": 65.23315406599795,
+      "input_tokens": 246912,
+      "supervised_tokens": 145421,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 3785.0691651394504,
+      "supervised_tokens_per_second": 2229.2498666073093,
+      "max_reserved_gib": 53.607421875,
+      "sampled_weights_sha256": "f85c8914c580b3c49d0a3df0d66b33e280019a5db03cfa21313e34fc9bed6e78"
+    },
+    "baseline-last": {
+      "timed_steps": 12,
+      "seconds": 65.0863304859995,
+      "input_tokens": 246912,
+      "supervised_tokens": 145421,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 3793.607630915871,
+      "supervised_tokens_per_second": 2234.278671329935,
+      "max_reserved_gib": 53.607421875,
+      "sampled_weights_sha256": "f85c8914c580b3c49d0a3df0d66b33e280019a5db03cfa21313e34fc9bed6e78"
+    }
+  },
+  "checks": {
+    "tuned-first": {
+      "matched_baseline": "baseline-first",
+      "speedup": 0.9914224901514422,
+      "all_logged_training_metrics_equal": true,
+      "sampled_final_weights_equal": true
+    },
+    "tuned-last": {
+      "matched_baseline": "baseline-last",
+      "speedup": 0.9977492491034559,
+      "all_logged_training_metrics_equal": true,
+      "sampled_final_weights_equal": true
+    }
+  }
+}

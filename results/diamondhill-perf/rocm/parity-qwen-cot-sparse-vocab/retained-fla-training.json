@@ -1,0 +1,237 @@
+{
+  "warm_steps": [
+    25,
+    128
+  ],
+  "reference": {
+    "path": "screen-08b-cot-retained-fla-20261203t215917z/dense",
+    "gpu": "AMD Instinct MI250X / MI250",
+    "batch": 32,
+    "accumulate": 1,
+    "effective_tokens": 426103,
+    "computed_writer_slots": 1294336,
+    "effective_tokens_per_second": 6727.850841541575,
+    "warm_seconds": 63.334192454000004,
+    "peak_reserved_gib": 49.90234375,
+    "first_loss": 2.6123931407928467,
+    "dev": {
+      "deep_ce": 1.5134922365605086,
+      "deep_kl": 1.3993180055621657,
+      "teacher_topk_mass": 0.9989234269185081,
+      "short_ce": 1.6475863761421985,
+      "short_kl": 1.5516921835436788,
+      "route_loss": 0.6659001952110527,
+      "route_spearman": 0.12859679342079217,
+      "route_top25_recall": 0.3521923620933522
+    },
+    "timed_updates": 101
+  },
+  "candidate": {
+    "path": "screen-08b-cot-retained-fla-20261203t215917z/retained-fla",
+    "gpu": "AMD Instinct MI250X / MI250",
+    "batch": 32,
+    "accumulate": 1,
+    "effective_tokens": 426103,
+    "computed_writer_slots": 1294336,
+    "effective_tokens_per_second": 6864.034362158892,
+    "warm_seconds": 62.077632120999624,
+    "peak_reserved_gib": 52.1484375,
+    "first_loss": 2.6123931407928467,
+    "dev": {
+      "deep_ce": 1.5134922365605086,
+      "deep_kl": 1.3993180055621657,
+      "teacher_topk_mass": 0.9989234269185081,
+      "short_ce": 1.6475863761421985,
+      "short_kl": 1.5516921835436788,
+      "route_loss": 0.6659001952110527,
+      "route_spearman": 0.12859679342079217,
+      "route_top25_recall": 0.3521923620933522
+    },
+    "timed_updates": 101
+  },
+  "speedup": 1.0202417568142923,
+  "run": "screen-08b-cot-retained-fla-20261203t215917z",
+  "hip": 0,
+  "eval_every": 32,
+  "dev_checkpoints": {
+    "dense": {
+      "0": {
+        "deep_ce": 1.8563019841199997,
+        "deep_kl": 2.2866335803822415,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.984942650474694,
+        "short_kl": 2.518617054889597,
+        "route_loss": 0.6406133518434206,
+        "route_spearman": 0.22245882312293583,
+        "route_top25_recall": 0.43705799151343705
+      },
+      "32": {
+        "deep_ce": 1.4857509170897918,
+        "deep_kl": 1.443795631579737,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.5870851422575547,
+        "short_kl": 1.6110071333657732,
+        "route_loss": 0.7043819264185027,
+        "route_spearman": 0.13638690068540524,
+        "route_top25_recall": 0.46016030174446015
+      },
+      "64": {
+        "deep_ce": 1.434697259969934,
+        "deep_kl": 1.3889692098134085,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.5226775704901256,
+        "short_kl": 1.5407378927256008,
+        "route_loss": 0.7137882570430352,
+        "route_spearman": 0.07776876011584513,
+        "route_top25_recall": 0.36586515794436586
+      },
+      "96": {
+        "deep_ce": 1.5318344513425393,
+        "deep_kl": 1.4201173237716986,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.6192242569612103,
+        "short_kl": 1.568533812916675,
+        "route_loss": 0.707001804659284,
+        "route_spearman": 0.09618368911788762,
+        "route_top25_recall": 0.35266383781235267
+      },
+      "128": {
+        "deep_ce": 1.5134922365605086,
+        "deep_kl": 1.3993180055621657,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.6475863761421985,
+        "short_kl": 1.5516921835436788,
+        "route_loss": 0.6659001952110527,
+        "route_spearman": 0.12859679342079217,
+        "route_top25_recall": 0.3521923620933522
+      }
+    },
+    "retained-fla": {
+      "0": {
+        "deep_ce": 1.8563019841199997,
+        "deep_kl": 2.2866335803822415,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.984942650474694,
+        "short_kl": 2.518617054889597,
+        "route_loss": 0.6406133518434206,
+        "route_spearman": 0.22245882312293583,
+        "route_top25_recall": 0.43705799151343705
+      },
+      "32": {
+        "deep_ce": 1.4857509170897918,
+        "deep_kl": 1.443795631579737,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.5870851422575547,
+        "short_kl": 1.6110071333657732,
+        "route_loss": 0.7043819264185027,
+        "route_spearman": 0.13638690068540524,
+        "route_top25_recall": 0.46016030174446015
+      },
+      "64": {
+        "deep_ce": 1.434697259969934,
+        "deep_kl": 1.3889692098134085,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.5226775704901256,
+        "short_kl": 1.5407378927256008,
+        "route_loss": 0.7137882570430352,
+        "route_spearman": 0.07776876011584513,
+        "route_top25_recall": 0.36586515794436586
+      },
+      "96": {
+        "deep_ce": 1.5318344513425393,
+        "deep_kl": 1.4201173237716986,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.6192242569612103,
+        "short_kl": 1.568533812916675,
+        "route_loss": 0.707001804659284,
+        "route_spearman": 0.09618368911788762,
+        "route_top25_recall": 0.35266383781235267
+      },
+      "128": {
+        "deep_ce": 1.5134922365605086,
+        "deep_kl": 1.3993180055621657,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.6475863761421985,
+        "short_kl": 1.5516921835436788,
+        "route_loss": 0.6659001952110527,
+        "route_spearman": 0.12859679342079217,
+        "route_top25_recall": 0.3521923620933522
+      }
+    }
+  },
+  "terminal_hashes": {
+    "step": 128,
+    "weights": "6c05c5d6d4598ea4fb64fd38982944ba724bbdcfaafa3f8b66820e0341297aae",
+    "gradients": "9ae5673b33fb99d86dff0dde74080ead7fa8e706081098f47d3c45deecd1d051",
+    "moments": {
+      "exp_avg": "3ced59a63bd5dc6ed98470356801af0e5fb2c3cdddaa225be7364c274548c484",
+      "exp_avg_sq": "a5317411f734f8b7d647e9a85d713dba5a5632ae72c2c4704d3306f16ced17de",
+      "step": "1c2d346b5910e98fbb65b28688c9c75ef82d9db59b47817fbbbeece071a505d4"
+    }
+  },
+  "exact_update_hashes": true,
+  "training_metrics_exact": true,
+  "variant": {
+    "retained_fla": true,
+    "source_sha256": "d5334e3c70ad775b349fd0abd8f01703dfc82373521ac927b3bbd5ec76d961a6",
+    "delta_blocks": 18
+  },
+  "reverse": {
+    "warm_steps": [
+      25,
+      128
+    ],
+    "reference": {
+      "path": "screen-08b-cot-retained-reverse-20261203t220429z/dense",
+      "gpu": "AMD Instinct MI250X / MI250",
+      "batch": 32,
+      "accumulate": 1,
+      "effective_tokens": 426103,
+      "computed_writer_slots": 1294336,
+      "effective_tokens_per_second": 6727.075797326869,
+      "warm_seconds": 63.341489354010264,
+      "peak_reserved_gib": 49.90234375,
+      "first_loss": 2.6123931407928467,
+      "dev": {
+        "deep_ce": 1.5134922365605086,
+        "deep_kl": 1.3993180055621657,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.6475863761421985,
+        "short_kl": 1.5516921835436788,
+        "route_loss": 0.6659001952110527,
+        "route_spearman": 0.12859679342079217,
+        "route_top25_recall": 0.3521923620933522
+      },
+      "timed_updates": 101
+    },
+    "candidate": {
+      "path": "screen-08b-cot-retained-reverse-20261203t220429z/retained-fla",
+      "gpu": "AMD Instinct MI250X / MI250",
+      "batch": 32,
+      "accumulate": 1,
+      "effective_tokens": 426103,
+      "computed_writer_slots": 1294336,
+      "effective_tokens_per_second": 6852.677818895933,
+      "warm_seconds": 62.18050976000086,
+      "peak_reserved_gib": 52.1484375,
+      "first_loss": 2.6123931407928467,
+      "dev": {
+        "deep_ce": 1.5134922365605086,
+        "deep_kl": 1.3993180055621657,
+        "teacher_topk_mass": 0.9989234269185081,
+        "short_ce": 1.6475863761421985,
+        "short_kl": 1.5516921835436788,
+        "route_loss": 0.6659001952110527,
+        "route_spearman": 0.12859679342079217,
+        "route_top25_recall": 0.3521923620933522
+      },
+      "timed_updates": 101
+    },
+    "speedup": 1.0186711173403122,
+    "run": "screen-08b-cot-retained-reverse-20261203t220429z",
+    "hip": 0,
+    "eval_every": 32,
+    "training_metrics_exact": true,
+    "matched_forward_hashes": true
+  }
+}

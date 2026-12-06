@@ -1,0 +1,218 @@
+{
+  "rocm": {
+    "marked_step_ms": 11194.807717,
+    "kernel_span_ms": 11194.111375,
+    "gpu_busy_ms": 11132.878218,
+    "gap_inside_kernel_span_ms": 61.233157,
+    "categories": {
+      "attention": {
+        "calls": 1716,
+        "kernel_ms": 2040.711286,
+        "exclusive_gpu_ms": 1405.282762,
+        "overlapping_gpu_ms": 635.044284
+      },
+      "gemm": {
+        "calls": 7122,
+        "kernel_ms": 10081.432702,
+        "exclusive_gpu_ms": 6908.851476,
+        "overlapping_gpu_ms": 1319.133967
+      },
+      "other": {
+        "calls": 9744,
+        "kernel_ms": 555.658756,
+        "exclusive_gpu_ms": 412.977328,
+        "overlapping_gpu_ms": 139.622121
+      },
+      "rms_norm": {
+        "calls": 1694,
+        "kernel_ms": 748.087936,
+        "exclusive_gpu_ms": 280.228203,
+        "overlapping_gpu_ms": 467.859733
+      },
+      "swiglu": {
+        "calls": 858,
+        "kernel_ms": 712.19907,
+        "exclusive_gpu_ms": 268.72737,
+        "overlapping_gpu_ms": 443.4717
+      },
+      "vocabulary_cross_entropy": {
+        "calls": 128,
+        "kernel_ms": 354.570511,
+        "exclusive_gpu_ms": 354.44321,
+        "overlapping_gpu_ms": 0.080404
+      }
+    },
+    "overlaps_ms": {
+      "attention + gemm": 452.143611,
+      "gemm + swiglu": 443.41316,
+      "gemm + rms_norm": 309.585562,
+      "attention + rms_norm": 157.37753,
+      "gemm + other": 113.572096,
+      "attention + other": 25.053406,
+      "other + rms_norm": 0.607089,
+      "attention + gemm + other": 0.186919,
+      "attention + gemm + rms_norm": 0.145481,
+      "attention + other + rms_norm": 0.137337,
+      "gemm + vocabulary_cross_entropy": 0.080404,
+      "other + swiglu": 0.05854,
+      "gemm + other + rms_norm": 0.006734
+    }
+  },
+  "cuda": {
+    "marked_step_ms": null,
+    "kernel_span_ms": 10529.655692,
+    "gpu_busy_ms": 10420.310183,
+    "gap_inside_kernel_span_ms": 109.345509,
+    "categories": {
+      "attention": {
+        "calls": 4992,
+        "kernel_ms": 1186.068786,
+        "exclusive_gpu_ms": 1186.068786,
+        "overlapping_gpu_ms": 0.0
+      },
+      "gemm": {
+        "calls": 17344,
+        "kernel_ms": 6794.939986,
+        "exclusive_gpu_ms": 6794.939986,
+        "overlapping_gpu_ms": 0.0
+      },
+      "other": {
+        "calls": 42780,
+        "kernel_ms": 970.595111,
+        "exclusive_gpu_ms": 970.595111,
+        "overlapping_gpu_ms": 0.0
+      },
+      "rms_norm": {
+        "calls": 4928,
+        "kernel_ms": 409.96981,
+        "exclusive_gpu_ms": 409.96981,
+        "overlapping_gpu_ms": 0.0
+      },
+      "swiglu": {
+        "calls": 2496,
+        "kernel_ms": 716.480739,
+        "exclusive_gpu_ms": 716.480739,
+        "overlapping_gpu_ms": 0.0
+      },
+      "vocabulary_cross_entropy": {
+        "calls": 256,
+        "kernel_ms": 342.255751,
+        "exclusive_gpu_ms": 342.255751,
+        "overlapping_gpu_ms": 0.0
+      }
+    },
+    "overlaps_ms": {}
+  },
+  "hip": 2,
+  "traced_update": 5,
+  "mi250_micro": 48,
+  "rtx4090_micro": 16,
+  "trace_run": "screen-reader-kv-fused-trace-20261203t220122z",
+  "cu_activity_reference": {
+    "trace": "218765_kernel_trace.csv",
+    "step_ms": 11194.807717,
+    "gpu_busy_ms": 11132.878218,
+    "gpu_span_ms": 11194.111375,
+    "all_categories": {
+      "gemm": {
+        "ms": 10081.432702000046,
+        "calls": 7122
+      },
+      "attention": {
+        "ms": 2040.711285999998,
+        "calls": 1716
+      },
+      "rms_norm": {
+        "ms": 748.0879359999999,
+        "calls": 1694
+      },
+      "swiglu": {
+        "ms": 712.1990700000001,
+        "calls": 858
+      },
+      "other": {
+        "ms": 555.6587560000128,
+        "calls": 9744
+      },
+      "vocabulary_cross_entropy": {
+        "ms": 354.570511,
+        "calls": 128
+      }
+    },
+    "queue_groups": {
+      "4": {
+        "gemm": {
+          "ms": 7304.576040000023,
+          "calls": 6396
+        },
+        "attention": {
+          "ms": 1382.5112459999943,
+          "calls": 1485
+        },
+        "rms_norm": {
+          "ms": 748.0879359999999,
+          "calls": 1694
+        },
+        "swiglu": {
+          "ms": 712.1990700000001,
+          "calls": 858
+        },
+        "other": {
+          "ms": 440.4814750000154,
+          "calls": 9018
+        },
+        "vocabulary_cross_entropy": {
+          "ms": 354.570511,
+          "calls": 128
+        }
+      },
+      "2": {
+        "gemm": {
+          "ms": 2776.856662000001,
+          "calls": 726
+        },
+        "other": {
+          "ms": 115.17728099999984,
+          "calls": 726
+        }
+      },
+      "1": {
+        "attention": {
+          "ms": 658.2000399999996,
+          "calls": 231
+        }
+      }
+    },
+    "primary_queue": "4",
+    "primary_ms": 10930.621806,
+    "secondary_ms": 3549.751178,
+    "queue_overlap_ms": 3347.494766,
+    "secondary_gemm_ms": 2776.856662,
+    "secondary_gemm_count": 726,
+    "secondary_gemm_overlapped_ms": 2603.90176,
+    "secondary_gemm_overlap_ms_by_category": {
+      "other": 0.415241,
+      "rms_norm": 308.90856,
+      "gemm": 1852.53192,
+      "attention": 0.0,
+      "swiglu": 442.820493,
+      "vocabulary_cross_entropy": 0.0
+    },
+    "reader_kv": {
+      "all_calls": 429,
+      "side_calls": 231,
+      "side_ms": 658.20004,
+      "all_ms": 1077.245238,
+      "overlap_with_main_ms": 634.015776,
+      "overlap_with_ffn_weight_ms": 0.0,
+      "overlap_with_main_by_category": {
+        "other": 24.768735,
+        "rms_norm": 157.660348,
+        "gemm": 452.038136,
+        "attention": 0.0,
+        "swiglu": 0.0,
+        "vocabulary_cross_entropy": 0.0
+      }
+    }
+  }
+}

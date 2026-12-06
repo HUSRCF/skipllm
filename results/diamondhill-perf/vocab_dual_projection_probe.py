@@ -71,7 +71,59 @@ def project_groups(head, hidden, weight, labels, scales, mode):
     return nll, dx, dw
 
 
-def measure(rows, head, reverse):
+def weight_overlap(head, hidden, weight, labels, scales, mode, side):
+    rows = labels.numel()
+    main = torch.cuda.current_stream(weight.device)
+    nll = [torch.empty_like(labels, dtype=torch.float32) for _ in hidden]
+    dx = [torch.empty_like(part) for part in hidden]
+    slab_count = 1 if mode == "direct-dx" else 2
+    slabs = [torch.empty_strided((CHUNK, head.vocab), (head.stride, 1), dtype=weight.dtype,
+                                 device=weight.device) for _ in range(slab_count)]
+    completed = [None] * slab_count
+    dw = None
+    slot = 0
+
+    def accumulate(gradient, source, total):
+        partial = gradient.T @ source
+        if total is None:
+            return partial.float()
+        total.add_(partial)
+        return total
+
+    if slab_count == 2:
+        for tensor in (*slabs, *hidden):
+            tensor.record_stream(side)
+    for path, features in enumerate(hidden):
+        for start in reversed(range(0, rows, CHUNK)):
+            region = slice(start, start + CHUNK)
+            gradient = slabs[slot]
+            source = features[region]
+            if completed[slot] is not None:
+                main.wait_event(completed[slot])
+            stats = gradient.new_empty(2 * CHUNK, dtype=torch.float32)
+            head.project(source, weight, gradient)
+            head.row_gradient(gradient, labels[region], scales[path], nll[path][region], stats)
+            if mode == "direct-dx":
+                torch.mm(gradient, weight, out=dx[path][region])
+                dw = accumulate(gradient, source, dw)
+                continue
+            ready = main.record_event()
+            if mode == "dx-first":
+                dx[path][region].copy_(gradient @ weight)
+            with torch.cuda.stream(side):
+                side.wait_event(ready)
+                dw = accumulate(gradient, source, dw)
+                completed[slot] = side.record_event()
+            if mode == "dw-first":
+                dx[path][region].copy_(gradient @ weight)
+            slot = 1 - slot
+    if slab_count == 2:
+        main.wait_stream(side)
+        dw.record_stream(main)
+    return nll, dx, dw
+
+
+def measure(rows, head, reverse, overlap=False):
     spec = dict(device="cuda", dtype=torch.bfloat16)
     hidden = [torch.empty((rows, WIDTH), **spec).normal_(std=.7) for _ in range(2)]
     weight = torch.empty((head.vocab, WIDTH), **spec).normal_(std=.04)
@@ -93,10 +145,13 @@ def measure(rows, head, reverse):
     baseline()
     torch.cuda.synchronize()
     control_bytes = torch.cuda.max_memory_allocated() - start
-    modes = ["per-path", "paired", "all"]
+    modes = ["direct-dx", "dx-first", "dw-first"] if overlap else ["per-path", "paired", "all"]
+    side = torch.cuda.Stream() if overlap else None
     trials = []
     for mode in modes[::-1] if reverse else modes:
         def run():
+            if overlap:
+                return weight_overlap(head, hidden, weight, labels, scales, mode, side)
             return project_groups(head, hidden, weight, labels, scales, mode)
 
         start = torch.cuda.memory_allocated()
@@ -122,6 +177,7 @@ def main():
     parser.add_argument("--library", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--weight-overlap", action="store_true")
     args = parser.parse_args()
     if not torch.version.hip or torch.cuda.device_count() != 1:
         parser.error("Expose one ROCm GCD")
@@ -134,7 +190,7 @@ def main():
         raise RuntimeError(f"Could not load {args.table}")
     head = PackedVocabularyCE(None, args.library)
     with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
-        results = measure(args.rows, head, args.reverse)
+        results = measure(args.rows, head, args.reverse, args.weight_overlap)
     args.out.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
 
 

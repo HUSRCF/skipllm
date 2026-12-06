@@ -37,6 +37,7 @@ measure() {
     local module=qwen_native_skip_sft
     if [[ "$name" == legacy* ]]; then module=legacy_sft_head; fi
     if [[ "$name" == hybrid* ]]; then module=conv_sft_benchmark; fi
+    if [[ "$name" == retained* ]]; then module=sft_retained_fla; fi
     timeout --kill-after=15s "${SFT_PAIR_TIMEOUT:-10m}" "$py" -m torch.distributed.run --standalone --nproc-per-node="${#ids[@]}" \
         -m "$module" worker --model "$root/models/Qwen3.5-4B" --mode dyn20_32 \
         --data fixture --out "$run/$name" --bf16-zero --max-steps "${SFT_PAIR_STEPS:-8}" \
@@ -79,6 +80,12 @@ case "${2:-forward}" in
         measure hybrid-last "${options[@]}"
         measure torch-last "${options[@]}"
         ;;
+    fla-conv-backward-cli)
+        options=(--data "$run/registered" --no-vocab-checkpoint --checkpoint-long-middle-only
+                 --chunk 512 --math-micro-per-step 8)
+        measure torch "${options[@]}"
+        measure fla-backward "${options[@]}" --fla-conv-backward
+        ;;
     conv-hybrid-subval)
         options=(--data "$run/registered" --benchmark-eval --no-vocab-checkpoint
                  --checkpoint-long-middle-only --chunk 512 --math-micro-per-step 8
@@ -120,6 +127,16 @@ case "${2:-forward}" in
         timeout --kill-after=15s 8m "$py" code/writer-batching.py --model "$root/models/Qwen3.5-4B" \
             --data "$run/registered" --out "$run/writer-batching.json" > writer-batching.log 2>&1
         ;;
+    writer-localize)
+        ROCR_VISIBLE_DEVICES="${ids[0]}" \
+            timeout --kill-after=15s 8m "$py" code/writer-batching.py --model "$root/models/Qwen3.5-4B" \
+            --data "$run/registered" --localize --out "$run/writer-localize.json" > writer-localize.log 2>&1
+        ;;
+    gdn-sft)
+        ROCR_VISIBLE_DEVICES="${ids[0]}" TRITON_CACHE_DIR="${TRITON_CACHE_DIR:-$run/triton-cache}" \
+            timeout --kill-after=15s 15m "$py" code/operators.py --gdn-sft \
+            --out "$run/gdn-sft.json" > gdn-sft.log 2>&1
+        ;;
     padding-and-counts)
         options=(--data "$run/registered" --no-vocab-checkpoint --checkpoint-long-middle-only
                  --chunk 512 --math-micro-per-step 8)
@@ -129,6 +146,57 @@ case "${2:-forward}" in
         measure counts-last "${options[@]}" --precompute-batch-counts
         measure pad32-last "${options[@]}" --math-pad-to-multiple 32
         measure baseline-last "${options[@]}"
+        ;;
+    paired-writer)
+        options=(--data "$run/registered" --no-vocab-checkpoint --checkpoint-long-middle-only
+                 --fla-conv-backward --precompute-batch-counts --chunk 512 --math-micro-per-step 8)
+        measure baseline-first "${options[@]}"
+        measure paired-first "${options[@]}" --pair-equal-writer
+        measure paired-last "${options[@]}" --pair-equal-writer
+        measure baseline-last "${options[@]}"
+        ;;
+    paired-writer-online)
+        options=(--data "$run/registered" --no-vocab-checkpoint --checkpoint-long-middle-only
+                 --fla-conv-backward --precompute-batch-counts --chunk 512 --math-micro-per-step 8
+                 --router-mask-warmup 0)
+        measure baseline "${options[@]}"
+        measure paired "${options[@]}" --pair-equal-writer
+        ;;
+    paired-writer-subval)
+        options=(--data "$run/registered" --no-vocab-checkpoint --checkpoint-long-middle-only
+                 --fla-conv-backward --precompute-batch-counts --chunk 512 --math-micro-per-step 8
+                 --router-mask-warmup 32 --benchmark-eval --eval-batch 2 --log-every 8)
+        measure paired "${options[@]}" --pair-equal-writer
+        measure baseline "${options[@]}"
+        ;;
+    tuned-gemm|tuned-gemm-vocab-tail)
+        options=(--data "$run/registered" --no-vocab-checkpoint --checkpoint-long-middle-only
+                 --fla-conv-backward --precompute-batch-counts --chunk 512 --math-micro-per-step 8
+                 --router-mask-warmup 0)
+        baseline=()
+        if [[ "$2" == tuned-gemm-vocab-tail ]]; then baseline=(--gemm-table "$run/baseline.csv"); fi
+        measure baseline-first "${options[@]}" "${baseline[@]}"
+        measure tuned-first "${options[@]}" --gemm-table "$run/tuning.csv"
+        measure tuned-last "${options[@]}" --gemm-table "$run/tuning.csv"
+        measure baseline-last "${options[@]}" "${baseline[@]}"
+        ;;
+    retained-fla)
+        options=(--data "$run/registered" --no-vocab-checkpoint --checkpoint-long-middle-only
+                 --fla-conv-backward --precompute-batch-counts --chunk 512 --math-micro-per-step 8
+                 --router-mask-warmup 0 --gemm-table "$run/tuning.csv" --benchmark-eval --eval-batch 2)
+        measure baseline-first "${options[@]}"
+        measure retained-first "${options[@]}"
+        measure retained-last "${options[@]}"
+        measure baseline-last "${options[@]}"
+        ;;
+    retained-short-kl)
+        options=(--data "$run/registered" --no-vocab-checkpoint --checkpoint-long-middle-only
+                 --fla-conv-backward --precompute-batch-counts --chunk 512 --math-micro-per-step 8
+                 --router-mask-warmup 0 --gemm-table "$run/tuning.csv" --benchmark-eval --eval-batch 2)
+        measure retained-control-first "${options[@]}"
+        measure retained-sparse-first "${options[@]}" --probe-sparse-short-kl
+        measure retained-sparse-last "${options[@]}" --probe-sparse-short-kl
+        measure retained-control-last "${options[@]}"
         ;;
     registered)
         options=(--bf16-zero --no-vocab-checkpoint --chunk 512 --math-micro-per-step 8

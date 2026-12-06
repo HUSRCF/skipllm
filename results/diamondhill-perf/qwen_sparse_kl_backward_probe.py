@@ -26,7 +26,7 @@ def dense_gradient(logits, norm, coeff, output, vocab: tl.constexpr, block: tl.c
 
 @triton.jit
 def sparse_correction(logits, norm, coeff, positions, corrections, gold, ce, output,
-                      vocab: tl.constexpr, topk: tl.constexpr, wide: tl.constexpr):
+                      vocab: tl.constexpr, topk: tl.constexpr, wide: tl.constexpr, dense_last: tl.constexpr):
     row = tl.program_id(0)
     index = row * topk + tl.arange(0, topk)
     position = tl.load(positions + index).to(tl.int32)
@@ -38,7 +38,13 @@ def sparse_correction(logits, norm, coeff, positions, corrections, gold, ce, out
     offset = row_offset + position
     raw = tl.load(logits + offset).to(tl.float32)
     grad = libdevice.exp(raw - total) * scale
-    tl.store(output + offset, (grad + tl.where(position == gold_position, -grad_ce, 0)) + correction)
+    gold_grad = tl.where(position == gold_position, -grad_ce, 0)
+    if dense_last:
+        # Match the addition of the gathered gradients before the logsumexp pullback.
+        gradient = grad + (correction + gold_grad)
+    else:
+        gradient = (grad + gold_grad) + correction
+    tl.store(output + offset, gradient)
     if tl.sum((position == gold_position).to(tl.int32)) == 0:
         target = row_offset + gold_position
         target_value = tl.load(logits + target).to(tl.float32)
@@ -54,10 +60,28 @@ def terms(logits, ids, teacher_logp, gold, reverse):
     return ce, kl, total, logp
 
 
-def prepare_gradient(logp, target, grad_kl, grad_ce, reverse):
+def reverse_terms_with_stats(logits, ids, target, gold):
+    logits = logits.float()
+    norm = logits.logsumexp(-1)
+    top = logits.gather(1, ids) - norm[:, None]
+    probability = top.exp()
+    mass = probability.sum(1)
+    tail = torch.log1p(-mass.clamp(max=1 - 1e-7))
+    logp = torch.cat((top, tail[:, None]), dim=1)
+    ce = norm - logits.gather(1, gold[:, None]).squeeze(1)
+    kl = (logp.exp() * (logp - target)).sum(-1)
+    return ce, kl, norm, logp, probability, mass
+
+
+def prepare_gradient(logp, target, grad_kl, grad_ce, reverse, *, torch_order=False):
     if reverse:
-        scaled = grad_kl[:, None] * logp.exp()
-        group_grad = scaled * (logp - target) + scaled
+        probability = logp.exp()
+        grad_kl = grad_kl[:, None]
+        scaled = grad_kl * probability
+        if torch_order:
+            group_grad = (grad_kl * (logp - target)) * probability + scaled
+        else:
+            group_grad = scaled * (logp - target) + scaled
     else:
         group_grad = -(grad_kl[:, None] * target.exp())
     top = logp[:, :-1].exp()
@@ -68,19 +92,62 @@ def prepare_gradient(logp, target, grad_kl, grad_ce, reverse):
     return grad_ce - sparse.sum(-1), sparse
 
 
+@triton.jit
+def reverse_coefficients(logp, probability, mass, target, ce, kl, coefficient, corrections):
+    row = tl.program_id(0)
+    column = tl.arange(0, 64)
+    offset = row * 65 + column
+    log_p = tl.load(logp + offset)
+    log_target = tl.load(target + offset)
+    tail_log_p = tl.load(logp + row * 65 + 64)
+    tail_log_target = tl.load(target + row * 65 + 64)
+    upstream = tl.load(kl + row)
+    p = libdevice.exp(log_p)
+    tail_p = libdevice.exp(tail_log_p)
+    grad_top = upstream * p + (upstream * (log_p - log_target)) * p
+    grad_tail = upstream * tail_p + (upstream * (tail_log_p - tail_log_target)) * tail_p
+    top_mass = tl.load(mass + row)
+    cap: tl.constexpr = 0.9999999
+    denominator = 1.0 + (-tl.minimum(top_mass, cap, tl.PropagateNan.ALL))
+    tail_pullback = tl.where(top_mass <= cap, -(grad_tail / denominator), 0.0)
+    correction = grad_top + tail_pullback * tl.load(probability + row * 64 + column)
+    # Inductor sums the negative gathered contributions before adding the CE term.
+    normalization_pullback = tl.sum(-correction, 0)
+    tl.store(corrections + row * 64 + column, correction)
+    tl.store(coefficient + row, tl.load(ce + row) + normalization_pullback)
+
+
+def prepare_reverse_from_forward(logp, probability, mass, target, grad_ce, grad_kl):
+    rows, columns = logp.shape
+    if columns != 65 or not all(t.is_contiguous() for t in (logp, probability, mass, target, grad_ce, grad_kl)):
+        raise ValueError("The ordered coefficient probe requires contiguous grouped Top-64 inputs")
+    coeff = torch.empty_like(mass)
+    corrections = torch.empty_like(probability)
+    reverse_coefficients[(rows,)](logp, probability, mass, target, grad_ce, grad_kl, coeff, corrections,
+                                  num_warps=1, enable_fp_fusion=True)
+    return coeff, corrections
+
+
 def packed_backward(logits, indices, gold, norm, logp, target, ce, kl, reverse, prepare, block, output):
     coeff, corrections = prepare(logp, target, kl, ce, reverse)
     return write_gradient(logits, indices, gold, norm, coeff, corrections, ce, block, output)
 
 
-def write_gradient(logits, indices, gold, norm, coeff, corrections, ce, block, output):
+def write_gradient(logits, indices, gold, norm, coeff, corrections, ce, block, output, *, dense_last=False,
+                   fp_fusion=False):
     rows, vocab = logits.shape
-    wide = rows * vocab > 2**31
-    dense_gradient[(rows, triton.cdiv(vocab, block))](
-        logits, norm, coeff, output, vocab, block, wide, num_warps=4, enable_fp_fusion=False,
+    if not all(t.is_contiguous() for t in (logits, indices, gold, norm, coeff, ce, output)):
+        raise ValueError("Sparse vocabulary gradient writes require contiguous inputs and output")
+    if rows == 0:
+        return output
+    blocks = triton.cdiv(vocab, block)
+    # The last launch block computes its padded column indices before masking.
+    wide = (rows - 1) * vocab + blocks * block - 1 >= 2**31
+    dense_gradient[(rows, blocks)](
+        logits, norm, coeff, output, vocab, block, wide, num_warps=4, enable_fp_fusion=fp_fusion,
     )
     sparse_correction[(rows,)](logits, norm, coeff, indices, corrections.contiguous(), gold, ce, output,
-                               vocab, indices.size(1), wide, num_warps=1, enable_fp_fusion=False)
+                               vocab, indices.size(1), wide, dense_last, num_warps=1, enable_fp_fusion=fp_fusion)
     return output
 
 

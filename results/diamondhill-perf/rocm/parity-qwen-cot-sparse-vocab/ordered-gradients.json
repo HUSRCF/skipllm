@@ -1,0 +1,109 @@
+{
+  "remote_run": "screen-08b-ordered-sparse-20261203t210020z",
+  "hip_gcd": 6,
+  "source_sha256": {
+    "qwen_sparse_kl_train_probe.py": "f69729f167090814a07aa01074be6ab86dbdfb7028384c7362de02ac996657ad",
+    "qwen_sparse_kl_backward_probe.py": "9757e090be0c664fb2be471ed1ac945956a188fc55782459f2e7e6d4a27d4928",
+    "qwen_cot_sparse_vocab_probe.py": "24218dc0d2578f29bb56ec51ba1d3207d3ac6333030d329ebafb3b57de011bec",
+    "qwen_cot_trim_probe.py": "860bb1142ab8cfab2222ce3cd4d76f77d2e8fe7647724c2711ce9226ff1a16ab",
+    "../parity-qwen-cot-real/cache/manifest.json": "dd473d742727139047e183d90a60bf9a817bcc3ac0a0f79ce550223ab4c8bfa5"
+  },
+  "reports": {
+    "original": {
+      "kernel": "fla.ops.gated_delta_rule.chunk",
+      "compiled_backbone": false,
+      "vocab_chunk": 4096,
+      "ordered_sparse_grad": false,
+      "measurements": {
+        "4195": {
+          "reference_width": 384,
+          "trim_width": 384,
+          "reference_reader_queries": 4195,
+          "candidate_reader_queries": 4195,
+          "targets": 4195,
+          "loss_delta": 0.0,
+          "metric_deltas": {
+            "deep_ce": 0.0,
+            "deep_kl": 0.0,
+            "teacher_topk_mass": 0.0,
+            "short_ce": 0.0,
+            "short_kl": 0.0,
+            "route_loss": 0.0
+          },
+          "gradient_relative_l2": 0.0032578799880848513,
+          "gradient_max_abs_delta": 0.001220703125,
+          "route_target_max_abs_delta": 0.0,
+          "changed_route_targets": 0
+        },
+        "3961": {
+          "reference_width": 384,
+          "trim_width": 384,
+          "reference_reader_queries": 3961,
+          "candidate_reader_queries": 3961,
+          "targets": 3961,
+          "loss_delta": 0.0,
+          "metric_deltas": {
+            "deep_ce": 0.0,
+            "deep_kl": 0.0,
+            "teacher_topk_mass": 0.0,
+            "short_ce": 0.0,
+            "short_kl": 0.0,
+            "route_loss": 0.0
+          },
+          "gradient_relative_l2": 0.00328307593485169,
+          "gradient_max_abs_delta": 0.001953125,
+          "route_target_max_abs_delta": 0.0,
+          "changed_route_targets": 0
+        }
+      }
+    },
+    "ordered": {
+      "kernel": "fla.ops.gated_delta_rule.chunk",
+      "compiled_backbone": false,
+      "vocab_chunk": 4096,
+      "ordered_sparse_grad": true,
+      "measurements": {
+        "4195": {
+          "reference_width": 384,
+          "trim_width": 384,
+          "reference_reader_queries": 4195,
+          "candidate_reader_queries": 4195,
+          "targets": 4195,
+          "loss_delta": 0.0,
+          "metric_deltas": {
+            "deep_ce": 0.0,
+            "deep_kl": 0.0,
+            "teacher_topk_mass": 0.0,
+            "short_ce": 0.0,
+            "short_kl": 0.0,
+            "route_loss": 0.0
+          },
+          "gradient_relative_l2": 0.003328464323173159,
+          "gradient_max_abs_delta": 0.001953125,
+          "route_target_max_abs_delta": 0.0,
+          "changed_route_targets": 0
+        },
+        "3961": {
+          "reference_width": 384,
+          "trim_width": 384,
+          "reference_reader_queries": 3961,
+          "candidate_reader_queries": 3961,
+          "targets": 3961,
+          "loss_delta": 0.0,
+          "metric_deltas": {
+            "deep_ce": 0.0,
+            "deep_kl": 0.0,
+            "teacher_topk_mass": 0.0,
+            "short_ce": 0.0,
+            "short_kl": 0.0,
+            "route_loss": 0.0
+          },
+          "gradient_relative_l2": 0.0031381271132560336,
+          "gradient_max_abs_delta": 0.001953125,
+          "route_target_max_abs_delta": 0.0,
+          "changed_route_targets": 0
+        }
+      }
+    }
+  }
+}

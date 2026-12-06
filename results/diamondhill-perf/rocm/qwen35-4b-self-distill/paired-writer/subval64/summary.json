@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "timed_steps": 56,
+    "seconds": 292.12210158499875,
+    "input_tokens": 1133568,
+    "supervised_tokens": 655241,
+    "writer_pairs": 0,
+    "input_tokens_per_second": 3880.4595538970743,
+    "supervised_tokens_per_second": 2243.038087309339,
+    "max_reserved_gib": 55.283203125,
+    "sampled_weights_sha256": "b8f38f734b802c895d0db526454073d9e2e71c75086736238eb08e2f28500f5b"
+  },
+  "paired": {
+    "timed_steps": 56,
+    "seconds": 289.43275105200155,
+    "input_tokens": 1133568,
+    "supervised_tokens": 655241,
+    "writer_pairs": 120,
+    "input_tokens_per_second": 3916.5159985517157,
+    "supervised_tokens_per_second": 2263.879943159144,
+    "max_reserved_gib": 55.2734375,
+    "sampled_weights_sha256": "11f5e6788abe716cfbbdca5a14384484181a4b4535f27313d233c384716c1ec4"
+  },
+  "speedup": 1.009291797570324,
+  "design_differences": {
+    "pair_equal_writer": [
+      false,
+      true
+    ],
+    "scheduled_writer_pairs": [
+      0,
+      135
+    ]
+  },
+  "initial_subval_equal": true,
+  "final_subval_difference": {
+    "subval_math_tokens": 0,
+    "subval_deep_ce": -0.001421,
+    "fineweb_1024_ce": 0.001896,
+    "subval_inter_ce": -0.006266,
+    "subval_short_ce": -0.002048,
+    "subval_short_kl": -0.004347,
+    "subval_inter_gap_recovered": 0.01543,
+    "subval_realized_decode_deep_rate": -0.0002,
+    "subval_tau": 0.007812,
+    "subval_route_spearman_kl": 0.00439,
+    "subval_route_spearman_ce": -0.00746
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "control": {
+    "trace": "376476_kernel_trace.csv",
+    "step_ms": 11279.339113,
+    "gpu_busy_ms": 11215.074551,
+    "gpu_span_ms": 11278.517429,
+    "all_categories": {
+      "gemm": {
+        "ms": 10180.262489000044,
+        "calls": 7122
+      },
+      "attention": {
+        "ms": 2075.171362999998,
+        "calls": 1716
+      },
+      "rms_norm": {
+        "ms": 749.4496449999996,
+        "calls": 1694
+      },
+      "swiglu": {
+        "ms": 711.9666369999994,
+        "calls": 858
+      },
+      "other": {
+        "ms": 563.4616280000138,
+        "calls": 9744
+      },
+      "vocabulary_cross_entropy": {
+        "ms": 338.14052700000025,
+        "calls": 64
+      }
+    },
+    "queue_groups": {
+      "4": {
+        "gemm": {
+          "ms": 7384.593482999988,
+          "calls": 6396
+        },
+        "attention": {
+          "ms": 1399.9131899999975,
+          "calls": 1485
+        },
+        "rms_norm": {
+          "ms": 749.4496449999996,
+          "calls": 1694
+        },
+        "swiglu": {
+          "ms": 711.9666369999994,
+          "calls": 858
+        },
+        "other": {
+          "ms": 442.4004950000175,
+          "calls": 9018
+        },
+        "vocabulary_cross_entropy": {
+          "ms": 338.14052700000025,
+          "calls": 64
+        }
+      },
+      "2": {
+        "gemm": {
+          "ms": 2795.6690060000046,
+          "calls": 726
+        },
+        "other": {
+          "ms": 121.06113299999976,
+          "calls": 726
+        }
+      },
+      "1": {
+        "attention": {
+          "ms": 675.2581729999999,
+          "calls": 231
+        }
+      }
+    },
+    "primary_queue": "4",
+    "primary_ms": 11014.415105,
+    "secondary_ms": 3591.515143,
+    "queue_overlap_ms": 3390.855697,
+    "secondary_gemm_ms": 2795.669006,
+    "secondary_gemm_count": 726,
+    "secondary_gemm_overlapped_ms": 2624.639189,
+    "secondary_gemm_overlap_ms_by_category": {
+      "other": 0.414995,
+      "rms_norm": 306.09509,
+      "gemm": 1874.977471,
+      "attention": 2.111879,
+      "swiglu": 441.755054,
+      "vocabulary_cross_entropy": 0.0
+    },
+    "reader_kv": {
+      "all_calls": 429,
+      "side_calls": 231,
+      "side_ms": 675.258173,
+      "all_ms": 1099.372167,
+      "overlap_with_main_ms": 650.748191,
+      "overlap_with_ffn_weight_ms": 0.0,
+      "overlap_with_main_by_category": {
+        "other": 27.326404,
+        "rms_norm": 167.103,
+        "gemm": 456.730392,
+        "attention": 0.0,
+        "swiglu": 0.0,
+        "vocabulary_cross_entropy": 0.0
+      },
+      "terminal": {
+        "readers_per_bank": 21,
+        "bank_count": 11,
+        "terminal_calls": [
+          {
+            "kernel_ms": 2.192308,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.192308
+          },
+          {
+            "kernel_ms": 2.214868,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.214868
+          },
+          {
+            "kernel_ms": 2.210548,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.210548
+          },
+          {
+            "kernel_ms": 2.223829,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.223829
+          },
+          {
+            "kernel_ms": 2.214709,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.214709
+          },
+          {
+            "kernel_ms": 2.212149,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.212149
+          },
+          {
+            "kernel_ms": 2.193749,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.193749
+          },
+          {
+            "kernel_ms": 2.216469,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.216469
+          },
+          {
+            "kernel_ms": 2.206709,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.206709
+          },
+          {
+            "kernel_ms": 2.220949,
+            "overlap_ms": 0.0,
+            "exposed_ms": 2.220949
+          },
+          {
+            "kernel_ms": 1.478233,
+            "overlap_ms": 0.0,
+            "exposed_ms": 1.478233
+          }
+        ],
+        "terminal_kernel_ms": 23.58452,
+        "terminal_overlap_ms": 0.0,
+        "terminal_exposed_ms": 23.58452
+      }
+    }
+  },
+  "candidate": {
+    "trace": "377314_kernel_trace.csv",
+    "step_ms": 11279.543326,
+    "gpu_busy_ms": 11221.422209,
+    "gpu_span_ms": 11278.761622,
+    "all_categories": {
+      "gemm": {
+        "ms": 10205.82082599999,
+        "calls": 7122
+      },
+      "attention": {
+        "ms": 2069.151471,
+        "calls": 1716
+      },
+      "rms_norm": {
+        "ms": 748.2465510000003,
+        "calls": 1694
+      },
+      "swiglu": {
+        "ms": 715.1726030000008,
+        "calls": 858
+      },
+      "other": {
+        "ms": 561.721657000013,
+        "calls": 9766
+      },
+      "vocabulary_cross_entropy": {
+        "ms": 338.16463799999997,
+        "calls": 64
+      }
+    },
+    "queue_groups": {
+      "4": {
+        "gemm": {
+          "ms": 7409.162887999989,
+          "calls": 6396
+        },
+        "attention": {
+          "ms": 1397.9634530000003,
+          "calls": 1485
+        },
+        "rms_norm": {
+          "ms": 748.2465510000003,
+          "calls": 1694
+        },
+        "swiglu": {
+          "ms": 715.1726030000008,
+          "calls": 858
+        },
+        "other": {
+          "ms": 441.44927100001536,
+          "calls": 9040
+        },
+        "vocabulary_cross_entropy": {
+          "ms": 338.16463799999997,
+          "calls": 64
+        }
+      },
+      "2": {
+        "gemm": {
+          "ms": 2796.6579379999953,
+          "calls": 726
+        },
+        "other": {
+          "ms": 120.27238599999988,
+          "calls": 726
+        }
+      },
+      "1": {
+        "attention": {
+          "ms": 671.1880180000004,
+          "calls": 231
+        }
+      }
+    },
+    "primary_queue": "4",
+    "primary_ms": 11042.772929,
+    "secondary_ms": 3587.841105,
+    "queue_overlap_ms": 3409.191825,
+    "secondary_gemm_ms": 2796.657938,
+    "secondary_gemm_count": 726,
+    "secondary_gemm_overlapped_ms": 2623.658144,
+    "secondary_gemm_overlap_ms_by_category": {
+      "other": 0.41548,
+      "rms_norm": 306.742396,
+      "gemm": 1872.100557,
+      "attention": 0.0,
+      "swiglu": 444.863166,
+      "vocabulary_cross_entropy": 0.0
+    },
+    "reader_kv": {
+      "all_calls": 429,
+      "side_calls": 231,
+      "side_ms": 671.188018,
+      "all_ms": 1095.246321,
+      "overlap_with_main_ms": 670.744863,
+      "overlap_with_ffn_weight_ms": 0.0,
+      "overlap_with_main_by_category": {
+        "other": 26.652498,
+        "rms_norm": 163.738587,
+        "gemm": 480.554082,
+        "attention": 0.0,
+        "swiglu": 0.0,
+        "vocabulary_cross_entropy": 0.0
+      },
+      "terminal": {
+        "readers_per_bank": 21,
+        "bank_count": 11,
+        "terminal_calls": [
+          {
+            "kernel_ms": 2.252629,
+            "overlap_ms": 2.252629,
+            "exposed_ms": 0.0
+          },
+          {
+            "kernel_ms": 2.239829,
+            "overlap_ms": 2.236226,
+            "exposed_ms": 0.003603
+          },
+          {
+            "kernel_ms": 2.323028,
+            "overlap_ms": 2.323028,
+            "exposed_ms": 0.0
+          },
+          {
+            "kernel_ms": 2.356948,
+            "overlap_ms": 2.356948,
+            "exposed_ms": 0.0
+          },
+          {
+            "kernel_ms": 2.23199,
+            "overlap_ms": 2.231521,
+            "exposed_ms": 0.000469
+          },
+          {
+            "kernel_ms": 2.25039,
+            "overlap_ms": 2.25039,
+            "exposed_ms": 0.0
+          },
+          {
+            "kernel_ms": 2.265749,
+            "overlap_ms": 2.26235,
+            "exposed_ms": 0.003399
+          },
+          {
+            "kernel_ms": 2.24959,
+            "overlap_ms": 2.24959,
+            "exposed_ms": 0.0
+          },
+          {
+            "kernel_ms": 2.24079,
+            "overlap_ms": 2.239447,
+            "exposed_ms": 0.001343
+          },
+          {
+            "kernel_ms": 2.22175,
+            "overlap_ms": 2.221523,
+            "exposed_ms": 0.000227
+          },
+          {
+            "kernel_ms": 1.475993,
+            "overlap_ms": 1.475993,
+            "exposed_ms": 0.0
+          }
+        ],
+        "terminal_kernel_ms": 24.108686,
+        "terminal_overlap_ms": 24.099645,
+        "terminal_exposed_ms": 0.009041
+      }
+    }
+  }
+}

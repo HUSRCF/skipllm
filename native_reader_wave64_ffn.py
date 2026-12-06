@@ -112,6 +112,7 @@ def stage_ffn_weights(blocks):
         torch._foreach_copy_(dense, weights)
         torch._foreach_copy_(packed, dense)
 
+    refresh()
     return refresh
 
 

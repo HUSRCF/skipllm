@@ -76,11 +76,38 @@ SKIPLLM_RUN="screen-quickstart-$(date -u +%Y%m%dt%H%M%Sz)"
 
 回收後看 `hip0.json` 的 `pairs`。原版與候選在同一 GCD 依 `原版 → 候選 → 候選 → 原版` 次序測量，先核對兩組 `exact`，再讀整步 `tps` 與 `speedup_pct`。`delta-schedule` 是可重跑的對照案例，先前整步吞吐低了 0.42%–0.56%。[正反序核對程式](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/abba.py)
 
+## 4. DiamondHill 調優接手
+
+接手時先核對卡位，再選工作負載。HIP 0／1、2／3、4／5、6／7 各成一個實體 MI250 封裝，HIP 與 AMD SMI 序號用 PCI BDF 對照。4B SFT 配對使用 HIP 4–7 時，可讓 HIP 0 和 2 各跑一個單 GCD 重播，並讓 HIP 1、3 空著。正式多卡吞吐與擴展測試應獨占所用封裝，並記錄 rank 至 GCD 的對應。[拓撲和計時口徑](qwen35-4b-self-distill.md#dp4-訓練期間使用空閒-gcd)
+
+| 工作負載 | 目前可用的對照與接手入口 |
+| --- | --- |
+| 原生 FineWeb `21↔36` | 單 GCD **46,794 tokens/s**，同工作量 RTX 4090 為 **49,534 tokens/s**，相對吞吐 **94.47%**。每次更新 524,288 tokens，MI250 用 48 列主微批和 32 列尾批。`vocab-deferred-weight-matched` 可重跑同 GCD 的 32 步反序配對。比較時鎖定 token 數、資料、種子及路由分組。[對照紀錄](diamondhill-training-throughput.md#深淺路徑的詞表投影合併) |
+| Qwen3.5-0.8B + FLA 蒸餾 | 線上教師與離線 Top-64 快取要分開報告。數學 CoT 一併記錄輸入位置/s 和有效監督 token/s。從先導文件找模型、環境、快取格式及重跑入口。[蒸餾入口與快取](qwen35-reader-pilot.md#離線-cot-蒸餾) |
+| Qwen3.5-4B Registered-v2 SFT | DiamondHill 模型在 `/media/PM4500/skipllm/models/Qwen3.5-4B`。使用文字權重、BF16、ZeRO-1 及分路 Tail 作參照。`qwen-tail-packed-long` 是 64 步配對，完整合併 Tail 為 **4,200 輸入位置/s**，分路 **4,161**。數學交錯 CE 高 **0.00504 nats**，FineWeb CE 高 **0.00006 nats**，保留兩臂讀數。[64 步稽核](../results/diamondhill-perf/rocm/qwen35-4b-self-distill/sft-profile/tripled-tail/dp4-long/summary.json) |
+| 4B 權重梯度排程 | `qwen-deferred-sft-projections-copy-down` 單 GCD 重播，數學快 **1.06%–1.20%**，FineWeb 快 **2.99%–3.10%**。四卡用 `qwen-deferred-math-dp4` 驗證數學 `no_sync` 累積，最後一個 FineWeb 微批沿用原反向並觸發 DDP 歸約。第 1、4 步的歸約梯度、更新後參數與 AdamW 分片均逐位元一致。[單 GCD 與四卡稽核](../results/diamondhill-perf/rocm/qwen35-4b-self-distill/sft-profile/deferred-projections/) |
+
+以上一次 4B 長配對為例，可用現有標籤重讀結果。`--collect` 匯出日誌與數值報表，接著用 `sft-stress-audit.py` 比對輸入／監督量、首步梯度與優化器雜湊，以及留出結果。`exit=0` 表示程式跑完，數值是否逐位元一致要看 `summary.json` 的 `audit` 欄位。
+
+```bash
+SKIPLLM_SCREEN=results/diamondhill-perf/rocm/parity-packed-gqa-forward/deploy-screen.py
+SKIPLLM_AUDIT=results/diamondhill-perf/rocm/qwen35-4b-self-distill/sft-stress-audit.py
+SKIPLLM_TAIL_RUN=screen-qwen-sft-tail-packed-long-20261204t0608z
+SKIPLLM_REVIEW=$(mktemp -d /tmp/skipllm-handoff.XXXXXX)
+
+python3 "$SKIPLLM_SCREEN" --status "$SKIPLLM_TAIL_RUN"
+python3 "$SKIPLLM_SCREEN" --collect "$SKIPLLM_REVIEW/tail.tar.gz" "$SKIPLLM_TAIL_RUN"
+python3 "$SKIPLLM_AUDIT" "$SKIPLLM_REVIEW/tail.tar.gz" "$SKIPLLM_TAIL_RUN" \
+  --protocol tail-packed-long --out "$SKIPLLM_REVIEW/audit"
+```
+
+歸檔保留原始小型日誌、配方與稽核報表。模型權重、`resume.pt`、教師快取及每檔大於 5 MB 的資料留在原機。
+
 ## 其他實驗入口
 
 | 工作 | 從這裡開始 |
 | --- | --- |
 | 合成閉卷容量 | [混合預訓練](../native_reader_capacity_mixreport.py)、[報告微調](../native_reader_capacity_dynamic.py)、[逐層探針](../native_reader_capacity_route_scan.py)、[線上選擇器](../native_reader_capacity_selector.py) · [複驗流程](native-reader-12p8-report-replication.md) |
 | Qwen3.5-0.8B 蒸餾 | [熱啟動訓練](../native_reader_qwen35_pilot.py)、[離線教師快取](../native_reader_qwen35_cached.py) · [先導流程與環境](qwen35-reader-pilot.md) |
-| Qwen3.5-0.8B 數學 CoT 原生跳層 | [模型與快取解碼](../qwen_native_skip.py)、[對稱交錯 SFT](../qwen_native_skip_sft.py)、[評測與計時](../qwen_native_skip_eval.py) · [實驗與切點消融](qwen35-native-skip-math-cot.md) |
+| Qwen3.5-0.8B／4B 數學 CoT 原生跳層 | [模型與快取解碼](../qwen_native_skip.py)、[對稱交錯 SFT](../qwen_native_skip_sft.py)、[評測與計時](../qwen_native_skip_eval.py)、[終測與伴隨診斷](../qwen_v3_final_eval.py) · [雙尺度終測與機理報告](qwen35-native-skip-math-cot.md) |
 | Qwen3.5-4B 原生自蒸餾 | [三路吞吐、ZeRO-1 與 4090 計時](qwen35-4b-self-distill.md) |

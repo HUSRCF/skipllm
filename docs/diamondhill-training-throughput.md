@@ -240,6 +240,28 @@ gfx90a 的 ROCm 變長核心對不等長的 Q/K 採左上因果遮罩。直接�
 
 在稀疏反向 B32 上把 Writer 右側裁切的對齊從 128 改為 32，計時窗口的 Writer 位置 **204,800 → 191,488**。HIP 0 反序配對為 **6,981 → 7,218** 及 **7,009 → 7,199 有效 token/s（+3.39%／+2.70%）**，峰值保留顯存 **38.26 → 38.18 GiB**。另固定每更新 96 列，稀疏配方由 B32×3 改成 B48×2 為 **7,278 → 7,425（+2.02%）**，顯存 **41.23 → 50.43 GiB**。單張 4090 用 B8×12、相同快取和更新批量的相同 14 步窗口為 **7,590**，對照期間取樣只觀察到一個 GPU 程序。[裁切反序配對](../results/diamondhill-perf/rocm/parity-qwen-cot-v2/trim/summary.json) · [96 列同卡配對](../results/diamondhill-perf/rocm/parity-qwen-cot-v2/large/summary.json) · [96 列跨裝置配對](../results/diamondhill-perf/rocm/parity-qwen-cot-v2/large/matched-4090.json)
 
+調整稀疏梯度的 FP32 算序，讓反向 KL 先乘上游梯度再乘機率，並在兩項稀疏梯度合併後加入密集梯度。4090 的六組合成詞表壓力測試均與 eager PyTorch 的 BF16 logits 梯度逐位元一致。兩個編譯詞表頭的合成形狀中，原版與修正版相對編譯 PyTorch 的梯度差相同，約 `8.4e-6–1.6e-5`（輸入）及 `9.1e-8–1.2e-7`（權重）。HIP 6 再用兩個原始 CoT 微批比較，修正版相對稠密基線的完整梯度 L2 差為 **0.333%／0.314%**，原稀疏版為 **0.326%／0.328%**。兩版的 loss 和路由標籤與基線相同。首次啟動時探針傳入舊版 runtime 未支援的 Writer 打包參數，目前僅在實際啟用打包時才傳入該參數。[合成壓力測試及編譯詞表頭](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/ordered-4090-head.json) · [MI250 完整梯度](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/ordered-gradients.json)
+
+在 HIP 2 以稠密實作重複相同兩個 CoT 微批，兩次完整梯度的最大絕對差與相對 L2 差皆為 **0**。這兩個微批中，僅切換至稀疏詞表反向才會重現上述差異。[稠密重複對照](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/dense-repeat.json)
+
+HIP 4 的實際前反向稽核確認，兩版送入詞表頭的隱狀態及 CE／KL 上游梯度逐位元一致。三個詞表塊的輸入梯度相對 L2 差為 **0.0022%–0.0067%**，綁定嵌入權重梯度差為 **0.193%／0.205%**，全模型則為 **0.333%／0.314%**。詞表頭的梯度差在進入主幹前已存在。[梯度邊界稽核](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/vocabulary-boundary.json)
+
+從兩個真實微批各取 512 列，用同一份 BF16 logits 和實際 CE／KL 上游梯度重播。兩版 CE 和 KL 向量逐位元一致，logits 梯度相對 L2 差為 **`3.14e-6`／`1.64e-6`**，最大絕對差為 **`1.49e-8`／`7.45e-9`**。差異起於詞表損失的反傳，投影與主幹的梯度比較再將其放大。[相同 logits 的前反向重播](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/logits-boundary.json)
+
+以 Inductor 編譯有序稀疏反向所用的逐列係數計算，對同一批 logits 重播。相對 L2 差為 **`3.20e-6`／`1.63e-6`**，和 eager 係數處於相同量級。兩個微批的最大絕對差也維持相同。[編譯與 eager 係數的配對](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/logits-compiled-coefficients.json)
+
+在 HIP 0 啟用稀疏反向核心的浮點乘加融合，兩個微批的 logits 梯度相對 L2 差仍為 **`3.09e-6`／`1.64e-6`**，CE 和 KL 前向逐位元一致。融合旗標保留供重播。[乘加融合稽核](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/logits-fp-fusion.json)
+
+沿用前向留下的 Top-64 機率與總機率，並按 Inductor 的順序先歸約負的稀疏貢獻再加 CE。兩份各 512 列的相同 logits 重播中，BF16 梯度位元差由 **2,370,812／4,150,180** 個降到 **945／1,377** 個，相對 L2 差降至 **`5.33e-10`／`3.62e-9`**。其中 Top-64 或金標位置只各差 **1／4** 個。在完整的 8,192／7,922 列詞表分塊重播，BF16 梯度仍差 **40,705／160,119** 個，相對 L2 差為 **`3.42e-5`／`4.31e-6`**。接入兩個真實 B32 微批後，路由標籤一致，完整模型梯度相對 L2 差為 **0.293%／0.312%**。此候選以同資料 128 步配對檢查開發集 CE 與整步速度。[512 列及完整模型](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/logits-saved-statistics.json) · [完整詞表分塊](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/logits-whole-chunk.json) · [128 步入口](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/saved-pair.sh)
+
+HIP 0 的同卡 128 步配對各取暖機後 101 個更新，排除含定期評估的區間。兩臂都訓練相同的 **426,103 個計時監督 token**，吞吐 **6,752 → 6,974 有效 token/s（+3.29%）**，峰值保留顯存 **49.90 → 38.55 GiB**。同一份 64 條開發解答在末步的深／淺 CE 為 **1.51349 → 1.54146／1.64759 → 1.66682 nats**。[128 步結果](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/saved-pair-summary.json)
+
+另在 HIP 6 只把 CE 的金標梯度改成逐欄遮罩，保留 Inductor 原有 KL 反向。真實 B32 的 CE、KL、路由目標及路由標籤一致，完整模型梯度相對 L2 差為 **0.180%／0.199%**。同一 HIP 0 另跑 128 步配對，為 **6,729 → 6,867 有效 token/s（+2.06%）**，峰值保留顯存 **49.90 → 42.32 GiB**。第 64、96 步的深／淺開發 CE 均略低，終點則為 **1.51349 → 1.56040／1.64759 → 1.70631 nats**。兩輪實驗的稠密對照在五個開發讀數完全相同；目前兩個候選各量一組配對，訓練入口沿用稠密反向。[微批梯度](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/masked-gold-grad.json) · [128 步結果](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/masked-gold-pair-summary.json)
+
+在同一 CoT B32 配方保留 FLA 前向的 WY 表示與遞推中間量，兩臂均使用稠密詞表反向。HIP 0 的兩組反序配對各跑 128 步並取暖機後 101 個更新，吞吐 **6,728 → 6,864（+2.02%）** 和 **6,727 → 6,853 有效 token/s（+1.87%）**，峰值保留顯存 **49.90 → 52.15 GiB**。四臂的逐步訓練指標、64 條開發解答的五次讀數、末步完整梯度、參數與 AdamW 動量雜湊均相同。重跑入口以 `retained-fla forward` 或 `retained-fla reverse` 選擇順序。[128 步正反序結果](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/retained-fla-training.json) · [重跑入口](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/saved-pair.sh)
+
+只保留遞推狀態及更新後的 V，反向重算 W，可將峰值保留顯存由完整保留版的 **52.15 GiB** 降至 **51.58 GiB**。同卡 128 步配對為 **6,733 → 6,832 有效 token/s（+1.48%）**，同樣取暖機後 101 步。逐步訓練、五次開發集評估和末步完整梯度、權重及 AdamW 動量皆逐位元一致。重跑入口選 `state-fla`。[訓練結果](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/retained-state-training.json) · [重跑入口](../results/diamondhill-perf/rocm/parity-qwen-cot-sparse-vocab/saved-pair.sh)
+
 #### Writer 變長序列打包
 
 使用現成的 Reader 列偏移，把每列有效提示與解答打包進 Writer。DeltaNet 的因果卷積和遞迴皆用列偏移重置狀態，完整注意力也使用同一組分段和逐列位置。首版將 FLA 的變長索引準備收入編譯圖，第二次更新出現非有限梯度。修正後由 FLA 在編譯圖外準備索引，保留 Writer 投影的區域編譯。對兩個真實微批修改第一列首 token，其餘 **7,538／6,953** 個鍵值位置和 **4,006／3,783** 個 Writer 查詢逐位元一致。打包相對原 Writer 的完整 BF16 梯度相對 L2 差為 **1.12%／1.17%**，路由標籤分別有 **44／4,195** 與 **42／3,961** 個改變。[列隔離及梯度](../results/diamondhill-perf/rocm/parity-qwen-cot-v2/writer/audit-retry/pack-writer-gradients.json) · [首版中止紀錄](../results/diamondhill-perf/rocm/parity-qwen-cot-v2/writer/smoke/run.log)
@@ -921,6 +943,8 @@ HIP 6 的單 GCD 配對固定每步 524,288 tokens，取八步中的後五步，
 
 將 Q 與 KV 權重合成單次 Writer forward GEMM，49,152 列由 **724 → 741 µs**，dX／dW 合計由 **2.232 → 1.960 ms**。合併 dX 改變兩路 BF16 捨入與加總的邊界，這個測例的 FP32 dX 相對 L2 差約 **0.235%**，forward 與兩項 dW 也有位元差。這組只量算子。[合併投影讀數](../results/diamondhill-perf/rocm/parity-writer-kv-rope/writer-qkv-hip0.json)
 
+保留各自的 dX 算式，只合併 Q、KV 權重梯度。32,768／49,152 列在 HIP 6／4 的首尾基準均值為 **542／775 µs**，各掃 48 個 hipBLASLt 解法後，最快的預打包 GEMM 為 **516／749 µs**。各複驗最快 12 個解法，完整 BF16 權重梯度皆有位元變動。把實際梯度打包列入，預設合併耗時為 **712／1,073 µs**。另把原兩個 dW 搬到副串流與 dX 重疊，四份梯度保持逐位元一致，32,768 列由 **1.032 增至 1.114 ms**，49,152 列由 **1.502 降至 1.480 ms**。兩種形狀都是固定合成輸入的算子重播。Writer 配方沿用各自的 GEMM。[32,768 列](../results/diamondhill-perf/rocm/parity-writer-kv-rope/qkv-weight-hip6.json) · [49,152 列](../results/diamondhill-perf/rocm/parity-writer-kv-rope/qkv-weight-hip4.json)
+
 用同一份調優表逐一重播已知 GEMM 形狀，按核心符號和工作群組網格對回完整訓練步。**7.66 秒** GEMM 時間中，FFN Gate/Up 前反向合計 **2.92 秒**，FFN Down **1.48 秒**，詞表前向與兩項梯度 **1.90 秒**。未對應到已重播形狀的 GEMM 約 **9.9 ms**，少數共用符號和網格的形狀在表上列為合計。[逐形狀時間](../results/diamondhill-perf/rocm/parity-writer-kv-rope/gemm-attribution.json) · [重播及歸類程式](../results/diamondhill-perf/writer_gemm_trace.py)
 
 再於空閒的 RTX 4090 GPU 0 和 DiamondHill HIP 4 單測 BF16 投影。49,152 列、同一矩陣形狀的 Gate/Up 前向是 **1.918／2.510 ms**（4090／MI250），輸入梯度是 **1.919／2.320 ms**，權重梯度是 **2.100／2.318 ms**。按各平台的正式微批和每次更新的投影呼叫數外推，MI250 的 Gate/Up＋Down 約 **4.49 秒**，4090 約 **3.88 秒**，相差約 **0.60 秒**。另外重播 16,384 列的詞表 GEMM，4090 用密集詞表列、MI250 用已調優的 padded 列距，按 64 次呼叫外推是 **1.90／1.96 秒**。這些是獨立算子外推，同模型訓練吞吐以完整更新為準。各算子都通過抽樣 FP32 參照。[4090 算子](../results/diamondhill-perf/rocm/parity-writer-kv-rope/projection-operators-4090.json) · [MI250 算子](../results/diamondhill-perf/rocm/parity-writer-kv-rope/projection-operators-hip4.json)
@@ -1031,7 +1055,7 @@ Qwen3.5-0.8B 在同一 HIP 6 測 6,144 列教師和 12,288 列雙路學生投影
 
 ### 精確改動合用與實際 FFN 梯度重播
 
-把 66 個 FFN 梯度緩衝、向量化 SwiGLU 和欄連續詞表的精確解法 2946 合用。兩組各在同一 GCD 比較，停用單 rank DDP，每更新 524,288 tokens，取 16 步中的後 12 步。211 從頭訓練為 **45,519 → 45,952 tokens/s（+0.95%）**，379 從 49.996 億 token 權重與 AdamW 狀態續訓為 **45,391 → 45,566（+0.38%）**。兩組以相反順序執行，首步完整梯度、更新前後權重、動量雜湊、16 步指標與留出評估均逐位元一致。峰值配置約增 **0.08 GiB**。首次續訓因停用 DDP 略過權重載入，將載入移至模型初始化後，對照與候選重跑並核對起始權重雜湊。整步吞吐仍以先前 32 步長測的 **46,221 tokens/s、RTX 4090 的 93.31%** 為最高已驗證讀數。[同卡配對](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/summary.json) · [探針](../results/diamondhill-perf/fineweb_exact_stack_probe.py)
+把 66 個 FFN 梯度緩衝、向量化 SwiGLU 和欄連續詞表的精確解法 2946 合用。兩組各在同一 GCD 比較，停用單 rank DDP，每更新 524,288 tokens，取 16 步中的後 12 步。211 從頭訓練為 **45,519 → 45,952 tokens/s（+0.95%）**，379 從 49.996 億 token 權重與 AdamW 狀態續訓為 **45,391 → 45,566（+0.38%）**。兩組以相反順序執行，首步完整梯度、更新前後權重、動量雜湊、16 步指標與留出評估均逐位元一致。峰值配置約增 **0.08 GiB**。首次續訓因停用 DDP 略過權重載入，將載入移至模型初始化後，對照與候選重跑並核對起始權重雜湊。[同卡配對](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/summary.json) · [探針](../results/diamondhill-perf/fineweb_exact_stack_probe.py)
 
 在同一 49.996 億 token 權重擷取 49,152 列微批的 Gate/Up 與 Down 投影輸入梯度。原 GEMM 重播與擷取值逐位元一致。兩者的上游梯度分別只有 **4／201,326,592**、**0／37,748,736** 個精確零。Gate/Up 的原版約 **2.320 ms**，最快欄連續／FP32 分塊各 **2.469／3.031 ms**。Down 的原版約 **1.220 ms**，兩種候選各 **1.383／2.724 ms**。分塊包含逐塊 FP32 累加和最終 BF16 轉型。[真實梯度重播](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/real-pullback-2-379-hip4-native-aot-real-pullback/pullback.json)
 
@@ -1047,7 +1071,7 @@ Qwen3.5-0.8B 在同一 HIP 6 測 6,144 列教師和 12,288 列雙路學生投影
 
 HIP 6 將合用配方與保留單 rank DDP 的原配方比較，為 **45,662 → 45,675 tokens/s（+0.03%）**，峰值配置 **48.39 → 47.51 GiB**。起始權重相同，首步抽樣梯度相對 L2 差 **3.21%**，終點深／淺留出 BPB 差 **−0.00000125／+0.00000342**。[兩種控制的同卡續訓](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/summary.json)
 
-在 HIP 0 的八步複驗，兩組都保留單 rank DDP 和原 FFN 梯度累加，候選只合用向量化 SwiGLU、精確欄連續詞表投影與融合交叉熵。取後五步為 **45,635 → 45,871 tokens/s（+0.52%）**，峰值配置 **48.39 → 48.46 GiB**。首步完整梯度及更新狀態、八步指標與留出評估逐位元一致。單 GCD 最佳 32 步讀數仍為 **46,221 tokens/s**。[同卡數值稽核](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/summary.json) · [重跑入口](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/train.sh)
+在 HIP 0 的八步複驗，兩組都保留單 rank DDP 和原 FFN 梯度累加，候選只合用向量化 SwiGLU、精確欄連續詞表投影與融合交叉熵。取後五步為 **45,635 → 45,871 tokens/s（+0.52%）**，峰值配置 **48.39 → 48.46 GiB**。首步完整梯度及更新狀態、八步指標與留出評估逐位元一致。[同卡數值稽核](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/summary.json) · [重跑入口](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/train.sh)
 
 在 HIP 4 從同一份終點權重各追蹤第 2 個更新。SwiGLU 為 **561.16 → 536.62 ms**，詞表交叉熵為 **357.94 → 338.43 ms**，欄連續詞表前向 GEMM 為 **731.85 → 719.40 ms**。詞表交叉熵涵蓋原本的統計與梯度兩種核心，共 **128 → 64 次**分派。候選的所有 GEMM 合計 **7.79 秒**，其中注意力投影與 FFN 等仍占大部分；11.48 秒的重播區間內 GPU 核心忙碌約 **11.45 秒**。追蹤用於歸因，吞吐採獨立配對。[第 2 步核心時間線](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/stack-fused-ddp-timeline.json)
 
@@ -1064,6 +1088,72 @@ HIP 6 將合用配方與保留單 rank DDP 的原配方比較，為 **45,662 →
 ### FFN 權重梯度跨層排程
 
 用 49,152＋32,768 列、四個連續 FFN 的合成梯度重播，讓權重梯度在副串流依原順序累加，輸入梯度鏈繼續往前，直到裁切前才等待完成。單張空閒 4090 反序重跑「Gate/Up、Down 或同時延後」及佇列深度 1、2、4。兩輪合計 36 個比較，輸入梯度、完整 FP32 權重梯度、裁切後的 AdamW 更新及兩項動量皆逐位元相同。使用原梯度儲存區時，兩輪表現最接近的固定配置是雙投影、深度 4，為 **46.43／47.42 ms**，皆落在兩輪串行首尾 **46.49–47.94 ms** 的波動附近。使用獨立暫存區以隔離編譯器儲存區重用時，最快的配置也需 **50.15 ms**。這是 FFN-only 重播，DiamondHill 連線逾時，MI250 整步時間尚無新讀數。[重播程式](../results/diamondhill-perf/ffn_deferred_weight_probe.py) · [正序](../results/diamondhill-perf/4090-fineweb/deferred-ffn-weight/forward.json) · [反序](../results/diamondhill-perf/4090-fineweb/deferred-ffn-weight/reverse.json)
+
+DiamondHill 恢復後，在不同封裝的 HIP 0、4 以相反順序重播。Gate/Up 和 Down 均延後、佇列深度 1 時，四層 FFN 反向由 **53.31 → 51.13 ms** 及 **53.21 → 51.10 ms**，各約快 **4.27%／4.13%**。全部候選的輸入與權重梯度、AdamW 更新和兩項動量均逐位元一致。[MI250 算子結果](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/summary.json)
+
+HIP 2 的整步反序配對每臂四步、取後兩步，每次更新 524,288 tokens。兩臂都停用 Inductor 暫存區重用和原地覆寫，候選將權重梯度移到副串流，裁切前等待完成。吞吐為 **46,074 → 46,344（+0.59%）** 和 **46,029 → 46,523 tokens/s（+1.07%）**。每個候選臂實際分派 **2,904 次**副串流 GEMM。首步完整梯度、更新前後權重、AdamW 動量、四步訓練及留出讀數均相同。峰值配置 **47.46 → 47.53 GiB**。32 步同卡反序複測已啟動。[整步讀數與稽核](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/summary.json) · [整步探針](../results/diamondhill-perf/ffn_accumulate_train_probe.py)
+
+另在 HIP 0、4 反序重播 Gate/Up、Down 或兩者延後，並交換副串流與主串流 GEMM 的提交次序。最快的輸入梯度先提交配置，只延後 Down 時為 **51.07／50.77 ms**，兩個投影都延後為 **51.27／50.89 ms**。所有測例的數值稽核逐位元成立。HIP 4 已接八步整步配對，比較只延後 Down 與同時延後兩個投影。[提交次序與投影拆解](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/order/summary.json)
+
+HIP 4 的八步反序整步配對顯示，只延後 Down 時的吞吐分別為 **46,519.6 → 46,358.5（−0.35%）** 及 **46,358.7 → 46,280.6 tokens/s（−0.17%）**。兩個比較的首步完整梯度、更新狀態、訓練及留出讀數均逐位元一致。32 步測試採用同時延後兩個投影的配置。[Down 整步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/down/summary.json)
+
+HIP 2 的 32 步反序配對取後 24 步。兩組為 **46,152.5 → 46,592.0（+0.95%）** 及 **46,102.2 → 46,594.3 tokens/s（+1.07%）**。兩次候選各分派 **23,232** 次副串流 GEMM，首步完整梯度、更新前後權重及 AdamW 動量雜湊、全部訓練與留出指標均逐位元一致。峰值配置 **47.46 → 47.53 GiB**。此配方的最快讀數達同資料、種子、全域批量及路由分組的單張 RTX 4090（49,533.8 tokens/s）的 **94.07%**，差 **0.668 秒／更新**。各裝置使用適合其顯存的微批。實測使用單 rank 訓練，兩臂均停用 Inductor 的暫存區重用及原地覆寫。[完整反序配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/long/summary.json) · [4090 對照核對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/long/cross-platform.json)
+
+在 HIP 0 固定副串流排程，另加向量化 SwiGLU、欄連續詞表投影及融合交叉熵。八步反序比較取後五步，吞吐為 **46,451 → 46,194（−0.55%）** 和 **46,528 → 46,436 tokens/s（−0.20%）**。每臂的首步完整狀態、訓練及留出讀數逐位元一致，三項新增核心都達到預期分派數。第一次傳輸漏帶訓練入口，修正為從 runner 自動納入入口及相依模組後重跑四臂。[疊加配對及分派稽核](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/exact-stack/summary.json)
+
+在 HIP 0 比較第 4 步的 ROCm 時間線。副串流的 **726** 次權重梯度 GEMM 合計 **2.788 秒**，其中 **2.617 秒（93.9%）** 與主串流核心重疊。整步由 **11.450 降至 11.310 秒**。GEMM 執行區間的累加時長由 **7.667 增至 9.799 秒**，SwiGLU 和 RMSNorm 分別多 **149 ms／193 ms**。區間加總包含核心並行時的重複時段，反映資源爭用的可能性。另以區間聯集計算 GPU 忙碌時間，整步取訓練標記。兩臂比較首步完整狀態、五步訓練和留出指標均一致。初次分析因安全路徑忽略腳本目錄而載入失敗，設定明確模組路徑後直接解析已完成的追蹤。[佇列時間與重疊](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/timeline/timeline.json) · [逐位元稽核](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/timeline/trace-audit.json)
+
+按主串流核心分類，副串流 GEMM 有 **1.872 秒**與主串流 GEMM 同時執行，另有 **746 ms** 與 SwiGLU 和 RMSNorm 重疊。這次未觀察到與注意力核心重疊。兩個 GCD 各量 16–104 個 CU 位元的副串流遮罩，HIP 查詢值均符合設定。用相同 HIP API 建立含全部 104 個位元的串流，四層 FFN 反向由約 **51 ms 增至 54.5–54.9 ms**。遮罩限制至 96 或 100 個位元時為 **67.0–70.5 ms**。18 個候選的輸入、權重梯度與 AdamW 更新均逐位元一致。首次啟動找不到未附版本的 HIP 函式庫名稱，改用 PyTorch 程序已載入的函式庫後完成兩輪掃描。[完整遮罩對照](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/cu-mask/summary.json) · [探針](../results/diamondhill-perf/ffn_deferred_cu_probe.py)
+
+另把權重梯度暫存在可容納兩項運算的佇列，等同層注意力反向核心已提交後才送往副串流。HIP 0 八步反序配對為 **46,475 → 46,447（−0.06%）** 和 **46,480 → 46,435 tokens/s（−0.10%）**，兩候選均在注意力提交點送出全部 **5,808** 次 GEMM。梯度、更新權重與 AdamW 動量雜湊、訓練和留出評估一致。HIP 2 的獨立追蹤確認副串流 GEMM 與注意力實際重疊僅 **0.28 ms**。吞吐以 HIP 0 未追蹤的同卡配對為準。[同卡整步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/at-attention/summary.json) · [實際重疊區間](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/timeline/hold-timeline.json)
+
+固定原副串流排程及佇列深度，在 HIP 4 將主串流優先級設為 `-1`，在 HIP 6 將權重梯度串流設為 `-1`。每臂六步取後四步，主串流為 **−0.003%／+0.316%**，權重梯度串流為 **+0.332%／+0.004%**。兩顆卡的重複控制臂波動約 **0.36%／0.38%**。每臂分派 **4,356** 次副串流 GEMM，首步完整梯度、權重、AdamW 動量雜湊，以及訓練和留出讀數均相同。初次稽核漏讀紀錄中的優先級欄位，修正後沿用已完成的前兩臂並接續反序兩臂。[主串流](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/stream-priority/hip4.json) · [權重梯度串流](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/stream-priority/hip6.json)
+
+在 HIP 4 將 FFN 權重梯度佇列深度由 1 增到 4。兩組同卡反序短測各取四步的後兩步，為 **46,127 → 46,073（−0.12%）** 與 **46,142 → 46,121 tokens/s（−0.04%）**。每臂分派 **2,904** 次副串流 GEMM，首步完整梯度、權重及 AdamW 動量、訓練與留出均逐位元一致，峰值配置均為 **47.53 GiB**。維持深度 1。[反序讀數](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/queue-depth4/hip4.json)
+
+用原追蹤的訓練步標記分解注意力，在副串流配置中，dK/dV 核心 **917.77 ms**，dQ 核心 **462.13 ms**，前向 **453.98 ms**，各呼叫 429 次，其餘約 56 ms 為注意力相關前處理。串行配置的三項為 **918.33／462.39／454.08 ms**。這些是核心區間加總，整步節省以獨立同卡測量為準。[副串流原始追蹤](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/timeline/deferred-160691_kernel_trace.csv.gz) · [對照追蹤](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/timeline/isolated-160435_kernel_trace.csv.gz)
+
+在目前最快配方的第 5 步追蹤中，相同 hipBLASLt 核心及工作群組配置的 Gate/Up 權重 GEMM，在副串流呼叫 363 次、平均 **4.79 ms**，在主串流呼叫 66 次、平均 **2.23 ms**。這些是單次 dispatch 時間，重疊區間及兩組所處的反向階段不同。[單步原始追蹤](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/matched-hip2-kernels.csv.gz)
+
+在 32,768／49,152 token 列的 Gate/Up、Down 各重播 48 個算法與 CU 目標值組合。副串流算權重梯度並加回 FP32 緩衝，主串流跑同形狀 dX 及相鄰的 SwiGLU 或 RMSNorm。49,152 列的 Gate/Up 用算法 **670** 和預設 CU 目標，兩次反序配對由 **4.868 → 4.849** 與 **4.859 → 4.851 ms**。兩組輸入的完整 BF16 GEMM 結果與 FP32 累加逐位元一致。32,768 列和 Down 的候選沒有穩定優勢。CU 目標是函式庫的選核及分派提示，耗時以兩條串流完成為準。[重播、候選與位元核對](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-weight-concurrent-summary.json) · [重跑入口](../results/diamondhill-perf/ffn_weight_concurrent_probe.py)
+
+在 HIP 4 只替換 49,152 列 Gate/Up 權重梯度的算法，六步反序配對各取後四步，為 **46,422 → 46,443（+0.04%）** 和 **46,486 → 46,445 tokens/s（−0.09%）**。兩個候選臂均驗證表內算法為 670，並核對 **1,980** 次符合該列距的副串流呼叫。HIP 6 另把當前 dX 排在上一項 dW 完成等待之前，為 **46,575 → 46,453（−0.26%）** 和 **46,580 → 46,497 tokens/s（−0.18%）**。兩組首步完整梯度、權重及 AdamW 動量雜湊，以及逐步訓練和留出評估均逐位元一致。整步基準沿用算法 337 和原佇列順序。[算法 670 配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/weight-overlap/solution-670-hip4.json) · [dX 佇列配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/weight-overlap/input-before-wait-hip6.json)
+
+在 HIP 4，將副串流每次 dW 的 BF16 GEMM 結果寫入同一塊 **6 MiB** 緩衝，原有 FP32 累加順序不變。六步反序配對取後四步，為 **46,443 → 46,454（+0.02%）** 和 **46,453 → 46,430 tokens/s（−0.05%）**。首步完整梯度、權重、AdamW 雜湊及逐步訓練和留出評估均逐位元一致。兩組步時接近，正式配方沿用原寫回。[完整配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/ffn-reuse-partial-hip4.json)
+
+### 共享 Reader KV 梯度的合流時機
+
+共享 KV 的 21 個 Reader 使用處各自提交梯度，依原反傳順序累加 BF16，在第一個 Reader 返回 Writer 時交付。FP32／BF16 的 CPU 雙路徑圖各用 32 個種子核對，輸入梯度與完整 KV 梯度逐位元一致。正式形狀的對照均使用已驗證的 FFN 副串流配置。HIP 4 在主串流直接累加快 **0.50%／0.19%**，HIP 6 在副串流累加快 **0.22%／0.00%**。四臂各跑四步，取後兩步。每個候選臂都提交 **924** 份梯度、完成 **44** 個共享 KV 合流，首步完整梯度、更新前後權重、AdamW 動量、訓練及留出評估均與同卡基線逐位元一致。[主串流對照](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/hip4.json) · [副串流對照](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/hip6.json) · [重跑入口](../results/diamondhill-perf/reader_kv_deferred_train_probe.py)
+
+在 HIP 6 另追蹤第 4 步，確認 429 次 dK/dV 中有 **231** 次移至副串流。這 231 次共 **675.98 ms**，其中 **652.04 ms（96.5%）** 與主串流重疊，主要重疊 GEMM **453.74 ms** 及 RMSNorm **171.91 ms**。全部 dK/dV 核心的區間加總由 **912.92 增至 1,097.41 ms**，追蹤的整步由 **11.285 增至 11.366 秒**。兩者的差異顯示，同時運行的核心競爭資源會吃掉重疊的時間收益。未追蹤的反序配對用於吞吐判定。[同一更新的串流時間線](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/attention-kv-timeline.json)
+
+將跨 Reader 累加併入 dK/dV 核心寫回，各層仍先將本層的 FP32 求和捨入 BF16，再加進共享梯度。HIP 2 的六步反序配對取後四步，副串流融合版為 **46,628.9 → 46,761.5** 和 **46,634.8 → 46,767.8 tokens/s**，兩次皆快約 **0.285%**。每候選臂提交 1,386 次 Reader KV 梯度，首步完整梯度、參數和 AdamW 動量雜湊，以及訓練和留出集均逐位元一致。[副串流融合短測](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/async-fused.json)
+
+同一 HIP 2 的 32 步反序複驗各取後 24 步，為 **46,667.0 → 46,674.9（+0.02%）** 和 **46,581.9 → 46,775.7 tokens/s（+0.42%）**。每個候選臂提交 **7,392** 次 Reader KV 梯度，完成 **352** 次合流。四臂的首步完整梯度、更新前後權重及 AdamW 動量、逐步訓練及留出讀數逐位元一致。峰值配置增加約 **3.4–7.1 MiB**。候選均值 **46,725.3 tokens/s**，達同工作量 RTX 4090 的 **94.33%**，最佳一臂為 **94.43%**，均值尚差 **0.636 秒／更新**。兩次配對的改善幅度有波動。[四臂及跨裝置對照](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/async-fused-long-hip2.json)
+
+以此配方另取 HIP 2 的第 5 步，與已歸檔 4090 的第 5 步比較。兩者的訓練相容欄位只有實體微批不同。依 GPU 核心首尾，跨度為 **11.194／10.530 秒**，其中無 GPU 工作的時間為 **61／109 ms**。注意力單獨占用約 **1.405／1.186 秒**，MI250 另有 **635 ms** 注意力與其他類核心重疊。GEMM 單獨占用為 **6.909／6.795 秒**，MI250 另有 **1.319 秒** GEMM 與其他類核心重疊。重疊區間只算一次，兩端的核算範圍均為單一步的 GPU 追蹤。[分項時間與交集](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/matched-training-timeline.json) · [原始 ROCm 追蹤](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/matched-hip2-kernels.csv.gz) · [核算程式](../results/diamondhill-perf/web_matched_timeline_probe.py)
+
+同一筆 MI250 追蹤中，11 次共享 KV 合流的最後一個 dK/dV 核心合計 **23.28 ms**，這些區間均沒有主串流 GPU 工作。即使全數重疊，也只相當於該步跨度的 **0.21%**。把等待延到 Writer 實際讀取梯度的配方另做整步配對驗證。[合流區間核算](../results/diamondhill-perf/ffn_deferred_timeline.py)
+
+在 HIP 0 保留同一詞表交叉熵配方，把共享 KV 副串流的等待延至 Writer 反向。兩次反序配對各取暖機後五步，吞吐為 **46,536 → 46,663（+0.27%）** 及 **46,646 → 46,611（−0.08%）**。每個候選臂實際完成 **88** 次 Writer 等待，首步完整梯度、更新前後權重與 AdamW 動量、逐步訓練和留出讀數均逐位元一致。峰值配置約 **47.53 GiB**。配對改善方向不一致，訓練基準維持原等待點。[整步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/writer-wait-hip0.json)
+
+HIP 0 兩臂的第 4 步追蹤，各記到 **429** 次 dK/dV，含副串流 **231** 次與合流前的最後 **11** 次。後者未與主串流重疊的時間從 **23.58 ms 降至 0.01 ms**，但含 GPU 追蹤的標記步時仍是 **11.2793／11.2795 秒**。[等待點配對追蹤](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/reader-kv-writer-wait-timeline.json)
+
+按 HIP 2 第 5 步的共享 KV 反傳提交順序分組，前六次的副串流核心共 **162.58 ms**，與主串流 GEMM／RMSNorm 的交集為 **139.88／19.20 ms**。第 7–20 次共 **472.34 ms**，對應交集為 **312.16／138.46 ms**。訓練探針可分別只將這兩段之一移到副串流。在切回主串流時等待該段完成，維持原 BF16 加總順序。HIP 0、4 分別啟動兩種配方的反序配對。[原始核心時間線](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/matched-hip2-kernels.csv.gz) · [重跑入口](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/screen.sh)
+
+在 HIP 6／4 將 LSE 預先換成以 2 為底，讓 dQ 和 dK/dV 讀取同一份 FP32 統計，另測把 LSE 與 delta 打包成 64 位元。32 列的完整反向由 **2.300** 增至 **2.316／2.307 ms**，48 列由 **3.482** 增至 **3.526／3.528 ms**。一般及尖峰測例的 dQ 均逐位元一致，dK 與 dV 均有位元差。首次編譯的兩個回傳分支型別不同；統一回傳點後取得完整讀數。基準使用原統計布局，實驗變體由獨立補丁產生。[算子原始配對](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-shared-stats-summary.json) · [實驗補丁](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-shared-stats.patch)
+
+HIP 4 的主串流融合版各取八步中的後五步，兩個反序比較為 **46,354.6 → 46,343.5（−0.02%）** 和 **46,501.5 → 46,587.4 tokens/s（+0.18%）**。首步和訓練讀數均逐位元一致，每候選臂提交 1,848 次 Reader KV 梯度。32 步複驗採副串流融合版。[主串流融合短測](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/serial-fused.json)
+
+在 HIP 6／4 各重播 32／48 列的共享 KV。七種排列的注意力輸出、LSE 及 dQ／dK／dV 均逐位元一致。把一次排列複製攤到 21 個 Reader 後，最快的連續 head-major 前反向為 **3.047／4.589 ms**，原排列首尾均值為 **3.057／4.594 ms**。這是算子級數字，實際訓練沿用原排列。[排列耗時及逐位元稽核](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-bank-layout-summary.json)
+
+將副串流的等待點移到 delta 就緒後、dQ 之前，讓 Reader 的 dK/dV 可與同次 dQ 執行重疊。HIP 6 的六步反序配對各取後四步，吞吐為 **46,478 → 46,571（+0.20%）** 和 **46,560 → 46,377 tokens/s（−0.39%）**。每個候選臂使用 **1,386** 次提前事件，完成 **66** 次 KV 合流。首步完整梯度、更新前後權重、AdamW 動量及訓練和留出資料均逐位元一致。兩次加速方向不一致，基準維持原等待點。[整步反序配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/prequery-event-hip6.json)
+
+同一步的兩條副串流沒有可量的彼此重疊，各自與主串流重疊 **2.713 秒（FFN）／0.634 秒（Reader KV）**。以同一條副串流依序執行兩者後，HIP 4 的八步反序配對各取後五步，為 **46,548 → 46,621（+0.16%）** 和 **46,456 → 46,648 tokens/s（+0.41%）**。每個候選臂均核對同一條副串流、**5,808** 次 FFN GEMM 和 **1,848** 次 Reader KV 梯度分派。完整首步梯度、權重與 AdamW 狀態，以及逐步訓練和留出讀數逐位元一致。峰值配置約 **47.53 GiB**，兩個基線相差 **0.20%**。原追蹤支持從排程與等待點解讀差異。[整步反序配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/common-stream-hip4.json)
+
+HIP 6 的 16 步反序複測取後 12 步，分別為 **46,625 → 46,671（+0.10%）** 和 **46,669 → 46,668 tokens/s（−0.001%）**。首步完整狀態、訓練及留出讀數逐位元一致，兩個基線相差 **0.09%**。長測未重現短測的改善幅度，正式配方繼續使用兩條副串流。[長測配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/common-stream-16-hip6.json)
+
+只將前六次共享 KV 反傳移到副串流時，HIP 0 的兩個配對慢 **0.13%／0.53%**。只移第 7–20 次時，HIP 4 的兩個配對慢 **0.23%／0.38%**。每臂取暖機後五步，候選分派 **528／1,232** 次副串流核心，各候選臂都執行 **88** 次切回等待。首步完整狀態、訓練曲線及留出讀數逐位元一致，沿用原本的副串流排程。[HIP 0](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/side-window-hip0.json) · [HIP 4](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/side-window-hip4.json)
 
 ### 成對欄位的 Gate/Up 融合
 
@@ -1083,9 +1173,13 @@ HIP 6 將合用配方與保留單 rank DDP 的原配方比較，為 **45,662 →
 
 先在實際 32,768／49,152 列形狀重播 Down GEMM，讓 FP32 累加結果先捨入 BF16，再於同一核心做 BF16 殘差加法。4090 反序配對中，同一組 128×128 tile 的合計時間約 **0.80–0.81 → 0.63–0.66 ms**／**1.19–1.21 → 0.92–0.93 ms**。用同一個 Triton GEMM 的捨入結果另行加殘差，兩個形狀和全部配置皆逐位元一致。和原 cuBLAS 投影相比，約 **0.069%** 的投影元素有差，接殘差後約 **0.006%**。以原投影的負值做殘差也重現了 GEMM 差異。gfx90a 的 24 組候選皆離線編譯成功且無 spill，DiamondHill 的 SSH 逾時，尚未量測 AMD 延遲。[算子與數值核對](../results/diamondhill-perf/rocm/parity-down-residual/) · [重跑入口](../results/diamondhill-perf/down_residual_probe.py)
 
+在 DiamondHill HIP 6 用正式 TunableOp 表重播同一個融合 GEMM。32,768 列最快配置是 **0.904 ms**，BLAS 加殘差首尾均值 **0.911 ms**。49,152 列則是 **1.374／1.356 ms**。兩種微批各 24 個配置的融合捨入均與各自 Triton 投影接獨立殘差逐位元相同，但最快配置與調優 BLAS 接殘差有 **299／458** 個輸出元素不同。訓練維持調優 BLAS。[32,768 列](../results/diamondhill-perf/rocm/parity-down-residual/gfx90a-hip6-32768.json) · [49,152 列](../results/diamondhill-perf/rocm/parity-down-residual/gfx90a-hip6-49152.json)
+
 另一個位置把 Down 的殘差加法併入下一層的 RMSNorm，保留 GEMM 路徑。在 4090 的算子重播，跨層融合需開啟 Inductor 的 `emulate_precision_casts` 才能保持兩個前向輸出逐位元一致。兩臂同樣開啟時，兩種形狀的全部輸出、兩項 BF16 輸入梯度和 FP32 RMSNorm 權重梯度一致。49,152 列的前反向合計，在兩輪各取兩個區塊的中位數為 **935 → 732 µs**／**947 → 768 µs**。32,768 列反向時間受量測次序影響較大，兩輪均保留於原始紀錄。[算子配對](../results/diamondhill-perf/rocm/parity-down-residual/) · [重跑入口](../results/diamondhill-perf/residual_next_norm_probe.py)
 
 同卡 4090 的 FineWeb 整步短測每次更新 **524,288 tokens**，微批 16，兩組均啟用決定性算法與精度轉換模擬。取四步中的後兩步，吞吐為 **48,783 → 48,569 tokens/s（−0.44%）**，峰值配置均為 **20.83 GiB**。第 2 步完整裁切後梯度、更新前後權重、AdamW 動量雜湊相同，四步訓練指標和留出評估完全相等。此輪整步未重現算子提速。MI250 預設配方仍以已驗證的 32 步讀數為準。對應 gfx90a 試驗入口為 `native-aot-residual-separate` 與 `native-aot-residual-merged`。[整步配對](../results/diamondhill-perf/rocm/parity-down-residual/training-4090/summary.json) · [重跑入口](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/train.sh)
+
+DiamondHill 的 HIP 4 另重播 49,152 列，兩臂均啟用精度轉換模擬。局部前反向合計為 **761 → 602 µs** 及 **755 → 617 µs**，殘差、正規化輸出及全部梯度逐位元一致。相同變更疊到 HIP 6 的副串流配方後，首組六步配對取後四步為 **46,472 → 46,141 tokens/s（−0.71%）**。首步深／淺 CE 和路由 BCE 相同，裁切後抽樣梯度相對 L2 差 **0.064%**，完整梯度、更新後權重及 AdamW 動量雜湊有差。整步稽核在第一組後停止，正式配方維持原邊界。[算子配對](../results/diamondhill-perf/rocm/parity-down-residual/next-norm-matched-hip4.json) · [整步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/residual-boundary-matched-hip6.json)
 
 ### 在 dQ 內計算 softmax delta
 
@@ -1111,6 +1205,8 @@ Gluon 候選在進入查詢迴圈前先把 K/V 轉成成對 MFMA 布局，並讓
 
 以 `deploy-screen.py` 把訓練與探針依賴包成約 **87 KB**，由一次 SSH 傳輸、核對摘要，再以 `setsid` 啟動背景工作。同一標籤可查進度，完成後用一次 SSH 收回小型日誌及評估結果。前兩次預檢分別在系統 AMD SMI 的匯入環境、以及舊版訓練入口的參數解析退出。工具現在隔離 AMD SMI 的 Python 環境，並按來源匯入關係收齊實驗程式。[成批部署與回收](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/deploy-screen.py)
 
+`deploy-screen.py` 的 `--status` 和 `--collect ARCHIVE` 可讓多個標籤共用一條 SSH 連線。批次輪詢已驗證可同時讀到兩個仍在執行的作業步數。批次回收先確認每個作業都已結束，並核對封包內的完成紀錄，實測一次收回兩組報告及三張卡的配對結果。[成批查詢與回收](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/deploy-screen.py)
+
 四顆空閒封裝各用一個 GCD，對照相同的 FineWeb 36 層雙路徑、524,288 tokens／更新，四步取後兩步。Gate/Up 32 對欄 **46,052 → 40,836 tokens/s（−11.33%）**，加上融合 delta 的 64 對欄 **46,280 → 42,430（−8.32%）**，保留 dK/dV 累加器 **46,269 → 43,294（−6.43%）**。三組的梯度及 AdamW 雜湊均有差。Gate/Up 兩組因審核程式把展平後的 token 列數當作序列數，結束訓練後提前退出審核。已修正單位，直接用原始日誌完成重算。
 
 融合 delta 的單項改動數值逐位元一致。正反序為 **45,841 → 44,129（−3.74%）** 和 **45,989 → 44,207（−3.87%）**。獨立 MI250 重播也確認，48 列的「delta 準備＋dQ」由約 **1.26 增至 2.33 ms**，兩種布局的三項注意力梯度均相同。[整步及算子結果](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/screen-20261203t133847760z-r2a-summary.json)
@@ -1125,7 +1221,7 @@ Gluon 候選在進入查詢迴圈前先把 K/V 轉成成對 MFMA 布局，並讓
 
 另讓 hipBLASLt 直接寫入行優先目的張量。首次讀到錯誤結果後，在重跑配置加上獨立的輸出保護區，對每個候選清零後重播並核對 FP32 抽樣參照。八種形狀共重播 **56 個**回報成功的解法，**0 個**通過數值和寫入範圍檢查。兩個 Down 權重梯度形狀共 **24 個**候選寫入了邏輯矩陣末端後的保護區。結果只涵蓋已重播的解法與目前的 ROCm 版本。[直接寫回稽核](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-gradient-orientation-summary.json)
 
-把先前兩平台的 FFN 算子重播按正式微批折算成每次更新，約 **604 ms** 的差距可拆為前向 **300 ms**、輸入梯度 **170 ms**、權重梯度 **134 ms**。這是按呼叫次數外推的診斷值，使用當時各自的調優設定。相同 FineWeb 工作量的單 GCD 最佳 32 步吞吐為 **46,221 tokens/s**，RTX 4090 為 **49,534 tokens/s**，兩者相差約 **0.76 秒／更新**。[重播與外推](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-gradient-orientation-summary.json) · [端到端訓練記錄](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/summary.json)
+把先前兩平台的 FFN 算子重播按正式微批折算成每次更新，約 **604 ms** 的差距可拆為前向 **300 ms**、輸入梯度 **170 ms**、權重梯度 **134 ms**。這是按呼叫次數外推的診斷值，使用當時各自的調優設定。當時的 32 步讀數為單 GCD **46,221 tokens/s**、RTX 4090 **49,534 tokens/s**，相差約 **0.76 秒／更新**。[重播與外推](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-gradient-orientation-summary.json) · [端到端訓練記錄](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/summary.json)
 
 ### FFN 前向分塊與權重位址
 
@@ -1134,6 +1230,14 @@ Gluon 候選在進入查詢迴圈前先把 K/V 轉成成對 MFMA 布局，並讓
 再以 HIP Graph 重播兩種較大的分塊，隔離主機逐次提交的影響。兩個微批的八種配置都保有逐位元一致輸出。最佳配置把 SwiGLU 搬到第二條 stream，49,152 列為 **4.042 → 4.070 ms**，32,768 列為 **2.740 → 2.759 ms**，各慢約 **0.7%**。[Graph 實測](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-forward-schedule-summary.json)
 
 另外固定 Gate/Up 的原 rocBLAS 解法與 BF16 權重，在 HIP 2／6 各掃 **29 種**列距或起始位址。首尾對照後，最快逐位元一致候選的耗時降幅，49,152 列為 **0.06%**，32,768 列為 **0.34%**。這輪是合成張量的算子診斷，保留區域配置、地址與重播數值供查核。[配對摘要](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-forward-schedule-summary.json) · [位址探針](../results/diamondhill-perf/ffn_weight_address_probe.py)
+
+用原 rocBLAS GEMM 產生交錯的 Gate/Up 欄位，SwiGLU 反向直接寫回原布局，供兩個反向 GEMM 使用。32,768 列最短逐位元一致的投影與 SwiGLU 前反向合計 **2.504 → 2.476 ms**，每次權重重排另需 **27.9 µs**。49,152 列逐欄交錯使兩路投影各有約 1.37 萬個 BF16 元素變動；同序權重複製和重跑均逐位元一致。以 1,024 欄一組可恢復逐位元一致，合計 **3.702 → 3.660 ms**；沿用原布局但改成同樣的 4,096 元素啟動配置也達 **3.663 ms**。各布局的啟動配置在涵蓋所有 BF16 Gate 編碼的測例上都與標準激活前反向相同。結果涵蓋投影與激活算子，完整反向 GEMM 另計。[布局、啟動配置與位元核對](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-interleaved-swiglu-summary.json) · [重跑程式](../results/diamondhill-perf/ffn_interleaved_swiglu_probe.py)
+
+在原布局上把 SwiGLU 啟動配置由 2,048 改為 4,096 個元素。FineWeb 完整訓練步的兩次相鄰比較為 **−0.06%／+0.28%**，每臂只取四個暖機後更新。全部訓練指標、評估及期末完整梯度、參數與 AdamW 雜湊相同。候選仍為實驗選項。[整步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/wide-swiglu-hip2.json)
+
+SwiGLU 反向共用一次分母倒數，再以兩次 FMA 修正商。32,768／49,152 列合成重播的核心耗時由 **554.9／821.8 µs** 降到 **532.5／784.4 µs**。逐位元核對涵蓋兩個實務形狀的全部輸入梯度，另枚舉 Gate 和上游梯度的 **4,294,967,296** 組 BF16 編碼，Up 梯度皆一致。直接用乘法共用倒數的版本另有 BF16 捨入差異。[算子計時及位元核對](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-swiglu-reciprocal-summary.json) · [重跑入口](../results/diamondhill-perf/swiglu_reciprocal_probe.py)
+
+在 HIP 4 保持前向及其他訓練算子相同，只替換 SwiGLU 反向。兩次整步配對分別為 **46,483 → 46,350（−0.29%）** 與 **46,484 → 46,387 tokens/s（−0.21%）**，每臂取四個暖機後更新。候選分派次數符合預期，逐步指標、評估、首步完整梯度、權重與 AdamW 雜湊均相同。調優配方維持原核心。[整步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/reciprocal-swiglu-hip4.json)
 
 ### 詞表交叉熵的暫存器和 LDS 配置
 
@@ -1151,6 +1255,40 @@ Gluon 候選在進入查詢迴圈前先把 K/V 轉成成對 MFMA 布局，並讓
 
 在 HIP 2／6 另對 32,768、49,152、65,536、98,304 列各量 48 個 hipBLASLt 解法，回放最快的六個並與原分塊比較完整 BF16 詞表。通過逐位元比對的最快解法，較單次大投影預設各快 **0.03%、0.22%、0.16%、0.30%**。這組是單獨的前向 GEMM，比較範圍和上面的雙路徑完整頭部分開。[投影解法重播](../results/diamondhill-perf/vocab_wide_projection_tune.py) · [同形狀讀數](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/vocab-dual-projection-summary.json)
 
+在 HIP 6 以兩塊 logits 暫存區將詞表權重梯度 GEMM 搬到第二條 stream，分別先提交輸入梯度與權重梯度。49,152／32,768 列的同卡基準為 **216.008／143.751 ms**，兩種提交順序均慢 **1.78%–2.16%**，峰值配置多 **1.46–1.54 GiB**。單 stream 讓輸入梯度 GEMM 直接寫到輸出張量，只快 **0.14%–0.17%**，按原批次組成約省 **3.8 ms／更新**。兩種微批的所有候選均保留逐 token loss、完整輸入梯度與權重梯度的位元值。量測採合成輸入及正式詞表形狀，候選留在探針。[同卡原始讀數](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/vocab-weight-overlap-summary.json) · [重跑入口](../results/diamondhill-perf/vocab_dual_projection_probe.py)
+
+在目前的副串流配方，讓深淺兩路及各微批共用一份 BF16 詞表權重及單一 logits 暫存。每次更新權重轉型由 **22 次降至 1 次**，以 `zero_grad` 標記刷新，更新前核對新權重已載入。HIP 4 六步反序配對各取後四步，吞吐為 **46,513 → 46,567（+0.12%）** 和 **46,517 → 46,555（+0.08%）**，峰值配置均約 **47.54 GiB**。[緩衝重用配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-staged-hip4.json)
+
+HIP 6 獨立測試省去三個預先縮放的梯度張量再乘以 1，先在裝置上確認反向上游係數等於預先計入的微批比例。六步反序配對為 **46,612 → 46,647（+0.08%）** 和 **46,606 → 46,704（+0.21%）**，每個候選臂確認 **66** 次比例相等。CPU 小測也核對兩個微批比例，並確認錯誤比例會報錯。兩項改動的首步完整梯度、權重與 AdamW 動量雜湊、所有訓練與留出指標均逐位元一致。[單位縮放配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-unit-scale-hip6.json) · [訓練探針](../results/diamondhill-perf/vocab_storage_train_probe.py)
+
+在 HIP 6 合用兩項詞表改動，16 步反序配對各取後 12 步，為 **46,731 → 46,713（−0.04%）** 和 **46,423 → 46,705 tokens/s（+0.61%）**。兩個候選臂均有 **16 次**權重刷新、**352 次**快取使用、**176 次**比例檢查，logits 緩衝各只配置一次。兩個基線臂相差 **0.66%**，首步完整狀態、16 步訓練和兩次留出評估一致。合用結果仍在基線波動範圍內。[16 步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-combined-16-hip6.json)
+
+HIP 4 另在同一副串流基準只替換四倍展開的融合交叉熵。六步反序配對為 **46,560 → 46,612（+0.11%）** 和 **46,342 → 46,544 tokens/s（+0.43%）**。兩候選均分派 **384 次**融合核心，首步完整梯度、權重、AdamW 動量雜湊及全部訓練和留出指標一致，峰值配置均約 **47.54 GiB**。兩個基線讀數相差約 **0.47%**，保留為候選。[融合核心短測](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-ce4-hip4.json)
+
+同卡四臂各跑 16 步，取後 12 步，兩對各為 **46,494 → 46,612（+0.25%）** 和 **46,548 → 46,628 tokens/s（+0.17%）**。平均約省 **24 ms／更新**，兩個基線讀數相差 **0.12%**。每候選臂使用 **1,024 次**融合核心。四臂的首步完整狀態雜湊、逐步訓練和留出評估逐位元一致，峰值配置仍約 **47.54 GiB**。這組確立同卡的小幅收益，跨硬體主對照仍採既有 32 步配方。[融合核心長測](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-ce4-16-hip4.json)
+
+在 HIP 2 保留四倍展開的交叉熵，另加入詞表權重暫存、logits 緩衝重用與梯度單位縮放。每臂取後 12 個更新，兩次配對為 **46,910 → 46,930（+0.04%）** 和 **46,944 → 46,930 tokens/s（−0.03%）**，兩個對照相差 **0.07%**。兩次都通過完整首步雜湊、逐步指標與留出評估的逐位元檢查。沿用原四倍展開配方。[合併對照](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-ce4-staged-16-hip2.json)
+
+在 HIP 2 用原共享 KV 副串流配方單獨測四倍展開，每臂 32 個更新，取暖機後 24 步。兩次反序配對為 **46,629 → 46,698（+0.15%）** 和 **46,631 → 46,723 tokens/s（+0.20%）**。首步完整梯度、參數、AdamW 狀態、所有訓練讀數與留出評估逐位元一致。峰值配置約 **47.54 GiB**。[32 步反序配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-ce4-matched-long-hip2.json)
+
+另將深路徑最後一或兩塊詞表權重梯度延到主幹反向開始時，維持原 BF16 GEMM 尺寸與 FP32 累加順序，到綁定詞嵌入收到梯度時合流。在 HIP 6 以 32,768 與 49,152 列連續測兩個微批。兩種配置的 deep／short 逐 token loss，以及各次累加後的完整詞嵌入梯度，均與原版逐位元一致。首輪整步候選因替換類別未暴露詞表常數，在訓練前退出，改為繼承原類別後重跑。HIP 0／2 的正式反序配對分別測延後一塊及兩塊。[候選程式](../results/diamondhill-perf/vocab_deferred_weight_train_probe.py) · [配對入口](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/screen.sh)
+
+兩顆 GCD 的反序配對皆取六個更新中的後四步。HIP 0 延後一塊為 **46,536 → 46,591（+0.12%）** 和 **46,391 → 46,612 tokens/s（+0.48%）**，峰值配置約 **47.54 GiB**。HIP 2 延後兩塊為 **46,708 → 46,715（+0.02%）** 和 **46,936 → 46,813（−0.26%）**，峰值配置增加約 **1.49 GiB**。首步全量梯度、權重、AdamW 狀態與訓練及留出讀數均逐位元一致，兩候選每臂分別延後 **66／132 次**詞表 GEMM。一塊候選進入種子 211 的 16 步反序複驗。[HIP 0](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-deferred-weight-hip0.json) · [HIP 2](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-deferred-weight-hip2.json)
+
+在 HIP 0 換種子 211，各臂取 16 步中的後 12 步。延後一塊的兩次配對為 **46,610 → 46,636（+0.06%）** 及 **46,568 → 46,645 tokens/s（+0.17%）**，峰值配置約 **47.54 GiB**。首步完整狀態、逐步訓練和留出評估均逐位元一致。此複驗的約 **13 ms／更新**收益保留在候選配方。[種子 211 完整反序配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-deferred-weight-long-seed211-hip0.json)
+
+同一 HIP 2 以種子 379 各做 32 步反序複驗，取後 24 步。延後一塊的兩次配對為 **46,765.9 → 46,786.3（+0.044%）** 與 **46,822.0 → 46,827.4 tokens/s（+0.011%）**。首步完整梯度、更新前後權重、AdamW 動量、逐步指標及留出讀數逐位元一致。兩個基線相差 **0.12%**，候選多用約 **8 MiB** 配置顯存。維持原排程的基線均值為 **46,793.95 tokens/s**，達相同工作量 4090 的 **94.47%**，每更新差 **0.620 秒**。[詞表 32 步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-deferred-weight-matched-hip2.json)
+
+另在深路徑 Reader 結束時，用副串流先算一塊詞表的 CE、dX 與 BF16 dW，主串流同時執行短路徑 Reader。短路徑的詞表緩衝和 FP32 dW 加總依原順序執行。HIP 6 的 32,768／49,152 列連續微批重播中，兩路逐 token loss、綁定詞嵌入及末層 RMSNorm 累積梯度均逐位元一致。完整 36 層配對另外檢查全量梯度、AdamW 狀態及吞吐。[重疊候選](../results/diamondhill-perf/vocab_early_deep_train_probe.py)
+
+完整配對在 HIP 4 每臂跑八步，取後五步。兩次為 **46,709 → 46,496（−0.46%）** 和 **46,662 → 46,526 tokens/s（−0.29%）**，峰值配置多約 **0.23 GiB**。每候選臂提前 **88 塊**，首步完整梯度、權重與 AdamW 狀態、逐步訓練及留出結果逐位元一致。詞表前向沿用原排程。[HIP 4 反序配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-early-deep-hip4.json)
+
+### 編譯器暫存重用
+
+HIP 6 配對只恢復前向圖的暫存重用與原地運算，反向保留副串流所需的暫存隔離。候選記錄了 **20** 次前向圖與 **11** 次反向圖的編譯。每臂八步取後五步，吞吐為 **46,644 → 46,467 tokens/s（−0.38%）**，峰值配置為 **47.535 → 47.532 GiB**。首步完整梯度、權重、AdamW 動量雜湊及全部訓練和留出指標逐位元一致。配對報告漏讀新增的編譯計數，原始作業完成兩臂後停止。修正後由原始日誌重建一對稽核結果。[配對稽核](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/forward-reuse-hip6.json) · [實驗入口](../results/diamondhill-perf/ffn_accumulate_train_probe.py)
+
+另在反向圖恢復一般暫存重用，並在 11 次反向編譯中保護共 **240** 項 opaque 算子的輸入、輸出及關聯儲存區。原地覆寫仍停用。CPU 小測核對多層 view 的儲存保護及編譯後梯度。HIP 6 的兩次相鄰配對為 **46,484 → 46,490（+0.01%）** 和 **46,591 → 46,488 tokens/s（−0.22%）**，每臂取五步。四臂的首步完整梯度、參數、AdamW 狀態及全部訓練和留出讀數逐位元一致，峰值配置約 **47.53–47.54 GiB**。吞吐差落在兩臂基線的 **0.23%** 波動內，調優配方沿用暫存隔離。[反向重用配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/guarded-reuse-hip6.json)
+
 ### 注意力反向的 128-key 分塊
 
 擴大單次 dK／dV 的 key tile，讓更多 key 共用同一次 Q 與上游梯度載入。128 欄跨兩個因果對角區域。先更新左半的第一個完整 query 區塊、走共同迴圈，最後各自更新對角區塊，保留邏輯上的逐區塊累加順序。64 欄轉置累加器的兩個微批在隨機、尖峰與帶正負零的梯度上逐位元一致。32／48 列的同卡時間為 **1.457 → 1.480／2.218 → 2.217 ms**。128 欄最快為 **2.274／3.257 ms**，兩種微批仍有少量 BF16 位元差異。[算子重播](../results/diamondhill-perf/attention_kv_wide_key_probe.py) · [完整掃描](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-wide-key-summary.json)
@@ -1163,8 +1301,34 @@ Gluon 候選在進入查詢迴圈前先把 K/V 轉成成對 MFMA 布局，並讓
 
 兩個微批另外各量 **24 組**只轉置其中一種累加器的配置。最佳精確結果只轉置 dK，32／48 列為 **1.459 → 1.469／2.200 → 2.223 ms**。48 列 AMDGCN 靜態 LDS 讀寫指令由 **164 降至 144**，此數為編譯產物中的指令數。所有最快精確候選也通過尖峰與帶正負零梯度的檢查。第一輪轉置 dV 的程式在 Triton 編譯時失敗，改為單一回傳點後兩組完整掃描均完成。[獨立布局與驗證結果](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-kv-issue-summary.json)
 
+使用非零共享 KV 緩衝，讓融合後的 dK/dV 在副串流與兩個實際形狀的 FFN 輸入梯度 GEMM 同時提交。在 32／48 列分別掃描 20／19 個配置，其中 16／15 個通過完整 BF16 梯度位元核對。把兩種微批的同卡基準取首尾均值，dK/dV 單獨為 **1.478／2.225 ms**，兩個 GEMM 為 **2.508／3.858 ms**，同時提交的端到端時間為 **4.142／6.080 ms**。反序複測中，32 列最佳候選快 **0.84%／0.19%**，48 列的對應候選慢 **0.92%／0.46%**。此測試使用合成張量，時間含兩條串流的等待。[掃描與反序結果](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-kv-concurrent-summary.json) · [重跑入口](../results/diamondhill-perf/attention_kv_concurrent_probe.py)
+
 ### Q 與上游梯度的 MFMA 實體布局
 
 把每個 64×64 的 Q 與 dO tile 按 MFMA lane 和四個 BF16 一組重排。分別測分數矩陣輸入、梯度矩陣輸入及兩種布局合用。第一輪由 dot operand 直接讀，48 列最快逐位元一致配置的 dK／dV 核心為 **4.805 ms**。改用明確的 64 位元載入後，最快精確配置的核心為 **2.292 ms**，同輪原版為 **2.220 ms**。該配置的 LDS 由原版 **8 降至 4 KiB**，編譯結果回報 **168 個 VGPR、0 spill**。64 位元版本的全部測例在兩個微批皆逐位元一致。[實體布局程式](../results/diamondhill-perf/attention_gluon_kv_probe.py) · [重播及指令統計](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-kv-operand-pack-summary.json)
 
 把重排計入後，最佳配置只保留梯度乘法的布局。完整反向包括 delta、原 dQ 與 dK／dV，32 列由 **2.299 增至 2.881 ms**，48 列由 **3.482 增至 4.121 ms**。兩種微批的候選也通過尖峰和帶正負零梯度的檢查。這批全為合成張量重播。[完整反向時間](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-kv-operand-pack-summary.json) · [重跑入口](../results/diamondhill-perf/attention_kv_operand_pack_probe.py)
+
+將 dK 與 dV 分成兩個核心，各自重算 QK，兩者保留原查詢頭及分塊累加順序。以本機 Triton 離線編譯 gfx90a 目標，B32／B48 皆有零 VGPR spill 的配置。在同為兩個 wave、`waves_per_eu=2` 時，B32 的 VGPR 由 **256** 降至 dK／dV 的 **198／152**，B48 由 **240** 降至 **182／148**。實際時間仍取決於重算與分派成本，兩個微批另以 DiamondHill 同卡反序重播衡量。[離線編譯讀數](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-kv-separate-offline.json) · [重播程式](../results/diamondhill-perf/attention_kv_separate_probe.py)
+
+在 HIP 0 反序重播，32／48 列各八種獨立核心配置，初次寫回和非零緩衝的三次累加均逐位元相同。按兩個反序讀數取均值，拆分後 32 列由 **1.486 增至 1.904 ms**，48 列由 **2.227 增至 2.533 ms**。以這兩個工作量而言，重算分數的配方慢 **28.1%／13.8%**。[32,768 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-kv-separate-32768.json) · [49,152 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/attention-kv-separate-49152.json)
+
+### 殘差 RMSNorm 輸入梯度的工作群組
+
+在 HIP 2 的完整更新時間線，合併殘差的 RMSNorm 輸入梯度共 **352 次、301.03 ms**，這些執行區間全與副串流 GEMM 重疊。將每組一列的 Inductor 核心與每組多列的 Gluon 核心在 HIP 4 反序比較，各 wave 保有一列的歸約。最佳逐位元相同配置在 32,768 列為 **221.0 → 222.4 µs**，49,152 列為 **333.9 → 330.0 µs**。兩個形狀均通過相消與帶符號零的檢查。這輪單算子沒有與 GEMM 同時執行。[32,768 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/rmsnorm-residual-dx-32768.json) · [49,152 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/rmsnorm-residual-dx-49152.json) · [重播程式](../results/diamondhill-perf/rmsnorm_residual_dx_probe.py)
+
+另在同一 GCD 重播兩次 FFN 輸入梯度，中間執行 RMSNorm，並在副串流跑調優過的 Gate/Up 權重梯度及 FP32 加總。四個逐位元相同配置中，兩種微批皆略快的是每組兩列，32,768／49,152 列整段約快 **0.71%／0.19%**，其中大微批兩個相鄰配對方向不同。單次最好的 49,152 列配置約快 **0.97%**，同設定在 32,768 列約慢 **0.10%**。此輪涵蓋有競爭的局部鏈，訓練維持現有 Inductor 核心。[32,768 列並行讀數](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/rmsnorm-residual-dx-concurrent-32768.json) · [49,152 列並行讀數](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/rmsnorm-residual-dx-concurrent-49152.json)
+
+### FP32 權重梯度的寫回
+
+同一趟 36 層整步核心追蹤，**363 次 Gate/Up** 權重梯度 GEMM 共 **1,737.77 ms**，其中 **0.54 ms** 沒有主串流核心同時執行。**363 次 Down** 權重梯度 GEMM 共 **1,039.09 ms**，其中 **172.17 ms** 沒有主串流核心同時執行。這些區間衡量副串流 GEMM 與主串流的重疊，整步效果另由配對量測。[區間交集與分類](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/matched-ffn-weight-exposure.json)
+
+在 HIP 0 保持 Gate/Up 的完整歸約長度，將輸出沿通道切成 2、4、8 份。49,152／32,768 列各有 **27 組**可執行候選，均出現 BF16 權重梯度位元差異。兩個最快配對均為 2 份，耗時 **4,864／3,257 μs**，同輪基準約為 **4,856／3,250 μs**。全程沿用原 Gate/Up GEMM。[49,152 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-weight-output-split-49152.json) · [32,768 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-weight-output-split-32768.json)
+
+用相同切法重播 Down。49,152 列的 **27 組**候選均有位元差異，32,768 列有 **11 組**初次核對一致。後者最快的四組在更換輸入後，BF16 權重梯度和 FP32 累加仍逐位元一致。最快精確候選分兩份，兩次配對約 **1.84 → 2.52 ms**。切分增加了配對時間。[49,152 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-weight-down-split-49152.json) · [32,768 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/ffn-weight-down-split-32768.json)
+
+同一份 36 層整步追蹤中，713 次 BF16 加到 FP32 的核心共 **131.04 ms**。按實際網格分開，330 次 Gate/Up 合計 **107.30 ms**，其中只有 **0.016 ms** 沒有其他 GPU 核心同時執行；330 次 Down 與 53 次詞表累加各占 **4.90／18.56 ms** 的獨立區間。Gate/Up 的時間大多和主串流的輸入梯度 GEMM 重疊，整步收益需由反序配對檢查。[整步原始追蹤](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/matched-hip2-kernels.csv.gz)
+
+對三個實際形狀各掃 24 組工作群組與快取配置，輪換三個輸入與目的緩衝，核對依序累加的完整 FP32 位元，包括正負零、相消與大有限值。單獨重播 Gate/Up 約 **33.78 → 27.35 µs**，詞表 **341.86 → 299.43 µs**，Down 最快候選約 **19.30 µs**，高於 ATen 的 **18.31 µs**。整步候選只切換 Gate/Up 與詞表兩處。[FFN 算子](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/mixed-gradient-ffn-hip0.json) · [詞表算子](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/mixed-gradient-vocabulary-hip2.json)
+
+在 HIP 0 重播兩條串流上的 Gate/Up dX、dW 與 FP32 累加，兩種微批的 dX、dW 和累加結果均逐位元一致。32,768／49,152 列的兩次配對分別為 **−0.11%／+0.30%** 與 **+0.06%／−0.38%**。HIP 2 的整步配對保留四倍展開的交叉熵，每臂取五步，結果為 **46,910 → 46,834（−0.16%）** 與 **46,882 → 46,894 tokens/s（+0.03%）**。每候選臂驗證 **2,640** 次 Gate/Up 和 **424** 次詞表累加，首步完整狀態、逐步訓練及留出評估皆逐位元一致。單獨的算子節省未轉成穩定的整步吞吐。[32,768 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/mixed-gradient-overlap-32768.json) · [49,152 列](../results/diamondhill-perf/rocm/parity-packed-gqa-forward/mixed-gradient-overlap-49152.json) · [整步配對](../results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/mixed-gradient-hip2.json)

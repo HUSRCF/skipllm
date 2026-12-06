@@ -1,0 +1,1263 @@
+{
+  "device": "AMD Instinct MI250X / MI250",
+  "torch": "2.12.0a0+git78258b9",
+  "hip": "7.14.60850",
+  "phase": "query-key",
+  "retention": "all",
+  "chunk_source_sha256": "d5334e3c70ad775b349fd0abd8f01703dfc82373521ac927b3bbd5ec76d961a6",
+  "heads": {
+    "query_key": 16,
+    "value": 32,
+    "width": 128
+  },
+  "shapes": [
+    {
+      "name": "math",
+      "batch": 2,
+      "tokens": 256,
+      "offsets": null,
+      "initial_state": false,
+      "default_config": "num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None",
+      "candidates": [
+        {
+          "bv": 16,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 12215,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 172
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 12215,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 176
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15104,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 163
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15104,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 154
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15283,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 164
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15283,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 152
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 184
+            }
+          ],
+          "fwd_bwd_ms": [
+            2.1678619384765625,
+            2.0765020847320557,
+            2.0638608932495117,
+            2.082102060317993
+          ],
+          "speedup_pct": [
+            4.399699591743755,
+            0.8838370419316899
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 224
+            }
+          ],
+          "fwd_bwd_ms": [
+            2.700347900390625,
+            2.049941062927246,
+            2.0641820430755615,
+            2.0565009117126465
+          ],
+          "speedup_pct": [
+            31.728074978634744,
+            -0.3721150171169252
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15056,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 153
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15056,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 174
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15241,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 150
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15241,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 180
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 12207,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 256
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 12207,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 272
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15020,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 168
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15020,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 250
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15295,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 162
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 15295,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 236
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "packed-short-and-tail",
+      "batch": 1,
+      "tokens": 193,
+      "offsets": [
+        0,
+        1,
+        4,
+        71,
+        193
+      ],
+      "initial_state": false,
+      "default_config": "num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None",
+      "candidates": [
+        {
+          "bv": 16,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 1952,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 172
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 1952,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 178
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 4750,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 163
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 4750,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 154
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 5353,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 163
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 5353,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 152
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 184
+            }
+          ],
+          "fwd_bwd_ms": [
+            2.1371419429779053,
+            2.0814619064331055,
+            2.0925018787384033,
+            2.1037020683288574
+          ],
+          "speedup_pct": [
+            2.6750447064494143,
+            0.5352535022433047
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 224
+            }
+          ],
+          "fwd_bwd_ms": [
+            2.117302894592285,
+            2.0817809104919434,
+            2.071381092071533,
+            2.0936219692230225
+          ],
+          "speedup_pct": [
+            1.7063267282986017,
+            1.0737221285169962
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 4747,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 152
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 4747,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 186
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 5353,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 149
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 5353,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 178
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 1952,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 256
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 1952,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 276
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 4747,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 168
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 4747,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 250
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 5353,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 162
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 5353,
+            "dbeta": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 228
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fineweb-with-state",
+      "batch": 1,
+      "tokens": 1024,
+      "offsets": null,
+      "initial_state": true,
+      "default_config": "num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None",
+      "candidates": [
+        {
+          "bv": 16,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32551,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 172
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32551,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 176
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32625,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 163
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32625,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 154
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32674,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 164
+            }
+          ]
+        },
+        {
+          "bv": 16,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32674,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 152
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 184
+            }
+          ],
+          "fwd_bwd_ms": [
+            2.0782620906829834,
+            2.0614609718322754,
+            2.0237019062042236,
+            2.053140878677368
+          ],
+          "speedup_pct": [
+            0.8150102805863257,
+            1.4547089362761945
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 0,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 224
+            }
+          ],
+          "fwd_bwd_ms": [
+            2.071381092071533,
+            2.0305819511413574,
+            2.0331408977508545,
+            2.0521810054779053
+          ],
+          "speedup_pct": [
+            2.009233900027696,
+            0.936487370261152
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32552,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 153
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32552,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 174
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32574,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 150
+            }
+          ]
+        },
+        {
+          "bv": 32,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32574,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 12288,
+              "registers": 180
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 2,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32541,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 256
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 2,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32541,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 272
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 4,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32133,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 168
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 4,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32133,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 250
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 8,
+          "stages": 1,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32458,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 8192,
+              "registers": 162
+            }
+          ]
+        },
+        {
+          "bv": 64,
+          "warps": 8,
+          "stages": 2,
+          "changed_bits": {
+            "output": 0,
+            "final_state": 0,
+            "dq": 0,
+            "dk": 0,
+            "dv": 0,
+            "dg": 32458,
+            "dbeta": 0,
+            "dinitial": 0
+          },
+          "resources": [
+            {
+              "spills": 0,
+              "lds": 24576,
+              "registers": 236
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

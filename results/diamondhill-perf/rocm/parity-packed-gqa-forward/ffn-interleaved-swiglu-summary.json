@@ -1,0 +1,545 @@
+{
+  "screen-ffn-interleaved-swiglu-20261203t215816z": [
+    {
+      "rows": 32768,
+      "projection_exact": true,
+      "baseline": [
+        {
+          "gemm_us": 1624.7286796569824,
+          "activation_us": 351.21750831604004,
+          "backward_us": 548.0561256408691,
+          "pipeline_us": 2515.0225162506104
+        },
+        {
+          "gemm_us": 1619.3885803222656,
+          "activation_us": 349.7374951839447,
+          "backward_us": 548.1362342834473,
+          "pipeline_us": 2508.9025497436523
+        }
+      ],
+      "packed_gemm_us": 1617.3886060714722,
+      "pack_weights_us": 27.3398756980896,
+      "candidates": [
+        {
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 317.4177408218384,
+          "backward_us": 542.576253414154,
+          "pipeline_us": 2479.9225330352783,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        },
+        {
+          "block": 4096,
+          "waves": 4,
+          "activation_us": 330.2977383136749,
+          "backward_us": 547.0161437988281,
+          "pipeline_us": 2493.602514266968,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        },
+        {
+          "block": 2048,
+          "waves": 8,
+          "activation_us": 335.97761392593384,
+          "backward_us": 535.8362197875977,
+          "pipeline_us": 2495.3224658966064,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        },
+        {
+          "block": 2048,
+          "waves": 4,
+          "activation_us": 320.05774974823,
+          "backward_us": 547.656238079071,
+          "pipeline_us": 2489.4824028015137,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        },
+        {
+          "block": 1024,
+          "waves": 4,
+          "activation_us": 336.0176384449005,
+          "backward_us": 543.6962246894836,
+          "pipeline_us": 2495.222568511963,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        }
+      ]
+    },
+    {
+      "rows": 49152,
+      "projection_exact": false,
+      "baseline": [
+        {
+          "gemm_us": 2362.633228302002,
+          "activation_us": 523.6830115318298,
+          "backward_us": 822.0246434211731,
+          "pipeline_us": 3698.540449142456
+        },
+        {
+          "gemm_us": 2362.593173980713,
+          "activation_us": 523.8230228424072,
+          "backward_us": 821.2044835090637,
+          "pipeline_us": 3698.920488357544
+        }
+      ],
+      "packed_gemm_us": 2362.1530532836914,
+      "pack_weights_us": 27.52012573182583,
+      "candidates": [
+        {
+          "block": 1024,
+          "waves": 4,
+          "activation_us": 508.7428689002991,
+          "backward_us": 818.1846141815186,
+          "pipeline_us": 3674.4205951690674,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        },
+        {
+          "block": 2048,
+          "waves": 4,
+          "activation_us": 486.2026274204254,
+          "backward_us": 820.1044797897339,
+          "pipeline_us": 3652.5204181671143,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        },
+        {
+          "block": 2048,
+          "waves": 8,
+          "activation_us": 509.36275720596313,
+          "backward_us": 802.3045063018799,
+          "pipeline_us": 3658.1404209136963,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        },
+        {
+          "block": 4096,
+          "waves": 4,
+          "activation_us": 489.6426200866699,
+          "backward_us": 821.2846517562866,
+          "pipeline_us": 3664.860486984253,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        },
+        {
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 483.62261056900024,
+          "backward_us": 813.0645155906677,
+          "pipeline_us": 3652.440309524536,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true
+        }
+      ]
+    }
+  ],
+  "screen-ffn-interleaved-grain-20261203t220029z": [
+    {
+      "rows": 32768,
+      "baseline": [
+        {
+          "gemm_us": 1614.4088506698608,
+          "activation_us": 350.95763206481934,
+          "backward_us": 548.2761263847351,
+          "pipeline_us": 2509.1025829315186
+        },
+        {
+          "gemm_us": 1633.7487697601318,
+          "activation_us": 350.43761134147644,
+          "backward_us": 547.8562712669373,
+          "pipeline_us": 2498.5427856445312
+        }
+      ],
+      "candidates": [
+        {
+          "grain": 256,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 328.6377489566803,
+          "backward_us": 539.4763946533203,
+          "pipeline_us": 2492.563009262085,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 1609.3887090682983,
+          "pack_weights_us": 32.85975009202957
+        },
+        {
+          "grain": 128,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 330.11776208877563,
+          "backward_us": 541.816234588623,
+          "pipeline_us": 2487.562894821167,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 1610.2688312530518,
+          "pack_weights_us": 32.959748059511185
+        },
+        {
+          "grain": 64,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 333.45773816108704,
+          "backward_us": 546.2762713432312,
+          "pipeline_us": 2492.3224449157715,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 1620.4485893249512,
+          "pack_weights_us": 32.69974887371063
+        },
+        {
+          "grain": 32,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 332.79773592948914,
+          "backward_us": 544.3762540817261,
+          "pipeline_us": 2490.0224208831787,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 1614.7089004516602,
+          "pack_weights_us": 33.09974819421768
+        },
+        {
+          "grain": 16,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 331.1377465724945,
+          "backward_us": 536.4962220191956,
+          "pipeline_us": 2483.442783355713,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 1617.108702659607,
+          "pack_weights_us": 32.319750636816025
+        },
+        {
+          "grain": 4,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 331.8976163864136,
+          "backward_us": 553.1562566757202,
+          "pipeline_us": 2497.922658920288,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 1611.388921737671,
+          "pack_weights_us": 32.99975022673607
+        },
+        {
+          "grain": 1,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 316.85787439346313,
+          "backward_us": 543.3362722396851,
+          "pipeline_us": 2475.66294670105,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 1608.5689067840576,
+          "pack_weights_us": 27.939749881625175
+        }
+      ]
+    },
+    {
+      "rows": 49152,
+      "baseline": [
+        {
+          "gemm_us": 2361.7730140686035,
+          "activation_us": 522.9430198669434,
+          "backward_us": 820.1844692230225,
+          "pipeline_us": 3696.3202953338623
+        },
+        {
+          "gemm_us": 2362.5130653381348,
+          "activation_us": 524.3628621101379,
+          "backward_us": 821.6046094894409,
+          "pipeline_us": 3702.820062637329
+        }
+      ],
+      "candidates": [
+        {
+          "grain": 1,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 484.6826195716858,
+          "backward_us": 813.6444687843323,
+          "pipeline_us": 3647.36008644104,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            13677,
+            13657
+          ],
+          "packed_gemm_us": 2362.013101577759,
+          "pack_weights_us": 27.800124138593674
+        },
+        {
+          "grain": 4,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 501.8027424812317,
+          "backward_us": 827.4245262145996,
+          "pipeline_us": 3677.220106124878,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            13677,
+            13657
+          ],
+          "packed_gemm_us": 2360.9530925750732,
+          "pack_weights_us": 32.780248671770096
+        },
+        {
+          "grain": 16,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 498.3227550983429,
+          "backward_us": 808.024525642395,
+          "pipeline_us": 3654.7000408172607,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            13677,
+            13657
+          ],
+          "packed_gemm_us": 2360.4331016540527,
+          "pack_weights_us": 32.54012390971184
+        },
+        {
+          "grain": 32,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 500.0227689743042,
+          "backward_us": 816.3645267486572,
+          "pipeline_us": 3667.5798892974854,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            13677,
+            13657
+          ],
+          "packed_gemm_us": 2360.053062438965,
+          "pack_weights_us": 33.22025015950203
+        },
+        {
+          "grain": 64,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 499.54262375831604,
+          "backward_us": 820.7244873046875,
+          "pipeline_us": 3679.720163345337,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            13677,
+            13657
+          ],
+          "packed_gemm_us": 2360.753059387207,
+          "pack_weights_us": 32.84024819731712
+        },
+        {
+          "grain": 128,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 497.92274832725525,
+          "backward_us": 810.764491558075,
+          "pipeline_us": 3666.3999557495117,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            13644,
+            13713
+          ],
+          "packed_gemm_us": 2362.713098526001,
+          "pack_weights_us": 32.540250569581985
+        },
+        {
+          "grain": 256,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 496.7826306819916,
+          "backward_us": 811.4643692970276,
+          "pipeline_us": 3661.979913711548,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            11979,
+            11937
+          ],
+          "packed_gemm_us": 2363.593101501465,
+          "pack_weights_us": 33.340126276016235
+        }
+      ]
+    }
+  ],
+  "screen-ffn-interleaved-identity-20261203t220218z": [
+    {
+      "rows": 49152,
+      "baseline": [
+        {
+          "gemm_us": 2364.4320964813232,
+          "activation_us": 523.0827331542969,
+          "backward_us": 821.3241100311279,
+          "pipeline_us": 3704.258441925049
+        },
+        {
+          "gemm_us": 2361.4120483398438,
+          "activation_us": 523.8226056098938,
+          "backward_us": 820.9640979766846,
+          "pipeline_us": 3699.25856590271
+        }
+      ],
+      "identity_projection_exact": true,
+      "repeat_projection_exact": true,
+      "candidates": [
+        {
+          "grain": 1,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 483.6823642253876,
+          "backward_us": 812.6240968704224,
+          "pipeline_us": 3647.878408432007,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            13677,
+            13657
+          ],
+          "packed_gemm_us": 2361.4118099212646,
+          "pack_weights_us": 27.38012559711933
+        },
+        {
+          "grain": 512,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 496.9424903392792,
+          "backward_us": 812.964141368866,
+          "pipeline_us": 3660.938501358032,
+          "activation_exact": false,
+          "backward_exact": false,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            8235,
+            8294
+          ],
+          "packed_gemm_us": 2360.5918884277344,
+          "pack_weights_us": 32.42012485861778
+        },
+        {
+          "grain": 1024,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 498.62250685691833,
+          "backward_us": 813.564121723175,
+          "pipeline_us": 3660.078525543213,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 2374.772071838379,
+          "pack_weights_us": 32.88025036454201
+        },
+        {
+          "grain": 2048,
+          "block": 4096,
+          "waves": 8,
+          "activation_us": 497.50250577926636,
+          "backward_us": 814.4441246986389,
+          "pipeline_us": 3662.778377532959,
+          "activation_exact": true,
+          "backward_exact": true,
+          "all_encodings_forward": true,
+          "all_encodings_backward": true,
+          "projection_mismatches": [
+            0,
+            0
+          ],
+          "packed_gemm_us": 2359.812021255493,
+          "pack_weights_us": 26.64012461900711
+        }
+      ]
+    }
+  ]
+}

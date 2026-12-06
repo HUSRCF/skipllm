@@ -1,0 +1,98 @@
+{
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "compiled_backbone": false,
+  "vocab_chunk": 4096,
+  "ordered_sparse_grad": true,
+  "repeat_dense_grad": false,
+  "measurements": {
+    "4195": {
+      "reference_width": 384,
+      "trim_width": 384,
+      "reference_reader_queries": 4195,
+      "candidate_reader_queries": 4195,
+      "targets": 4195,
+      "loss_delta": 0.0,
+      "metric_deltas": {
+        "deep_ce": 0.0,
+        "deep_kl": 0.0,
+        "teacher_topk_mass": 0.0,
+        "short_ce": 0.0,
+        "short_kl": 0.0,
+        "route_loss": 0.0
+      },
+      "gradient_relative_l2": 0.003328464323173159,
+      "gradient_max_abs_delta": 0.001953125,
+      "route_target_max_abs_delta": 0.0,
+      "changed_route_targets": 0,
+      "vocabulary_interface": [
+        {
+          "rows": 8192,
+          "hidden_equal": true,
+          "upstream_equal": true,
+          "hidden_gradient_relative_l2": 6.700737139908597e-05,
+          "hidden_gradient_max_abs": 1.1920928955078125e-07
+        },
+        {
+          "rows": 198,
+          "hidden_equal": true,
+          "upstream_equal": true,
+          "hidden_gradient_relative_l2": 2.2099167836131528e-05,
+          "hidden_gradient_max_abs": 1.4901161193847656e-08
+        }
+      ],
+      "embedding_gradient_relative_l2": 0.0019286652894748618,
+      "logits_interface": {
+        "rows": 512,
+        "forward_max_abs": [
+          0.0,
+          0.0
+        ],
+        "gradient_changed": 2370812,
+        "gradient_relative_l2": 3.1350937206298113e-06,
+        "gradient_max_abs": 1.4901161193847656e-08
+      }
+    },
+    "3961": {
+      "reference_width": 384,
+      "trim_width": 384,
+      "reference_reader_queries": 3961,
+      "candidate_reader_queries": 3961,
+      "targets": 3961,
+      "loss_delta": 0.0,
+      "metric_deltas": {
+        "deep_ce": 0.0,
+        "deep_kl": 0.0,
+        "teacher_topk_mass": 0.0,
+        "short_ce": 0.0,
+        "short_kl": 0.0,
+        "route_loss": 0.0
+      },
+      "gradient_relative_l2": 0.0031381271132560336,
+      "gradient_max_abs_delta": 0.001953125,
+      "route_target_max_abs_delta": 0.0,
+      "changed_route_targets": 0,
+      "vocabulary_interface": [
+        {
+          "rows": 7922,
+          "hidden_equal": true,
+          "upstream_equal": true,
+          "hidden_gradient_relative_l2": 5.1541501306928694e-05,
+          "hidden_gradient_max_abs": 5.960464477539063e-08
+        }
+      ],
+      "embedding_gradient_relative_l2": 0.002045451303443428,
+      "logits_interface": {
+        "rows": 512,
+        "forward_max_abs": [
+          0.0,
+          0.0
+        ],
+        "gradient_changed": 4150180,
+        "gradient_relative_l2": 1.6430569758085767e-06,
+        "gradient_max_abs": 7.450580596923828e-09
+      }
+    }
+  },
+  "hip_gcd": 6,
+  "remote_run": "screen-08b-logits-20261203t212357z"
+}

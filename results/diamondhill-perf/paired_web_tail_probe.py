@@ -9,7 +9,7 @@ from unittest.mock import patch
 import torch
 
 import ddp_probe
-from native_reader_rope_attention import rotated_query
+from native_reader_rope_attention import active_query_rope_backend, rotated_query
 import native_reader_web_train as trainer
 from native_reader_wave64_ffn import staged_ffn_forward
 
@@ -17,14 +17,16 @@ from native_reader_wave64_ffn import staged_ffn_forward
 class TailAttention(torch.autograd.Function):
     @staticmethod
     def forward(ctx, query, q, k, v, cos, sin):
-        output, lse = torch.ops.diamondhill.query_rope_attention(q, k, v)
+        ctx.backend = active_query_rope_backend()
+        output, lse = torch.ops.diamondhill.query_rope_attention(q, k, v, ctx.backend)
         ctx.save_for_backward(q, k, v, output, lse, cos, sin)
         return output
 
     @staticmethod
     def backward(ctx, gradient):
         q, k, v, output, lse, cos, sin = ctx.saved_tensors
-        dq, dk, dv = torch.ops.diamondhill.query_rope_attention_backward(q, k, v, output, gradient, lse, cos, sin)
+        dq, dk, dv = torch.ops.diamondhill.query_rope_attention_backward(q, k, v, output, gradient, lse, cos, sin,
+                                                                        ctx.backend)
         return dq, None, dk, dv, None, None
 
 

@@ -1,0 +1,77 @@
+{
+  "kind": "math",
+  "shape": [
+    2,
+    192
+  ],
+  "default_backend": "_BlasBackend.Cublaslt",
+  "trials": [
+    {
+      "backend": "cublaslt",
+      "forward_ms": 133.21835327148438,
+      "backward_ms": 239.89593505859375,
+      "loss": 1.5212786197662354,
+      "supervised": 109,
+      "traced": false,
+      "deep": 0.3792067711506415,
+      "short": 2.7595713204200116,
+      "inter": 1.9082448416893636
+    },
+    {
+      "backend": "cublas",
+      "forward_ms": 154.35671997070312,
+      "backward_ms": 234.5245361328125,
+      "loss": 1.5174037218093872,
+      "supervised": 109,
+      "traced": false,
+      "deep": 0.37920918595900227,
+      "short": 2.7505073197391057,
+      "inter": 1.9030445343857512
+    },
+    {
+      "backend": "cublas",
+      "forward_ms": 153.377197265625,
+      "backward_ms": 234.53382873535156,
+      "loss": 1.5174037218093872,
+      "supervised": 109,
+      "traced": false,
+      "deep": 0.37920918595900227,
+      "short": 2.7505073197391057,
+      "inter": 1.9030445343857512
+    },
+    {
+      "backend": "cublaslt",
+      "forward_ms": 118.93092346191406,
+      "backward_ms": 240.1076202392578,
+      "loss": 1.5212786197662354,
+      "supervised": 109,
+      "traced": false,
+      "deep": 0.3792067711506415,
+      "short": 2.7595713204200116,
+      "inter": 1.9082448416893636
+    }
+  ],
+  "baseline": {
+    "forward_ms": 4864.96044921875,
+    "backward_ms": 667.66845703125,
+    "loss": 1.5212786197662354,
+    "supervised": 109,
+    "traced": false,
+    "deep": 0.3792067711506415,
+    "short": 2.7595713204200116,
+    "inter": 1.9082448416893636
+  },
+  "candidate": {
+    "forward_ms": 2653.4765625,
+    "backward_ms": 376.23974609375,
+    "loss": 1.5174037218093872,
+    "supervised": 109,
+    "traced": false,
+    "deep": 0.37920918595900227,
+    "short": 2.7505073197391057,
+    "inter": 1.9030445343857512
+  },
+  "differing_mask_positions": 0,
+  "sampled_gradient_equal": false,
+  "sampled_gradient_relative_l2": 0.11014904081821442
+}

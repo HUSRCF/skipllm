@@ -1,6 +1,7 @@
 """Run the in-place exact fused loss in the standard FineWeb head."""
 
 import argparse
+from contextlib import contextmanager
 import ctypes as ct
 import json
 import sys
@@ -22,14 +23,9 @@ def run_training():
         ddp_probe.main()
 
 
-def main(run=run_training):
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--probe-vocab-partial", type=Path, required=True)
-    probe, arguments = parser.parse_known_args()
-    if not torch.version.hip or torch.cuda.device_count() != 1 or "--benchmark" not in arguments:
-        parser.error("Select one ROCm rank running the timed FineWeb benchmark")
-    sys.argv[1:] = arguments
-    library = ct.CDLL(str(probe.probe_vocab_partial.resolve()))
+@contextmanager
+def fused_vocab_scope(path):
+    library = ct.CDLL(str(path.resolve()))
     launch = library.partially_retained_vocab_ce
     launch.argtypes = (ct.c_void_p,) * 6 + (ct.c_int, ct.c_int, ct.c_void_p)
     launch.restype = ct.c_int
@@ -50,11 +46,21 @@ def main(run=run_training):
         dispatches[rows] += 1
 
     with patch.object(PackedVocabularyCE, "row_gradient", row_gradient):
-        run()
+        yield
     if not any(dispatches.values()):
         raise RuntimeError("The fused vocabulary loss did not execute")
     print(json.dumps({"fused_vocab_rows": dispatches}), flush=True)
 
+
+def main(run=run_training):
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--probe-vocab-partial", type=Path, required=True)
+    probe, arguments = parser.parse_known_args()
+    if not torch.version.hip or torch.cuda.device_count() != 1 or "--benchmark" not in arguments:
+        parser.error("Select one ROCm rank running the timed FineWeb benchmark")
+    sys.argv[1:] = arguments
+    with fused_vocab_scope(probe.probe_vocab_partial):
+        run()
 
 if __name__ == "__main__":
     main()

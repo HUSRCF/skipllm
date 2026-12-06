@@ -70,17 +70,96 @@ for mode in "$@"; do
                 extra+=(--probe-opaque-gate-up)
             fi
             ;;
-        native-aot-local-grad|native-aot-direct-ffn-grad)
+        native-aot-local-grad|native-aot-direct-ffn-grad|native-aot-isolated-ffn-grad|native-aot-deferred-ffn-grad|native-aot-deferred-down-grad|native-aot-deferred-attention-grad|native-aot-deferred-depth4-grad|native-aot-deferred-priority-main-grad|native-aot-deferred-priority-weight-grad)
             extra=(--wave64-split-query-mask --wave64-shared-query-source
                    "${AOT_SOURCE:-$PWD/code/upstream-aotriton-0112/tritonsrc}" --probe-bypass-single-rank-ddp)
-            if [[ "$mode" == native-aot-direct-ffn-grad ]]; then module=ffn_accumulate_train_probe; fi
+            if [[ "$mode" != native-aot-local-grad ]]; then module=ffn_accumulate_train_probe; fi
+            if [[ "$mode" == native-aot-isolated-ffn-grad || "$mode" == native-aot-deferred-*-grad ]]; then
+                extra+=(--probe-isolate-ffn-buffers)
+            fi
+            if [[ "$mode" == native-aot-deferred-*-grad ]]; then extra+=(--probe-defer-ffn-gradients); fi
+            if [[ "$mode" == native-aot-deferred-down-grad ]]; then extra+=(--probe-defer-ffn-down-only); fi
+            if [[ "$mode" == native-aot-deferred-attention-grad ]]; then extra+=(--probe-defer-ffn-until-attention); fi
+            if [[ "$mode" == native-aot-deferred-depth4-grad ]]; then extra+=(--probe-ffn-queue-depth 4); fi
+            if [[ "$mode" == native-aot-deferred-priority-main-grad ]]; then extra+=(--probe-ffn-stream-priority main); fi
+            if [[ "$mode" == native-aot-deferred-priority-weight-grad ]]; then extra+=(--probe-ffn-stream-priority weight); fi
+            ;;
+        native-aot-reader-kv-serial|native-aot-reader-kv-async|native-aot-reader-kv-serial-fused|native-aot-reader-kv-async-fused|native-aot-reader-kv-async-fused-swiglu|native-aot-reader-kv-async-fused-reciprocal|native-aot-reader-kv-async-fused-early|native-aot-reader-kv-async-fused-input-first|native-aot-reader-kv-async-fused-dw670|native-aot-reader-kv-async-fused-residual-separate|native-aot-reader-kv-async-fused-residual-merged|native-aot-reader-kv-async-fused-reuse-partial|native-aot-reader-kv-async-fused-vocab-staged|native-aot-reader-kv-async-fused-vocab-unit-scale|native-aot-reader-kv-async-fused-vocab-staged-unit-scale|native-aot-reader-kv-async-fused-vocab-ce4|native-aot-reader-kv-async-fused-vocab-ce4-staged-unit-scale|native-aot-reader-kv-async-fused-vocab-ce4-mixed-gradient|native-aot-reader-kv-async-fused-forward-reuse|native-aot-reader-kv-async-fused-guarded-reuse|native-aot-reader-kv-async-fused-common-stream|native-aot-reader-kv-async-fused-vocab-ce4-defer-weight[12]|native-aot-reader-kv-async-fused-vocab-ce4-deep-first|native-aot-reader-kv-async-fused-vocab-ce4-writer-wait|native-aot-reader-kv-async-fused-vocab-ce4-side-first6|native-aot-reader-kv-async-fused-vocab-ce4-side-middle14)
+            module=reader_kv_deferred_train_probe
+            kv_mode=${mode#native-aot-reader-kv-}
+            extra=(--wave64-split-query-mask --wave64-shared-query-source
+                   "${AOT_SOURCE:-$PWD/code/upstream-aotriton-0112/tritonsrc}"
+                   --probe-bypass-single-rank-ddp --probe-isolate-ffn-buffers --probe-defer-ffn-gradients
+                   )
+            case "$kv_mode" in
+                *-swiglu) extra+=(--probe-swiglu wide); kv_mode=${kv_mode%-swiglu} ;;
+                *-reciprocal) extra+=(--probe-swiglu reciprocal); kv_mode=${kv_mode%-reciprocal} ;;
+                *-early) extra+=(--probe-kv-before-query); kv_mode=${kv_mode%-early} ;;
+                *-residual-separate|*-residual-merged)
+                    extra+=(--probe-reader-residual-boundary "${kv_mode##*-}")
+                    kv_mode=${kv_mode%-residual-*}
+                    ;;
+                *-input-first) extra+=(--probe-ffn-input-before-wait); kv_mode=${kv_mode%-input-first} ;;
+                *-reuse-partial) extra+=(--probe-ffn-reuse-partial); kv_mode=${kv_mode%-reuse-partial} ;;
+                *-forward-reuse) extra+=(--probe-reuse-forward-buffers); kv_mode=${kv_mode%-forward-reuse} ;;
+                *-guarded-reuse) extra+=(--probe-guard-backward-reuse); kv_mode=${kv_mode%-guarded-reuse} ;;
+                *-common-stream) extra+=(--probe-share-ffn-kv-stream); kv_mode=${kv_mode%-common-stream} ;;
+                *-vocab-staged|*-vocab-unit-scale|*-vocab-staged-unit-scale)
+                    extra+=(--probe-vocab-storage "${kv_mode##*-vocab-}")
+                    kv_mode=${kv_mode%-vocab-*}
+                    ;;
+                *-vocab-ce4-staged-unit-scale)
+                    extra+=(--probe-vocab-storage staged-unit-scale
+                            --probe-vocab-fused runs/parity-vocab-partial-retention/libpartial-tail-unroll4.so)
+                    kv_mode=${kv_mode%-vocab-ce4-staged-unit-scale}
+                    ;;
+                *-vocab-ce4-mixed-gradient)
+                    extra+=(--probe-mixed-gradient
+                            --probe-vocab-fused runs/parity-vocab-partial-retention/libpartial-tail-unroll4.so)
+                    kv_mode=${kv_mode%-vocab-ce4-mixed-gradient}
+                    ;;
+                *-vocab-ce4-defer-weight[12])
+                    extra+=(--probe-vocab-defer-weight "${kv_mode: -1}"
+                            --probe-vocab-fused runs/parity-vocab-partial-retention/libpartial-tail-unroll4.so)
+                    kv_mode=${kv_mode%-vocab-ce4-defer-weight?}
+                    ;;
+                *-vocab-ce4-deep-first)
+                    extra+=(--probe-vocab-early-deep
+                            --probe-vocab-fused runs/parity-vocab-partial-retention/libpartial-tail-unroll4.so)
+                    kv_mode=${kv_mode%-vocab-ce4-deep-first}
+                    ;;
+                *-vocab-ce4-writer-wait)
+                    extra+=(--probe-kv-wait-at-writer
+                            --probe-vocab-fused runs/parity-vocab-partial-retention/libpartial-tail-unroll4.so)
+                    kv_mode=${kv_mode%-vocab-ce4-writer-wait}
+                    ;;
+                *-vocab-ce4-side-first6|*-vocab-ce4-side-middle14)
+                    if [[ "$kv_mode" == *-side-first6 ]]; then
+                        extra+=(--probe-kv-side-window 1 6)
+                    else
+                        extra+=(--probe-kv-side-window 7 20)
+                    fi
+                    extra+=(--probe-vocab-fused runs/parity-vocab-partial-retention/libpartial-tail-unroll4.so)
+                    kv_mode=${kv_mode%-vocab-ce4-side-*}
+                    ;;
+                *-vocab-ce4)
+                    extra+=(--probe-vocab-fused runs/parity-vocab-partial-retention/libpartial-tail-unroll4.so)
+                    kv_mode=${kv_mode%-vocab-ce4}
+                    ;;
+                *-dw670)
+                    extra+=(--probe-gate-up-weight-solution 670)
+                    tuning="${CANDIDATE_TUNING_TABLE:?Set the tested Gate/Up weight GEMM table}"
+                    kv_mode=${kv_mode%-dw670}
+                    ;;
+            esac
+            extra+=(--probe-shared-kv-gradients "$kv_mode")
             ;;
         native-aot-column-vocab)
             module=vocab_column_train_probe
             extra=(--wave64-split-query-mask --wave64-shared-query-source
                    "${AOT_SOURCE:-$PWD/code/upstream-aotriton-0112/tritonsrc}")
             ;;
-        native-aot-exact-stack|native-aot-exact-stack-fused|native-aot-exact-stack-fused-ddp)
+        native-aot-exact-stack|native-aot-exact-stack-fused|native-aot-exact-stack-fused-ddp|native-aot-deferred-exact-stack)
             module=fineweb_exact_stack_probe
             extra=(--wave64-split-query-mask --wave64-shared-query-source
                    "${AOT_SOURCE:-$PWD/code/upstream-aotriton-0112/tritonsrc}")
@@ -90,6 +169,9 @@ for mode in "$@"; do
             fi
             if [[ "$mode" != native-aot-exact-stack ]]; then
                 extra+=(--probe-vocab-partial runs/parity-vocab-partial-retention/libpartial-tail.so)
+            fi
+            if [[ "$mode" == native-aot-deferred-exact-stack ]]; then
+                extra+=(--probe-isolate-ffn-buffers --probe-defer-ffn-gradients)
             fi
             ;;
         native-aot-real-pullback)

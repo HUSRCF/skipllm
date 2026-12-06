@@ -1,0 +1,78 @@
+{
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "compiled_backbone": false,
+  "vocab_chunk": 4096,
+  "ordered_sparse_grad": false,
+  "saved_sparse_grad": false,
+  "masked_gold_grad": true,
+  "repeat_dense_grad": false,
+  "measurements": {
+    "4195": {
+      "reference_width": 384,
+      "trim_width": 384,
+      "reference_reader_queries": 4195,
+      "candidate_reader_queries": 4195,
+      "targets": 4195,
+      "loss_delta": 0.0,
+      "metric_deltas": {
+        "deep_ce": 0.0,
+        "deep_kl": 0.0,
+        "teacher_topk_mass": 0.0,
+        "short_ce": 0.0,
+        "short_kl": 0.0,
+        "route_loss": 0.0
+      },
+      "gradient_relative_l2": 0.0018035676976488504,
+      "gradient_max_abs_delta": 0.0009765625,
+      "route_target_max_abs_delta": 0.0,
+      "changed_route_targets": 0,
+      "vocabulary_interface": [
+        {
+          "rows": 8192,
+          "hidden_equal": true,
+          "upstream_equal": true,
+          "hidden_gradient_relative_l2": 3.507760993670672e-05,
+          "hidden_gradient_max_abs": 5.960464477539063e-08
+        },
+        {
+          "rows": 198,
+          "hidden_equal": true,
+          "upstream_equal": true,
+          "hidden_gradient_relative_l2": 1.9698557025549235e-06,
+          "hidden_gradient_max_abs": 1.862645149230957e-09
+        }
+      ],
+      "embedding_gradient_relative_l2": 0.0009616713377514507
+    },
+    "3961": {
+      "reference_width": 384,
+      "trim_width": 384,
+      "reference_reader_queries": 3961,
+      "candidate_reader_queries": 3961,
+      "targets": 3961,
+      "loss_delta": 0.0,
+      "metric_deltas": {
+        "deep_ce": 0.0,
+        "deep_kl": 0.0,
+        "teacher_topk_mass": 0.0,
+        "short_ce": 0.0,
+        "short_kl": 0.0,
+        "route_loss": 0.0
+      },
+      "gradient_relative_l2": 0.0019856778494555766,
+      "gradient_max_abs_delta": 0.001953125,
+      "route_target_max_abs_delta": 0.0,
+      "changed_route_targets": 0,
+      "vocabulary_interface": [
+        {
+          "rows": 7922,
+          "hidden_equal": true,
+          "upstream_equal": true,
+          "hidden_gradient_relative_l2": 9.273023351852316e-06,
+          "hidden_gradient_max_abs": 2.9802322387695312e-08
+        }
+      ],
+      "embedding_gradient_relative_l2": 0.0010494434526644846
+    }
+  }
+}

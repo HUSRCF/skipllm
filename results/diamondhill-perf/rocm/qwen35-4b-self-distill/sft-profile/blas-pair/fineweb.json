@@ -1,0 +1,77 @@
+{
+  "kind": "fineweb",
+  "shape": [
+    1,
+    1024
+  ],
+  "default_backend": "_BlasBackend.Cublaslt",
+  "trials": [
+    {
+      "backend": "cublaslt",
+      "forward_ms": 272.4931640625,
+      "backward_ms": 572.2620239257812,
+      "loss": 3.330911636352539,
+      "supervised": 1024,
+      "traced": false,
+      "deep": 1.7141963243484497,
+      "short": 6.074041366577148,
+      "inter": 3.9040722846984863
+    },
+    {
+      "backend": "cublas",
+      "forward_ms": 277.4571838378906,
+      "backward_ms": 598.4074096679688,
+      "loss": 3.322829484939575,
+      "supervised": 1024,
+      "traced": false,
+      "deep": 1.713594913482666,
+      "short": 6.073408126831055,
+      "inter": 3.8883516788482666
+    },
+    {
+      "backend": "cublas",
+      "forward_ms": 278.0943298339844,
+      "backward_ms": 598.4343872070312,
+      "loss": 3.322829484939575,
+      "supervised": 1024,
+      "traced": false,
+      "deep": 1.713594913482666,
+      "short": 6.073408126831055,
+      "inter": 3.8883516788482666
+    },
+    {
+      "backend": "cublaslt",
+      "forward_ms": 273.0298156738281,
+      "backward_ms": 572.3462524414062,
+      "loss": 3.330911636352539,
+      "supervised": 1024,
+      "traced": false,
+      "deep": 1.7141963243484497,
+      "short": 6.074041366577148,
+      "inter": 3.9040722846984863
+    }
+  ],
+  "baseline": {
+    "forward_ms": 4906.36181640625,
+    "backward_ms": 958.2680053710938,
+    "loss": 3.330911636352539,
+    "supervised": 1024,
+    "traced": false,
+    "deep": 1.7141963243484497,
+    "short": 6.074041366577148,
+    "inter": 3.9040722846984863
+  },
+  "candidate": {
+    "forward_ms": 2809.202392578125,
+    "backward_ms": 714.4793701171875,
+    "loss": 3.322829484939575,
+    "supervised": 1024,
+    "traced": false,
+    "deep": 1.713594913482666,
+    "short": 6.073408126831055,
+    "inter": 3.8883516788482666
+  },
+  "differing_mask_positions": 4,
+  "sampled_gradient_equal": false,
+  "sampled_gradient_relative_l2": 0.05040472000837326
+}

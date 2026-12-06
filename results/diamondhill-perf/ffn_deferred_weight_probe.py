@@ -21,12 +21,21 @@ def add_partial(destination, partial, first):
 class WeightGradientQueue:
     """Bound the number of weight GEMMs submitted ahead of the input-gradient chain."""
 
-    def __init__(self, device, depth, *, max_rows=None):
-        self.stream = torch.cuda.Stream(device=device)
+    def __init__(self, device, depth, *, max_rows=None, weight_first=False, stream=None, hold_submission=False,
+                 input_before_wait=False, reuse_partial=False):
+        if input_before_wait and (max_rows is not None or weight_first or hold_submission):
+            raise ValueError("Moving dX ahead of the slot wait requires immutable inputs and immediate submission")
+        self.stream = torch.cuda.Stream(device=device) if stream is None else stream
         self.ready = [torch.cuda.Event() for _ in range(depth)]
         self.completed = [torch.cuda.Event() for _ in range(depth)]
         self.next = 0
         self.calls = 0
+        self.weight_first = weight_first
+        self.hold_submission = hold_submission
+        self.input_before_wait = input_before_wait
+        self.reuse_partial = reuse_partial
+        self.partial_storage = None
+        self.pending = []
         self.scratch = None
         if max_rows is not None:
             # Independent aligned inputs protect queued reads from compiler buffer reuse.
@@ -36,6 +45,13 @@ class WeightGradientQueue:
     def backward(self, source, weight, gradient, destination, first):
         main = torch.cuda.current_stream(source.device)
         slot = self.next
+        if len(self.pending) == len(self.completed):
+            self.flush()
+        if self.input_before_wait:
+            # Only the prior dW uses this queue slot. dX reads the current
+            # immutable inputs while that dW is still in flight.
+            self.ready[slot].record(main)
+            input_gradient = gradient @ weight
         if self.calls >= len(self.completed):
             main.wait_event(self.completed[slot])
         if self.scratch is not None:
@@ -50,17 +66,45 @@ class WeightGradientQueue:
             hidden, incoming = source, gradient
             hidden.record_stream(self.stream)
             incoming.record_stream(self.stream)
-        self.ready[slot].record(main)
-        self.stream.wait_event(self.ready[slot])
-        input_gradient = gradient @ weight
-        with torch.cuda.stream(self.stream):
-            add_partial(destination, incoming.T @ hidden, first)
-            self.completed[slot].record()
+        if not self.input_before_wait:
+            self.ready[slot].record(main)
+        if not self.hold_submission:
+            self.stream.wait_event(self.ready[slot])
+        if not self.weight_first and not self.input_before_wait:
+            input_gradient = gradient @ weight
+        if self.hold_submission:
+            self.pending.append((slot, hidden, incoming, destination, first))
+        else:
+            self.launch(slot, hidden, incoming, destination, first)
+        if self.weight_first:
+            input_gradient = gradient @ weight
         self.next = (slot + 1) % len(self.completed)
         self.calls += 1
         return input_gradient
 
+    def launch(self, slot, hidden, incoming, destination, first):
+        with torch.cuda.stream(self.stream):
+            if self.reuse_partial:
+                elements = destination.numel()
+                if self.partial_storage is None or self.partial_storage.numel() < elements:
+                    self.partial_storage = incoming.new_empty((elements,))
+                partial = self.partial_storage[:elements].view_as(destination)
+                torch.mm(incoming.T, hidden, out=partial)
+            else:
+                partial = incoming.T @ hidden
+            add_partial(destination, partial, first)
+            self.completed[slot].record()
+
+    def flush(self):
+        count = len(self.pending)
+        for slot, hidden, incoming, destination, first in self.pending:
+            self.stream.wait_event(self.ready[slot])
+            self.launch(slot, hidden, incoming, destination, first)
+        self.pending.clear()
+        return count
+
     def finish(self):
+        self.flush()
         torch.cuda.current_stream(self.stream.device).wait_stream(self.stream)
 
 
@@ -151,6 +195,7 @@ def main():
     parser.add_argument("--layers", type=int, default=3)
     parser.add_argument("--repeats", type=int, default=8)
     parser.add_argument("--projections", nargs="+", choices=("both", "gate-up", "down"), default=("both",))
+    parser.add_argument("--weight-first", action="store_true", help="Submit the weight GEMM before the input GEMM")
     parser.add_argument("--reverse", action="store_true")
     parser.add_argument("--tuning-table", type=Path)
     args = parser.parse_args()
@@ -169,12 +214,14 @@ def main():
     replay = Replay(args.rows, args.layers)
     reference = replay.gradients_and_adam()
     report = {"gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__), "hip": torch.version.hip,
-              "rows": args.rows, "layers": args.layers, "reference_first": time_updates(replay.update, args.repeats),
+              "rows": args.rows, "layers": args.layers, "weight_first": args.weight_first,
+              "reference_first": time_updates(replay.update, args.repeats),
               "variants": []}
     cases = [(projections, staged, depth) for projections in args.projections
              for staged in (False, True) for depth in (1, 2, 4)]
     for projections, staged, depth in reversed(cases) if args.reverse else cases:
-        queue = WeightGradientQueue(torch.device("cuda"), depth, max_rows=max(args.rows) if staged else None)
+        queue = WeightGradientQueue(torch.device("cuda"), depth, max_rows=max(args.rows) if staged else None,
+                                    weight_first=args.weight_first)
         candidate = replay.gradients_and_adam(queue, projections=projections)
         matches = {name: all(bitwise_equal(a, b) for a, b in zip(reference[name], candidate[name], strict=True))
                    for name in reference}

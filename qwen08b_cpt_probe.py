@@ -34,7 +34,8 @@ def documents(directory, manifest, *, validation):
                 if not text:
                     continue
                 digest = hashlib.blake2b(text.encode("utf-8"), digest_size=16).digest()
-                if (digest[0] == 0) == validation:
+                belongs_to_split = digest[0] == 0 if validation else digest[0] >= 2
+                if belongs_to_split:
                     yield digest.hex(), text
 
 

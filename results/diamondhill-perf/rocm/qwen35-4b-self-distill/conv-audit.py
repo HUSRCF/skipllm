@@ -19,6 +19,7 @@ from native_reader_qwen35_pilot import (
     fla_convolution,
     loss_batch,
     qwen_kernels,
+    stock_forward_fla_backward,
     write_json,
 )
 from native_reader_qwen35_pilot_speed import MathProbeBatches, load_text_teacher
@@ -94,32 +95,6 @@ class UseConvOutput(torch.autograd.Function):
     @staticmethod
     def backward(ctx, gradient):
         return None, gradient
-
-
-class StockForwardFlaBackward(torch.autograd.Function):
-    """Use identical BF16 Conv1d forward values with a Triton linear backward."""
-
-    @staticmethod
-    def forward(ctx, x, weight, bias):
-        output = reference_conv(x, weight, bias=bias, activation=None)
-        ctx.save_for_backward(x, weight, bias)
-        return output
-
-    @staticmethod
-    def backward(ctx, gradient):
-        from fla.modules.causal_conv1d.ops import causal_conv1d_bwd
-
-        x, w, bias = ctx.saved_tensors
-        dx, dw, db, *_ = causal_conv1d_bwd(x.transpose(1, 2), gradient.transpose(1, 2),
-                                         None, weight=w, bias=bias)
-        return dx.transpose(1, 2), dw, db
-
-
-def stock_forward_fla_backward(x, weight, bias=None, activation=None, **kwargs):
-    if any(kwargs.get(k) is not None for k in ("seq_idx", "cu_seq_lens_q")):
-        raise ValueError("This comparison uses rectangular batches")
-    output = StockForwardFlaBackward.apply(x, weight, bias)
-    return F.silu(output) if activation else output
 
 
 def conv_scope(model, stock, group, variant):

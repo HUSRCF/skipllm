@@ -11,16 +11,13 @@ from qwen08b_cpt_probe import CORPORA, documents
 
 
 def pack(corpus, manifest, tokenizer, stream, *, validation, rows, length, seen):
+    if rows == 0:
+        return 0
     written = 0
     pending = []
     carry = []
-    for digest, text in documents(corpus, manifest, validation=validation):
-        if digest in seen:
-            continue
-        seen.add(digest)
-        pending.append(text)
-        if len(pending) < 128:
-            continue
+
+    def flush():
         encoded = tokenizer(pending, add_special_tokens=False, return_attention_mask=False)["input_ids"]
         pending.clear()
         for tokens in encoded:
@@ -30,9 +27,22 @@ def pack(corpus, manifest, tokenizer, stream, *, validation, rows, length, seen)
         if count:
             np.asarray(carry[:count * length], dtype="<u4").tofile(stream)
             del carry[:count * length]
-            written += count
+        return count
+
+    for digest, text in documents(corpus, manifest, validation=validation):
+        if digest in seen:
+            continue
+        seen.add(digest)
+        pending.append(text)
+        if len(pending) < 128:
+            continue
+        written += flush()
         if written == rows:
             return written
+    if pending:
+        written += flush()
+    if written == rows:
+        return written
     raise RuntimeError(f"{corpus} exhausted after {written} of {rows} requested rows")
 
 
@@ -51,6 +61,7 @@ def main():
         raise FileExistsError(args.out / "manifest.json")
     seen = set()
     meta = {"context": args.context, "row_length": args.context + 1, "dtype": "<u4",
+            "document_hash_split": {"dev_first_byte": 0, "heldout_first_byte": 1, "train_min_first_byte": 2},
             "corpora": {}, "splits": {}}
     for split, total in (("train", args.train_tokens // args.context), ("dev", args.dev_rows)):
         name = args.out / f"{split}.u32"

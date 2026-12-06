@@ -1,0 +1,63 @@
+{
+  "phase": "backward",
+  "shape": [
+    1,
+    1024
+  ],
+  "fixed_route": true,
+  "same_work": {
+    "shape": true,
+    "input_hashes": true,
+    "mask_hash": true,
+    "noise_hash": true,
+    "delta_kernel": true
+  },
+  "category_definitions": {
+    "gemm": "ROCm Cijk prefix or CUDA symbol containing gemm or xmma",
+    "delta_chunk_wy": "FLA symbol starting with chunk_, prepare_wy_, or recompute_w_u_",
+    "causal_conv_bwd": "Symbol containing causal_conv1d_bwd",
+    "other": "Remaining symbols including ambiguous fused kernels"
+  },
+  "platforms": {
+    "mi250": {
+      "device": "AMD Instinct MI250X / MI250",
+      "torch": "2.12.0a0+git78258b9",
+      "untraced_backward_ms": 572.7476196289062,
+      "kernel_sum_ms": 571.3875789999983,
+      "group_ms": {
+        "gemm": 323.59844100000043,
+        "delta_chunk_wy": 50.047182999999904,
+        "causal_conv_bwd": 3.914829999999928,
+        "other": 193.82712499999806
+      },
+      "recurrence_ms": {
+        "chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64.kd": 12.314165999999915,
+        "chunk_gated_delta_rule_fwd_kernel_h_blockdim64.kd": 10.13991099999993,
+        "chunk_bwd_kernel_dqkwg.kd": 9.26009999999995
+      }
+    },
+    "4090": {
+      "device": "NVIDIA GeForce RTX 4090",
+      "torch": "2.11.0+cu130",
+      "untraced_backward_ms": 346.4981384277344,
+      "kernel_sum_ms": 338.1141929999949,
+      "group_ms": {
+        "gemm": 205.87180699999837,
+        "delta_chunk_wy": 12.271420000000159,
+        "causal_conv_bwd": 1.2625070000000413,
+        "other": 118.70845899999617
+      },
+      "recurrence_ms": {
+        "chunk_bwd_kernel_dqkwg": 3.265902999999977,
+        "chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64": 2.0540929999999356,
+        "chunk_gated_delta_rule_fwd_kernel_h_blockdim64": 1.403117000000056
+      }
+    }
+  },
+  "mi250_minus_4090_ms": {
+    "gemm": 117.72663400000206,
+    "delta_chunk_wy": 37.77576299999974,
+    "causal_conv_bwd": 2.6523229999998863,
+    "other": 75.1186660000019
+  }
+}

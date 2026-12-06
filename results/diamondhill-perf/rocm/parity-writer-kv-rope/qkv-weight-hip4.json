@@ -1,0 +1,161 @@
+{
+  "rows": 49152,
+  "reverse": false,
+  "checks": {
+    "reference_fp32": [
+      0.0016266898019239306,
+      0.0017444652039557695,
+      0.0016381078166887164,
+      0.0016242170240730047
+    ],
+    "split_from_packed": {
+      "different_bf16": 908,
+      "relative_l2": 6.784606375731528e-05
+    },
+    "joined": {
+      "different_bf16": 938,
+      "relative_l2": 6.625377136515453e-05
+    },
+    "pack_then_join": {
+      "different_bf16": 938,
+      "relative_l2": 6.625377136515453e-05
+    }
+  },
+  "us": {
+    "dw_split": 777.8174877166748,
+    "dw_split_from_packed": 826.0973691940308,
+    "pack": 323.8790035247803,
+    "dw_joined_prepacked": 755.2775144577026,
+    "dw_pack_then_join": 1073.4565258026123,
+    "full_serial": 1503.2953023910522,
+    "full_overlap_dx_first": 1479.5151948928833,
+    "full_overlap_dw_first": 1479.8150062561035,
+    "dw_split_after": 772.7174758911133,
+    "full_serial_after": 1499.9351501464844
+  },
+  "hipblaslt": {
+    "supported": 48,
+    "replayed": [
+      {
+        "index": 740,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 749.2909545898438,
+        "workspace_bytes": 17694720,
+        "different_bf16": 938,
+        "relative_l2": 6.625377136515453e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 689,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 774.7575073242188,
+        "workspace_bytes": 17694720,
+        "different_bf16": 962,
+        "relative_l2": 5.6802527979016304e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 679,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 779.65087890625,
+        "workspace_bytes": 19660800,
+        "different_bf16": 967,
+        "relative_l2": 6.895269325468689e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 728,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 806.4507446289062,
+        "workspace_bytes": 10616832,
+        "different_bf16": 1101,
+        "relative_l2": 6.459027645178139e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 597,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 813.02392578125,
+        "workspace_bytes": 10616832,
+        "different_bf16": 1115,
+        "relative_l2": 6.569557444890961e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 620,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 829.5305786132812,
+        "workspace_bytes": 7372800,
+        "different_bf16": 1161,
+        "relative_l2": 8.693303243489936e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 739,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 833.650634765625,
+        "workspace_bytes": 10616832,
+        "different_bf16": 1089,
+        "relative_l2": 6.769283208996058e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 697,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 833.6640014648438,
+        "workspace_bytes": 21299200,
+        "different_bf16": 967,
+        "relative_l2": 6.895269325468689e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 664,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 877.623779296875,
+        "workspace_bytes": 10616832,
+        "different_bf16": 1112,
+        "relative_l2": 6.51009104331024e-05,
+        "sample_fp32_relative_l2": 0.0016046896344050765
+      },
+      {
+        "index": 584,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 889.8104858398438,
+        "workspace_bytes": 7077888,
+        "different_bf16": 1188,
+        "relative_l2": 8.353604061994702e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 729,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 888.9304809570312,
+        "workspace_bytes": 7077888,
+        "different_bf16": 1177,
+        "relative_l2": 8.569401688873768e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      },
+      {
+        "index": 538,
+        "split_k": 0,
+        "mapping": 0,
+        "us": 899.0504760742188,
+        "workspace_bytes": 7864320,
+        "different_bf16": 1198,
+        "relative_l2": 8.08688928373158e-05,
+        "sample_fp32_relative_l2": 0.0016046895179897547
+      }
+    ]
+  }
+}

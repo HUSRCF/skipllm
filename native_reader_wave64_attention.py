@@ -204,7 +204,7 @@ def dkv_block(q, upstream, lse, delta, key, value, ak, av, batch, head,
 def serial_heads_dkv(q, k, v, upstream, lse, delta, dk, dv, q_s: tl.constexpr,
                      k_s: tl.constexpr, v_s: tl.constexpr, u_s: tl.constexpr,
                      dk_s: tl.constexpr, dv_s: tl.constexpr, group: tl.constexpr,
-                     single_loop: tl.constexpr, pair_mma: tl.constexpr = 0):
+                     single_loop: tl.constexpr, pair_mma: tl.constexpr = 0, accumulate: tl.constexpr = False):
     tile, pair = attention_tile(32, group, False)
     batch, kv = pair // 3, pair % 3
     start_key = tile * 32
@@ -231,8 +231,15 @@ def serial_heads_dkv(q, k, v, upstream, lse, delta, dk, dv, q_s: tl.constexpr,
                                    start, keypos, q_s, u_s, False, pair_mma=pair_mma)
             ak, av = dkv_block(q, upstream, lse, delta, key, value, ak, av, batch, head,
                                diagonal, keypos, q_s, u_s, True, pair_mma=pair_mma)
-    tl.store(dk + tile_offsets(batch, kv, keypos, dim, dk_s), ak * .125)
-    tl.store(dv + tile_offsets(batch, kv, keypos, dim, dv_s), av)
+    dk_slot = dk + tile_offsets(batch, kv, keypos, dim, dk_s)
+    dv_slot = dv + tile_offsets(batch, kv, keypos, dim, dv_s)
+    ak = ak * .125
+    if accumulate:
+        # Each Reader contribution was rounded before the BF16 gradient addition.
+        ak = tl.load(dk_slot).to(tl.float32) + ak.to(tl.bfloat16).to(tl.float32)
+        av = tl.load(dv_slot).to(tl.float32) + av.to(tl.bfloat16).to(tl.float32)
+    tl.store(dk_slot, ak)
+    tl.store(dv_slot, av)
 
 
 @triton.jit
@@ -294,7 +301,7 @@ def split_query(q, k, v, upstream, lse, delta, dq, cos, sin, qs: tl.constexpr, k
 
 def packed_backward(q, k, v, out, upstream, lse, *, pipeline=True, side_stream=None, serial_kv=False,
                     query_rope=None, rope_first_fma=False, split_query_mask=False, fuse_query_delta=False,
-                    schedule_delta=False):
+                    schedule_delta=False, submit_kv=None, prepare_kv=None):
     """Dispatch tiled gradients for dense 12Q/3KV, T=1024, head width 64."""
     batch = q.size(0)
     if serial_kv and batch not in SERIAL_KV_SCHEDULE:
@@ -304,6 +311,10 @@ def packed_backward(q, k, v, out, upstream, lse, *, pipeline=True, side_stream=N
         raise ValueError("Fused delta requires split-mask dQ followed by dK/dV on the same stream")
     if schedule_delta and (fuse_query_delta or batch not in (32, 48)):
         raise ValueError("The standalone delta schedule supports B32 and B48 with a separate dQ kernel")
+    if submit_kv is not None and side_stream is not None:
+        raise ValueError("Use either the per-call side stream or the shared-bank gradient queue")
+    if prepare_kv is not None and (submit_kv is None or fuse_query_delta):
+        raise ValueError("An early KV event requires a submission queue and standalone delta")
     if upstream.stride(-1) != 1:
         upstream = upstream.contiguous()
     length, width = 1024, 64
@@ -332,20 +343,24 @@ def packed_backward(q, k, v, out, upstream, lse, *, pipeline=True, side_stream=N
     if batch == 8:
         query_rows, query_mfma, query_pack, query_active = 64, 16, 2, 2
 
-    def launch_kv():
+    def launch_kv(key_gradient=dk, value_gradient=dv, *, accumulate=False):
         if serial_kv:
             serial_heads_dkv[(32, batch * 3)](
-                *common, dk, dv, *strides, dk.stride(), dv.stride(),
-                *SERIAL_KV_SCHEDULE[batch],
+                *common, key_gradient, value_gradient, *strides, key_gradient.stride(), value_gradient.stride(),
+                *SERIAL_KV_SCHEDULE[batch], accumulate=accumulate,
                 num_warps=2, num_stages=1, matrix_instr_nonkdim=32, kpack=1, waves_per_eu=2,
             )
             return
+        if accumulate:
+            raise ValueError("Fused KV accumulation requires the serial-head kernel")
         packed_dkv[(length // 32, batch * 3)](
-            *common, dk, dv, None, length, width, lse_scale, *strides, dk.stride(), dv.stride(),
+            *common, key_gradient, value_gradient, None, length, width, lse_scale,
+            *strides, key_gradient.stride(), value_gradient.stride(),
             64, 32, False, True, pair_group=group, num_warps=2, num_stages=stages, matrix_instr_nonkdim=32,
             kpack=1, waves_per_eu=2,
         )
 
+    kv_ready = prepare_kv(common) if prepare_kv is not None else None
     if side_stream is not None:
         primary = torch.cuda.current_stream(q.device)
         side_stream.wait_stream(primary)
@@ -364,7 +379,12 @@ def packed_backward(q, k, v, out, upstream, lse, *, pipeline=True, side_stream=N
             num_warps=2, num_stages=stages, matrix_instr_nonkdim=query_mfma, kpack=query_pack,
             waves_per_eu=query_active,
         )
-    if side_stream is None:
+    if submit_kv is not None:
+        if kv_ready is None:
+            dk, dv = submit_kv(launch_kv, common, dk, dv)
+        else:
+            dk, dv = submit_kv(launch_kv, common, dk, dv, ready=kv_ready)
+    elif side_stream is None:
         launch_kv()
     else:
         primary.wait_stream(side_stream)
