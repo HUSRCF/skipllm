@@ -1,0 +1,146 @@
+{
+  "code_manifest_sha256": "9c88c57cee4cb63744c1c349b58a52e4a4b99de7c70d18b59c1db82716b36dd6",
+  "hip_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "checkpoint_threshold": 640,
+  "production_cache_parity": {
+    "kernel": "fla.ops.gated_delta_rule.chunk",
+    "torch": "2.12.0a0+git78258b9",
+    "hip": "7.14.60850",
+    "binary": {
+      "positions": 224,
+      "matching_argmax": 216,
+      "top1_rate": 0.9642857142857143,
+      "mean_abs_diff": 0.030578067526221275,
+      "max_abs_diff": 1.125
+    },
+    "multi": {
+      "positions": 224,
+      "matching_argmax": 217,
+      "top1_rate": 0.96875,
+      "mean_abs_diff": 0.0293820071965456,
+      "max_abs_diff": 1.4375
+    }
+  },
+  "seam": {
+    "timed_steps": 2,
+    "seconds": 6.202982212998904,
+    "input_tokens": 42752,
+    "supervised_tokens": 27080,
+    "writer_pairs": 0,
+    "input_tokens_per_second": 6892.168723361701,
+    "supervised_tokens_per_second": 4365.642052503623,
+    "max_reserved_gib": 13.44921875,
+    "max_allocated_gib": 13.250057697296143,
+    "sampled_weights_sha256": "205d2e09dad305506e0cadb9679c2589c39ee9de8a09f78e1cce2c0a71445648"
+  },
+  "long_batch": {
+    "timed_steps": 1,
+    "seconds": 16.4582062309928,
+    "input_tokens": 56064,
+    "supervised_tokens": 32560,
+    "writer_pairs": 0,
+    "input_tokens_per_second": 3406.446560040345,
+    "supervised_tokens_per_second": 1978.3443920325635,
+    "max_reserved_gib": 42.7421875,
+    "max_allocated_gib": 41.864906787872314,
+    "sampled_weights_sha256": "5e5243aaa1873f7a8118761ca2f6b4ede33c8238110ee52eeda6dc4e33234d7c"
+  },
+  "full": {
+    "timed_steps": 4,
+    "seconds": 33.67730984800437,
+    "input_tokens": 94976,
+    "supervised_tokens": 60635,
+    "writer_pairs": 0,
+    "input_tokens_per_second": 2820.1777525774683,
+    "supervised_tokens_per_second": 1800.4704138680802,
+    "max_reserved_gib": 51.359375,
+    "max_allocated_gib": 49.84766626358032,
+    "sampled_weights_sha256": "080a8228a5f111916a2655637c2a2dfa910d78200a1242de0ce0168da7120020"
+  },
+  "long_batch_data": {
+    "context": 1024,
+    "row_width": 1025,
+    "train_questions": 64,
+    "train_traces_total": 64,
+    "train_dropped_over_context": 0,
+    "subval_questions": 300,
+    "subval_dropped_over_context": 0,
+    "fineweb_train_rows": 12400,
+    "fineweb_dev_rows": 64,
+    "train_token_stats": {
+      "prompt_tokens": {
+        "n": 151407,
+        "sum": 14799457,
+        "p50": 92,
+        "p90": 131,
+        "p99": 208,
+        "max": 839
+      },
+      "resp_tokens": {
+        "n": 151407,
+        "sum": 25237525,
+        "p50": 145,
+        "p90": 302,
+        "p99": 438,
+        "max": 512,
+        "mean": 166.69
+      },
+      "seq_tokens": {
+        "n": 151407,
+        "sum": 39885575,
+        "p50": 239,
+        "p90": 415,
+        "p99": 577,
+        "max": 980
+      }
+    },
+    "subval_token_stats": {
+      "prompt_tokens": {
+        "n": 300,
+        "sum": 30380,
+        "p50": 98,
+        "p90": 133,
+        "p99": 173,
+        "max": 200
+      },
+      "resp_tokens": {
+        "n": 300,
+        "sum": 33123,
+        "p50": 100,
+        "p90": 190,
+        "p99": 266,
+        "max": 316,
+        "mean": 110.41
+      },
+      "seq_tokens": {
+        "n": 300,
+        "sum": 63203,
+        "p50": 198,
+        "p90": 291,
+        "p99": 431,
+        "max": 495
+      }
+    },
+    "sha256": {
+      "math-train-grouped.pt": "1f4118072d4d5434204f3ab57a3e4ea5e62227e4427e1809e9700a3753b57b1c",
+      "math-subval-300.pt": "ebd394a93b31d0d5c0d98969095ed14bd1d04b1fb03590868d03838b3bb7823b",
+      "fineweb-train-1024.u32": "be880e9fc46d2c2f0e349777e3de65a52a29975c90cda556e90fe9738a934d55",
+      "fineweb-dev-1024.u32": "74c3d7f6e9cfe340d7bd5c4654d0f5f60b0bb63ae958ce46fc4ccbbf7fae587a"
+    },
+    "replay_sources": {
+      "finemath-4plus": 6200,
+      "fineweb-edu": 6200
+    },
+    "replay_bank_meta_sha256": "6f452fef688ea4aab79f0c023992c488d5d628d902219d1fe9c1b8fbf79a7c53",
+    "replay_fineweb_period": 2,
+    "long_batch_gate": true,
+    "max_input_tokens": 980,
+    "min_input_tokens": 737
+  },
+  "estimated_training_hours": 6.586985401145776
+}

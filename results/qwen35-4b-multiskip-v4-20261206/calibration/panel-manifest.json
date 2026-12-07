@@ -1,0 +1,148 @@
+{
+  "model_selection_subval": {
+    "retained": 286,
+    "excluded": 14,
+    "sha256": "6af7fd366a715fe589f1195e4ec79311653d1d906c44d053947048858ba1777e"
+  },
+  "private_test_inference": false,
+  "public_cap": 512,
+  "development_cap": 384,
+  "context_during_training": 1024,
+  "canonical_math_panel_counts": {
+    "math500": 500,
+    "minerva_math": 5000
+  },
+  "primary_answer_counts": {
+    "math500": 162,
+    "minerva_math": 1624,
+    "amc2023": 40,
+    "olympiadbench": 2673
+  },
+  "primary_report_rows": 4499,
+  "primary_unique_decodes": 4337,
+  "proof_rows": 934,
+  "olympiadbench": {
+    "olympiadbench": {
+      "questions": 2673,
+      "questions_by_config": {
+        "OE_TO_maths_en_COMP": 674,
+        "OE_TO_maths_zh_CEE": 1240,
+        "OE_TO_maths_zh_COMP": 408,
+        "OE_TO_physics_en_COMP": 236,
+        "OE_TO_physics_zh_CEE": 115
+      },
+      "revision": "91184b52131e7fc9455fef848035173aea8cc01a",
+      "context_rows": 235,
+      "unit_rows": 164,
+      "annotated_error_rows": 124,
+      "multiple_answer_rows": 392
+    },
+    "olympiadbench-proofs": {
+      "questions": 934,
+      "questions_by_config": {
+        "TP_TO_maths_en_COMP": 503,
+        "TP_TO_maths_zh_CEE": 207,
+        "TP_TO_maths_zh_COMP": 199,
+        "TP_TO_physics_en_COMP": 25
+      },
+      "revision": "91184b52131e7fc9455fef848035173aea8cc01a",
+      "context_rows": 25,
+      "unit_rows": 0,
+      "annotated_error_rows": 0,
+      "multiple_answer_rows": 503
+    }
+  },
+  "public_prompt_lengths": {
+    "math500": {
+      "prompt_tokens": {
+        "n": 500,
+        "sum": 60622,
+        "p50": 99,
+        "p90": 191,
+        "p99": 412,
+        "max": 880
+      },
+      "maximum_combined_tokens": 1392,
+      "prompt_plus_cap_over_training_context": 4
+    },
+    "minerva_math": {
+      "prompt_tokens": {
+        "n": 5000,
+        "sum": 594707,
+        "p50": 96,
+        "p90": 183,
+        "p99": 456,
+        "max": 1437
+      },
+      "maximum_combined_tokens": 1949,
+      "prompt_plus_cap_over_training_context": 32
+    },
+    "nonoverlap/math500": {
+      "prompt_tokens": {
+        "n": 162,
+        "sum": 27739,
+        "p50": 128,
+        "p90": 289,
+        "p99": 743,
+        "max": 880
+      },
+      "maximum_combined_tokens": 1392,
+      "prompt_plus_cap_over_training_context": 4
+    },
+    "nonoverlap/minerva_math": {
+      "prompt_tokens": {
+        "n": 1624,
+        "sum": 274246,
+        "p50": 122,
+        "p90": 316,
+        "p99": 690,
+        "max": 1437
+      },
+      "maximum_combined_tokens": 1949,
+      "prompt_plus_cap_over_training_context": 32
+    },
+    "amc2023": {
+      "prompt_tokens": {
+        "n": 40,
+        "sum": 5350,
+        "p50": 127,
+        "p90": 181,
+        "p99": 271,
+        "max": 271
+      },
+      "maximum_combined_tokens": 783,
+      "prompt_plus_cap_over_training_context": 0
+    },
+    "olympiadbench": {
+      "prompt_tokens": {
+        "n": 2673,
+        "sum": 577816,
+        "p50": 121,
+        "p90": 353,
+        "p99": 1502,
+        "max": 3276
+      },
+      "maximum_combined_tokens": 3788,
+      "prompt_plus_cap_over_training_context": 209
+    },
+    "olympiadbench-proofs": {
+      "prompt_tokens": {
+        "n": 934,
+        "sum": 179152,
+        "p50": 136,
+        "p90": 261,
+        "p99": 1335,
+        "max": 2334
+      },
+      "maximum_combined_tokens": 2846,
+      "prompt_plus_cap_over_training_context": 50
+    }
+  },
+  "hendrycks_map_sha256": "7a0bd219a2c7f68dac02d4cbbd433e261709876cebaab65e350d32d49b134e31",
+  "stages": [
+    "primary_answers",
+    "canonical_math",
+    "internal_kl_ablation_and_timing",
+    "proof_generation"
+  ]
+}

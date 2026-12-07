@@ -1,0 +1,51 @@
+{
+  "checkpoint_sha256": {
+    "four-depth": "99b153cc4d6e9ad8812bd85c12f925fa783d1364c5d7b79c71660775afc6efd8",
+    "v4-binary": "c0d5b6b34afb81d95af3ab5f93d36f1e61cf1e313197f6ca533d0e489c4f8456"
+  },
+  "panel_sha256": {
+    "pilot": {
+      "pilot-prompts.jsonl": "757bdae3dce62ba7f63abe1ad8d076147ca653ac054beb7d71c1381e4dfa2a8e",
+      "pilot-key.jsonl": "aab93e241fa0898cb334363130cf0e33d7953a0cace1ee8704e179ca9fa80d3e"
+    },
+    "subval-gsm8k": {
+      "pilot-prompts.jsonl": "aecb381bd96401beeb67e2d64bcf7b08b691344ee2d8c965b596f7e53c8c71d1",
+      "pilot-key.jsonl": "de70500b3a91ad826a903dbd3d6cfe87078ff2776ba5df5edee76bf8efcd30bc"
+    }
+  },
+  "calibration_sha256": "6af7fd366a715fe589f1195e4ec79311653d1d906c44d053947048858ba1777e",
+  "four_thresholds": [
+    0.035888671875,
+    0.03564453125,
+    0.029052734375
+  ],
+  "same_weight_binary_threshold": 0.0859375,
+  "v4_binary_threshold": 2.75,
+  "max_new_tokens": 384,
+  "dtype": "bfloat16",
+  "panels": {
+    "pilot": 400,
+    "subval-gsm8k": 134
+  },
+  "arms": [
+    "four-main",
+    "same-weight-binary",
+    "v4-terminal-binary",
+    "forced-20",
+    "forced-24",
+    "forced-28",
+    "forced-32"
+  ],
+  "hip_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "shards": 8,
+  "seed": 719
+}

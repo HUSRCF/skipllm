@@ -1,0 +1,51 @@
+{
+  "gpu_uuid": "GPU-b4dc4ad4-2680-c126-c7d8-221df6141355",
+  "num_prompts": 160,
+  "max_new_tokens": 384,
+  "arms": {
+    "four-main": {
+      "n": 160,
+      "ms_per_problem_mean": 3381.3975590164773,
+      "ms_per_problem_median": 3014.9458777159452,
+      "ms_per_problem_p90": 5742.275699041784,
+      "ms_per_decode_token": 27.925506602887186,
+      "completion_tokens_mean": 119.375,
+      "truncated": 0,
+      "decode_mean_layers": 23.341921858500527,
+      "depth_counts": {
+        "24": 3382,
+        "28": 3113,
+        "20": 10373,
+        "32": 2072
+      }
+    },
+    "same-weight-binary": {
+      "n": 160,
+      "ms_per_problem_mean": 3479.9221567605855,
+      "ms_per_problem_median": 3011.3087620120496,
+      "ms_per_problem_p90": 5876.490150112659,
+      "ms_per_decode_token": 27.967973360358474,
+      "completion_tokens_mean": 122.7,
+      "truncated": 3,
+      "decode_mean_layers": 23.30505341002465,
+      "depth_counts": {
+        "20": 14109,
+        "32": 5363
+      }
+    },
+    "v4-terminal-binary": {
+      "n": 160,
+      "ms_per_problem_mean": 3535.962607397232,
+      "ms_per_problem_median": 3154.262248193845,
+      "ms_per_problem_p90": 5606.485545169562,
+      "ms_per_decode_token": 28.04737126021138,
+      "completion_tokens_mean": 124.35,
+      "truncated": 4,
+      "decode_mean_layers": 23.362383461694364,
+      "depth_counts": {
+        "32": 5530,
+        "20": 14206
+      }
+    }
+  }
+}

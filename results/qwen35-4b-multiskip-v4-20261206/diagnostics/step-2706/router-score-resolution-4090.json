@@ -1,0 +1,78 @@
+{
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "kernel": "fla.ops.gated_delta_rule.chunk",
+  "calibration_positions": 30290,
+  "heads": [
+    {
+      "head": 1,
+      "candidate_positions": 30290,
+      "distinct_scores": 1651,
+      "score_q01_q50_q99": [
+        -0.052734375,
+        0.031982421875,
+        0.49826171875000114
+      ],
+      "locked_tau": 0.035888671875,
+      "tied_at_locked_tau": 24,
+      "target_exceedance": 0.48,
+      "observed_locked_exceedance": 0.4794321558270056
+    },
+    {
+      "head": 2,
+      "candidate_positions": 14522,
+      "distinct_scores": 1088,
+      "score_q01_q50_q99": [
+        0.0015732574462890626,
+        0.04931640625,
+        0.390625
+      ],
+      "locked_tau": 0.03564453125,
+      "tied_at_locked_tau": 39,
+      "target_exceedance": 0.3,
+      "observed_locked_exceedance": 0.2994717728623308
+    },
+    {
+      "head": 3,
+      "candidate_positions": 9071,
+      "distinct_scores": 900,
+      "score_q01_q50_q99": [
+        -0.00022544860839843737,
+        0.0244140625,
+        0.1591796875
+      ],
+      "locked_tau": 0.029052734375,
+      "tied_at_locked_tau": 26,
+      "target_exceedance": 0.12,
+      "observed_locked_exceedance": 0.11997358864311654
+    }
+  ],
+  "all_positions_pairwise_spearman": [
+    [
+      0.9999999999999998,
+      0.9496083156709855,
+      0.7985001179252184
+    ],
+    [
+      0.9496083156709856,
+      1.0,
+      0.895953775412936
+    ],
+    [
+      0.7985001179252184,
+      0.895953775412936,
+      1.0
+    ]
+  ],
+  "diagnostic_local_cutoffs": [
+    0.03564453125,
+    0.03564453125,
+    0.029052734375
+  ],
+  "diagnostic_local_exceedances": [
+    0.4802244965335094,
+    0.29950478705843514,
+    0.11997358864311654
+  ],
+  "checkpoint_sha256": "99b153cc4d6e9ad8812bd85c12f925fa783d1364c5d7b79c71660775afc6efd8",
+  "scope": "read-only CUDA measurement of terminal BF16 score resolution"
+}

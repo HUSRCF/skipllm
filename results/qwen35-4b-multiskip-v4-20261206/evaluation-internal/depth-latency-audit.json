@@ -1,0 +1,497 @@
+{
+  "scope": "Internal four-depth diagnostic using existing MI250 generations and final RTX 4090 timings",
+  "inputs_sha256": {
+    "generation-summary.json": "42220ad8e06e480bfbf3fe57dddd77c65bd5e1bd1fb2764efbe99db7b1f0e484",
+    "pilot-audit.jsonl": "ca0b393518d46f315b19a13c74a277878080f24affc26796d4c797cdb6f925c4",
+    "subval-gsm8k-audit.jsonl": "a9f60368cd40ee6aa09037a06fb4e6162b9149cf7480c82e89872e62b18f538c",
+    "timing/timing-4090-batch1.json": "813b48f6c06e79dfa9979d160015779eb845650599f27ee5b120539837ebe4b6",
+    "timing/raw.jsonl": "2e8021eb1936d2110a84596c59614b7a7dea463b67e09afdff9149c90996cdfc",
+    "timing/panel.json": "a95310c6763b1f5d571cf999e301f198867f06de7b885655c3ece47b630d7e59"
+  },
+  "same_weights_depth_ladder": {
+    "forced-20": {
+      "correct": 203,
+      "questions": 534,
+      "accuracy": 0.3801498127340824,
+      "depth": {
+        "tokens": 69232,
+        "counts": {
+          "20": 69232,
+          "24": 0,
+          "28": 0,
+          "32": 0
+        },
+        "fractions": {
+          "20": 1.0,
+          "24": 0.0,
+          "28": 0.0,
+          "32": 0.0
+        },
+        "mean_layers": 20.0
+      },
+      "decode_layer_tokens_per_question": 2592.9588014981273,
+      "correct_by_panel": {
+        "pilot": 143,
+        "subval-gsm8k": 60
+      },
+      "timing_4090": null
+    },
+    "forced-24": {
+      "correct": 288,
+      "questions": 534,
+      "accuracy": 0.5393258426966292,
+      "depth": {
+        "tokens": 68424,
+        "counts": {
+          "20": 0,
+          "24": 68424,
+          "28": 0,
+          "32": 0
+        },
+        "fractions": {
+          "20": 0.0,
+          "24": 1.0,
+          "28": 0.0,
+          "32": 0.0
+        },
+        "mean_layers": 24.0
+      },
+      "decode_layer_tokens_per_question": 3075.2359550561796,
+      "correct_by_panel": {
+        "pilot": 208,
+        "subval-gsm8k": 80
+      },
+      "timing_4090": null
+    },
+    "forced-28": {
+      "correct": 380,
+      "questions": 534,
+      "accuracy": 0.7116104868913857,
+      "depth": {
+        "tokens": 65310,
+        "counts": {
+          "20": 0,
+          "24": 0,
+          "28": 65310,
+          "32": 0
+        },
+        "fractions": {
+          "20": 0.0,
+          "24": 0.0,
+          "28": 1.0,
+          "32": 0.0
+        },
+        "mean_layers": 28.0
+      },
+      "decode_layer_tokens_per_question": 3424.494382022472,
+      "correct_by_panel": {
+        "pilot": 278,
+        "subval-gsm8k": 102
+      },
+      "timing_4090": null
+    },
+    "forced-32": {
+      "correct": 437,
+      "questions": 534,
+      "accuracy": 0.8183520599250936,
+      "depth": {
+        "tokens": 64057,
+        "counts": {
+          "20": 0,
+          "24": 0,
+          "28": 0,
+          "32": 64057
+        },
+        "fractions": {
+          "20": 0.0,
+          "24": 0.0,
+          "28": 0.0,
+          "32": 1.0
+        },
+        "mean_layers": 32.0
+      },
+      "decode_layer_tokens_per_question": 3838.621722846442,
+      "correct_by_panel": {
+        "pilot": 318,
+        "subval-gsm8k": 119
+      },
+      "timing_4090": null
+    },
+    "four-main": {
+      "correct": 385,
+      "questions": 534,
+      "accuracy": 0.7209737827715356,
+      "depth": {
+        "tokens": 64989,
+        "counts": {
+          "20": 35554,
+          "24": 11697,
+          "28": 10934,
+          "32": 6804
+        },
+        "fractions": {
+          "20": 0.5470771976796073,
+          "24": 0.1799843050362369,
+          "28": 0.1682438566526643,
+          "32": 0.10469464063149149
+        },
+        "mean_layers": 23.32222376094416
+      },
+      "decode_layer_tokens_per_question": 2838.3670411985017,
+      "correct_by_panel": {
+        "pilot": 277,
+        "subval-gsm8k": 108
+      },
+      "timing_4090": {
+        "n": 160,
+        "ms_per_problem_mean": 3381.3975590164773,
+        "ms_per_problem_median": 3014.9458777159452,
+        "ms_per_problem_p90": 5742.275699041784,
+        "ms_per_decode_token": 27.925506602887186,
+        "completion_tokens_mean": 119.375,
+        "truncated": 0,
+        "decode_mean_layers": 23.341921858500527,
+        "depth_counts": {
+          "24": 3382,
+          "28": 3113,
+          "20": 10373,
+          "32": 2072
+        }
+      }
+    }
+  },
+  "paired_four_main_minus_fixed24": {
+    "count": 534,
+    "arm_a_acc": 0.5393,
+    "arm_b_acc": 0.721,
+    "diff_b_minus_a": 0.1816,
+    "paired_ci95": [
+      0.1386,
+      0.2247
+    ],
+    "b_only_wins": 130,
+    "a_only_wins": 33,
+    "mcnemar_exact_p": 8.128467444141935e-15,
+    "mcnemar_log10_p": -14.089991329349758
+  },
+  "device_timing_160": {
+    "gpu_uuid": "GPU-b4dc4ad4-2680-c126-c7d8-221df6141355",
+    "num_prompts": 160,
+    "max_new_tokens": 384,
+    "arms": {
+      "four-main": {
+        "n": 160,
+        "ms_per_problem_mean": 3381.3975590164773,
+        "ms_per_problem_median": 3014.9458777159452,
+        "ms_per_problem_p90": 5742.275699041784,
+        "ms_per_decode_token": 27.925506602887186,
+        "completion_tokens_mean": 119.375,
+        "truncated": 0,
+        "decode_mean_layers": 23.341921858500527,
+        "depth_counts": {
+          "24": 3382,
+          "28": 3113,
+          "20": 10373,
+          "32": 2072
+        }
+      },
+      "same-weight-binary": {
+        "n": 160,
+        "ms_per_problem_mean": 3479.9221567605855,
+        "ms_per_problem_median": 3011.3087620120496,
+        "ms_per_problem_p90": 5876.490150112659,
+        "ms_per_decode_token": 27.967973360358474,
+        "completion_tokens_mean": 122.7,
+        "truncated": 3,
+        "decode_mean_layers": 23.30505341002465,
+        "depth_counts": {
+          "20": 14109,
+          "32": 5363
+        }
+      },
+      "v4-terminal-binary": {
+        "n": 160,
+        "ms_per_problem_mean": 3535.962607397232,
+        "ms_per_problem_median": 3154.262248193845,
+        "ms_per_problem_p90": 5606.485545169562,
+        "ms_per_decode_token": 28.04737126021138,
+        "completion_tokens_mean": 124.35,
+        "truncated": 4,
+        "decode_mean_layers": 23.362383461694364,
+        "depth_counts": {
+          "32": 5530,
+          "20": 14206
+        }
+      }
+    }
+  },
+  "depth_and_roles": {
+    "pilot": {
+      "all_generated_routed_tokens": {
+        "tokens": 54203,
+        "counts": {
+          "20": 28957,
+          "24": 10062,
+          "28": 9403,
+          "32": 5781
+        },
+        "fractions": {
+          "20": 0.5342324225596369,
+          "24": 0.1856354814309171,
+          "28": 0.17347748279615519,
+          "32": 0.10665461321329078
+        },
+        "mean_layers": 23.4102171466524
+      },
+      "first_rhs_number": {
+        "tokens": 879,
+        "counts": {
+          "20": 360,
+          "24": 88,
+          "28": 159,
+          "32": 272
+        },
+        "fractions": {
+          "20": 0.40955631399317405,
+          "24": 0.10011376564277588,
+          "28": 0.18088737201365188,
+          "32": 0.3094425483503982
+        },
+        "mean_layers": 25.5608646188851
+      },
+      "copied_final_number": {
+        "tokens": 875,
+        "counts": {
+          "20": 827,
+          "24": 12,
+          "28": 27,
+          "32": 9
+        },
+        "fractions": {
+          "20": 0.9451428571428572,
+          "24": 0.013714285714285714,
+          "28": 0.030857142857142857,
+          "32": 0.010285714285714285
+        },
+        "mean_layers": 20.425142857142855
+      }
+    },
+    "subval-gsm8k": {
+      "all_generated_routed_tokens": {
+        "tokens": 10786,
+        "counts": {
+          "20": 6597,
+          "24": 1635,
+          "28": 1531,
+          "32": 1023
+        },
+        "fractions": {
+          "20": 0.6116261820878917,
+          "24": 0.1515853884665307,
+          "28": 0.14194325978119784,
+          "32": 0.09484516966437975
+        },
+        "mean_layers": 22.880029668088262
+      },
+      "first_rhs_number": {
+        "tokens": 507,
+        "counts": {
+          "20": 257,
+          "24": 61,
+          "28": 83,
+          "32": 106
+        },
+        "fractions": {
+          "20": 0.5069033530571992,
+          "24": 0.1203155818540434,
+          "28": 0.16370808678500987,
+          "32": 0.20907297830374755
+        },
+        "mean_layers": 24.299802761341223
+      },
+      "copied_final_number": {
+        "tokens": 311,
+        "counts": {
+          "20": 309,
+          "24": 1,
+          "28": 1,
+          "32": 0
+        },
+        "fractions": {
+          "20": 0.9935691318327974,
+          "24": 0.003215434083601286,
+          "28": 0.003215434083601286,
+          "32": 0.0
+        },
+        "mean_layers": 20.038585209003216
+      }
+    }
+  },
+  "slowest_16": {
+    "four-main": {
+      "ids": [
+        "mathqa:dev:1017",
+        "math:train:algebra:1298",
+        "mathqa:dev:3121",
+        "math:train:geometry:860",
+        "mathqa:dev:4280",
+        "math:train:algebra:456",
+        "math:train:geometry:778",
+        "math:train:algebra:504",
+        "mathqa:dev:568",
+        "mathqa:dev:3615",
+        "mathqa:dev:1237",
+        "math:train:geometry:485",
+        "math:train:algebra:66",
+        "mathqa:dev:2998",
+        "math:train:geometry:698",
+        "mathqa:dev:1571"
+      ],
+      "arms": {
+        "four-main": {
+          "n": 16,
+          "mean_total_ms": 7098.990903381491,
+          "median_total_ms": 6485.774609493092,
+          "mean_prefill_ms": 76.08193845953792,
+          "mean_completion_tokens": 243.5,
+          "ms_per_decode_token": 28.96044933988434,
+          "mean_decode_layers_per_token": 24.26494845360825,
+          "mean_decode_layers_per_question": 24.253529022866708,
+          "timed_truncations": 0,
+          "mi250_correct_on_same_ids": 9,
+          "mi250_length_stop_and_depth_trace_matches": 2,
+          "per_question_mean_depth_min_max": [
+            22.439393939393938,
+            28.291497975708502
+          ],
+          "questions_with_mean_depth_at_least_26": 1
+        },
+        "v4-terminal-binary": {
+          "n": 16,
+          "mean_total_ms": 6743.7919350632,
+          "median_total_ms": 6068.608188070357,
+          "mean_prefill_ms": 76.4362383633852,
+          "mean_completion_tokens": 236.9375,
+          "ms_per_decode_token": 28.258991032370076,
+          "mean_decode_layers_per_token": 23.63337748344371,
+          "mean_decode_layers_per_question": 23.52285146739818,
+          "timed_truncations": 2,
+          "mi250_correct_on_same_ids": 9,
+          "mi250_length_stop_and_depth_trace_matches": 7,
+          "per_question_mean_depth_min_max": [
+            21.98165137614679,
+            26.204545454545453
+          ],
+          "questions_with_mean_depth_at_least_26": 1
+        }
+      },
+      "four_minus_v4_mean_total_ms": 355.198968318291,
+      "four_minus_v4_mean_token_count_effect_ms": 185.44962864992863,
+      "four_minus_v4_mean_per_token_cost_effect_ms": 170.10363957220935,
+      "four_minus_v4_mean_prefill_effect_ms": -0.35429990384727716,
+      "selectors": {
+        "pilot": 16
+      }
+    },
+    "v4-terminal-binary": {
+      "ids": [
+        "mathqa:dev:1017",
+        "math:train:geometry:485",
+        "math:train:geometry:75",
+        "math:train:geometry:26",
+        "math:train:algebra:456",
+        "math:train:geometry:860",
+        "mathqa:dev:568",
+        "mathqa:dev:2663",
+        "math:train:geometry:698",
+        "math:train:algebra:201",
+        "mathqa:dev:2998",
+        "mathqa:dev:1571",
+        "mathqa:dev:4280",
+        "math:train:algebra:66",
+        "math:train:algebra:504",
+        "mathqa:dev:3615"
+      ],
+      "arms": {
+        "four-main": {
+          "n": 16,
+          "mean_total_ms": 6332.086259295465,
+          "median_total_ms": 6201.229371363297,
+          "mean_prefill_ms": 75.1578620984219,
+          "mean_completion_tokens": 217.8125,
+          "ms_per_decode_token": 28.858706934319024,
+          "mean_decode_layers_per_token": 24.114153934851544,
+          "mean_decode_layers_per_question": 24.11981944537774,
+          "timed_truncations": 0,
+          "mi250_correct_on_same_ids": 8,
+          "mi250_length_stop_and_depth_trace_matches": 0,
+          "per_question_mean_depth_min_max": [
+            22.439393939393938,
+            25.680851063829788
+          ],
+          "questions_with_mean_depth_at_least_26": 0
+        },
+        "v4-terminal-binary": {
+          "n": 16,
+          "mean_total_ms": 7727.665204351069,
+          "median_total_ms": 6662.876948481426,
+          "mean_prefill_ms": 75.38906449917704,
+          "mean_completion_tokens": 268.3125,
+          "ms_per_decode_token": 28.62670522273329,
+          "mean_decode_layers_per_token": 23.73439326630816,
+          "mean_decode_layers_per_question": 23.618337051044595,
+          "timed_truncations": 4,
+          "mi250_correct_on_same_ids": 7,
+          "mi250_length_stop_and_depth_trace_matches": 7,
+          "per_question_mean_depth_min_max": [
+            21.98165137614679,
+            25.636363636363637
+          ],
+          "questions_with_mean_depth_at_least_26": 0
+        }
+      },
+      "four_minus_v4_mean_total_ms": -1395.578945055604,
+      "four_minus_v4_mean_token_count_effect_ms": -1445.648613748031,
+      "four_minus_v4_mean_per_token_cost_effect_ms": 50.3008710931821,
+      "four_minus_v4_mean_prefill_effect_ms": -0.2312024007551372,
+      "selectors": {
+        "pilot": 16
+      }
+    }
+  },
+  "overlap_between_slowest_16": 12,
+  "all_timed_ids_baseline": {
+    "four-main": {
+      "n": 160,
+      "mean_total_ms": 3381.3975590164773,
+      "median_total_ms": 3014.9458777159452,
+      "mean_prefill_ms": 75.71571489970665,
+      "mean_completion_tokens": 119.375,
+      "ms_per_decode_token": 27.925506602887186,
+      "mean_decode_layers_per_token": 23.341921858500527,
+      "mean_decode_layers_per_question": 23.161882132881765,
+      "timed_truncations": 0,
+      "mi250_correct_on_same_ids": 111,
+      "mi250_length_stop_and_depth_trace_matches": 68
+    },
+    "v4-terminal-binary": {
+      "n": 160,
+      "mean_total_ms": 3535.962607397232,
+      "median_total_ms": 3154.262248193845,
+      "mean_prefill_ms": 76.31936245015822,
+      "mean_completion_tokens": 124.35,
+      "ms_per_decode_token": 28.04737126021138,
+      "mean_decode_layers_per_token": 23.362383461694364,
+      "mean_decode_layers_per_question": 23.34368348128416,
+      "timed_truncations": 4,
+      "mi250_correct_on_same_ids": 109,
+      "mi250_length_stop_and_depth_trace_matches": 94
+    }
+  },
+  "metric_notes": [
+    "Depth is a token-weighted decode mean excluding the first token emitted by full-depth prefill.",
+    "Fixed-depth arms were not included in 4090 timing.",
+    "Tail correctness is from MI250 generation audits matched by arm and ID. Timing rows do not contain text or token IDs.",
+    "Each tail cohort contains the 16 highest total_ms values for its named selector, with the other arm evaluated on the same IDs."
+  ]
+}

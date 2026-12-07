@@ -1,0 +1,117 @@
+{
+  "scope": "read-only step 800 development diagnostic",
+  "hip_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "checkpoint_sha256": "84a4c763bf32888b4b223481f78685302e34c82e22aff4fde6235942f5acadb0",
+  "calibration_sha256": "6af7fd366a715fe589f1195e4ec79311653d1d906c44d053947048858ba1777e",
+  "arms": {
+    "four-main": {
+      "mode": "four-main",
+      "device": "AMD Instinct MI250X / MI250",
+      "gdn_kernel": "fla.ops.gated_delta_rule.chunk",
+      "checkpoint_step": 800,
+      "calibration_questions": 286,
+      "thresholds": [
+        0.07666015625,
+        0.06884765625,
+        0.044921875
+      ],
+      "tokens": 30576,
+      "decode_positions": 30290,
+      "block_exceedances": [
+        0.47946517002310995,
+        0.2999669858038957,
+        0.11980851766259491
+      ],
+      "decode_mean_layers": 23.596962693958403,
+      "depth_fractions": [
+        0.52053482997689,
+        0.17949818421921426,
+        0.18015846814130076,
+        0.11980851766259491
+      ],
+      "inter_ce": 0.2840615032481498
+    },
+    "four-alternate": {
+      "mode": "four-alternate",
+      "device": "AMD Instinct MI250X / MI250",
+      "gdn_kernel": "fla.ops.gated_delta_rule.chunk",
+      "checkpoint_step": 800,
+      "calibration_questions": 286,
+      "thresholds": [
+        0.0859375,
+        0.06884765625,
+        0.039306640625
+      ],
+      "tokens": 30576,
+      "decode_positions": 30290,
+      "block_exceedances": [
+        0.4505777484318257,
+        0.2998349290194784,
+        0.15028062066688677
+      ],
+      "decode_mean_layers": 23.602773192472764,
+      "depth_fractions": [
+        0.5494222515681744,
+        0.1507428194123473,
+        0.14955430835259162,
+        0.15028062066688677
+      ],
+      "inter_ce": 0.2850039519295525
+    },
+    "same-weight-binary": {
+      "mode": "same-weight-binary",
+      "device": "AMD Instinct MI250X / MI250",
+      "gdn_kernel": "fla.ops.gated_delta_rule.chunk",
+      "checkpoint_step": 800,
+      "calibration_questions": 286,
+      "thresholds": [
+        0.14453125
+      ],
+      "tokens": 30576,
+      "decode_positions": 30290,
+      "block_exceedances": [
+        0.3007923407065038,
+        0.3007923407065038,
+        0.3007923407065038
+      ],
+      "decode_mean_layers": 23.609508088478044,
+      "depth_fractions": [
+        0.6992076592934962,
+        0.0,
+        0.0,
+        0.3007923407065038
+      ],
+      "inter_ce": 0.3020375481081034
+    },
+    "v4-terminal-binary": {
+      "mode": "v4-terminal-binary",
+      "device": "AMD Instinct MI250X / MI250",
+      "gdn_kernel": "fla.ops.gated_delta_rule.chunk",
+      "checkpoint_step": 2706,
+      "calibration_questions": 286,
+      "thresholds": [
+        2.75
+      ],
+      "tokens": 30576,
+      "decode_positions": 30290,
+      "block_exceedances": [
+        0.2994717728623308,
+        0.2994717728623308,
+        0.2994717728623308
+      ],
+      "decode_mean_layers": 23.59366127434797,
+      "depth_fractions": [
+        0.7005282271376692,
+        0.0,
+        0.0,
+        0.2994717728623308
+      ],
+      "inter_ce": 0.21983496073588596
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 第一次使用 SkipLLM，可從模型結構、本機試跑與 DiamondHill 跑分入口開始。[SkipLLM 快速入門](docs/quickstart.md)
 
-Qwen3.5-0.8B／4B 數學 CoT 原生先驗跳層已完成封存 `registered-v2/test`（6,101 題）雙尺度八臂終測、`4B-v4-ScaleMax`（`86,636` 題）未見公開競賽集（`Minerva 1,624` + `OlympiadBench 2,673` + `AMC 2023`）雙軌終測、RTX 4090 單卡獨占帕累托與長推導計時，以及同權重五臂反事實路由證偽。[Qwen3.5 數學 CoT 原生跳層報告](docs/qwen35-native-skip-math-cot.md) · [4B 自蒸餾與 ZeRO-1 吞吐](docs/qwen35-4b-self-distill.md) · [MI250 訓練吞吐與算子對齊](docs/diamondhill-training-throughput.md)
+Qwen3.5-0.8B／4B 數學 CoT 原生先驗跳層已完成封存 `registered-v2/test`（6,101 題）雙尺度八臂終測、`4B-v4-ScaleMax`（`86,636` 題）未見公開競賽集（`Minerva 1,624` + `OlympiadBench 2,673` + `AMC 2023`）雙軌終測、**四檔嵌套跳層（`dyn20_24_28_32`：`20/24/28/32L`）同權重深度階梯與 RTX 4090 `160` 題 `batch=1` 計時／尾延遲拆解**，以及同權重五臂反事實路由證偽。[Qwen3.5 數學 CoT 原生跳層報告](docs/qwen35-native-skip-math-cot.md) · [4B 自蒸餾與 ZeRO-1 吞吐](docs/qwen35-4b-self-distill.md) · [MI250 訓練吞吐與算子對齊](docs/diamondhill-training-throughput.md)
 
 12.8 Mbit 報告實驗已彙整多種子結果、母權重格式稽核、逐層探針、路由適配協議與 RTX 4090 計時。[閉卷報告複驗](docs/native-reader-12p8-report-replication.md) · [從頭混合權重的電路定位報告](docs/native-reader-circuit-localization.md)
 
