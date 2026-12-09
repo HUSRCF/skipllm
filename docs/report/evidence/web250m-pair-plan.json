@@ -1,0 +1,90 @@
+{
+  "registered": "2026-12-02T00:55:25.750352-06:00",
+  "data": "$DATASETS/skipllm-native-250m-t1024",
+  "corpus": {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+  },
+  "tokens_per_arm": 4999610368,
+  "batch_rows": 512,
+  "batch_tokens": 524288,
+  "micro": 4,
+  "seed": 379,
+  "steps": 9536,
+  "warm_steps": 191,
+  "fork_step": 8392,
+  "data_max_steps": 16016,
+  "deep_rate": 0.2978937656137437,
+  "memory_gib": 15.5,
+  "devices": {
+    "dynamic": [
+      0,
+      7,
+      2,
+      3
+    ],
+    "static": [
+      4,
+      5,
+      6,
+      1
+    ]
+  },
+  "max_other_memory_mib": {
+    "0": 8000,
+    "1": 6000,
+    "2": 8000,
+    "3": 128,
+    "4": 5000,
+    "5": 5000,
+    "6": 5000,
+    "7": 128
+  },
+  "qwen_evaluation_launch": "results/qwen35-08b-retrofit/reader-pilot-mi250/scale-1b/evaluation-launch.json",
+  "preflight": {
+    "dynamic": {
+      "step": 24,
+      "tokens": 12582912,
+      "active_seconds": 96.90054825181141,
+      "timed_steps": 20,
+      "timed_seconds": 78.29930939059705,
+      "steady_tps": 133918.93340580643,
+      "max_reserved_gib": 11.986328125,
+      "max_allocated_gib": 11.908025741577148
+    },
+    "static_with_synthetic_overlap": {
+      "step": 24,
+      "tokens": 12582912,
+      "active_seconds": 99.47616194235161,
+      "timed_steps": 20,
+      "timed_seconds": 80.0251473323442,
+      "steady_tps": 131030.81155793027,
+      "max_reserved_gib": 8.3828125,
+      "max_allocated_gib": 8.324658393859863
+    }
+  },
+  "expected_dynamic_active_hours": 10.370308532621298,
+  "device_swap": {
+    "time": "2026-12-02T01:13:21.934685-06:00",
+    "reason": "Periodic GPU 1 overlap made the dynamic rank the throughput bottleneck",
+    "resume_steps": {
+      "dynamic": 250,
+      "static-iso-data": 224
+    }
+  },
+  "static_iso_time": {
+    "steps": 14627,
+    "tokens": 7668760576,
+    "from_step": 8392,
+    "stable_steps": 12872,
+    "dynamic_ref_steps": 9536,
+    "clean_step_time_ratio": 1.5338747330577236,
+    "clean_dynamic_seconds_per_step": 3.9597816278925166,
+    "clean_static_seconds_per_step": 2.581554766208865,
+    "verified_data_tokens": 8396996608,
+    "separate_iso_data_tail_updates": 1144,
+    "evidence": "dp4-clean-budget-v3/budget.json",
+    "locked_at": "2026-12-02T01:42:23.797516-06:00",
+    "rule": "Floor of dynamic optimizer steps times the clean dynamic/static step-time ratio."
+  }
+}

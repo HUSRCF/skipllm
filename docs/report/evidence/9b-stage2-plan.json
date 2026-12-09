@@ -1,0 +1,63 @@
+{
+  "created_at_utc": "2026-12-08T15:27:20.947766+00:00",
+  "model": "$DIAMONDHILL_REPO/models/Qwen3.5-9B",
+  "stage": "paired_full_parameter_stage2",
+  "data_directory": "$DIAMONDHILL_REPO/results/qwen35-9b-sft-ready-code-final-20261208/tokenized",
+  "data_manifest_sha256": "1c632e1d688901c11dd25c36b8903b2cf708646b5f59a037ea3f31dfde214db3",
+  "code_manifest_sha256": "5fd7678aadf332b5ac51e690e6d65619402bd23f51ca2dc95753baab1076b2a9",
+  "train_questions": 125369,
+  "train_traces": 197500,
+  "context": 4096,
+  "epochs": 1,
+  "steps_per_arm": 1958,
+  "global_supervised_examples_per_step": 64,
+  "global_replay_rows_per_step": 8,
+  "supervised_loss_weight": 0.8,
+  "replay_loss_weight": 0.2,
+  "seed": 3417,
+  "peak_lr": 1.5e-05,
+  "min_lr": 1.5e-06,
+  "lr_warmup_steps": 150,
+  "dynamic_router_warmup_steps": 100,
+  "dynamic_interleaved_kl_weight": 0.2,
+  "resume_every": 200,
+  "eval_every": 400,
+  "archives": [
+    400,
+    800,
+    1200,
+    1600,
+    1958
+  ],
+  "arms": {
+    "dynamic": {
+      "mode": "dyn20_32",
+      "hip_devices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "adamw_gpu_state_gib": 5,
+      "initializer": {
+        "path": "$DIAMONDHILL_RUNS/qwen35-9b-seam-pair-20261207/dynamic/final.pt",
+        "sha256": "16ad4ddf100f6d12360d5941130c089feca3cdeb4e6aa292d309163fa0833db2"
+      }
+    },
+    "static": {
+      "mode": "static24_l1_16_l25_32",
+      "hip_devices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "adamw_gpu_state_gib": 9,
+      "initializer": {
+        "path": "$DIAMONDHILL_RUNS/qwen35-9b-seam-pair-20261207/static/final.pt",
+        "sha256": "5561f5b5f59781c87d5e57124217692154328d21e75633f9e00c00292d74a3c2"
+      }
+    }
+  },
+  "remote_directory": "$DIAMONDHILL_RUNS/qwen35-9b-stage2-pair-20261208"
+}

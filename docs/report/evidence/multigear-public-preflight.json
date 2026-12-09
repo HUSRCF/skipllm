@@ -1,0 +1,86 @@
+{
+  "scope": "Read-only preflight for replicated batch-1 greedy inference of the locked four-depth model",
+  "unique_questions": 4337,
+  "panels": {
+    "minerva_math": {
+      "questions": 1624,
+      "max_prompt_tokens": 1437,
+      "prompts_where_512_generation_exceeds_1024": 32,
+      "v4_completion_tokens": 493601
+    },
+    "amc2023": {
+      "questions": 40,
+      "max_prompt_tokens": 271,
+      "prompts_where_512_generation_exceeds_1024": 0,
+      "v4_completion_tokens": 13425
+    },
+    "olympiadbench": {
+      "questions": 2673,
+      "max_prompt_tokens": 3276,
+      "prompts_where_512_generation_exceeds_1024": 209,
+      "v4_completion_tokens": 911956
+    }
+  },
+  "public_cap": 512,
+  "model_context": 262144,
+  "largest_prompt_and_completion_cap": 3788,
+  "math500_nonoverlap_no_diagram_reused": 120,
+  "checkpoint_sha256": "99b153cc4d6e9ad8812bd85c12f925fa783d1364c5d7b79c71660775afc6efd8",
+  "thresholds": [
+    0.035888671875,
+    0.03564453125,
+    0.029052734375
+  ],
+  "input_sha256": {
+    "minerva_math": {
+      "prompts_sha256": "e366d67e81bc6013ead42d2564a6026fd0c288d8c9310aaa4ecc5380327b5ff6",
+      "v4_binary_records_sha256": "6cec52499fb786fdf94a204ee98e20f809d54c1e61ea736fd69d9790e26bacfd"
+    },
+    "amc2023": {
+      "prompts_sha256": "bafe7edf67fb38178c06160ee46cf2957ab1911f4de27c00e2e75e82ef0b0b85",
+      "v4_binary_records_sha256": "ed81a2dc9c240374ff830839cacaf2a262903197b2e3db8bd1291c16b814e4e7"
+    },
+    "olympiadbench": {
+      "prompts_sha256": "64e11e5733eb39a37b55d27ac9c4e80963d1d9f0d58f6e1771e91467f81c6a01",
+      "v4_binary_records_sha256": "e2071c8d3446ae14ab52ed94e757bc1cd1efcb4ccf60d86a788e097f22e7fdfd"
+    }
+  },
+  "estimated_4090_calendar_hours_at_v4_lengths_and_current_per_token_rate": {
+    "1": {
+      "longest_shard_hours": 11.09435333333334,
+      "questions_per_replica": [
+        4337
+      ]
+    },
+    "2": {
+      "longest_shard_hours": 5.547346666666663,
+      "questions_per_replica": [
+        2169,
+        2168
+      ]
+    },
+    "4": {
+      "longest_shard_hours": 2.7738355555555563,
+      "questions_per_replica": [
+        1084,
+        1084,
+        1084,
+        1085
+      ]
+    },
+    "8": {
+      "longest_shard_hours": 1.387072222222222,
+      "questions_per_replica": [
+        542,
+        542,
+        542,
+        542,
+        543,
+        542,
+        542,
+        542
+      ]
+    }
+  },
+  "launch_status": "preflight only"
+}

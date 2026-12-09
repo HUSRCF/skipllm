@@ -1,0 +1,415 @@
+{
+  "generated_utc": "2026-12-06T10:51:52.980411+00:00",
+  "panel": "panels-v4-final/nonoverlap/math500",
+  "questions": 162,
+  "batch_size": 1,
+  "max_new_tokens": 512,
+  "winning_dynamic_arm": "dyn-kl020",
+  "decode_threshold": 2.75,
+  "gpu_index": 2,
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "gdn_kernel": "fla.ops.gated_delta_rule.chunk",
+  "architectures": {
+    "dynamic": "dyn20_32",
+    "static24": "static24_l1_16_l25_32",
+    "native32": "native32"
+  },
+  "token_count_diffs_vs_sharded_eval": {
+    "dynamic-online": 0,
+    "dynamic-full": 0,
+    "static24": 0,
+    "native32": 0
+  },
+  "all_162_nonoverlap": {
+    "arms": {
+      "dynamic-online": {
+        "problems": 162,
+        "correct": 33,
+        "accuracy": 0.203704,
+        "mean_ms_per_problem": 8951.1,
+        "median_ms_per_problem": 8304.28,
+        "p90_ms_per_problem": 14824.53,
+        "mean_prefill_ms": 75.13,
+        "mean_decode_ms": 8875.97,
+        "overall_ms_per_token": 28.291,
+        "decode_only_ms_per_token": 28.142,
+        "mean_generated_tokens": 316.4,
+        "median_generated_tokens": 307.5,
+        "generated_tokens_stats": {
+          "n": 162,
+          "sum": 51256,
+          "p50": 305,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.2531,
+        "realized_decode_deep_rate": 0.3073,
+        "decode_mean_layers": 23.687
+      },
+      "dynamic-full": {
+        "problems": 162,
+        "correct": 58,
+        "accuracy": 0.358025,
+        "mean_ms_per_problem": 11624.82,
+        "median_ms_per_problem": 10836.09,
+        "p90_ms_per_problem": 19023.24,
+        "mean_prefill_ms": 75.35,
+        "mean_decode_ms": 11549.47,
+        "overall_ms_per_token": 37.302,
+        "decode_only_ms_per_token": 37.179,
+        "mean_generated_tokens": 311.64,
+        "median_generated_tokens": 290.5,
+        "generated_tokens_stats": {
+          "n": 162,
+          "sum": 50486,
+          "p50": 290,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.2284,
+        "realized_decode_deep_rate": 1.0,
+        "decode_mean_layers": 32.0
+      },
+      "static24": {
+        "problems": 162,
+        "correct": 28,
+        "accuracy": 0.17284,
+        "mean_ms_per_problem": 9062.78,
+        "median_ms_per_problem": 8103.96,
+        "p90_ms_per_problem": 14515.67,
+        "mean_prefill_ms": 61.29,
+        "mean_decode_ms": 9001.49,
+        "overall_ms_per_token": 28.366,
+        "decode_only_ms_per_token": 28.262,
+        "mean_generated_tokens": 319.5,
+        "median_generated_tokens": 286.0,
+        "generated_tokens_stats": {
+          "n": 162,
+          "sum": 51759,
+          "p50": 282,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.284,
+        "realized_decode_deep_rate": null,
+        "decode_mean_layers": 24.0
+      },
+      "native32": {
+        "problems": 162,
+        "correct": 53,
+        "accuracy": 0.32716,
+        "mean_ms_per_problem": 11815.24,
+        "median_ms_per_problem": 11372.6,
+        "p90_ms_per_problem": 19033.6,
+        "mean_prefill_ms": 76.3,
+        "mean_decode_ms": 11738.93,
+        "overall_ms_per_token": 37.216,
+        "decode_only_ms_per_token": 37.093,
+        "mean_generated_tokens": 317.48,
+        "median_generated_tokens": 307.0,
+        "generated_tokens_stats": {
+          "n": 162,
+          "sum": 51431,
+          "p50": 298,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.2531,
+        "realized_decode_deep_rate": null,
+        "decode_mean_layers": 32.0
+      }
+    },
+    "speedups": {
+      "online_speedup_vs_native32_mean_wall": 1.32,
+      "online_speedup_vs_native32_ms_per_tok": 1.3155,
+      "online_minus_static24_mean_ms": -111.68,
+      "online_minus_static24_median_ms": 200.32,
+      "online_minus_static24_ms_per_tok": -0.075,
+      "dynamic_full_overhead_vs_native32_pct": 0.23
+    }
+  },
+  "text_only_nonoverlap": {
+    "arms": {
+      "dynamic-online": {
+        "problems": 120,
+        "correct": 22,
+        "accuracy": 0.183333,
+        "mean_ms_per_problem": 9500.8,
+        "median_ms_per_problem": 9073.5,
+        "p90_ms_per_problem": 14827.59,
+        "mean_prefill_ms": 75.38,
+        "mean_decode_ms": 9425.42,
+        "overall_ms_per_token": 28.275,
+        "decode_only_ms_per_token": 28.134,
+        "mean_generated_tokens": 336.02,
+        "median_generated_tokens": 331.5,
+        "generated_tokens_stats": {
+          "n": 120,
+          "sum": 40322,
+          "p50": 335,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.2917,
+        "realized_decode_deep_rate": 0.306,
+        "decode_mean_layers": 23.672
+      },
+      "dynamic-full": {
+        "problems": 120,
+        "correct": 43,
+        "accuracy": 0.358333,
+        "mean_ms_per_problem": 12114.65,
+        "median_ms_per_problem": 11477.86,
+        "p90_ms_per_problem": 19024.18,
+        "mean_prefill_ms": 75.53,
+        "mean_decode_ms": 12039.12,
+        "overall_ms_per_token": 37.326,
+        "decode_only_ms_per_token": 37.208,
+        "mean_generated_tokens": 324.57,
+        "median_generated_tokens": 308.5,
+        "generated_tokens_stats": {
+          "n": 120,
+          "sum": 38948,
+          "p50": 312,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.2417,
+        "realized_decode_deep_rate": 1.0,
+        "decode_mean_layers": 32.0
+      },
+      "static24": {
+        "problems": 120,
+        "correct": 20,
+        "accuracy": 0.166667,
+        "mean_ms_per_problem": 9724.85,
+        "median_ms_per_problem": 9951.14,
+        "p90_ms_per_problem": 14529.42,
+        "mean_prefill_ms": 61.02,
+        "mean_decode_ms": 9663.83,
+        "overall_ms_per_token": 28.363,
+        "decode_only_ms_per_token": 28.267,
+        "mean_generated_tokens": 342.88,
+        "median_generated_tokens": 350.0,
+        "generated_tokens_stats": {
+          "n": 120,
+          "sum": 41145,
+          "p50": 352,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.3333,
+        "realized_decode_deep_rate": null,
+        "decode_mean_layers": 24.0
+      },
+      "native32": {
+        "problems": 120,
+        "correct": 39,
+        "accuracy": 0.325,
+        "mean_ms_per_problem": 12208.52,
+        "median_ms_per_problem": 11884.51,
+        "p90_ms_per_problem": 19040.68,
+        "mean_prefill_ms": 76.24,
+        "mean_decode_ms": 12132.28,
+        "overall_ms_per_token": 37.232,
+        "decode_only_ms_per_token": 37.113,
+        "mean_generated_tokens": 327.9,
+        "median_generated_tokens": 320.5,
+        "generated_tokens_stats": {
+          "n": 120,
+          "sum": 39348,
+          "p50": 321,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.2583,
+        "realized_decode_deep_rate": null,
+        "decode_mean_layers": 32.0
+      }
+    },
+    "speedups": {
+      "online_speedup_vs_native32_mean_wall": 1.285,
+      "online_speedup_vs_native32_ms_per_tok": 1.3168,
+      "online_minus_static24_mean_ms": -224.05,
+      "online_minus_static24_median_ms": -877.64,
+      "online_minus_static24_ms_per_tok": -0.088,
+      "dynamic_full_overhead_vs_native32_pct": 0.25
+    }
+  },
+  "level5_nonoverlap": {
+    "arms": {
+      "dynamic-online": {
+        "problems": 134,
+        "correct": 23,
+        "accuracy": 0.171642,
+        "mean_ms_per_problem": 9448.57,
+        "median_ms_per_problem": 9073.5,
+        "p90_ms_per_problem": 14860.31,
+        "mean_prefill_ms": 75.51,
+        "mean_decode_ms": 9373.06,
+        "overall_ms_per_token": 28.29,
+        "decode_only_ms_per_token": 28.149,
+        "mean_generated_tokens": 333.99,
+        "median_generated_tokens": 325.0,
+        "generated_tokens_stats": {
+          "n": 134,
+          "sum": 44754,
+          "p50": 322,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.291,
+        "realized_decode_deep_rate": 0.3076,
+        "decode_mean_layers": 23.691
+      },
+      "dynamic-full": {
+        "problems": 134,
+        "correct": 46,
+        "accuracy": 0.343284,
+        "mean_ms_per_problem": 12052.58,
+        "median_ms_per_problem": 11477.86,
+        "p90_ms_per_problem": 19026.01,
+        "mean_prefill_ms": 75.39,
+        "mean_decode_ms": 11977.19,
+        "overall_ms_per_token": 37.311,
+        "decode_only_ms_per_token": 37.193,
+        "mean_generated_tokens": 323.03,
+        "median_generated_tokens": 308.5,
+        "generated_tokens_stats": {
+          "n": 134,
+          "sum": 43286,
+          "p50": 305,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.2313,
+        "realized_decode_deep_rate": 1.0,
+        "decode_mean_layers": 32.0
+      },
+      "static24": {
+        "problems": 134,
+        "correct": 21,
+        "accuracy": 0.156716,
+        "mean_ms_per_problem": 9622.54,
+        "median_ms_per_problem": 9632.1,
+        "p90_ms_per_problem": 14527.69,
+        "mean_prefill_ms": 61.07,
+        "mean_decode_ms": 9561.47,
+        "overall_ms_per_token": 28.359,
+        "decode_only_ms_per_token": 28.263,
+        "mean_generated_tokens": 339.31,
+        "median_generated_tokens": 340.5,
+        "generated_tokens_stats": {
+          "n": 134,
+          "sum": 45467,
+          "p50": 335,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.3209,
+        "realized_decode_deep_rate": null,
+        "decode_mean_layers": 24.0
+      },
+      "native32": {
+        "problems": 134,
+        "correct": 42,
+        "accuracy": 0.313433,
+        "mean_ms_per_problem": 12384.09,
+        "median_ms_per_problem": 11943.28,
+        "p90_ms_per_problem": 19039.15,
+        "mean_prefill_ms": 76.24,
+        "mean_decode_ms": 12307.86,
+        "overall_ms_per_token": 37.218,
+        "decode_only_ms_per_token": 37.1,
+        "mean_generated_tokens": 332.75,
+        "median_generated_tokens": 321.0,
+        "generated_tokens_stats": {
+          "n": 134,
+          "sum": 44588,
+          "p50": 321,
+          "p90": 512,
+          "p99": 512,
+          "max": 512
+        },
+        "truncation_rate": 0.2836,
+        "realized_decode_deep_rate": null,
+        "decode_mean_layers": 32.0
+      }
+    },
+    "speedups": {
+      "online_speedup_vs_native32_mean_wall": 1.3107,
+      "online_speedup_vs_native32_ms_per_tok": 1.3156,
+      "online_minus_static24_mean_ms": -173.97,
+      "online_minus_static24_median_ms": -558.6,
+      "online_minus_static24_ms_per_tok": -0.069,
+      "dynamic_full_overhead_vs_native32_pct": 0.25
+    }
+  },
+  "both_correct_paired_latency": {
+    "online_vs_static24": {
+      "both_correct_problems": 16,
+      "dynamic-online": {
+        "mean_ms": 4522.09,
+        "median_ms": 4481.5,
+        "overall_ms_per_token": 27.69,
+        "mean_tokens": 163.31
+      },
+      "static24": {
+        "mean_ms": 4614.01,
+        "median_ms": 4244.11,
+        "overall_ms_per_token": 28.482,
+        "mean_tokens": 162.0
+      },
+      "b_over_a_wall_speedup": 1.0203,
+      "b_over_a_ms_per_tok_speedup": 1.0286,
+      "a_minus_b_mean_ms": -91.92
+    },
+    "online_vs_native32": {
+      "both_correct_problems": 26,
+      "dynamic-online": {
+        "mean_ms": 4901.92,
+        "median_ms": 4659.75,
+        "overall_ms_per_token": 27.852,
+        "mean_tokens": 176.0
+      },
+      "native32": {
+        "mean_ms": 6465.37,
+        "median_ms": 5594.76,
+        "overall_ms_per_token": 37.297,
+        "mean_tokens": 173.35
+      },
+      "b_over_a_wall_speedup": 1.3189,
+      "b_over_a_ms_per_tok_speedup": 1.3391,
+      "a_minus_b_mean_ms": -1563.46
+    },
+    "dynamic_full_vs_native32": {
+      "both_correct_problems": 38,
+      "dynamic-full": {
+        "mean_ms": 7556.38,
+        "median_ms": 6744.54,
+        "overall_ms_per_token": 37.315,
+        "mean_tokens": 202.5
+      },
+      "native32": {
+        "mean_ms": 7398.94,
+        "median_ms": 6737.79,
+        "overall_ms_per_token": 37.264,
+        "mean_tokens": 198.55
+      },
+      "b_over_a_wall_speedup": 0.9792,
+      "b_over_a_ms_per_tok_speedup": 0.9986,
+      "a_minus_b_mean_ms": 157.44
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "split": "FineWeb heldout",
+  "context": 1024,
+  "rows": 512,
+  "positions": 524288,
+  "scored_tokens": 523819,
+  "bytes": 2421997,
+  "train_tokens": 4999610368,
+  "checkpoints": {
+    "dynamic": "results/native-reader/web250m/dynamic/resume.pt",
+    "static26_iso_data": "results/native-reader/web250m/static-iso-data/resume.pt"
+  },
+  "test_sha256": "c89cf1fe4578e8712c4431f461ec366969fa3ee91322e68374cf14191ab01f02",
+  "router_sha256": "ef53a1dd539408cfbc80de49d8942977ce2c6c1164ba17fb02684c49bd61ea90",
+  "router": "joint",
+  "torch": "2.11.0+cu130",
+  "mask_policy": "Rank by frozen router score across the held-out positions. Stable position order breaks score ties. Only ranked scores select routes.",
+  "uncertainty": "Paired bootstrap of 512 packed rows over fixed scored decisions, 4096 draws.",
+  "static26_bpb": 0.9646873812871706,
+  "short_bpb": 1.0007050573593697,
+  "deep_bpb": 0.9483434797517688,
+  "locked_threshold": {
+    "threshold": -0.66796875,
+    "bpb": 0.9645731016550056,
+    "delta_vs_static26": -0.00011427963216492643,
+    "paired_ci95_vs_static26": [
+      -0.000800203462611108,
+      0.000585817614144892
+    ],
+    "deep_tokens": 221899,
+    "deep_rate": 0.42323875427246094,
+    "mean_layers": 27.348581314086914,
+    "captured_gain_fraction": 0.6900471176620748
+  },
+  "dev_registered_threshold": {
+    "threshold": -0.47265625,
+    "bpb": 0.9715241730080106,
+    "delta_vs_static26": 0.006836791720840063,
+    "paired_ci95_vs_static26": [
+      0.006150235438057768,
+      0.007534902272126988
+    ],
+    "deep_tokens": 159530,
+    "deep_rate": 0.3042793273925781,
+    "mean_layers": 25.564189910888672,
+    "captured_gain_fraction": 0.5572957440289785
+  },
+  "score_budget_diagnostic": {
+    "registered_deep_rate": {
+      "bpb": 0.9719357104918117,
+      "delta_vs_static26": 0.007248329204641135,
+      "paired_ci95_vs_static26": [
+        0.006560054673034825,
+        0.007941418158603105
+      ],
+      "deep_tokens": 156182,
+      "deep_rate": 0.2978935241699219,
+      "mean_layers": 25.468402862548828,
+      "captured_gain_fraction": 0.5494362122386045,
+      "target_deep_rate": 0.2978937656137437,
+      "boundary_score": -0.462890625
+    },
+    "equal_26_layers": {
+      "bpb": 0.969679268359028,
+      "delta_vs_static26": 0.0049918870718573816,
+      "paired_ci95_vs_static26": [
+        0.0042909554587813705,
+        0.005687714400323634
+      ],
+      "deep_tokens": 174762,
+      "deep_rate": 0.3333320617675781,
+      "mean_layers": 25.999980926513672,
+      "captured_gain_fraction": 0.5925296833653455,
+      "target_deep_rate": 0.3333333333333333,
+      "boundary_score": -0.51953125
+    }
+  }
+}

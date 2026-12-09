@@ -1,0 +1,69 @@
+{
+  "phase": "seam_only",
+  "steps": 1600,
+  "context": 1024,
+  "seed": 3417,
+  "rows_per_update": 40,
+  "total_tokens_per_arm": 65536000,
+  "tokens_per_source_per_arm": 32768000,
+  "archive_steps": [
+    400,
+    800,
+    1200,
+    1600
+  ],
+  "resume_every": 200,
+  "lr": 3e-05,
+  "lr_min": 3e-06,
+  "warmup_steps": 50,
+  "diamondhill": "$DIAMONDHILL_RUNS/qwen35-9b-seam-pair-20261207",
+  "arms": {
+    "dynamic": {
+      "mode": "dyn20_32",
+      "hip_devices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "trainable_layers": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "trainable_router": true
+    },
+    "static": {
+      "mode": "static24_l1_16_l25_32",
+      "hip_devices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "trainable_layers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "trainable_router": false
+    }
+  },
+  "trainable_final_norm": true,
+  "frozen_embedding": true,
+  "frozen_lm_head": true,
+  "verification": {
+    "data_manifest_sha256": "a0f1cfc04c5ca10c0e0bfeadc95a66d375319c8d85e6d5809594b00368aaab17",
+    "code_manifest_sha256": "5a40fa41da4cf24df5ed2528918e78d894cf0c70c5dfc3ad9cbbb8ac6ce30e2e",
+    "schedule_sha256": "427ca6217b4c6a658d52be1dfeb70b754b666fd18d79a5a36b98c74e971cbc85",
+    "unique_rows": 64000,
+    "each_source_rows_per_step": 20,
+    "validation_router_noise": 0.0
+  }
+}

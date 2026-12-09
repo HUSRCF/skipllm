@@ -1,0 +1,17 @@
+{
+  "source": "$DATASETS/skipllm-math-cot/registered-v2/pilot-prompts.jsonl",
+  "source_sha256": "757bdae3dce62ba7f63abe1ad8d076147ca653ac054beb7d71c1381e4dfa2a8e",
+  "seed": 719,
+  "num_prompts": 48,
+  "max_new_tokens": 512,
+  "timing_block_size": 8,
+  "device_model": "RTX 4090",
+  "batch_size": 1,
+  "arms": [
+    "static24",
+    "dynamic-online",
+    "dynamic-full",
+    "native32"
+  ],
+  "evaluator": "qwen_native_skip_eval.py timing"
+}

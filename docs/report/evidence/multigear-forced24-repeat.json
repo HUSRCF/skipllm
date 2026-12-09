@@ -1,0 +1,170 @@
+{
+  "scope": "Same 160 prompts, same exclusive RTX 4090 and exact timed completions",
+  "questions": 160,
+  "max_new_tokens": 384,
+  "inputs_sha256": {
+    "raw.jsonl": "94f93a67fdcfb6aff09db8ed6a8c2e676280fda014ee804d256c402d57d82679",
+    "panel.json": "a95310c6763b1f5d571cf999e301f198867f06de7b885655c3ece47b630d7e59",
+    "recipe.json": "016cec189d4cde1eba8dd2f7173b8a94f36672d1968beb23e3218981a57735f4"
+  },
+  "latency_bootstrap": {
+    "draws": 16000,
+    "sampling": "paired by question within each original stratum"
+  },
+  "arms": {
+    "four-main": {
+      "n": 160,
+      "ms_per_problem_mean": 3314.3066920223646,
+      "ms_per_problem_median": 2965.7657123170793,
+      "ms_per_problem_p90": 5536.839379929006,
+      "ms_per_decode_token": 27.351252005018544,
+      "completion_tokens_mean": 119.375,
+      "truncated": 0,
+      "decode_mean_layers": 23.341921858500527,
+      "depth_counts": {
+        "24": 3382,
+        "28": 3113,
+        "20": 10373,
+        "32": 2072
+      },
+      "correct": 111,
+      "statuses": {
+        "wrong_answer": 49,
+        "correct": 111
+      }
+    },
+    "forced-24": {
+      "n": 160,
+      "ms_per_problem_mean": 3582.0224540220806,
+      "ms_per_problem_median": 3169.5278191473335,
+      "ms_per_problem_p90": 5737.447686959058,
+      "ms_per_decode_token": 27.90536810998714,
+      "completion_tokens_mean": 126.60625,
+      "truncated": 3,
+      "decode_mean_layers": 24,
+      "depth_counts": {
+        "24": 20097
+      },
+      "correct": 88,
+      "statuses": {
+        "wrong_answer": 69,
+        "correct": 88,
+        "truncated": 3
+      }
+    },
+    "v4-terminal-binary": {
+      "n": 160,
+      "ms_per_problem_mean": 3453.289804398082,
+      "ms_per_problem_median": 3078.6180773284286,
+      "ms_per_problem_p90": 5509.9879102781415,
+      "ms_per_decode_token": 27.372222777020397,
+      "completion_tokens_mean": 124.35,
+      "truncated": 4,
+      "decode_mean_layers": 23.362383461694364,
+      "depth_counts": {
+        "32": 5530,
+        "20": 14206
+      },
+      "correct": 111,
+      "statuses": {
+        "correct": 111,
+        "wrong_answer": 45,
+        "truncated": 4
+      }
+    }
+  },
+  "four_main_minus_reference": {
+    "forced-24": {
+      "paired_accuracy": {
+        "count": 160,
+        "arm_a_acc": 0.55,
+        "arm_b_acc": 0.6937,
+        "diff_b_minus_a": 0.1437,
+        "paired_ci95": [
+          0.0625,
+          0.225
+        ],
+        "b_only_wins": 34,
+        "a_only_wins": 11,
+        "mcnemar_exact_p": 0.0008240823595997426,
+        "mcnemar_log10_p": -3.0840293823171088
+      },
+      "paired_latency": {
+        "mean_ms_per_problem": {
+          "four_minus_reference_ms": -267.71576199971605,
+          "ci95_ms": [
+            -420.61873125552665,
+            -133.39154647212126
+          ]
+        },
+        "p50_ms_per_problem": {
+          "four_minus_reference_ms": -203.7621068302542,
+          "ci95_ms": [
+            -387.3426846694201,
+            16.883299220353365
+          ]
+        },
+        "p90_ms_per_problem": {
+          "four_minus_reference_ms": -200.60830703005195,
+          "ci95_ms": [
+            -1228.9754864759743,
+            534.0140508487821
+          ]
+        },
+        "ms_per_decode_token": {
+          "four_minus_reference_ms": -0.5541161049685961,
+          "ci95_ms": [
+            -0.7904497984434726,
+            -0.3160797897066407
+          ]
+        }
+      }
+    },
+    "v4-terminal-binary": {
+      "paired_accuracy": {
+        "count": 160,
+        "arm_a_acc": 0.6937,
+        "arm_b_acc": 0.6937,
+        "diff_b_minus_a": 0.0,
+        "paired_ci95": [
+          -0.0625,
+          0.0625
+        ],
+        "b_only_wins": 13,
+        "a_only_wins": 13,
+        "mcnemar_exact_p": 1.0,
+        "mcnemar_log10_p": 0.0
+      },
+      "paired_latency": {
+        "mean_ms_per_problem": {
+          "four_minus_reference_ms": -138.9831123757176,
+          "ci95_ms": [
+            -318.23109780583763,
+            24.65621039329561
+          ]
+        },
+        "p50_ms_per_problem": {
+          "four_minus_reference_ms": -112.85236501134932,
+          "ci95_ms": [
+            -432.34447930008173,
+            57.97821231535635
+          ]
+        },
+        "p90_ms_per_problem": {
+          "four_minus_reference_ms": 26.8514696508646,
+          "ci95_ms": [
+            -907.8062111511827,
+            661.693868227303
+          ]
+        },
+        "ms_per_decode_token": {
+          "four_minus_reference_ms": -0.020970772001852822,
+          "ci95_ms": [
+            -0.17571212780222636,
+            0.1368180264272924
+          ]
+        }
+      }
+    }
+  }
+}

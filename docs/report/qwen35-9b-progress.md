@@ -1,0 +1,66 @@
+# Qwen3.5-9B 兩階段訓練與跨領域進度
+
+## 模型及資料
+
+Qwen3.5-9B 具有 32 層、4096 隱藏維度，沿用 4B 的四層週期與 L1–16／L17–28／L29–32 路由切分。9B 有獨立輸出頭。接縫階段明確凍結 embedding、獨立 lm_head 及前段。線上跳層減少運算，所有 32 層的權重仍常駐。 [模型卡](https://huggingface.co/Qwen/Qwen3.5-9B) · [Stage 1 配置](evidence/9b-stage1-plan.json)
+
+| 域 | 訓練題 | 通過軌跡 | 分割的回答 tokens |
+| --- | ---: | ---: | ---: |
+| Math | 89,562 | 156,805 | 26,181,512 |
+| Science | 8,950 | 13,838 | 3,233,988 |
+| Code | 26,857 | 26,857 | 7,537,073 |
+| 合計 | **125,369** | **197,500** | **36,952,573** |
+
+Code 占分割回答 tokens 約 20.4%。這是資料池統計。實際 Chat template tokenization 的回答加停止符欄位總計 36,826,933，整序列最長 3,939，context 4096，合規分割無長度丟棄。封存的 300 題 sub-val 有 33,123 個回答位置。 [分割](evidence/9b-data-split.json) · [Token 化及重播](evidence/9b-data-tokenized.json)
+
+理科的 30K 母池回執收下 8,810 題，末輪對齊多來源後 8,950 題進最終分割。程式碼末次組裝新增 3,354 道且 1,607,686 個回答 token，final pool 累計 26,857 題。各輪核驗未通過、介面錯配、超時或截斷的比例各以該輪分母計算。裝置採樣包含本機 9B、兩台 Radeon 27B 和 Flash-Next 的回收分片，只有通過核驗才入庫。 [理科 30K 回執](evidence/9b-science-collection.json) · [最終程式碼收件](evidence/9b-code-collection.json)
+
+## 訓練配方及結果
+
+| 階段 | 兩個成對臂與 Native32 對照 | 主要數值 |
+| --- | --- | --- |
+| Stage 1，seam-only | 動態訓練 L29–32、norm、router。靜態訓練 L25–32、norm。凍結嵌入和獨立輸出頭。 | 1,600 步 × 40 列 × 1,024，兩臂各 **65,536,000** tokens。FineMath-4plus 和 FineWeb-Edu 各 32,768,000。 |
+| Stage 2，full SFT | Dynamic 與 Static24 分別用 **第 1,600 步 Stage 1 終點**熱啟動。Native32 從原版模型起步，提供同配方單路徑 SFT 控制。 | 1,958 步，DP4，64 條監督樣本和 8 列重播／步。CE 損失的監督／重播權重 0.80／0.20。LR 1.5e-5 → 1.5e-6，150 步 warmup。 |
+
+Stage 2 的每個已完成臂實際計數為 **25,448,404** 個多域回答監督位置及 **64,159,744** 個 4096-token 重播位置。混合重播池有 FineMath-4plus 和 FineWeb-Edu 各 1,932 訓練列，另 64 列 dev。這些計數與 Stage 1 的 65.536M 是各自的階段，重播位置數包括重用。Native32 的純 SFT 對照沒有配對 seam-only 初始化，解讀 native 與 dynamic-full 時保留此差異。 [Stage 2 計畫](evidence/9b-stage2-plan.json) · [Stage 1 Dynamic](evidence/9b-stage1-dynamic.json) · [Stage 1 Static24](evidence/9b-stage1-static.json)
+
+| 完成的 Stage 2 臂 | sub-val Full CE | Inter CE | Short CE | 混合重播 4096 CE |
+| --- | ---: | ---: | ---: | ---: |
+| Dynamic，20↔32L | 0.163764 | 0.190587 | 0.305627 | 2.140976 |
+| Static24 | 0.240709 | — | — | 2.711556 |
+
+動態交錯跨度回收率 81.092%，route KL Spearman 0.87992。封存門檻為 **2.46875**，sub-val 走深 29.84%，約 23.58L。這些是教師強制診斷，部署成本應用面板上的 free decoding 讀數。 [動態完訓](evidence/9b-stage2-dynamic.json) · [靜態完訓](evidence/9b-stage2-static24.json) · [門檻鎖](evidence/9b-threshold.json)
+
+## 完成的程式碼與理科面板
+
+下表是實際判分完成的兩個面板。Code cap 1024，Science cap 512。Stage 1 Static24 在本模板下所有這兩組輸出都觸及長度上限，判為截斷。這一列描述該階段和模板的組合。Code 的評分使用 HumanEval+／MBPP+ 測例，理科是 SciBench 數值與 GPQA-Diamond 的固定洗牌多選。
+
+| 權重／模式 | HumanEval+／164 | MBPP+／378 | SciBench／580 | GPQA-Diamond／198 |
+| --- | ---: | ---: | ---: | ---: |
+| 原版 Native32 stock | 136（82.93%） | 270（71.43%） | 213（36.72%） | 42（21.21%） |
+| Stage 1 Dynamic-full | 128（78.05%） | 266（70.37%） | 187（32.24%） | 40（20.20%） |
+| Stage 1 Static24 | 0 | 0 | 0 | 0 |
+| Stage 2 Static24 | 84（51.22%） | 199（52.65%） | 98（16.90%） | 39（19.70%） |
+| Stage 2 Dynamic-online | **104（63.41%）** | **225（59.52%）** | **179（30.86%）** | **74（37.37%）** |
+| Stage 2 Dynamic-full | 131（79.88%） | 261（69.05%） | 291（50.17%） | 83（41.92%） |
+
+Stage 2 online 在 EvalPlus 實際 24.210L、Science 24.330L。兩個面板均略超 Static24 的 24L，因此這些正確率差只在各自實際深度下解讀。Stage 2 Dynamic-full 的 SciBench／GPQA 表現高於 stock，兩個程式面板則略低。完整的 Native32 SFT 對照及單卡計時是分離 SFT 效果、共享權重和路由收益的後續依據。
+
+[Stock 與 Stage 1，EvalPlus](evidence/9b-baseline-evalplus.json) · [Stock 與 Stage 1，Science](evidence/9b-baseline-science.json) · [Stage 2 線上，EvalPlus](evidence/9b-dynamic-online-evalplus.json) · [Stage 2 線上，Science](evidence/9b-dynamic-online-science.json) · [四臂規格](evidence/9b-evaluation-plan.json)
+
+## 全集與當前運轉
+
+每臂的公開註冊面板為 EvalPlus 542、Science 778、聯合非重疊數學主面板 4,337、Hendrycks MATH 完整集補集 3,376，合計 **9,033 道**。Native32-stock 和兩份 Stage 1 baseline 已有四面板彙整。正式 Stage 2 的即時分片數、已計分旗標、Native32 最新步及恢復點由 [9B 進度快照](evidence/9b-progress-snapshot.json) 記錄。正式的四臂速度點鎖定同一張獨占 4090、48 題、batch 1、每 8 題成塊輪換，與正確性 DP 分片分開。 [計時配置](evidence/9b-timing-plan.json)
+
+2026-12-09 22:22 UTC 觀測時，三個已啟動臂的 EvalPlus 與 Science 均已計分。其數學主面板寫入數依序為 Static24 **4,157／4,337**、Dynamic-online **1,084／4,337**、Dynamic-full **963／4,337**，含回收到本機的 MI250 分片。DiamondHill 的 Dynamic-full 主面板已有 **1,421／2,889** 道輸出，5 片完整落盤；其餘部分會在分片完成後回收。Native32 訓練為 **1,485／1,958** 步，持久恢復點在第 **1,400** 步，近期計算約 14.0 秒／步。 [同次快照](evidence/9b-progress-snapshot.json)
+
+在同一版 Dynamic BF16 權重與相同題幹上，4090／MI250 的八題全深抽查判分一致，三題文字不同，online 有一題判分差。因此線上評測使用原生 4090 分片，Dynamic-full 在 DiamondHill HIP 0–3 提交 2,889 道主面板加 2,248 道全集補集。自動回收核對問題 ID、checkpoint SHA、門檻與每片 hash，保留生成裝置。主機吞吐是排程資料。 [跨裝置抽查](evidence/9b-cross-device-parity.json) · [遠端分片配置](evidence/9b-offload-assignment.json)
+
+## 系統與算子紀錄
+
+- 9B 訓練使用 MI250 DP4、ZeRO-1 FP32 主權重與分塊卸載、FLA、4096 優化路徑。重要檢查有 decay／no-decay 參數組一致性、FP32 optimizer 狀態恢復、詞表頭的獨立權重、packed 卷積跨樣本隔離、對齊 64 的小微批和動態記憶體。
+- 滾動完整恢復點保存模型、各 rank optimizer/RNG 及輸入進度；里程碑另存模型權重。啟動後採每 100 步 rolling、每 400 步 dev 驗證與主要權重封存。恢復 hash 應用當輪 checkpoint 配方，詳見 [重現說明](reproducibility.md)。
+- DiamondHill 在一次 Native32 驗證後有 DRAM UECC 及 SIGBUS。故障時以已發布恢復點接回，12 個 4 KiB 頁在該次啟動讀到 HWPOISON。之後記憶體巡檢的同頁 deferred 回報會累加 EDAC 計數。機器異常與 GPU 訓練 throughput 各自登記。
+- 單 4090 以相同最長 3,276-token 提示測 512 步 full-depth，同一副本的 batch 1／2／4 峰值 PyTorch reserved 分別為 17.29／17.82／18.99 GiB，解碼吞吐 26.2／51.0／104.2 tok/s。batch 2 的兩個輸出在這個樣本逐 token 一致，batch 4 有分岔。正式 online 仍用逐題路由和單題快取。 [批次顯存壓測](evidence/9b-batch-probe.json)
+
+9B DP4 的 4,096 長題壓測覆蓋最長 4,037 個監督位置，峰值 reserved／allocated 為 60.73／60.25 GiB／GCD。成對詞表投影、RMSNorm、SwiGLU、CE 與 Top-64 KL 融合在正式入口反序配對中由 2,361.5 上升到 2,460.0 輸入位置／秒，兩次順序的幾何平均倍率 1.0382。這些是同工作量工程短測。持久盤寫入與校驗的配對及長塊逐算子計時可獨立核對。 [DP4 工程紀錄](../qwen35-9b-dp4.md) · [長題壓測](evidence/9b-mi250-long-sequence-gate.json) · [重播算子事件](evidence/9b-mi250-replay-events.json) · [復原點 I/O](evidence/9b-mi250-checkpoint-io.json)

@@ -1,0 +1,111 @@
+{
+  "created_utc": "2026-12-09T12:09:55.672295+00:00",
+  "sft_steps": 1958,
+  "sft_data_manifest_sha256": "1c632e1d688901c11dd25c36b8903b2cf708646b5f59a037ea3f31dfde214db3",
+  "input_sha256": {
+    "results/qwen35-9b-baseline-eval-20261208/evaluation-plan.json": "ee11e7e32e388dca6755c7b5df1d2043a64431a00cbdd45b6046b78313d80192",
+    "results/qwen35-9b-baseline-eval-20261208/preflight.json": "86972beb5a5601343dd002e5674a850de21c78d7874354bf41197fd955eb5d5a",
+    "results/qwen35-9b-baseline-eval-20261208/complete.json": "2577be6786f2489294c1da358640e4d5ca64eab64bdd27b889cb947e2d57099b",
+    "results/qwen35-9b-baseline-eval-20261208/evaluate.py": "7a96adaa44b6798de48aa63472b7d6b6776ec53ebd27c40096f803cf57a43701",
+    "results/qwen35-9b-baseline-eval-20261208/score.py": "a97158c7e1158e5a1c8a792477121970f006116c4c6eab9f7a60de7110a2e10a",
+    "results/qwen35-9b-baseline-eval-20261208/evalplus-reference-check.json": "5749ad5a7490fa8e483638b2cbb1c5d19dd7374f578de696541e5eb0b5425e11",
+    "results/qwen35-9b-baseline-eval-20261208/math-views.json": "7a0bd219a2c7f68dac02d4cbbd433e261709876cebaab65e350d32d49b134e31",
+    "qwen_native_skip.py": "cea0189de1c7fae247f905329d02d05510d49d0a9053d5faaeeedaf7b26eb3c8",
+    "qwen_native_skip_eval.py": "ec5a0374366f535563fbcb134d900fc46c0fc0d24f50097c35725ab7cee6ab22",
+    "native_reader_gpu_availability.py": "a76a69582d693e4a7eee453a626875dcb8e92ce8191b2d161323fce46884d0c1",
+    "qwen_math_cot_v2.py": "a404fa7ef6639803aa95cc62596a9f21c4e6bfba2900e14721fe88722271a0a8",
+    "qwen_math_cot_eval.py": "d99f06249eec418b0ae1c43f9aee6d62dfaf9f5f50d3e69892fa09921b5fd15e",
+    "qwen_code_verify.py": "07b20cfd4db412f643452424855d3f6d68ca15a9098f539a189352cebecd5f6a",
+    "teacher_rollouts.py": "5985be6ca166d50c2b03787847841e592ee8d977af25dec81198ab1812d2b7ac",
+    "results/qwen35-4b-v4-scalemax-20261205/olympiadbench_eval.py": "a92a5f424ce1707a2ff7454e9501e4036d0dd4dc01cda33d80ac2bf78144a6fc",
+    "results/qwen35-9b-stage2-pair-20261208/plan.json": "cbceccfe8f37c00ecd37bbd0cc2c24a17e4dc379b7a81b7e5dcd141cda8fe720",
+    "results/qwen35-9b-sft-ready-code-final-20261208/diamondhill-sft-data-manifest.json": "1c632e1d688901c11dd25c36b8903b2cf708646b5f59a037ea3f31dfde214db3"
+  },
+  "baseline_audit_sha256": {
+    "evalplus": {
+      "native32-stock": "7accefba5596d820e211db5dcf3ca7b5e9ca4697bd7b33f46596644acc0959f5",
+      "stage1-static24": "cbb1c8c0cf9231cb40ed8af1de766013aad55c2667bff71a0875b680c3cbf589",
+      "stage1-dynamic-full": "6440803d9b1aa7358b2a81f71dd645f39ccc592febcc05cd2ca2280c02f27e36"
+    },
+    "science": {
+      "native32-stock": "93743457ad16c415cbb7c3b40ca66429a1be53a05a5843417b49f61cbf561da8",
+      "stage1-static24": "ebc5bff760d4d33b11b953fa7b475a9038cad076fe51af9346c1eaf4df48f66b",
+      "stage1-dynamic-full": "a00946cfded7c9c9eaa3810fda2ba73511d1738ea8f4dde02296a1a1e1053c3a"
+    },
+    "math-primary": {
+      "native32-stock": "b1434bb90ccd5981051e3d18e1ff34a8cae6eeaaae9961ee1e536d9befca1438",
+      "stage1-static24": "d6df771a24a2a725c1d639fc1307f78e0244b1ab20f5e8e495d5f1c915a19d94",
+      "stage1-dynamic-full": "16d8b8ca16cb99ff9644908534b03c565afb9b3d424205f844cb82ca8d436beb"
+    },
+    "math-canonical-extra": {
+      "native32-stock": "a76552aa6c744c9d8eabcc603301256dcf7a799dbbe77a79941b7b47787381e4",
+      "stage1-static24": "42158d49313eb62e2f58b4449a34667f3c557272122194d091692fb3ad7f2335",
+      "stage1-dynamic-full": "9332d3c44e2a8418a4a983ff5ad2c86f158f68dbad120d27a22cd7f6372d89f1"
+    }
+  },
+  "arms": {
+    "static24": {
+      "mode": "static24",
+      "architecture": "static24_l1_16_l25_32",
+      "checkpoint": "static24",
+      "paired_baseline": "stage1-static24"
+    },
+    "native32": {
+      "mode": "native32",
+      "architecture": "native32",
+      "checkpoint": "native32",
+      "paired_baseline": "native32-stock"
+    },
+    "dynamic-full": {
+      "mode": "dynamic-full",
+      "architecture": "dyn20_32",
+      "checkpoint": "dynamic",
+      "paired_baseline": "stage1-dynamic-full"
+    },
+    "dynamic-online": {
+      "mode": "dynamic-online",
+      "architecture": "dyn20_32",
+      "checkpoint": "dynamic",
+      "paired_baseline": "stage1-dynamic-full"
+    }
+  },
+  "routing": {
+    "threshold_file": "locked-tau-star-9b.json",
+    "calibration": "results/qwen35-9b-sft-ready-code-final-20261208/split/subval-300.jsonl",
+    "subval_sha256": "f20e472c529b78f7a8d34397386594c4007acde7ce71f80be61131f9aac95e55",
+    "target_mean_decode_layers": 23.6
+  },
+  "evaluation_panels": {
+    "evalplus": {
+      "questions": 542,
+      "cap": 1024,
+      "shards": 8,
+      "registry_sha256": "9abb1cc0d43b7b6b1c8aab8ba09eb18944aa417cd064b432ea21330dfdc8c9c4"
+    },
+    "science": {
+      "questions": 778,
+      "cap": 512,
+      "shards": 8,
+      "registry_sha256": "5b14b0388ea54c1470431f19236cf72f4eb657f8ff912996117b4023894bdcb9"
+    },
+    "math-primary": {
+      "questions": 4337,
+      "cap": 512,
+      "shards": 24,
+      "registry_sha256": "1bf3ba466b07c244e19912689003de9602ba86b21249146343b89806e5758fa1"
+    },
+    "math-canonical-extra": {
+      "questions": 3376,
+      "cap": 512,
+      "shards": 24,
+      "registry_sha256": "fa7db6e50293f9e74c6ec5ec4046ec9e344e3b165b5c938c4d2232b13f73db8e"
+    }
+  },
+  "evaluation_order": [
+    "evalplus",
+    "science",
+    "math-primary",
+    "math-canonical-extra"
+  ],
+  "training_selection_input": false
+}

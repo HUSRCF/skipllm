@@ -1,0 +1,216 @@
+{
+  "method": "Paired percentile bootstrap of question IDs, preserving per-stratum counts, using the recorded timing quantile convention",
+  "questions": 160,
+  "draws": 16000,
+  "seed": 719,
+  "timing_stratum_counts": {
+    "math/Level 1": 9,
+    "mathqa/general": 18,
+    "math/Level 3": 30,
+    "math/Level 2": 21,
+    "mathqa/geometry": 24,
+    "mathqa/physics": 6,
+    "mathqa/gain": 9,
+    "mathqa/other": 3,
+    "gsm8k/arithmetic_word": 40
+  },
+  "available_internal_stratum_counts": {
+    "math/Level 3": 99,
+    "math/Level 1": 30,
+    "math/Level 2": 71,
+    "mathqa/general": 60,
+    "mathqa/geometry": 81,
+    "mathqa/gain": 30,
+    "mathqa/other": 8,
+    "mathqa/physics": 21,
+    "gsm8k/arithmetic_word": 134
+  },
+  "inputs_sha256": {
+    "timing/raw.jsonl": "2e8021eb1936d2110a84596c59614b7a7dea463b67e09afdff9149c90996cdfc",
+    "timing/recipe.json": "30aa48924d1c67b772b7c9aa8eadb3c096fe74a0708a2bb6a9784cdc21ade0aa",
+    "timing/panel.json": "a95310c6763b1f5d571cf999e301f198867f06de7b885655c3ece47b630d7e59"
+  },
+  "four_minus_reference": {
+    "same-weight-binary": {
+      "mean_ms_per_problem": {
+        "four_minus_reference_ms": -98.52459774410818,
+        "ci95_ms": [
+          -270.7378997329215,
+          59.32191637868522
+        ],
+        "four_minus_reference_pct": -2.8312299329081414,
+        "ci95_pct": [
+          -7.48472556953643,
+          1.7485380879019317
+        ],
+        "size_projection_ci95_ms": {
+          "320": [
+            -219.26762652932666,
+            15.91071027141878
+          ],
+          "534": [
+            -188.81167156664569,
+            -11.161677924282152
+          ]
+        }
+      },
+      "p50_ms_per_problem": {
+        "four_minus_reference_ms": 3.637115703895688,
+        "ci95_ms": [
+          -184.71376174711622,
+          232.81118692248126
+        ],
+        "four_minus_reference_pct": 0.1207818922382975,
+        "ci95_pct": [
+          -6.139105735230421,
+          8.0673671739304
+        ],
+        "size_projection_ci95_ms": {
+          "320": [
+            -137.73194700479507,
+            176.52260744944215
+          ],
+          "534": [
+            -118.43882873654366,
+            159.56559125334024
+          ]
+        }
+      },
+      "p90_ms_per_problem": {
+        "four_minus_reference_ms": -134.21445107087493,
+        "ci95_ms": [
+          -1159.9017423577607,
+          708.1031850539148
+        ],
+        "four_minus_reference_pct": -2.2839219949735146,
+        "ci95_pct": [
+          -19.17854025172835,
+          13.749087406130078
+        ],
+        "size_projection_ci95_ms": {
+          "320": [
+            -1082.1496238932014,
+            533.6476778611541
+          ],
+          "534": [
+            -953.6472670733929,
+            502.5114412419498
+          ]
+        }
+      },
+      "ms_per_decode_token": {
+        "four_minus_reference_ms": -0.042466757471288474,
+        "ci95_ms": [
+          -0.2624325352853897,
+          0.15623266755869714
+        ],
+        "four_minus_reference_pct": -0.15184066762405912,
+        "ci95_pct": [
+          -0.9294001025229733,
+          0.563541535520836
+        ],
+        "size_projection_ci95_ms": {
+          "320": [
+            -0.1972867547563692,
+            0.10375289470378396
+          ],
+          "534": [
+            -0.1607683104285904,
+            0.07055269847090802
+          ]
+        }
+      }
+    },
+    "v4-terminal-binary": {
+      "mean_ms_per_problem": {
+        "four_minus_reference_ms": -154.5650483807549,
+        "ci95_ms": [
+          -335.1263052061404,
+          12.654600561145326
+        ],
+        "four_minus_reference_pct": -4.371229719946834,
+        "ci95_pct": [
+          -9.109020881183778,
+          0.36505013743420417
+        ],
+        "size_projection_ci95_ms": {
+          "320": [
+            -281.62533655329753,
+            -35.64378628820128
+          ],
+          "534": [
+            -252.21839341274418,
+            -61.33762226855935
+          ]
+        }
+      },
+      "p50_ms_per_problem": {
+        "four_minus_reference_ms": -139.3163704778999,
+        "ci95_ms": [
+          -449.8981093754992,
+          47.0457358751446
+        ],
+        "four_minus_reference_pct": -4.41676561794041,
+        "ci95_pct": [
+          -13.754798594179707,
+          1.5117488609256942
+        ],
+        "size_projection_ci95_ms": {
+          "320": [
+            -388.2107101380825,
+            8.03593429736793
+          ],
+          "534": [
+            -338.8935751689132,
+            -21.784621803090435
+          ]
+        }
+      },
+      "p90_ms_per_problem": {
+        "four_minus_reference_ms": 135.7901538722217,
+        "ci95_ms": [
+          -912.9522936418653,
+          728.3183666877449
+        ],
+        "four_minus_reference_pct": 2.4220191558188553,
+        "ci95_pct": [
+          -15.662453198426482,
+          13.65417591042939
+        ],
+        "size_projection_ci95_ms": {
+          "320": [
+            -792.6610740832984,
+            547.0944656990469
+          ],
+          "534": [
+            -683.6426621302962,
+            333.20136880502105
+          ]
+        }
+      },
+      "ms_per_decode_token": {
+        "four_minus_reference_ms": -0.12186465732419549,
+        "ci95_ms": [
+          -0.3028581462536685,
+          0.0562626555443952
+        ],
+        "four_minus_reference_pct": -0.43449582562867795,
+        "ci95_pct": [
+          -1.0762181789168503,
+          0.20139460776593057
+        ],
+        "size_projection_ci95_ms": {
+          "320": [
+            -0.25021016171763694,
+            0.0038521440360683684
+          ],
+          "534": [
+            -0.2189988179977024,
+            -0.024899119373561547
+          ]
+        }
+      }
+    }
+  },
+  "projection_note": "Sample size projections use the observed empirical question strata and are planning estimates."
+}

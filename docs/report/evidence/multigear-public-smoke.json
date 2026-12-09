@@ -1,0 +1,39 @@
+{
+  "scope": "Two separate single-GCD BF16 replicas with synthetic prompts. Public prompt outputs were not generated.",
+  "checkpoint_sha256": "99b153cc4d6e9ad8812bd85c12f925fa783d1364c5d7b79c71660775afc6efd8",
+  "thresholds": [
+    0.035888671875,
+    0.03564453125,
+    0.029052734375
+  ],
+  "workers": {
+    "4": {
+      "prompt_tokens": 3276,
+      "additional_decode_steps": 32,
+      "last_position": 3307,
+      "peak_reserved_gib": 8.529296875,
+      "observed_depths": [
+        20,
+        24
+      ],
+      "elapsed_seconds": 7.91612674400676,
+      "runtime": "2.12.0a0+git78258b9",
+      "hip_runtime": "7.14.60850",
+      "kernel": "fla.ops.gated_delta_rule.chunk"
+    },
+    "5": {
+      "prompt_tokens": 1437,
+      "additional_decode_steps": 32,
+      "last_position": 1468,
+      "peak_reserved_gib": 8.216796875,
+      "observed_depths": [
+        20,
+        24
+      ],
+      "elapsed_seconds": 7.657298696009093,
+      "runtime": "2.12.0a0+git78258b9",
+      "hip_runtime": "7.14.60850",
+      "kernel": "fla.ops.gated_delta_rule.chunk"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "gpu_index": 7,
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "gdn_kernel": "fla.ops.gated_delta_rule.chunk",
+  "dynamic_arch": "dyn15_24",
+  "static18_arch": "static18_l1_12_l19_24",
+  "batch_size": 1,
+  "max_new_tokens": 384,
+  "threshold": 2.40625,
+  "threshold_alt": 2.0,
+  "probe_file": "joint",
+  "num_problems": 48,
+  "arms": {
+    "static18": {
+      "problems": 48,
+      "mean_ms_per_problem": 3263.01,
+      "median_ms_per_problem": 2771.92,
+      "mean_prefill_ms": 39.32,
+      "mean_decode_ms": 3223.69,
+      "overall_ms_per_token": 23.447,
+      "decode_only_ms_per_token": 23.332,
+      "mean_generated_tokens": 139.17,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 6680,
+        "p50": 119,
+        "p90": 214,
+        "p99": 384,
+        "max": 384
+      },
+      "truncation_rate": 0.0208,
+      "realized_decode_deep_rate": null,
+      "decode_mean_layers": 18.0
+    },
+    "dynamic-online": {
+      "problems": 48,
+      "mean_ms_per_problem": 3553.84,
+      "median_ms_per_problem": 2750.48,
+      "mean_prefill_ms": 48.72,
+      "mean_decode_ms": 3505.12,
+      "overall_ms_per_token": 23.266,
+      "decode_only_ms_per_token": 23.098,
+      "mean_generated_tokens": 152.75,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 7332,
+        "p50": 126,
+        "p90": 287,
+        "p99": 384,
+        "max": 384
+      },
+      "truncation_rate": 0.0208,
+      "realized_decode_deep_rate": 0.29,
+      "decode_mean_layers": 17.61
+    },
+    "dynamic-online-d32": {
+      "problems": 48,
+      "mean_ms_per_problem": 3395.07,
+      "median_ms_per_problem": 2796.09,
+      "mean_prefill_ms": 48.53,
+      "mean_decode_ms": 3346.54,
+      "overall_ms_per_token": 23.642,
+      "decode_only_ms_per_token": 23.467,
+      "mean_generated_tokens": 143.6,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 6893,
+        "p50": 119,
+        "p90": 263,
+        "p99": 384,
+        "max": 384
+      },
+      "truncation_rate": 0.0208,
+      "realized_decode_deep_rate": 0.323,
+      "decode_mean_layers": 17.907
+    },
+    "dynamic-full": {
+      "problems": 48,
+      "mean_ms_per_problem": 4224.38,
+      "median_ms_per_problem": 3712.79,
+      "mean_prefill_ms": 48.58,
+      "mean_decode_ms": 4175.8,
+      "overall_ms_per_token": 30.4,
+      "decode_only_ms_per_token": 30.269,
+      "mean_generated_tokens": 138.96,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 6670,
+        "p50": 122,
+        "p90": 208,
+        "p99": 384,
+        "max": 384
+      },
+      "truncation_rate": 0.0208,
+      "realized_decode_deep_rate": 1.0,
+      "decode_mean_layers": 24.0
+    },
+    "native24": {
+      "problems": 48,
+      "mean_ms_per_problem": 4150.33,
+      "median_ms_per_problem": 3629.32,
+      "mean_prefill_ms": 49.17,
+      "mean_decode_ms": 4101.17,
+      "overall_ms_per_token": 30.373,
+      "decode_only_ms_per_token": 30.234,
+      "mean_generated_tokens": 136.65,
+      "generated_tokens_stats": {
+        "n": 48,
+        "sum": 6559,
+        "p50": 123,
+        "p90": 219,
+        "p99": 378,
+        "max": 378
+      },
+      "truncation_rate": 0.0,
+      "realized_decode_deep_rate": null,
+      "decode_mean_layers": 24.0
+    }
+  },
+  "speedups": {
+    "dynamic_online_vs_static18": {
+      "per_token_speedup_x": 1.0078,
+      "decode_per_token_speedup_x": 1.0101,
+      "per_problem_speedup_x": 0.9182,
+      "per_problem_delta_ms": 290.83
+    },
+    "dynamic_online_vs_dynamic-full": {
+      "per_token_speedup_x": 1.3066,
+      "decode_per_token_speedup_x": 1.3105,
+      "per_problem_speedup_x": 1.1887,
+      "per_problem_delta_ms": -670.54
+    },
+    "dynamic_online_vs_native24": {
+      "per_token_speedup_x": 1.3055,
+      "decode_per_token_speedup_x": 1.3089,
+      "per_problem_speedup_x": 1.1678,
+      "per_problem_delta_ms": -596.49
+    },
+    "dynamic_online_d32_vs_static18": {
+      "per_token_speedup_x": 0.9918,
+      "decode_per_token_speedup_x": 0.9942,
+      "per_problem_speedup_x": 0.9611,
+      "per_problem_delta_ms": 132.06
+    },
+    "dynamic_online_d32_vs_dynamic-full": {
+      "per_token_speedup_x": 1.2858,
+      "decode_per_token_speedup_x": 1.2899,
+      "per_problem_speedup_x": 1.2443,
+      "per_problem_delta_ms": -829.31
+    },
+    "dynamic_online_d32_vs_native24": {
+      "per_token_speedup_x": 1.2847,
+      "decode_per_token_speedup_x": 1.2884,
+      "per_problem_speedup_x": 1.2225,
+      "per_problem_delta_ms": -755.26
+    }
+  }
+}

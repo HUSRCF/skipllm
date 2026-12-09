@@ -1,0 +1,42 @@
+{
+  "dyn15_24": {
+    "fp32_torch_exact": {
+      "kernel": "transformers.models.qwen3_5.modeling_qwen3_5",
+      "sequences": 16,
+      "response_positions": 1383,
+      "max_logit_abs_diff": 0.0002394,
+      "mean_logit_abs_diff": 4.5e-06,
+      "top1_argmax_agreement": 1.0,
+      "top1_matches": 1383
+    },
+    "bf16_fla_production": {
+      "kernel": "fla.ops.gated_delta_rule.chunk",
+      "sequences": 16,
+      "response_positions": 1383,
+      "max_logit_abs_diff": 2.2402344,
+      "mean_logit_abs_diff": 0.0393036,
+      "top1_argmax_agreement": 0.9812,
+      "top1_matches": 1357
+    }
+  },
+  "dyn16_24": {
+    "fp32_torch_exact": {
+      "kernel": "transformers.models.qwen3_5.modeling_qwen3_5",
+      "sequences": 16,
+      "response_positions": 1383,
+      "max_logit_abs_diff": 0.0001264,
+      "mean_logit_abs_diff": 4.9e-06,
+      "top1_argmax_agreement": 1.0,
+      "top1_matches": 1383
+    },
+    "bf16_fla_production": {
+      "kernel": "fla.ops.gated_delta_rule.chunk",
+      "sequences": 16,
+      "response_positions": 1383,
+      "max_logit_abs_diff": 1.0625,
+      "mean_logit_abs_diff": 0.0428127,
+      "top1_argmax_agreement": 0.984816,
+      "top1_matches": 1362
+    }
+  }
+}
