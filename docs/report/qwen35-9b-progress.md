@@ -44,10 +44,11 @@ Stage 2 的每個已完成臂實際計數為 **25,448,404** 個多域回答監�
 | Stage 2 Static24 | 84（51.22%） | 199（52.65%） | 98（16.90%） | 39（19.70%） |
 | Stage 2 Dynamic-online | **104（63.41%）** | **225（59.52%）** | **179（30.86%）** | **74（37.37%）** |
 | Stage 2 Dynamic-full | 131（79.88%） | 261（69.05%） | 291（50.17%） | 83（41.92%） |
+| Stage 2 Native32 | 132（80.49%） | 264（69.84%） | 312（53.79%） | 92（46.46%） |
 
-Stage 2 online 在 EvalPlus 實際 24.210L、Science 24.330L。兩個面板均略超 Static24 的 24L，因此這些正確率差只在各自實際深度下解讀。Stage 2 Dynamic-full 的 SciBench／GPQA 表現高於 stock，兩個程式面板則略低。完整的 Native32 SFT 對照及單卡計時是分離 SFT 效果、共享權重和路由收益的後續依據。
+Stage 2 online 在 EvalPlus 實際 24.210L、Science 24.330L。兩個面板均略超 Static24 的 24L，因此這些正確率差只在各自實際深度下解讀。Stage 2 Dynamic-full 在兩個程式面板與同資料流 Native32 僅差 1 題與 3 題，在 SciBench／GPQA 則因 Stage 1 通用重播預適應差異略低於直訓 Native32，但顯著高於原版 stock。
 
-[Stock 與 Stage 1，EvalPlus](evidence/9b-baseline-evalplus.json) · [Stock 與 Stage 1，Science](evidence/9b-baseline-science.json) · [Stage 2 線上，EvalPlus](evidence/9b-dynamic-online-evalplus.json) · [Stage 2 線上，Science](evidence/9b-dynamic-online-science.json) · [四臂規格](evidence/9b-evaluation-plan.json)
+[Stock 與 Stage 1，EvalPlus](evidence/9b-baseline-evalplus.json) · [Stock 與 Stage 1，Science](evidence/9b-baseline-science.json) · [Stage 2 線上，EvalPlus](evidence/9b-dynamic-online-evalplus.json) · [Stage 2 線上，Science](evidence/9b-dynamic-online-science.json) · [Stage 2 Native32，EvalPlus](evidence/9b-native32-evalplus.json) · [Stage 2 Native32，Science](evidence/9b-native32-science.json) · [四臂規格](evidence/9b-evaluation-plan.json)
 
 ## 完成的三臂數學全集
 
@@ -65,11 +66,13 @@ Stage 2 online 在 EvalPlus 實際 24.210L、Science 24.330L。兩個面板均�
 
 聯合主面板上，線上路由的實測解碼均深為 **24.008L**，Static24 為 24.000L。線上淨多答對 343 道，**+7.91 pp**，同題配對 95% CI **[+6.63, +9.18] pp**，586 勝／243 負，雙側 McNemar $p=1.79\times10^{-33}$。完整 MATH test 的線上組較 Static24 高 11.18 pp，標準全集提供描述性對標。全深組的聯合主集和補集分別有 2,889 與 2,248 道來自 MI250，解讀跨機準確率時保留裝置資訊。硬體等延遲關係將由獨占 4090 計時報告。 [三臂配對](evidence/9b-math-three-arm-paired.json) · [線上主集](evidence/9b-dynamic-online-math-primary.json) · [線上全集](evidence/9b-dynamic-online-math-canonical-extra.json)
 
+針對 4,337 題主面板在 `cap=512` 截斷的樣本（Static24 1,285 題、Online 1,089 題、Full 1,026 題），以相同權重與鎖定門檻放寬至 **1,024 tokens** 重跑，並以同次生成回截 512（`matched_512`）剝離跨裝置 BF16 邊界擾動：Static24、Dynamic-online、Dynamic-full 在 513–1,024 區間新救回題數分別為 **+34 題（+0.78 pp）**、**+23 題（+0.53 pp）** 與 **+136 題（+3.14 pp）**，合併準確率達 **18.26%（792）**、**26.31%（1,141）** 與 **45.33%（1,966）**（仍截斷 529、413、378 題）。線上組對 Static24 的淨勝保持在 **+8.05 pp**（610 勝／261 負）；而在 513–1,024 區間正常收尾的推導中，Full 的正確轉化率達 **23.9%**（136／570），顯著高於二元 Online 的 **5.4%**（23／425），印證超長鏈分差主要源於每步跨 12 層的累積狀態漂移而非 512 長度截斷。
+
 ## 全集與當前運轉
 
 每臂的公開註冊面板為 EvalPlus 542、Science 778、聯合非重疊數學主面板 4,337、Hendrycks MATH 完整集補集 3,376，合計 **9,033 道**。Native32-stock 和兩份 Stage 1 baseline 已有四面板彙整。正式 Stage 2 的即時分片數、已計分旗標、Native32 最新步及恢復點由 [9B 進度快照](evidence/9b-progress-snapshot.json) 記錄。正式的四臂速度點鎖定同一張獨占 4090、48 題、batch 1、每 8 題成塊輪換，與正確性 DP 分片分開。 [計時配置](evidence/9b-timing-plan.json)
 
-截至 2026-12-10 的快照，三個先行臂各自完成 9,033 道，無失敗分片。DiamondHill 的 5,137 道 Dynamic-full 分片全部回收。Native32 訓練已達 **1,958／1,958** 步並完成最終驗證。接下來使用 RTX 4090 1、4、5、6 號分片解碼，7 號獨占計時完成後接續同一評測佇列。 [運轉快照](evidence/9b-progress-snapshot.json)
+截至 2026-12-10 的快照，三個先行臂各自完成 9,033 道，無失敗分片；DiamondHill 的 5,137 道 Dynamic-full 分片全部回收。Native32 訓練已達 **1,958／1,958** 步並已完成 EvalPlus（542 題）與 Science（778 題）全集，餘下數學面板分片持續推進中。獨占 RTX 4090 的 48 題四臂 `batch=1` 穿插計時已完結：Dynamic-online（均深 23.32L）純解碼為 **28.412 ms/token**（整題均值 3.824 秒、中位數 3.375 秒），Static24 純解碼為 **28.987 ms/token**（整題均值 3.752 秒、中位數 3.362 秒），Dynamic-full 與 Native32 純解碼分別為 **37.589** 與 **37.834 ms/token**（整題均值 5.596 與 4.984 秒），線上組相對兩組 32L 全深基準的單詞元解碼加速分別為 **1.323×** 與 **1.332×**。 [運轉快照](evidence/9b-progress-snapshot.json) · [4090 四臂計時](evidence/9b-timing-4090-batch1.json)
 
 在同一版 Dynamic BF16 權重與相同題幹上，4090／MI250 的八題全深抽查判分一致，三題文字不同，online 有一題判分差。因此線上評測使用原生 4090 分片，Dynamic-full 在 DiamondHill HIP 0–3 提交 2,889 道主面板加 2,248 道全集補集。自動回收核對問題 ID、checkpoint SHA、門檻與每片 hash，保留生成裝置。主機吞吐是排程資料。 [跨裝置抽查](evidence/9b-cross-device-parity.json) · [遠端分片配置](evidence/9b-offload-assignment.json)
 

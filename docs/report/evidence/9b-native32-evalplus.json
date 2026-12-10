@@ -1,0 +1,188 @@
+{
+  "plan_sha256": "cb7e1a4e33ace711e0b71167aa4b48592e052256b540cc4a220c1a6dc1d5ab44",
+  "arm": "native32",
+  "paired_baseline": "native32-stock",
+  "max_new_tokens": 1024,
+  "decode_depth": {
+    "decode_steps": 100617,
+    "mean_decoding_layers": 32.0
+  },
+  "panels": {
+    "humanevalplus": {
+      "questions": 164,
+      "arms": {
+        "native32": {
+          "correct": 132,
+          "accuracy": 0.8048780487804879,
+          "statuses": {
+            "correct": 132,
+            "test-error:AssertionError:16": 1,
+            "test-error:IndexError:27": 1,
+            "test-error:AssertionError:24": 25,
+            "truncated": 1,
+            "test-error:ValueError:5": 1,
+            "test-error:AssertionError:22": 1,
+            "timeout": 1,
+            "test-error:ValueError:11": 1
+          },
+          "truncation_rate": 0.006097560975609756,
+          "completion_tokens": {
+            "n": 164,
+            "sum": 35544,
+            "p50": 184,
+            "p90": 322,
+            "p99": 922,
+            "max": 1024
+          }
+        },
+        "native32-stock": {
+          "correct": 136,
+          "accuracy": 0.8292682926829268,
+          "statuses": {
+            "correct": 136,
+            "truncated": 11,
+            "test-error:ValueError:2447": 1,
+            "test-error:AssertionError:24": 14,
+            "test-error:TypeError:17": 1,
+            "test-error:UFuncTypeError:2447": 1
+          },
+          "truncation_rate": 0.06707317073170732,
+          "completion_tokens": {
+            "n": 164,
+            "sum": 85525,
+            "p50": 468,
+            "p90": 881,
+            "p99": 1024,
+            "max": 1024
+          }
+        }
+      },
+      "paired_minus_stock": {
+        "native32": {
+          "count": 164,
+          "arm_a_acc": 0.8293,
+          "arm_b_acc": 0.8049,
+          "diff_b_minus_a": -0.0244,
+          "paired_ci95": [
+            -0.0915,
+            0.0427
+          ],
+          "b_only_wins": 13,
+          "a_only_wins": 17,
+          "mcnemar_exact_p": 0.584664711728692,
+          "mcnemar_log10_p": -0.23309311783364528
+        }
+      }
+    },
+    "mbppplus": {
+      "questions": 378,
+      "arms": {
+        "native32": {
+          "correct": 264,
+          "accuracy": 0.6984126984126984,
+          "statuses": {
+            "test-error:AssertionError:23": 2,
+            "correct": 264,
+            "test-error:AssertionError:21": 90,
+            "test-error:IndexError:14": 1,
+            "test-error:AssertionError:19": 4,
+            "test-error:OverflowError:12": 1,
+            "test-error:TypeError:14": 1,
+            "test-error:TypeError:4": 1,
+            "test-error:ValueError:3": 1,
+            "truncated": 3,
+            "test-error:AssertionError:20": 1,
+            "test-error:TypeError:2": 1,
+            "test-error:TypeError:3": 1,
+            "test-error:TypeError:5": 2,
+            "test-error:IndexError:10": 1,
+            "invalid_program": 1,
+            "test-error:TypeError:27": 1,
+            "test-error:ValueError:15": 1,
+            "test-error:AttributeError:6": 1
+          },
+          "truncation_rate": 0.007936507936507936,
+          "completion_tokens": {
+            "n": 378,
+            "sum": 65615,
+            "p50": 131,
+            "p90": 328,
+            "p99": 751,
+            "max": 1024
+          }
+        },
+        "native32-stock": {
+          "correct": 270,
+          "accuracy": 0.7142857142857143,
+          "statuses": {
+            "correct": 270,
+            "test-error:AssertionError:21": 42,
+            "test-error:OverflowError:24": 1,
+            "test-error:AssertionError:18": 2,
+            "test-error:TypeError:27": 1,
+            "truncated": 18,
+            "test-error:AssertionError:37": 1,
+            "test-error:ValueError:11": 1,
+            "test-error:ValueError:14": 3,
+            "test-error:ValueError:19": 1,
+            "test-error:TypeError:14": 1,
+            "test-error:AssertionError:14": 2,
+            "test-error:AssertionError:27": 3,
+            "timeout": 1,
+            "test-error:AssertionError:19": 3,
+            "test-error:AssertionError:23": 1,
+            "test-error:IndexError:17": 1,
+            "test-error:AssertionError:28": 2,
+            "test-error:AssertionError:42": 1,
+            "test-error:ValueError:20": 1,
+            "test-error:TypeError:51": 1,
+            "test-error:AssertionError:17": 1,
+            "test-error:KeyError:21": 1,
+            "test-error:AssertionError:40": 1,
+            "test-error:AssertionError:15": 1,
+            "test-error:AssertionError:20": 1,
+            "test-error:TypeError:13": 2,
+            "test-error:ValueError:15": 1,
+            "test-error:AssertionError:10": 1,
+            "test-error:TypeError:12": 2,
+            "test-error:TypeError:16": 1,
+            "test-error:TypeError:8": 1,
+            "test-error:ValueError:7": 1,
+            "test-error:IndexError:29": 1,
+            "test-error:IndexError:21": 1,
+            "test-error:AssertionError:22": 1,
+            "test-error:AssertionError:56": 1,
+            "test-error:IndexError:20": 1,
+            "invalid_program": 1,
+            "test-error:AssertionError:29": 1
+          },
+          "truncation_rate": 0.047619047619047616,
+          "completion_tokens": {
+            "n": 378,
+            "sum": 194943,
+            "p50": 472,
+            "p90": 789,
+            "p99": 1024,
+            "max": 1024
+          }
+        }
+      },
+      "paired_minus_stock": {
+        "native32": {
+          "count": 378,
+          "arm_a_acc": 0.7143,
+          "arm_b_acc": 0.6984,
+          "diff_b_minus_a": -0.0159,
+          "paired_ci95": [
+            -0.0556,
+            0.0238
+          ],
+          "b_only_wins": 27,
+          "a_only_wins": 33,
+          "mcnemar_exact_p": 0.5189580031896518,
+          "mcnemar_log10_p": -0.28486778612258234
+        }
+      }
+    }
+  }
+}

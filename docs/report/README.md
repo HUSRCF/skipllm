@@ -20,6 +20,9 @@ SkipLLM 研究在自回歸生成期間，能否依每個 token 分配解碼深�
 
 | 文件 | 內容 |
 | --- | --- |
+| [NeurIPS Preprint 論文 PDF](paper/SkipLLM_Report_Siming_HUANG.pdf) | 正式四頁英文正文＋參考文獻＋四節附錄（LaTeX 源碼見 [main.tex](paper/main.tex)） |
+| [16:9 簡報投影片 PDF](slides/SkipLLM_Slides_Siming_HUANG.pdf) | 15 頁主投影片＋參考文獻頁，對齊 8–10 分鐘口頭報告時段（源碼見 [slides.tex](slides/slides.tex)） |
+| [口頭報告演講稿與雙語梗概](slides/speaker-script.md) | 逐頁中英雙語梗概、游標指引與 9 分鐘英文口播逐字稿 |
 | [課程規格與四頁配置](course-report.md) | 截止時間、繳交規格、正文證據分配、影片與投影片順序 |
 | [方法、資料與統計](methods-and-data.md) | 快取等價條件、路由目標、訓練資料系譜、去重、計分和比較方法 |
 | [探索線與架構邊界](early-experiments.md) | 合成任務、Gemma、Qwen 事後改造與 `web250m` 原生預訓練 |

@@ -4,9 +4,9 @@
 
 ## 封存及公開未見的配對區間
 
-![三組線上相對靜態準確率差與配對信賴區間](paired-accuracy.png)
+![四組線上相對靜態準確率差與配對信賴區間](paired-accuracy.png)
 
-兩個 6,101 題點使用統一判分。4B-v4 使用 4,337 道聯合去重公開題。CI 按題配對。 [向量圖](paired-accuracy.pdf) · [v3](../evidence/v3-test-unified.json) · [v4](../evidence/v4-competition.json)
+兩個 6,101 題點使用統一判分。4B-v4 與 9B Stage 2 使用同一套 4,337 道聯合去重公開題。CI 按題配對。 [向量圖](paired-accuracy.pdf) · [v3](../evidence/v3-test-unified.json) · [v4](../evidence/v4-competition.json) · [9B](../evidence/9b-math-three-arm-paired.json)
 
 ## 同題端到端時間與正確率
 
@@ -18,7 +18,7 @@
 
 ![同權重固定階梯與路由比較](multigear-depth.png)
 
-四個固定深度點與兩個路由點共用同一 checkpoint。橫軸為實際解碼均層，縱軸為 534 道內部題的正確率。 [向量圖](multigear-depth.pdf) · [內部同權重對照](../evidence/multigear-internal-accuracy.json)
+四個固定深度點與兩個同權重路由點共用同一 checkpoint，另以空心點標出獨立訓練的 v4 二元模型。橫軸為實際解碼均層，縱軸為 534 道內部題的正確率。 [向量圖](multigear-depth.pdf) · [內部同權重對照](../evidence/multigear-internal-accuracy.json)
 
 ```bash
 python3 docs/report/plot-results.py

@@ -37,12 +37,14 @@ def accuracy_intervals():
     v3 = load("v3-test-unified")["scales"]
     v4 = load("v4-competition")["guardrail_2_competition_dual_track"]["pooled_unseen_competition_joint_mcnemar"]
     pool = v4["all_unseen_competition_4337_minerva_olympiad_amc"]
+    nine = load("9b-math-three-arm-paired")
     rows = [
         ("0.8B v3\nRegistered test · N=6,101", v3["08b"]["paired_comparisons"]["dynamic-online_vs_static18"]["all"]["new"], BLUE),
         ("4B v3\nRegistered test · N=6,101", v3["4b"]["paired_comparisons"]["dynamic-online_vs_static24"]["all"]["new"], BLUE),
         ("4B v4\nDisjoint competitions · N=4,337", pool["paired_significance"]["online_minus_static24"], TEAL),
+        ("9B Stage 2\nDisjoint competitions · N=4,337", nine["online_minus_static24"], AMBER),
     ]
-    fig, ax = plt.subplots(figsize=(7.1, 2.85), layout="constrained")
+    fig, ax = plt.subplots(figsize=(7.1, 3.25), layout="constrained")
     for y, (_, outcome, color) in enumerate(rows):
         diff = 100 * outcome["diff_b_minus_a"]
         low, high = [100 * x for x in outcome["paired_ci95"]]
@@ -51,7 +53,8 @@ def accuracy_intervals():
         ax.text(high + 0.28, y, f"{diff:+.2f} pp", ha="left", va="center", color=color)
     ax.axvline(0, lw=1, color=GRAY, linestyle="--")
     ax.set(yticks=range(len(rows)), yticklabels=[label for label, _, _ in rows],
-           xlim=(-0.5, 14.5), ylim=(2.65, -0.65), xlabel="Online minus static accuracy (percentage points)")
+           xlim=(-0.5, 14.5), ylim=(len(rows) - 0.35, -0.65),
+           xlabel="Online minus static accuracy (percentage points)")
     ax.set_title("Paired accuracy at the locked operating points", loc="left", color=INK, pad=13)
     ax.grid(axis="x", color="#dbe3e9", linewidth=0.7)
     ax.set_axisbelow(True)
@@ -90,22 +93,26 @@ def multigear_depth():
     depths = (20, 24, 28, 32)
     fixed_acc = [100 * paired[f"forced-{d}"]["arm_a_acc"] for d in depths]
     ax.plot(depths, fixed_acc, "-o", color=GRAY, label="Fixed depth, same checkpoint")
-    for arm, label, color, dx, dy in (
-        ("four-main", "Four depths", TEAL, 8, 11),
-        ("same-weight-binary", "Binary", BLUE, -9, -10),
+    for arm, label, color, hollow, dx, dy in (
+        ("four-main", "Four depths (same ckpt)", TEAL, False, 9, 10),
+        ("same-weight-binary", "Binary (same ckpt)", BLUE, False, 9, -8),
+        ("v4-terminal-binary", "Indep. v4 binary", AMBER, True, -9, 3),
     ):
         counts = {}
         for p in data["panels"].values():
             for depth, count in p["arms"][arm]["decode_depth_counts"].items():
                 counts[int(depth)] = counts.get(int(depth), 0) + count
         x = sum(depth * count for depth, count in counts.items()) / sum(counts.values())
-        acc = paired["same-weight-binary"]["arm_b_acc" if arm == "four-main" else "arm_a_acc"]
-        ax.scatter(x, 100 * acc, color=color, s=80, zorder=4)
+        acc = paired["same-weight-binary"]["arm_b_acc"] if arm == "four-main" else paired[arm]["arm_a_acc"]
+        if hollow:
+            ax.scatter(x, 100 * acc, facecolors="white", edgecolors=color, linewidths=2.0, s=74, zorder=4)
+        else:
+            ax.scatter(x, 100 * acc, color=color, s=80, zorder=5)
         ax.annotate(f"{label} · {100 * acc:.2f}%", (x, 100 * acc),
                     xytext=(dx, dy), textcoords="offset points", color=color,
-                    ha="left" if dx > 0 else "right")
+                    ha="left" if dx > 0 else "right", va="center")
     ax.set(xlabel="Mean executed layers per decode token", ylabel="Exact-answer accuracy (%)",
-           xticks=depths, xlim=(19.4, 32.6), ylim=(32, 87))
+           xticks=depths, xlim=(18.6, 32.6), ylim=(32, 87))
     ax.set_title("Depth selection on the internal 534-question panel", loc="left", color=INK, pad=13)
     ax.grid(color="#dbe3e9", linewidth=0.7)
     ax.set_axisbelow(True)
