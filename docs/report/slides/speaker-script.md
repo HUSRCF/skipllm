@@ -1,7 +1,7 @@
 # SkipLLM 口頭報告演講稿與中英雙語逐頁梗概
 **State-Preserving Selective Layer Skipping for Hybrid Reasoning Models**  
 **DSAA 2012 Deep Learning (Fall 2026) · Siming HUANG**  
-對應投影片：[`SkipLLM_Slides_Siming_HUANG.pdf`](SkipLLM_Slides_Siming_HUANG.pdf)（共 15 頁主投影片＋1 頁參考文獻頁）
+對應投影片：[`SkipLLM_Slides_Siming_HUANG.pptx`](SkipLLM_Slides_Siming_HUANG.pptx)（基於 HKUST(GZ) 官方母版的可編輯 PPTX，每頁已內嵌本稿至 Presenter Notes；配套 [`SkipLLM_Slides_Siming_HUANG.pdf`](SkipLLM_Slides_Siming_HUANG.pdf)，共 15 頁主投影片＋1 頁參考文獻頁）
 
 ---
 
