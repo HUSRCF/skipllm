@@ -285,12 +285,12 @@ def build_deck():
             r.font.color.rgb = C_CHARCOAL
 
     # 3 crisp hero KPI cards above the official HKUST(GZ) wave curve (y=8.24")
-    add_kpi_card(tpl_cover, 1.35, 6.08, 5.50, 1.92, "1.32–1.33×",
-                 "RTX 4090 batch=1 Speedup", "Isolated wall-clock on 4B & 9B", C_TEAL, C_TEAL_BG)
+    add_kpi_card(tpl_cover, 1.35, 6.08, 5.50, 1.92, "1.30–1.32× E2E",
+                 "RTX 4090 batch=1 Speedup", "4B 1.320× · 9B 1.304× (1.332×/tok)", C_TEAL, C_TEAL_BG)
     add_kpi_card(tpl_cover, 7.25, 6.08, 5.50, 1.92, "+6.3 to +18.2 pp",
                  "Over Equal-Depth Static", "Paired 95% CI > 0 across 3 scales", C_HKUST, C_BLUE_BG)
-    add_kpi_card(tpl_cover, 13.15, 6.08, 5.50, 1.92, "0.0 pp Tax",
-                 "100% Full-Depth Capacity", "Matches single-path Native SFT", C_AMBER, C_AMBER_BG)
+    add_kpi_card(tpl_cover, 13.15, 6.08, 5.50, 1.92, "No Math/Code Tax",
+                 "Full Matches Native on Math & Code", "4B +0.75 pp · 9B Math +1.15 pp", C_AMBER, C_AMBER_BG)
     set_notes(tpl_cover, notes.get(1, ""))
 
     # =========================================================================
@@ -327,7 +327,7 @@ def build_deck():
         ["Batch MoD (Raposo'24)", "✗  (batch top-k)", "✓", "✗  (from scratch)", "✓", "~"],
         ["Shared-KV (YOCO / SwiftKV)", "✓", "✗  (fixed depth)", "✗  (-29 pp pilot)", "✓", "✓"],
         ["Speculative (LayerSkip / EAGLE)", "~", "✓", "✓", "✗  (32L verify)", "✓"],
-        ["SkipLLM (Ours)", "✓  Single pass", "✓  Any step", "✓  State-frozen", "✓  Zero verify", "✓  1.32–1.33×"],
+        ["SkipLLM (Ours)", "✓  Single pass", "✓  Any step", "✓  State-frozen", "✓  Zero verify", "✓  1.30–1.32× E2E"],
     ]
     tbl_shp = s3.shapes.add_table(6, 6, Inches(0.60), Inches(1.40), Inches(18.80), Inches(5.15))
     tbl = tbl_shp.table
@@ -369,7 +369,7 @@ def build_deck():
 
     add_pill(s3, 0.60, 6.88, 6.04, 2.30,
              "H1 · Parity & Equal-Cost Gain",
-             "100% cache parity; beats static pruning at 0 full-depth tax.",
+             "100% cache parity; beats static pruning with no Math/Code tax.",
              C_HKUST, C_BLUE_BG)
     add_pill(s3, 6.98, 6.88, 6.04, 2.30,
              "H2 · Semantic Routing",
@@ -454,10 +454,10 @@ def build_deck():
              f"{acc_4b_onl:.2f}% @ 23.65L vs Static24 {acc_4b_sta:.2f}% (+674 net wins)",
              C_TEAL, C_TEAL_BG)
     add_pill(s7, 13.36, 8.14, 6.04, 1.18,
-             "Zero Full-Depth Tax",
+             "No Math Full-Depth Tax",
              f"4B Full {acc_4b_ful:.2f}% vs Native {acc_4b_nat:.2f}% (+1.42 pp MATH)",
              C_HKUST, C_BLUE_BG)
-    add_takeaway(s7, "Hypothesis H1 confirmed: consistent equal-depth dominance across scales with zero capacity tax.")
+    add_takeaway(s7, "Hypothesis H1 confirmed: consistent equal-depth dominance across scales with no math capacity tax.")
     set_notes(s7, notes.get(7, ""))
 
     # =========================================================================
@@ -467,13 +467,13 @@ def build_deck():
                                    "Main Results II: Unseen Competitions & RTX 4090 Speedup", "4:50–5:30", 8)
     add_picture_fit(s8, FIGURES / "competition-latency.png", 0.58, 1.35, 11.15, 7.95)
 
-    add_kpi_card(s8, 11.98, 1.42, 7.42, 2.42, "1.320× Faster E2E",
-                 "4B-v4 Long CoT (8.95s vs 11.82s)", "+10.0 pp MATH-500 · +4.36 pp on 4,337 items", C_TEAL, C_TEAL_BG)
+    add_kpi_card(s8, 11.98, 1.42, 7.42, 2.42, "1.320× E2E (4B)",
+                 "8.95s vs Native32 11.82s (Faster than S24 9.06s)", "+10.0 pp MATH-500 · +4.36 pp on 4,337 items", C_TEAL, C_TEAL_BG)
     add_kpi_card(s8, 11.98, 4.14, 7.42, 2.42, "+7.91 pp @ 9B",
                  "4,337 Unseen Competition Panel", "Online 25.02% vs Static24 17.11% (nearly 2× 4B gain)", C_HKUST, C_BLUE_BG)
-    add_kpi_card(s8, 11.98, 6.86, 7.42, 2.42, "1.332× Decode/Tok",
-                 "9B on Single 24 GiB RTX 4090", "28.41 vs 37.83 ms/tok (faster than Static24 28.99 ms)", C_AMBER, C_AMBER_BG)
-    add_takeaway(s8, "Layer savings convert directly into 1.32–1.33× isolated RTX 4090 wall-clock speedups.")
+    add_kpi_card(s8, 11.98, 6.86, 7.42, 2.42, "1.304× E2E · 1.332×/t",
+                 "9B vs Native32 (3.82s vs 4.98s · 28.4 vs 37.8 ms)", "+1.9% E2E vs Static24 (3.75s) due to longer traces", C_AMBER, C_AMBER_BG)
+    add_takeaway(s8, "Layer savings yield 1.30–1.32× E2E (1.332×/tok) speedups vs. Native32 at near-Static24 latency.")
     set_notes(s8, notes.get(8, ""))
 
     # =========================================================================
@@ -553,8 +553,8 @@ def build_deck():
                  "HumanEval+ (63.4% vs 51.2%)", "Full matches Native32 within 1–3 items", C_HKUST, C_BLUE_BG)
     add_kpi_card(s11, 6.98, 7.64, 6.04, 1.72, "89.2% Retained",
                  "GPQA-Diamond (+17.7 pp)", "37.4% Online vs 19.7% Static24", C_TEAL, C_TEAL_BG)
-    add_kpi_card(s11, 13.36, 7.64, 6.04, 1.72, "0.0 pp 9B Tax",
-                 "Full 41.87% vs Native32 40.72%", "1 locked τ* across 9,033 items", C_AMBER, C_AMBER_BG)
+    add_kpi_card(s11, 13.36, 7.64, 6.04, 1.72, "Math/Code Parity",
+                 "9B Full +1.15 pp Math [-0.12,+2.35]", "Code 1–3 items · STEM -3.6 to -4.5 pp", C_AMBER, C_AMBER_BG)
     add_takeaway(s11, "On 4,337 competition problems, Native32 scored 40.72% and Dynamic-full scored 41.87%.")
     set_notes(s11, notes.get(11, ""))
 
@@ -570,8 +570,8 @@ def build_deck():
     add_pill(s12, 6.98, 8.20, 6.04, 1.12,
              "2.06× 9B DP4 Speedup", "1,197 → 2,460 pos/s @ ctx=4096 (60.7 GiB)", C_HKUST, C_BLUE_BG)
     add_pill(s12, 13.36, 8.20, 6.04, 1.12,
-             "~2× Faster Local Rollouts", "4B→27B cascade + 5-node cluster (197.5k traces)", C_AMBER, C_AMBER_BG)
-    add_takeaway(s12, "Matching RTX 4090 per-GCD speed (2.06× 9B E2E) and 5-tier offload scaled data without cloud APIs.")
+             "~2× Faster · ~99% Local", "5-node GPUs + <0.8% (1.4k) API tail rescue", C_AMBER, C_AMBER_BG)
+    add_takeaway(s12, "Matching RTX 4090 per-GCD speed (2.06× 9B E2E) and 5-tier offload synthesized ~99% of 197.5k traces locally.")
     set_notes(s12, notes.get(12, ""))
 
     # =========================================================================
@@ -630,16 +630,16 @@ def build_deck():
 
     add_rect(s15, 0.60, 7.42, 11.05, 1.90, fill=C_LIGHT, line=C_TEAL, lw=1.8, rounded=True)
     add_text(s15, 0.84, 7.50, 10.55, 1.74, [
-        ("✓  H1 Verified:  1.32–1.33× speedup, +6.3 to +18.2 pp over static, 0.0 pp full-depth tax", 17.0, C_INK, True, False, 6),
-        ("✓  H2 Verified:  31–35× RHS-vs.-copy depth routing; +8.6 pp over digit rules", 17.0, C_INK, True, False, 6),
-        ("✓  H3 Verified:  4-gear (20/24/28/32L) adds +4.87 pp over binary & matches 28L", 17.0, C_INK, True, False, 0),
+        ("✓  H1 Verified:  1.30–1.32× E2E (1.332×/tok), +6.3–18.2 pp over static, no Math/Code tax", 16.5, C_INK, True, False, 6),
+        ("✓  H2 Verified:  31–35× RHS-vs.-copy depth routing; +8.6 pp over digit rules", 16.5, C_INK, True, False, 6),
+        ("✓  H3 Verified:  4-gear (20/24/28/32L) adds +4.87 pp over binary & matches 28L", 16.5, C_INK, True, False, 0),
     ], align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
 
     add_pill(s15, 11.96, 1.40, 7.44, 3.80,
-             "Limitations & Safety",
+             "Limitations & Scope",
              "• Targets batch=1; high-batch needs ragged middle kernels\n"
-             "• CUDA/ROCm BF16 flips → single-card latency pairing\n"
-             "• bwrap sandboxed code grading · ~25% less decode energy",
+             "• 1-ep 9B STEM Full trails Native by 3.6–4.5 pp; Comp retention 59.7%\n"
+             "• CUDA/ROCm BF16 flips → single-card pairing · bwrap code sandbox",
              C_AMBER, C_AMBER_BG)
     add_pill(s15, 11.96, 5.52, 7.44, 3.80,
              "Next Steps",

@@ -25,7 +25,7 @@
 > Our central question is: during chain-of-thought decoding, can a stateful hybrid model—combining Gated DeltaNet recurrences and full attention—allocate depth *token by token* in one forward pass, preserving recurrent state fidelity and full-depth accuracy while beating equal-latency static pruning?
 >
 > *[Pointer cue: Sweep across the three bottom metric cards]*  
-> Across 0.8B, 4B, and 9B models, SkipLLM delivers **1.32 to 1.33 times** `batch=1` RTX 4090 speedup, beats static pruning by **6.3 to 18.2 points**, and incurs **zero full-depth capacity tax**.
+> Across 0.8B, 4B, and 9B models, SkipLLM delivers **1.30 to 1.32 times** end-to-end `batch=1` RTX 4090 speedup—up to **1.332 times per token**—beats static pruning by **6.3 to 18.2 points**, and preserves full-depth math and coding accuracy.
 
 ---
 
@@ -119,24 +119,24 @@
 > *[Pointer cue: Point to the left forest plot, then the right table]*  
 > On the sealed **6,101-question `v3` test**, 0.8B online routing uses 17.55 layers and beats Static18 by **plus 6.33 percentage points**. On 4B, online routing at 23.65 layers beats Static24 by **plus 11.05 percentage points**—winning 674 net problems ($p = 2.6 \times 10^{-68}$) at slightly lower wall-clock time.
 >
-> Meanwhile, running the dynamic checkpoint at full depth reaches **72.61 percent** versus **71.86 percent** for single-path Native32, even edging ahead by 1.42 points on MATH. That confirms **zero full-depth capacity tax** and validates Hypothesis H1.
+> Meanwhile, running the dynamic checkpoint at full depth reaches **72.61 percent** versus **71.86 percent** for single-path Native32, even edging ahead by 1.42 points on MATH—confirming **no full-depth math capacity tax** and validating Hypothesis H1.
 
 ---
 
 ## Slide 8 — Main Results II: Unseen Competitions & RTX 4090 `batch=1` Speedup (`4:50–5:30` · 40s · 87 words)
 
 ### 雙語梗概 / Bilingual Synopsis
-- **中文梗概**：展示 4,337 道去重公開未見高難度競賽題（非重疊 MATH、OlympiadBench、AMC）與單張獨占 RTX 4090 的端到端實測計時：左圖在 162 道長推導題上直觀呈現 `4B-v4 Online` 以 `8.95s`（比 Native32 快 `1.320×`、且快於 Static24 的 `9.06s`）取得顯著更高準確率；右表同步給出 `9B` 在同面板 `+7.91 pp` 的淨勝與 `1.332×` 單詞元解碼加速。
-- **English Synopsis**: Show end-to-end hardware wall-clock speedups and accuracy on 4,337 unseen competition problems: `4B-v4` achieves a `1.320×` end-to-end speedup on 162 long-derivation MATH-500 problems while beating Static24 by `+4.36 pp`, and `9B` expands the competition gain to `+7.91 pp` at `1.332×` per-token decode speedup.
+- **中文梗概**：展示 4,337 道去重公開未見高難度競賽題與單張獨占 RTX 4090 的 `batch=1` 計時：左圖在 162 道長推導題上呈現 `4B-v4 Online` 整題耗時 `8.95s`（較 Native32 快 `1.320×`、且快於 Static24 的 `9.06s`）；右欄給出 `9B` 在同面板 `+7.91 pp` 的淨勝，並明確區分單詞元純解碼加速 `1.332×`（`28.41` vs `37.83 ms/tok`）與整題端到端加速 `1.304×`（`3.82s` vs `4.98s`，因生成略長較 Static24 的 `3.75s` 慢約 `1.9%`）。
+- **English Synopsis**: Report accuracy on 4,337 unseen competition problems alongside isolated RTX 4090 `batch=1` timings: `4B-v4` achieves a `1.320×` end-to-end per-problem speedup (`8.95s` vs. `11.82s`, faster than Static24's `9.06s`), while `9B` expands the competition gain to `+7.91 pp` with `1.332×` per-token decode speedup and `1.304×` per-problem speedup over Native32 (`+1.9%` vs. Static24).
 
 ### Spoken Script (Verbatim)
 > Slide 8 tests **4,337 unseen competition problems** from non-overlapping MATH, OlympiadBench, and AMC, paired with isolated RTX 4090 `batch=1` timings.
 >
 > *[Pointer cue: Point to the scatter plot on the left]*  
-> On 162 long-derivation MATH-500 items, **4B-v4 Online** finishes in **8.95 seconds**—**1.32 times faster** than Native32's 11.82 seconds and faster than Static24—while beating Static24 by **plus 4.36 points** overall and **plus 10 points** on MATH-500.
+> On 162 long-derivation MATH-500 items, **4B-v4 Online** finishes in **8.95 seconds**—**1.32 times faster** end-to-end than Native32 and slightly faster than Static24—while beating Static24 by **plus 4.36 points** overall and **plus 10 points** on MATH-500.
 >
-> *[Pointer cue: Point to the 9B rows on the right]*  
-> At **9B**, online routing nearly doubles the competition gain over Static24 to **plus 7.91 percentage points**, decoding **1.332 times faster** per token than Native32.
+> *[Pointer cue: Point to the 9B cards on the right]*  
+> At **9B**, online routing expands the competition gain to **plus 7.91 points**, running **1.332 times faster per token** and **1.304 times faster per problem** than Native32, within two percent of Static24's per-problem time.
 
 ---
 
@@ -174,28 +174,28 @@
 ## Slide 11 — Scaling to Qwen3.5-9B Across Math, Science & Coding (`6:50–7:25` · 35s · 76 words)
 
 ### 雙語梗概 / Bilingual Synopsis
-- **中文梗概**：展示 `9B` 在 9,033 道跨領域基準（數學競賽、EvalPlus 程式碼生成、SciBench 大學理科計算與 GPQA-Diamond 博士級問答）上的泛化表現與系統擴展能力：單一鎖定閾值在 `HumanEval+` 淨勝 Static24 `+12.19 pp`、`SciBench` 淨勝 `+13.96 pp`、`GPQA-Diamond` 淨勝 `+17.67 pp`（保住 `89.2%` 全深性能），且在 EvalPlus 上 `Dynamic-full` 與同流 `Native32` 僅差 1–3 題；底欄交代 MI250 DP4 融合算子以 `2,460 pos/s` 完成 4096 長序列訓練。
-- **English Synopsis**: Present 9B multi-domain generalization across 9,033 Math, Coding (`EvalPlus`), and Science (`SciBench`, `GPQA-Diamond`) tasks—achieving `+12.19 pp` on HumanEval+ and `+17.67 pp` (`89.2%` retention) on GPQA-Diamond—supported by custom MI250 DP4 fused Triton kernels at `2,460 pos/s`.
+- **中文梗概**：展示 `9B` 在 9,033 道跨領域基準上的泛化表現：單一鎖定閾值在 `HumanEval+` 淨勝 Static24 `+12.19 pp`、`SciBench` 淨勝 `+13.96 pp`、`GPQA-Diamond` 淨勝 `+17.67 pp`（保住 `89.2%` 全深性能）；`Dynamic-full` 在 4,337 題競賽數學高出 `Native32` `+1.15 pp`（CI `[-0.12, +2.35]`）、在 EvalPlus 僅差 1–3 題，而在單輪微調的理科面板較單路徑 `Native32` 低 `3.6–4.5 pp`。
+- **English Synopsis**: Present 9B multi-domain generalization across 9,033 Math, Coding, and Science tasks—achieving `+12.19 pp` on HumanEval+ and `+17.67 pp` (`89.2%` retention) on GPQA-Diamond—while noting full-depth parity on Math (`+1.15 pp`, CI `[-0.12, +2.35]`) and EvalPlus alongside a `3.6–4.5 pp` 1-epoch gap on Science.
 
 ### Spoken Script (Verbatim)
-> Slide 11 scales SkipLLM to **Qwen3.5-9B** across **9,033 multi-domain problems**, trained at 4,096 context using custom MI250 fused Triton kernels.
+> Slide 11 scales SkipLLM to **Qwen3.5-9B** across **9,033 multi-domain problems** at 4,096 context.
 >
-> *[Pointer cue: Scan across the HumanEval+, SciBench, and GPQA-D columns]*  
-> One locked threshold transfers seamlessly to code and science: beating Static24 by **plus 12.19 points** on HumanEval+, **plus 13.96 points** on SciBench, and **plus 17.67 points** on graduate-level **GPQA-Diamond**, retaining **89.2 percent** of full-depth accuracy, while Dynamic-full matches Native32 within one to three items on EvalPlus.
+> *[Pointer cue: Scan across the six multi-domain benchmark groups]*  
+> One locked threshold beats Static24 by **plus 12.2 points** on HumanEval+, **plus 14.0 points** on SciBench, and **plus 17.7 points** on **GPQA-Diamond**, retaining **89.2 percent** of full-depth accuracy. At full depth, Dynamic-full matches Native32 on competition math and EvalPlus, while trailing by 3.6 to 4.5 points on one-epoch science suites.
 
 ---
 
 ## Slide 12 — Systems Scale: E2E `gfx90a` vs. RTX 4090 Speed & Rollout Offload (`7:25–7:55` · 30s · 64 words)
 
 ### 雙語梗概 / Bilingual Synopsis
-- **中文梗概**：聚焦支撐三尺度訓練與大規模資料合成的端到端系統加速：左表以 `TorchTitan` 錨定單顆 MI250 GCD 對比 RTX 4090，經 `gfx90a` 調優將單 GCD 端到端吞吐從 4090 的 `70.4%` 拉升至 `94.5%`（FineWeb）與 `103.1%`（`0.8B` 蒸餾，`1.64×` E2E），並使 `9B` 四卡 `4096` 上下文訓練端到端提速 `2.06×`（`1,197 → 2,460 pos/s`）；右欄展示 `4B→9B→27B` 教師漏斗（省去 `42.8%` `27B` 負載）與五類本地硬體節點協同卸載，零雲端 API 產出 `197.5k` 條核驗軌跡並將採樣耗時砍半。
-- **English Synopsis**: Highlight end-to-end systems speedups: anchored on `TorchTitan`, `gfx90a` tuning lifts a single MI250 GCD from `70.4%` to `94.5%–103.1%` of an RTX 4090 and doubles (`2.06×`) 9B 4,096-context DP4 training speed, while a `4B→9B→27B` cascade and five-tier local cluster offload halve rollout wall-time to yield 197.5k verified traces without cloud APIs.
+- **中文梗概**：聚焦支撐三尺度訓練與大規模資料合成的端到端系統加速：左圖以 `TorchTitan` 錨定單顆 MI250 GCD 對比 RTX 4090，經 `gfx90a` 調優將單 GCD 端到端吞吐從 4090 的 `70.4%` 拉升至 `94.5%–103.1%`，並使 `9B` 四卡 `4096` 上下文訓練提速 `2.06×`（`1,197 → 2,460 pos/s`）；右圖展示 `4B→9B→27B` 教師漏斗與五類本地硬體節點協同卸載，在本地集群合成了 `197.5k` 條核驗軌跡中的約 `99%`（僅約 `1.4k` 條程式碼/理科長尾樣本使用 API 兜底）並將採樣耗時砍半。
+- **English Synopsis**: Highlight end-to-end systems speedups: anchored on `TorchTitan`, `gfx90a` tuning lifts a single MI250 GCD from `70.4%` to `94.5%–103.1%` of an RTX 4090 and doubles (`2.06×`) 9B 4,096-context DP4 training speed, while a `4B→9B→27B` cascade and five-tier local cluster offload halve rollout wall-time to synthesize ~99% of our 197.5k verified traces locally (with <0.8% API tail rescue).
 
 ### Spoken Script (Verbatim)
 > Slide 12 highlights the end-to-end systems speed behind this scale.
 >
-> *[Pointer cue: Point to the left MI250 vs. 4090 table, then the right offload box]*  
-> Anchored on TorchTitan, our `gfx90a` tuning lifts a single MI250 GCD from 70 percent to **95 to 103 percent of an RTX 4090**, while **doubling** 9B 4,096-context DP4 speed to **2,460 positions per second**. Meanwhile, a `4B-to-27B` cascade and five-tier cluster offload cut rollout wall-time **in half**, yielding **197.5 thousand** verified traces locally.
+> *[Pointer cue: Point to the left MI250 vs. 4090 bars, then the right offload diagram]*  
+> Anchored on TorchTitan, our `gfx90a` tuning lifts a single MI250 GCD from 70 percent to **95 to 103 percent of an RTX 4090**, while **doubling** 9B 4,096-context DP4 speed to **2,460 positions per second**. Meanwhile, a `4B-to-27B` cascade and five-tier cluster offload cut rollout wall-time **in half**, synthesizing **99 percent** of our **197.5 thousand** verified traces on local GPUs with under one percent API tail rescue.
 
 ---
 
@@ -230,14 +230,14 @@
 ## Slide 15 — Conclusions, Limitations & Broader Impact (`9:02–9:35` · 33s · 74 words)
 
 ### 雙語梗概 / Bilingual Synopsis
-- **中文梗概**：收束全篇：回扣 **H1–H3** 三項已驗證結論，坦誠交代高併發連續批處理需不規則分桶核、跨硬體 BF16 邊界翻轉需同卡配對計時，以及公開去污資料與 `bwrap` 沙箱安全評測、降低約 `25%` 單流推理能耗的正面價值，最後點出「單份常駐權重透過純量 $\tau$ 在線無級切換快慢擋」的部署優勢與 `9B` 四檔下一步。
-- **English Synopsis**: Conclude by synthesizing verified hypotheses H1–H3, noting batching and cross-device BF16 limitations alongside `bwrap` sandboxing and ~25% inference energy savings, and highlighting elastic single-checkpoint serving via $\tau$ plus ongoing 9B four-gear extensions.
+- **中文梗概**：收束全篇：回扣 **H1–H3** 三項已驗證結論，坦誠交代高併發批處理需不規則分桶核、1-epoch `9B` 理科全深較單路徑低 `3.6–4.5 pp`、高難競賽集二元保留率為 `59.7%` 及跨硬體 BF16 配對要求，最後強調「單份常駐權重透過純量 $\tau$ 在線無級切換」——日常數學（`MATH L1–2`）、程式碼（`MBPP+`）與 `GPQA` 以減少約 `25%` 解碼執行層數保住 `85–93%` 全深準確率，遇奧賽長題即時切回 `32L` 全深——以及 `9B` 四檔下一步。
+- **English Synopsis**: Conclude by synthesizing verified hypotheses H1–H3, noting batching, 1-epoch 9B STEM full-depth gaps (`3.6–4.5 pp`), and 9B competition retention (`59.7%` vs. `85–93%` on MATH L1–2/MBPP+/GPQA-D), and highlighting elastic single-checkpoint serving via $\tau$ (`~25%` fewer executed decode layers with instant `32L` fallback) plus ongoing 9B four-gear extensions.
 
 ### Spoken Script (Verbatim)
-> Concluding on Slide 15: SkipLLM confirms hypotheses H1 through H3—delivering **1.32 to 1.33 times** `batch=1` speedup and consistent equal-latency gains across 0.8B, 4B, and 9B scales with zero capacity tax.
+> Concluding on Slide 15: SkipLLM confirms hypotheses H1 through H3—delivering **1.30 to 1.32 times** end-to-end `batch=1` speedup and consistent equal-depth gains across 0.8B, 4B, and 9B scales with no math or coding capacity tax.
 >
-> *[Pointer cue: Point to Limitations and Elastic Single-Checkpoint columns]*  
-> While high-batch serving requires ragged bucketing kernels, SkipLLM turns **one checkpoint in VRAM** into an elastic frontier via $\tau$—cutting routine decode energy by 25 percent while retaining instant full-depth fallback for Olympiad queries. Thank you!
+> *[Pointer cue: Point to the Elastic Single-Checkpoint diagram and Next Steps]*  
+> While high-batch serving requires ragged kernels and Olympiad chains motivate 9B four-gear routing, SkipLLM turns **one checkpoint in VRAM** into an elastic frontier via $\tau$—cutting executed decode layers by 25 percent with 85 to 93 percent retention on routine math, MBPP+, and GPQA, while preserving instant 32-layer fallback for Olympiad proofs. Thank you!
 
 ---
 

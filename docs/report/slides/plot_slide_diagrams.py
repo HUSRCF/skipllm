@@ -322,7 +322,7 @@ def make_data_four_arm():
 
     arms = [
         ("1. Native (24L / 32L)", "Single-path full SFT", "Capacity ceiling check", BLUE_BG, BLUE),
-        ("2. Dynamic-full (24L / 32L)", "Dynamic ckpt @ 100% deep", "Tests 0 capacity tax vs. Native", BLUE_BG, BLUE),
+        ("2. Dynamic-full (24L / 32L)", "Dynamic ckpt @ 100% deep", "Tests full-depth retention vs. Native", BLUE_BG, BLUE),
         ("3. Static (18L / 24L)", "Fixed middle-pruned SFT", "Equal-depth static baseline", AMBER_BG, AMBER),
         ("4. Dynamic-online (~17.6 / 23.7L)", "Prior router @ locked sub-val τ*", "Deployed single-pass SkipLLM", TEAL_BG, TEAL),
     ]
@@ -505,7 +505,7 @@ def make_9b_multidomain():
     x = np.arange(len(tasks))
     w = 0.24
     b1 = ax.bar(x - w, static24, w, label="Static24 (24.0L)", color=AMBER, edgecolor=NAVY, lw=0.8)
-    b2 = ax.bar(x, online, w, label="SkipLLM Online (~24.1L, 1.33× faster)", color=TEAL, edgecolor=NAVY, lw=0.8)
+    b2 = ax.bar(x, online, w, label="SkipLLM Online (~24.1L, 1.304× E2E · 1.332×/tok)", color=TEAL, edgecolor=NAVY, lw=0.8)
     b3 = ax.bar(x + w, dyn_full, w, label="Dynamic-full (32.0L)", color=BLUE, edgecolor=NAVY, lw=0.8)
 
     for idx in range(len(tasks)):
@@ -572,8 +572,8 @@ def make_systems_offload():
 
     # Right Card: Multi-Tier Rollout & Eval Offload Flowchart
     rbox(ax, 0.525, 0.04, 0.46, 0.92, fc="#FAFBFD", ec=BORDER, lw=1.3, r=0.025)
-    ax.text(0.55, 0.90, "Multi-Tier Rollout & Eval Offload (Zero Cloud API)",
-            fontsize=11.2, fontweight="bold", color=BLUE, va="center")
+    ax.text(0.55, 0.90, "Multi-Tier Rollout & Eval Offload (~99% Local GPU)",
+            fontsize=11.0, fontweight="bold", color=BLUE, va="center")
 
     # Tier 1: Teacher Cascade
     rbox(ax, 0.55, 0.64, 0.41, 0.20, fc=AMBER_BG, ec=AMBER, lw=1.5, r=0.02)
@@ -599,7 +599,7 @@ def make_systems_offload():
     # Yield Banner
     rbox(ax, 0.55, 0.08, 0.41, 0.17, fc=TEAL_BG, ec=TEAL, lw=1.6, r=0.02)
     ax.text(0.755, 0.19, "125,369 Verified Problems  /  197,500 Traces", fontsize=10.2, fontweight="bold", color=TEAL, ha="center", va="center")
-    ax.text(0.755, 0.12, "Math + Science + Sandboxed Code  (Triple SHA-256 Receipts)", fontsize=8.4, color=NAVY, ha="center", va="center")
+    ax.text(0.755, 0.12, "Math + Sci + Code  (~99% local GPUs + ~1.4k API tail rescue)", fontsize=8.1, color=NAVY, ha="center", va="center")
 
     fig.tight_layout(pad=0.1)
     fig.savefig(OUT / "fig_systems_offload.png", dpi=300)
@@ -684,15 +684,15 @@ def make_elastic_serving():
     arrow(ax, 0.32, 0.55, 0.22, 0.40, color=TEAL, lw=2.2)
     arrow(ax, 0.68, 0.55, 0.78, 0.40, color=BLUE, lw=2.2)
 
-    rbox(ax, 0.03, 0.06, 0.43, 0.33, fc=TEAL_BG, ec=TEAL, lw=1.7, r=0.025)
-    ax.text(0.245, 0.30, "Fast Routine Mode (τ = τ*)", fontsize=10.2, fontweight="bold", color=TEAL, ha="center", va="center")
-    ax.text(0.245, 0.16, "1.32–1.33× Speed  |  ~25% Less Energy\n85–93% Retention (Math / Code / GPQA)",
-            fontsize=8.6, color=NAVY, ha="center", va="center")
+    rbox(ax, 0.03, 0.06, 0.44, 0.33, fc=TEAL_BG, ec=TEAL, lw=1.7, r=0.025)
+    ax.text(0.25, 0.30, "Fast Routine Mode (τ = τ*)", fontsize=10.2, fontweight="bold", color=TEAL, ha="center", va="center")
+    ax.text(0.25, 0.16, "1.30–1.32× E2E  |  ~25% Fewer Decode Layers\n85–93% Retention (MATH L1–2 / MBPP+ / GPQA-D)",
+            fontsize=8.1, color=NAVY, ha="center", va="center")
 
-    rbox(ax, 0.54, 0.06, 0.43, 0.33, fc="#F0F5FA", ec=BLUE, lw=1.7, r=0.025)
-    ax.text(0.755, 0.30, "Full-Depth Mode (τ → -∞)", fontsize=10.2, fontweight="bold", color=BLUE, ha="center", va="center")
-    ax.text(0.755, 0.16, "100% 32L Capacity  |  Zero Tax\nInstant Fallback for Olympiad Proofs",
-            fontsize=8.6, color=NAVY, ha="center", va="center")
+    rbox(ax, 0.53, 0.06, 0.44, 0.33, fc="#F0F5FA", ec=BLUE, lw=1.7, r=0.025)
+    ax.text(0.75, 0.30, "Full-Depth Mode (τ → -∞)", fontsize=10.2, fontweight="bold", color=BLUE, ha="center", va="center")
+    ax.text(0.75, 0.16, "Full 32L Capacity  |  No Math/Code Tax\nCloses 59.7% 9B Olympiad Retention Gap",
+            fontsize=8.2, color=NAVY, ha="center", va="center")
 
     fig.tight_layout(pad=0.1)
     fig.savefig(OUT / "fig_elastic_serving.png", dpi=300)
