@@ -14,6 +14,8 @@ from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 from threading import Event, Lock
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from qwen_math_cot_hipfire_rollout import COMPACT_TEACHER_SYSTEM
 from teacher_rollouts import digest, read_jsonl, write_jsonl
@@ -25,6 +27,15 @@ MODEL = "Qwen3.8-Flash-Next"
 ORIGIN = "v3_amd_flash_next"
 PROMPTS = "rollout-prompts.jsonl"
 KEY = "rollout-key.jsonl"
+
+
+class TemporaryAPIError(RuntimeError):
+    pass
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 class RequestPacer:
@@ -82,22 +93,28 @@ def prepare(source, triage, subset):
     return prompts, plan
 
 
-def send(payload, token, pacer):
+def send(payload, token, pacer, *, timeout=90):
+    opener = build_opener(NoRedirect())
+    request = Request(f"https://{HOST}{API_PATH}", data=json.dumps(payload).encode(),
+                      headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
     for attempt in range(5):
         pacer.wait()
-        conn = http.client.HTTPSConnection(HOST, timeout=90)
         wait_seconds = 2 ** attempt
         try:
-            conn.request("POST", API_PATH, json.dumps(payload).encode(),
-                         {"Authorization": "Bearer " + token, "Content-Type": "application/json"})
-            reply = conn.getresponse()
-            body = reply.read(200_000)
-            if reply.status == 200:
+            try:
+                reply = opener.open(request, timeout=timeout)
+            except HTTPError as exc:
+                reply = exc
+            with reply:
+                status = reply.getcode()
+                body = reply.read(200_000)
+                retry_after = reply.headers.get("Retry-After", "")
+            if status == 200:
                 return json.loads(body)
-            reason = f"HTTP {reply.status}"
-            if reply.status not in (408, 429) and reply.status < 500:
+            reason = f"HTTP {status}"
+            if status not in (408, 429) and status < 500:
                 raise RuntimeError(f"AMD rejected the rollout request with {reason}")
-            if reply.status == 429:
+            if status == 429:
                 try:
                     error = json.loads(body).get("error")
                 except ValueError:
@@ -107,42 +124,48 @@ def send(payload, token, pacer):
                 if detail:
                     reason += f" {detail}"
                 wait_seconds = 30 * (attempt + 1)
-            retry_after = reply.getheader("Retry-After", "")
             if retry_after.isdecimal():
                 wait_seconds = max(wait_seconds, int(retry_after))
         except (http.client.HTTPException, OSError) as exc:
-            reason = type(exc).__name__
-        finally:
-            conn.close()
+            cause = exc.reason if isinstance(exc, URLError) else exc
+            reason = type(cause).__name__
         if attempt < 4:
             if wait_seconds > 1800:
                 raise RuntimeError(f"AMD asked for a {wait_seconds}s wait ({reason})")
             print(f"API retry in {wait_seconds}s ({reason})", flush=True)
             time.sleep(wait_seconds)
-    raise RuntimeError(f"AMD rollout request exhausted retries ({reason})")
+    raise TemporaryAPIError(f"AMD rollout request exhausted retries ({reason})")
+
+
+def generation_cap(plan, qid):
+    limits = plan.get("generation_cap_by_id")
+    return plan["generation_cap"] if limits is None else limits[qid]
 
 
 def sample(row, slot, plan, token, pacer):
     qid = row["id"]
+    maximum = generation_cap(plan, qid)
     seed = int.from_bytes(hashlib.sha256(f"379:{qid}:{slot}".encode()).digest()[:4], "big") >> 1
     reply = send(dict(model=MODEL, messages=[{"role": "system", "content": plan["teacher_system"]}, *row["messages"]],
-                      chat_template_kwargs=plan["chat_template_kwargs"], max_tokens=plan["generation_cap"],
-                      temperature=plan["temperature"], top_p=plan["top_p"], seed=seed, n=1, stream=False), token, pacer)
-    if reply.get("model") not in (MODEL, plan["teacher"]) or len(reply.get("choices") or []) != 1:
+                      chat_template_kwargs=plan["chat_template_kwargs"], max_tokens=maximum,
+                      temperature=plan["temperature"], top_p=plan["top_p"], seed=seed, n=1, stream=False),
+                 token, pacer, timeout=plan.get("request_timeout_seconds", 90))
+    if reply.get("model") not in (MODEL, f"amd/{MODEL}", plan["teacher"]) or len(reply.get("choices") or []) != 1:
         raise RuntimeError(f"Unexpected teacher or response schema for {qid}/{slot}")
     choice, = reply["choices"]
     message = choice.get("message") or {}
     usage = reply.get("usage") or {}
     reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
     reasoning = any(message.get(name) for name in ("reasoning_content", "reasoning", "reasoning_details"))
-    return dict(id=qid, sample=slot, origin=ORIGIN, seed=seed, model=reply["model"], text=message.get("content") or "",
-                finish_reason=choice.get("finish_reason"), generation_cap=plan["generation_cap"],
+    return dict(id=qid, sample=slot, origin=plan.get("rollout_origin", ORIGIN), seed=seed, model=reply["model"],
+                text=message.get("content") or "",
+                finish_reason=choice.get("finish_reason"), generation_cap=maximum,
                 completion_tokens=usage.get("completion_tokens"), prompt_tokens=usage.get("prompt_tokens"),
                 reasoning_tokens=reasoning_tokens, reasoning_content=bool(reasoning or reasoning_tokens),
                 request_id=reply.get("id"), cost=usage.get("cost"))
 
 
-def collect(raw, prompts, plan, workers, pacer, stop_requested):
+def collect(raw, prompts, plan, workers, pacer, stop_requested, *, defer_transient=False):
     keys = {(r["id"], slot) for r in prompts for slot in range(plan["samples_per_question"])}
     done = set()
     if raw.exists():
@@ -154,7 +177,8 @@ def collect(raw, prompts, plan, workers, pacer, stop_requested):
         for line in content[:complete].splitlines():
             record = json.loads(line)
             key = record["id"], record["sample"]
-            if key not in keys or key in done or record["origin"] != ORIGIN or record["generation_cap"] != plan["generation_cap"]:
+            if (key not in keys or key in done or record["origin"] != plan.get("rollout_origin", ORIGIN)
+                    or record["generation_cap"] != generation_cap(plan, record["id"])):
                 raise ValueError("Saved API responses differ from the registered recipe")
             done.add(key)
     if done == keys:
@@ -167,6 +191,8 @@ def collect(raw, prompts, plan, workers, pacer, stop_requested):
     print(f"Sampling {len(keys)} slots for {len(prompts)} training questions, {len(done)} already recorded, "
           f"{workers} workers at up to {60 / pacer.interval:g} requests/min", flush=True)
     failure = None
+    deferred = None
+    consecutive_failures = 0
     with raw.open("a", encoding="utf-8", buffering=1) as sink, ThreadPoolExecutor(workers) as pool:
         active = {pool.submit(sample, *item, plan, token, pacer) for item in (next(jobs, None) for _ in range(workers))
                   if item is not None}
@@ -175,10 +201,17 @@ def collect(raw, prompts, plan, workers, pacer, stop_requested):
             for future in finished:
                 try:
                     row = future.result()
+                except TemporaryAPIError as exc:
+                    deferred = exc
+                    consecutive_failures += 1
+                    if not defer_transient or consecutive_failures >= workers:
+                        failure = failure or exc
+                    continue
                 except (RuntimeError, ValueError, KeyError) as exc:
                     failure = failure or exc
                     continue
-                sink.write(json.dumps(row, ensure_ascii=False) + "\n")
+                consecutive_failures = 0
+                sink.write(json.dumps(row) + "\n")
                 done.add((row["id"], row["sample"]))
                 if len(done) == 1 or len(done) % 20 == 0:
                     print(f"{len(done)}/{len(keys)} samples recorded", flush=True)
@@ -192,6 +225,9 @@ def collect(raw, prompts, plan, workers, pacer, stop_requested):
     if stop_requested.is_set():
         print(f"Drained in-flight requests with {len(done)}/{len(keys)} samples saved", flush=True)
         return False
+    if deferred is not None:
+        print(f"{len(keys) - len(done)} samples remain after transient API errors", flush=True)
+        raise deferred
     if done != keys:
         raise RuntimeError("The registered API rollout is incomplete")
     print(f"Completed {len(done)}/{len(keys)} samples", flush=True)

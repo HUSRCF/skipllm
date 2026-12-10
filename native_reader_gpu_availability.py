@@ -71,9 +71,21 @@ def amd_smi(command):
     return json.loads(output)
 
 
+def rocm_gpu_cards(devices):
+    output = subprocess.check_output(["rocm-smi", "--showbus", "--json"], text=True, timeout=15)
+    buses = json.loads(output)
+    by_bus = {gpu["bdf"].lower(): gpu for gpu in amd_smi("list")}
+    try:
+        cards = tuple(by_bus[buses[f"card{index}"]["PCI Bus"].lower()] for index in devices)
+    except KeyError as error:
+        raise RuntimeError(f"Could not map requested HIP devices through PCI BDF: {devices}") from error
+    if len({card["uuid"] for card in cards}) != len(cards):
+        raise ValueError(f"Requested HIP devices must map to distinct GPU UUIDs: {devices}")
+    return cards
+
+
 def rocm_gpu_uuids(devices):
-    uuids = {gpu["gpu"]: gpu["uuid"] for gpu in amd_smi("list")}
-    return tuple(uuids[device] for device in devices)
+    return tuple(card["uuid"] for card in rocm_gpu_cards(devices))
 
 
 def reserve_idle_rocm(index, uuid):

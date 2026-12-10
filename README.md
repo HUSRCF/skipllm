@@ -2,7 +2,7 @@
 
 第一次使用 SkipLLM，可從模型結構、本機試跑與 DiamondHill 跑分入口開始。[SkipLLM 快速入門](docs/quickstart.md)
 
-課程要求、方法、封存結果、結果圖與 9B 進度集中於 [SkipLLM 研究報告與結果索引](docs/report/README.md)。
+課程要求、方法、封存結果、結果圖與 9B 進度集中於 [SkipLLM 研究報告與結果索引](docs/report/README.md)（[NeurIPS 四頁論文 PDF](docs/report/paper/SkipLLM_Report_Siming_HUANG.pdf) · [16:9 簡報投影片 PDF](docs/report/slides/SkipLLM_Slides_Siming_HUANG.pdf) · [口頭報告雙語演講稿](docs/report/slides/speaker-script.md)）。
 
 Qwen3.5-0.8B／4B 數學 CoT 原生先驗跳層已完成封存 `registered-v2/test`（6,101 題）雙尺度八臂終測、`4B-v4-ScaleMax`（`86,636` 題）未見公開競賽集（`Minerva 1,624` + `OlympiadBench 2,673` + `AMC 2023`）雙軌終測、**四檔嵌套跳層（`dyn20_24_28_32`：`20/24/28/32L`）同權重深度階梯與 RTX 4090 `160` 題 `batch=1` 計時／尾延遲拆解**，以及同權重五臂反事實路由證偽。[Qwen3.5 數學 CoT 原生跳層報告](docs/qwen35-native-skip-math-cot.md) · [4B 自蒸餾與 ZeRO-1 吞吐](docs/qwen35-4b-self-distill.md) · [MI250 訓練吞吐與算子對齊](docs/diamondhill-training-throughput.md)
 

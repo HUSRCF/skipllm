@@ -86,6 +86,42 @@ SKIPLLM_RUN="screen-quickstart-$(date -u +%Y%m%dt%H%M%Sz)"
 | Qwen3.5-0.8B + FLA 蒸餾 | 線上教師與離線 Top-64 快取要分開報告。數學 CoT 一併記錄輸入位置/s 和有效監督 token/s。從先導文件找模型、環境、快取格式及重跑入口。[蒸餾入口與快取](qwen35-reader-pilot.md#離線-cot-蒸餾) |
 | Qwen3.5-4B Registered-v2 SFT | DiamondHill 模型在 `/media/PM4500/skipllm/models/Qwen3.5-4B`。使用文字權重、BF16、ZeRO-1 及分路 Tail 作參照。`qwen-tail-packed-long` 是 64 步配對，完整合併 Tail 為 **4,200 輸入位置/s**，分路 **4,161**。數學交錯 CE 高 **0.00504 nats**，FineWeb CE 高 **0.00006 nats**，保留兩臂讀數。[64 步稽核](../results/diamondhill-perf/rocm/qwen35-4b-self-distill/sft-profile/tripled-tail/dp4-long/summary.json) |
 | 4B 權重梯度排程 | `qwen-deferred-sft-projections-copy-down` 單 GCD 重播，數學快 **1.06%–1.20%**，FineWeb 快 **2.99%–3.10%**。四卡用 `qwen-deferred-math-dp4` 驗證數學 `no_sync` 累積，最後一個 FineWeb 微批沿用原反向並觸發 DDP 歸約。第 1、4 步的歸約梯度、更新後參數與 AdamW 分片均逐位元一致。[單 GCD 與四卡稽核](../results/diamondhill-perf/rocm/qwen35-4b-self-distill/sft-profile/deferred-projections/) |
+| Qwen3.5-9B 自蒸餾 | HIP 0–3。正式 SFT 用 `--pipelined-adamw-gib 9` 啟用雙緩衝，可加 `--zero-allgather` 啟用分片梯度裁切與權重同步。4,096 上下文可加 `--fused-9b-sft` 與成對詞表反向旗標，正式入口短測達 2,460 輸入位置／秒。[四卡配置與接續](qwen35-9b-dp4.md#正式-sft-與接續) · [4,096 算子旗標](qwen35-9b-dp4.md#4096-算子組合) |
+
+### 9B 4,096 上下文接手配方
+
+在 DiamondHill 的 SkipLLM 程式目錄執行，使用 `gemma4-cpu` 的 ROCm PyTorch、FLA 0.6.0 和本機 9B BF16 權重。下列配方每個全域更新含 64 個數學樣本及 8 列長度 4,096 的 FineWeb 重播，每卡每微批各取一列。資料清單使用 `context=4096`、`row_width=4097`，最後一個 token 用於右移標籤。先確認 HIP 0–3 的計算程序與顯存占用，再由訓練入口取得共享鎖。[正式入口](../qwen_native_skip_sft.py) · [4,096 資料口徑](qwen35-9b-dp4.md#4096-上下文壓測)
+
+```bash
+root=/media/PM4500/skipllm
+base="$root/results/qwen35-9b-native-probe-20261206"
+data=/media/P4501/skipllm-runs/qwen35-9b-context4096-20261207ak/data/4096
+out=$(mktemp -d /media/P4501/skipllm-runs/qwen35-9b-handoff.XXXXXX)
+py=/home/pc/anaconda3/envs/gemma4-cpu/bin/python
+export PYTHONPATH="$PWD:$base/code:$root/qwen35-reader-pilot/deps/fla-0.6.0:$root"
+
+"$py" qwen_native_skip_sft.py launch --rocm --devices 0 1 2 3 --mode dyn20_32 \
+  --model "$root/models/Qwen3.5-9B" --data "$data" --out "$out" \
+  --context 4096 --epochs 1 --max-steps 8 --benchmark-warmup 2 --benchmark-eval \
+  --batch-math 1 --math-micro-per-step 16 --batch-fineweb 1 --replay-micro-per-step 2 \
+  --bf16-zero --zero-allgather --pipelined-adamw-gib 9 --retain-grad-buckets \
+  --layer-checkpoint-threshold 1024 --fla-conv-backward --chunk 128 \
+  --retain-math-vocab-projection --retain-replay-vocab-rows 4096 \
+  --precompute-token-indices --precompute-batch-counts --reuse-oracle-kl \
+  --fused-replay-vocab-gradient --paired-replay-vocab-gradient \
+  --paired-replay-vocab-input-gradient --fused-9b-sft \
+  --router-mask-warmup 1 --inter-kl-weight 0.2 --warmup-steps 2 \
+  --lr 1.5e-5 --lr-min 1.5e-6 --seed 3417 --eval-batch 1 --eval-every 100 --log-every 1 \
+  --gemm-table "$base/dp4-sft-gemm-20261206i/scan/tuned.csv"
+```
+
+以 `design.json` 核對深度、資料與旗標，用 `benchmark.json` 同時讀輸入位置和有效監督 token 的吞吐。正式入口的八步配對在後六步達 **2,460 輸入位置／秒**，峰值保留 **60.07 GiB／GCD**。獨立長題壓測包含 64 個滿 4,096 位置的樣本，峰值 **60.73 GiB／GCD**。新卷積核心留在探針，整步只多 **0.40%**，落在跨輪波動內。[正式入口配對](../results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/bm/summary.json) · [卷積配對](../results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/bo/conv-training-summary.json)
+
+正式存檔時改用正式訓練步數及 `--resume-every`，並移除兩個跑分旗標。中斷後用相同設定和輸出目錄重啟，入口從 `resume/latest.json` 載入最近通過讀回校驗的世代。9B 的完整復原點約 **125.47 GB**，P4501 至少要容納新舊兩代與輸出權重。重疊寫入和 SHA-256 的配對為 **323.4 → 315.7 秒**，五個檔案雜湊一致。從第 3 步接續到第 5 步，完整模型和四份 AdamW 狀態與不中斷的對照逐位元一致。[存檔與接續細節](qwen35-9b-dp4.md#復原點直接寫入與平行校驗)
+
+上面指令測的是 9B DP4 SFT。單 GCD 與 4090 的相對吞吐請用表中的同工作量 FineWeb 配對。恢復任何遠端輪次前，以原本的輸出目錄查程序和終態，再決定是否重啟。保留日誌、程式、資料清單和小型摘要供複驗。
+
+### 4B 跑分紀錄回收
 
 以上一次 4B 長配對為例，可用現有標籤重讀結果。`--collect` 匯出日誌與數值報表，接著用 `sft-stress-audit.py` 比對輸入／監督量、首步梯度與優化器雜湊，以及留出結果。`exit=0` 表示程式跑完，數值是否逐位元一致要看 `summary.json` 的 `audit` 欄位。
 

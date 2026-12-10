@@ -58,7 +58,7 @@ def _ensure_isolated_single_gpu():
         pp = f"{FLA_RUNTIME}:{prev_pp}" if prev_pp else str(FLA_RUNTIME)
         env = dict(
             os.environ,
-            CUDA_VISIBLE_DEVICES=chosen_idx,
+            CUDA_VISIBLE_DEVICES=chosen_uuid,
             OMP_NUM_THREADS="1",
             PYTHONPATH=pp,
             PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
@@ -80,7 +80,7 @@ _ensure_isolated_single_gpu()
 import numpy as np
 import torch
 from torch.nn import functional as F
-from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
+from transformers import AutoTokenizer
 
 import qwen_math_cot_v2 as math_verifier
 from native_reader_qwen35_pilot import (
@@ -101,20 +101,22 @@ from qwen_math_cot_eval import (
 )
 from qwen_math_cot_sft import ce_only_terms
 from qwen_math_cot_v2 import install_latex_parser, read_jsonl, sanitize_inline_breaks, verify_completions
-from qwen_native_skip import NativeSkipLM, run_layer_range
+from qwen_native_skip import NativeSkipLM, load_native_skip_parts, run_layer_range
 from qwen_native_skip_sft import collate_math_with_prompt_mask
 from teacher_rollouts import digest, numeric_stats, write_jsonl
 
 
+EVAL_MODES = ("dynamic-full", "dynamic-short", "dynamic-online", "static18", "static24", "native24", "native32")
+
+
+def text_hidden_size(model):
+    config = json.loads((Path(model) / "config.json").read_text())
+    return config.get("text_config", config)["hidden_size"]
+
+
 def load_native_skip_ckpt(base_model_path, ckpt_path, device):
     is_hf_directory = Path(ckpt_path).is_dir()
-    source = Qwen3_5ForConditionalGeneration.from_pretrained(
-        ckpt_path if is_hf_directory else base_model_path,
-        local_files_only=True,
-        dtype=torch.bfloat16,
-        attn_implementation="sdpa",
-    ).eval()
-    text_backbone = source.model.language_model.requires_grad_(False)
+    text_backbone, head = load_native_skip_parts(ckpt_path if is_hf_directory else base_model_path, text_only=True)
     kernel = configure_delta_kernel(text_backbone, "native")
     if kernel != "fla.ops.gated_delta_rule.chunk":
         raise RuntimeError(f"Expected FLA chunk kernel, got {kernel}")
@@ -127,8 +129,7 @@ def load_native_skip_ckpt(base_model_path, ckpt_path, device):
             arch_mode = "native24"
         else:
             raise ValueError(f"Unsupported HF directory layer count {n_layers} in {ckpt_path}")
-        model = NativeSkipLM(text_backbone, mode=arch_mode, route_writer_grad=False)
-        del source
+        model = NativeSkipLM(text_backbone, mode=arch_mode, lm_head=head, route_writer_grad=False)
     else:
         ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True, mmap=True)
         design = ckpt.get("design", {})
@@ -141,9 +142,10 @@ def load_native_skip_ckpt(base_model_path, ckpt_path, device):
         else:
             raise ValueError(f"Unrecognized checkpoint design in {ckpt_path}: {design}")
 
-        model = NativeSkipLM(text_backbone, mode=arch_mode, route_writer_grad=False)
+        if "lm_head.weight" not in sd and not design.get("independent_lm_head"):
+            head = None
+        model = NativeSkipLM(text_backbone, mode=arch_mode, lm_head=head, route_writer_grad=False)
         model.load_state_dict(sd)
-        del ckpt, source
     param_dtype = torch.bfloat16 if sum(p.numel() for p in model.parameters()) > 2_000_000_000 else torch.float32
     return model.eval().requires_grad_(False).to(device=device, dtype=param_dtype), kernel, arch_mode
 
@@ -164,7 +166,7 @@ def checkpoint_revision(path):
 @torch.inference_mode()
 def collect_native_router_dataset(dynamic_model, examples, context, chunk, device, batch_size=4):
     dynamic_model.eval()
-    weight = dynamic_model.embed_weight
+    weight = dynamic_model.output_weight
     feats_list, joint_list, kl_list, ce_deep_list, ce_short_list = [], [], [], [], []
 
     for start in range(0, len(examples), batch_size):
@@ -215,7 +217,7 @@ def collect_native_router_dataset(dynamic_model, examples, context, chunk, devic
 
 @torch.inference_mode()
 def eval_interleaved_subval_ce(dynamic_model, probe_head, subval_examples, tau, context, chunk, device, batch_size=4):
-    weight = dynamic_model.embed_weight
+    weight = dynamic_model.output_weight
     ce_sum = 0.0
     n_valid = 0
     deep_dec = 0
@@ -243,6 +245,11 @@ def eval_interleaved_subval_ce(dynamic_model, probe_head, subval_examples, tau, 
 
 
 def run_fit_probes(a):
+    batch_size = getattr(a, "eval_batch", None)
+    if batch_size is None:
+        batch_size = 1 if text_hidden_size(a.model) >= 4096 else 4
+    if batch_size < 1:
+        raise ValueError("--eval-batch must be positive")
     device = torch.device("cuda", 0)
     torch.cuda.set_device(device)
     dyn, _, arch_mode = load_native_skip_ckpt(a.model, a.dynamic_ckpt, device)
@@ -254,15 +261,16 @@ def run_fit_probes(a):
     fit_examples = [train_groups[int(i)][0] for i in chosen_idx]
 
     fit_x, fit_joint, fit_kl, fit_ced, fit_ces = collect_native_router_dataset(
-        dyn, fit_examples, a.context, 512, device
+        dyn, fit_examples, a.context, 512, device, batch_size=batch_size
     )
     val_x, val_joint, val_kl, val_ced, val_ces = collect_native_router_dataset(
-        dyn, subval_examples, a.context, 512, device
+        dyn, subval_examples, a.context, 512, device, batch_size=batch_size
     )
 
     # Also compute exact full-deep and prefill24+decode-short CE across all subval supervised tokens
-    full_deep_ce, _ = eval_interleaved_subval_ce(dyn, None, subval_examples, -1e9, a.context, 512, device)
-    full_short_ce, _ = eval_interleaved_subval_ce(dyn, None, subval_examples, 1e9, a.context, 512, device)
+    eval_args = (a.context, 512, device)
+    full_deep_ce, _ = eval_interleaved_subval_ce(dyn, None, subval_examples, -1e9, *eval_args, batch_size=batch_size)
+    full_short_ce, _ = eval_interleaved_subval_ce(dyn, None, subval_examples, 1e9, *eval_args, batch_size=batch_size)
 
     a.out.mkdir(parents=True, exist_ok=True)
     probes_dir = a.out / "probes"
@@ -299,7 +307,7 @@ def run_fit_probes(a):
         sp_ce = float(np.corrcoef(rs, rce)[0, 1]) if rs.std() > 0 and rce.std() > 0 else 0.0
         tau = float(np.quantile(sc, 1.0 - a.target_deep_rate))
         inter_ce, realized_rate = eval_interleaved_subval_ce(
-            dyn, pr_mod, subval_examples, tau, a.context, 512, device
+            dyn, pr_mod, subval_examples, tau, *eval_args, batch_size=batch_size
         )
         eval_table[name] = {
             "spearman_kl": round(sp_kl, 5),
@@ -396,13 +404,13 @@ def greedy_decode_native(model, eval_mode, prompt_ids, max_new_tokens, device, *
                 token = logits[:, -1].argmax(-1, keepdim=True)
                 tid = int(token.item())
                 emitted.append(tid)
-                decode_routes.append(0 if eval_mode == "static18" else int(go_deep))
+                decode_routes.append(0 if eval_mode in ("static18", "static24") else int(go_deep))
                 if tid in STOP_SET:
                     break
         torch.cuda.synchronize(device)
         t_end = time.perf_counter()
 
-    first_route = 0 if eval_mode == "static18" else 1
+    first_route = 0 if eval_mode in ("static18", "static24") else 1
     routes = [first_route, *decode_routes]
     return {
         "token_ids": emitted,
@@ -812,6 +820,11 @@ def run_timing(a):
         raise ValueError("pilot-prompts.jsonl SHA256 mismatch")
     all_prompts = read_jsonl(prompt_file)
     panel = select_stratified_timing_prompts(all_prompts, a.num_prompts, seed=a.seed)
+    if not panel:
+        raise ValueError("The timing panel is empty")
+    block_size = getattr(a, "timing_block_size", 8)
+    if block_size < 1:
+        raise ValueError("--timing-block-size must be positive")
 
     tok = AutoTokenizer.from_pretrained(a.model, local_files_only=True)
     panel_pids = [
@@ -832,8 +845,10 @@ def run_timing(a):
     torch.cuda.set_device(device)
     check_timing_gpu()
 
-    dyn, kernel, dyn_arch = load_native_skip_ckpt(a.model, a.dynamic_ckpt, device)
-    st18, _, st18_arch = load_native_skip_ckpt(a.model, a.static18_ckpt, device)
+    staged = text_hidden_size(a.model) >= 4096
+    load_device = torch.device("cpu") if staged else device
+    dyn, kernel, dyn_arch = load_native_skip_ckpt(a.model, a.dynamic_ckpt, load_device)
+    st18, _, st18_arch = load_native_skip_ckpt(a.model, a.static18_ckpt, load_device)
     short_depth = dyn.short_depth
     full_depth = float(dyn.full_depth)
     static_depth = float(st18.short_depth)
@@ -842,69 +857,81 @@ def run_timing(a):
 
     if a.probe_file is not None:
         width = dyn.route[0].in_features
-        dyn.route = load_probe_head(width, a.probe_file, device)
+        dyn.route = load_probe_head(width, a.probe_file, load_device)
 
     arms = {
-        static_name: (st18, "static18", None),
+        static_name: (st18, static_name, None),
         "dynamic-online": (dyn, "dynamic-online", a.threshold),
     }
     if a.threshold_alt is not None:
         arms["dynamic-online-d32"] = (dyn, "dynamic-online", a.threshold_alt)
     arms["dynamic-full"] = (dyn, "dynamic-full", None)
     if not a.skip_native_arm:
-        nat24, _, _ = load_native_skip_ckpt(a.model, a.native24_ckpt, device)
+        nat24, _, _ = load_native_skip_ckpt(a.model, a.native24_ckpt, load_device)
         native_name = "native32" if nat24.full_depth == 32 else "native24"
-        arms[native_name] = (nat24, "native24", None)
-
-    for w_pids in panel_pids[:2]:
-        for m_obj, m_mode, m_th in arms.values():
-            greedy_decode_native(m_obj, m_mode, w_pids, min(32, a.max_tokens), device, threshold=m_th)
-    torch.cuda.synchronize(device)
-    check_timing_gpu()
+        arms[native_name] = (nat24, native_name, None)
 
     rng = np.random.default_rng(a.seed)
     arm_names = list(arms)
     records = {name: [] for name in arm_names}
 
-    for p_idx, (row, pids) in enumerate(zip(panel, panel_pids, strict=True)):
+    def warm(names):
+        for w_pids in panel_pids[:2]:
+            for name in names:
+                model, mode, threshold = arms[name]
+                greedy_decode_native(model, mode, w_pids, min(32, a.max_tokens), device, threshold=threshold)
+        torch.cuda.synchronize(device)
         check_timing_gpu()
-        for name in rng.permutation(arm_names):
-            m_obj, m_mode, m_th = arms[name]
-            res = greedy_decode_native(m_obj, m_mode, pids, a.max_tokens, device, threshold=m_th)
-            tids = res["token_ids"]
-            stopped = bool(tids and tids[-1] in STOP_SET)
-            n_gen = len(tids)
-            dec_r = res["decode_routes"]
-            n_dec = len(dec_r)
-            n_deep_dec = sum(dec_r)
-            mean_l = (
-                static_depth
-                if name == static_name
-                else full_depth
-                if name in ("native24", "native32", "dynamic-full")
-                else short_depth + span * (n_deep_dec / max(n_dec, 1))
-            )
-            records[name].append(
-                {
-                    "id": row["id"],
-                    "dataset": row["dataset"],
-                    "category": row["category"],
-                    "level": row.get("level"),
-                    "prompt_tokens": len(pids),
-                    "generated_tokens": n_gen,
-                    "truncated": not stopped,
-                    "decode_steps": n_dec,
-                    "decode_deep_steps": n_deep_dec,
-                    "decode_mean_layers": round(mean_l, 3),
-                    "prefill_ms": round(res["prefill_ms"], 3),
-                    "decode_ms": round(res["decode_ms"], 3),
-                    "total_ms": round(res["total_ms"], 3),
-                    "ms_per_token": round(res["total_ms"] / max(n_gen, 1), 3),
-                    "decode_ms_per_token": round(res["decode_ms"] / max(n_dec, 1), 3),
-                }
-            )
-        if (p_idx + 1) % 16 == 0 or p_idx + 1 == len(panel):
-            print(f"[timing] completed {p_idx + 1}/{len(panel)} interleaved problems", flush=True)
+
+    def record(name, row, pids):
+        model, mode, threshold = arms[name]
+        res = greedy_decode_native(model, mode, pids, a.max_tokens, device, threshold=threshold)
+        tids = res["token_ids"]
+        n_gen = len(tids)
+        n_dec = len(res["decode_routes"])
+        n_deep_dec = sum(res["decode_routes"])
+        mean_l = (static_depth if name == static_name else full_depth
+                  if name in ("native24", "native32", "dynamic-full")
+                  else short_depth + span * (n_deep_dec / max(n_dec, 1)))
+        records[name].append({
+            "id": row["id"], "dataset": row["dataset"], "category": row["category"], "level": row.get("level"),
+            "prompt_tokens": len(pids), "generated_tokens": n_gen, "truncated": not (tids and tids[-1] in STOP_SET),
+            "decode_steps": n_dec, "decode_deep_steps": n_deep_dec, "decode_mean_layers": round(mean_l, 3),
+            "prefill_ms": round(res["prefill_ms"], 3), "decode_ms": round(res["decode_ms"], 3),
+            "total_ms": round(res["total_ms"], 3), "ms_per_token": round(res["total_ms"] / max(n_gen, 1), 3),
+            "decode_ms_per_token": round(res["decode_ms"] / max(n_dec, 1), 3),
+        })
+
+    prompts = list(zip(panel, panel_pids, strict=True))
+    if staged:
+        names_by_model = {}
+        for name, (model, _, _) in arms.items():
+            names_by_model.setdefault(model, []).append(name)
+        groups = list(names_by_model.items())
+        for start in range(0, len(prompts), block_size):
+            block = prompts[start:start + block_size]
+            for index in rng.permutation(len(groups)):
+                model, names = groups[index]
+                check_timing_gpu()
+                model.to(device)
+                try:
+                    warm(names)
+                    for row, pids in block:
+                        check_timing_gpu()
+                        for name in rng.permutation(names):
+                            record(name, row, pids)
+                finally:
+                    model.to("cpu")
+                    torch.cuda.empty_cache()
+            print(f"[timing] completed {start + len(block)}/{len(panel)} problems in randomized model blocks", flush=True)
+    else:
+        warm(arm_names)
+        for p_idx, (row, pids) in enumerate(prompts):
+            check_timing_gpu()
+            for name in rng.permutation(arm_names):
+                record(name, row, pids)
+            if (p_idx + 1) % 16 == 0 or p_idx + 1 == len(panel):
+                print(f"[timing] completed {p_idx + 1}/{len(panel)} interleaved problems", flush=True)
     check_timing_gpu()
 
     summary_arms = {}
@@ -956,7 +983,7 @@ def run_timing(a):
                 "per_token_speedup_x": round(r_stat["overall_ms_per_token"] / dyn_on["overall_ms_per_token"], 4),
                 "decode_per_token_speedup_x": round(
                     r_stat["decode_only_ms_per_token"] / dyn_on["decode_only_ms_per_token"], 4
-                ),
+                ) if dyn_on["decode_only_ms_per_token"] > 0 else None,
                 "per_problem_speedup_x": round(r_stat["mean_ms_per_problem"] / dyn_on["mean_ms_per_problem"], 4),
                 "per_problem_delta_ms": round(dyn_on["mean_ms_per_problem"] - r_stat["mean_ms_per_problem"], 2),
             }
@@ -974,10 +1001,13 @@ def run_timing(a):
         "threshold_alt": a.threshold_alt,
         "probe_file": str(a.probe_file) if a.probe_file else "joint",
         "num_problems": len(panel),
+        "timing_schedule": "randomized_model_blocks" if staged else "randomized_per_problem",
         "arms": summary_arms,
         "speedups": speedups,
         "per_problem_trials": records,
     }
+    if staged:
+        out_data["timing_block_size"] = block_size
     a.out.parent.mkdir(parents=True, exist_ok=True)
     write_json(a.out, out_data)
     print(json.dumps({"arms": summary_arms, "speedups": speedups}, indent=2), flush=True)
@@ -993,8 +1023,11 @@ def run_build_report(a):
 
     for name in a.modes:
         mdir = a.eval_root / name
-        if name == "native24" and not mdir.exists() and a.existing_native24_dir and a.existing_native24_dir.is_dir():
-            mdir = a.existing_native24_dir
+        explicit = getattr(a, f"existing_{name}_dir", None) if name in ("native24", "native32") else None
+        if not mdir.exists() and explicit is not None:
+            if not explicit.is_dir():
+                raise ValueError(f"Native baseline directory does not exist: {explicit}")
+            mdir = explicit
         cached_report = mdir / "mode-report.json"
         cached_audit = mdir / "audit.jsonl"
         if not getattr(a, "rescore", False) and cached_report.is_file() and cached_audit.is_file():
@@ -1094,16 +1127,14 @@ def run_decode_mode(a):
     """Spawn `len(devices) * workers_per_gpu` parallel shard-decode workers with VRAM headroom check."""
     from qwen_math_cot_rollout import reserve_cards
 
-    leases = []
-    if not a.allow_stack:
-        _, _, leases = reserve_cards(len(a.devices), a.devices)
-
     free_map = _query_free_mib(a.devices)
-    per_worker_mib = 10500 if ("4b" in str(a.model).lower()) else 4100
+    width = text_hidden_size(a.model)
+    per_worker_mib = 19500 if width >= 4096 else (10500 if width >= 2560 else 4100)
+    workers_per_gpu = min(a.workers_per_gpu, 1) if width >= 4096 else a.workers_per_gpu
     slot_devices = []
     for dev in a.devices:
         max_fit = max(0, (free_map[dev] - 2048) // per_worker_mib)
-        k_dev = min(a.workers_per_gpu, max_fit)
+        k_dev = min(workers_per_gpu, max_fit)
         if k_dev <= 0:
             raise RuntimeError(f"GPU {dev} only has {free_map[dev]} MiB free; cannot safely stack worker without OOM")
         slot_devices.extend([dev] * k_dev)
@@ -1116,11 +1147,17 @@ def run_decode_mode(a):
         flush=True,
     )
     procs = []
+    leases = []
     try:
+        if a.allow_stack:
+            uuids = gpu_uuids(a.devices)
+        else:
+            _, uuids, leases = reserve_cards(len(a.devices), a.devices)
+        visible = dict(zip(a.devices, uuids, strict=True))
         for s_idx, dev in enumerate(slot_devices):
             env = dict(
                 os.environ,
-                CUDA_VISIBLE_DEVICES=str(dev),
+                CUDA_VISIBLE_DEVICES=visible[dev],
                 OMP_NUM_THREADS="1",
                 PYTHONPATH=pp,
                 PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
@@ -1207,6 +1244,7 @@ def main():
     fp.add_argument("--context", type=int, default=1024)
     fp.add_argument("--fit-questions", type=int, default=1024)
     fp.add_argument("--epochs", type=int, default=4)
+    fp.add_argument("--eval-batch", type=int, help="Evaluation batch size (defaults to 1 for 9B, otherwise 4)")
     fp.add_argument("--target-deep-rate", type=float, default=0.30)
     fp.add_argument("--devices", type=int, nargs="+", default=[0, 1, 2, 3, 4, 5, 6, 7])
     fp.set_defaults(run=run_fit_probes)
@@ -1218,7 +1256,7 @@ def main():
     sd.add_argument(
         "--mode",
         required=True,
-        choices=("dynamic-full", "dynamic-short", "dynamic-online", "static18", "native24"),
+        choices=EVAL_MODES,
     )
     sd.add_argument("--ckpt", type=Path, required=True)
     sd.add_argument("--probe-file", type=Path)
@@ -1239,7 +1277,7 @@ def main():
     dm.add_argument(
         "--mode",
         required=True,
-        choices=("dynamic-full", "dynamic-short", "dynamic-online", "static18", "native24"),
+        choices=EVAL_MODES,
     )
     dm.add_argument("--ckpt", type=Path, required=True)
     dm.add_argument("--probe-file", type=Path)
@@ -1275,6 +1313,7 @@ def main():
     tm.add_argument("--threshold-alt", type=float)
     tm.add_argument("--skip-native-arm", action="store_true")
     tm.add_argument("--num-prompts", type=int, default=48)
+    tm.add_argument("--timing-block-size", type=int, default=8, help="Problem block size for models staged on the CPU")
     tm.add_argument("--max-tokens", type=int, default=384)
     tm.add_argument("--seed", type=int, default=719)
     tm.add_argument("--devices", type=int, nargs="+", default=[0, 1, 2, 3, 4, 5, 6, 7])
@@ -1295,6 +1334,7 @@ def main():
         type=Path,
         default=None,
     )
+    br.add_argument("--existing-native32-dir", type=Path)
     br.set_defaults(run=run_build_report)
 
     args = p.parse_args()

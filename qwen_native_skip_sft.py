@@ -22,7 +22,6 @@ import torch.distributed as dist
 from torch.nn import functional as F
 from torch.nn.parallel import DistributedDataParallel
 from torch.utils.checkpoint import checkpoint
-from transformers import Qwen3_5ForConditionalGeneration
 
 from native_reader_qwen35_pilot import (
     FP32MasterAdamW,
@@ -31,7 +30,6 @@ from native_reader_qwen35_pilot import (
     clip_bf16_grad_norm,
     configure_delta_kernel,
     configure_fla_convolution,
-    load_text_teacher,
     stock_forward_fla_backward,
     write_json,
 )
@@ -49,10 +47,30 @@ from qwen_math_cot_sft import (
     short_kl_from_logits,
     soft_route_loss,
 )
-from qwen_native_skip import NATIVE_DYNAMIC_PRESETS, STATIC_PRESETS, NativeSkipLM, route_slot_count
+from qwen_native_skip import NATIVE_DYNAMIC_PRESETS, STATIC_PRESETS, NativeSkipLM, load_native_skip_parts, route_slot_count
+from teacher_rollouts import digest
 
 
 ALL_MODES = ("native24", "native32", *STATIC_PRESETS, *NATIVE_DYNAMIC_PRESETS)
+
+
+def ce_from_projection(logits, gold):
+    return F.cross_entropy(logits.float(), gold, reduction="none")
+
+
+def deep_from_projection(logits, gold):
+    return deep_ce_targets_from_logits(logits.float(), gold)
+
+
+def short_from_projection(logits, indices, target_logp, gold):
+    return short_kl_from_logits(logits.float(), indices, target_logp, gold)
+
+
+PROJECTED_VOCAB_LOSSES = {
+    ce_only_terms: ce_from_projection,
+    deep_ce_and_targets: deep_from_projection,
+    short_kl_terms: short_from_projection,
+}
 
 
 def save_eval_weights(out, raw_model, step, val, design, *, best, final, keep_step):
@@ -188,10 +206,26 @@ def forward_loss_native_skip(
         valid_idx, decode_positions = token_indices
     gold_valid = labels.reshape(-1).index_select(0, valid_idx)
     n_valid = int(gold_valid.numel())
-    weight = raw_model.embed_weight
+    weight = raw_model.output_weight
     dual = raw_model.is_dynamic
     distill_inter = dual and training and is_math_batch and inter_kl_weight > 0.0
     checkpoint_vocab = training and getattr(raw_model, "checkpoint_vocab", True)
+    retain_projection = is_math_batch and n_valid <= 512 and getattr(raw_model, "retain_math_vocab_projection", False)
+    retain_replay_rows = 0 if is_math_batch else getattr(raw_model, "retain_replay_vocab_rows", 0)
+    compact_vocab_losses = getattr(raw_model, "compact_vocab_losses", None)
+    replay_project = None
+    paired_input_project = None
+    paired_input = False
+    if (checkpoint_vocab and dual and not is_math_batch and use_router_for_interleave
+            and 0 < n_valid == labels.numel() <= retain_replay_rows and n_valid % chunk == 0
+            and getattr(raw_model, "fused_replay_vocab_gradient", False)):
+        paired_input = getattr(raw_model, "paired_replay_vocab_input_gradient", False)
+        if not paired_input:
+            from qwen_replay_vocab import replay_vocabulary_projector
+
+            replay_project = replay_vocabulary_projector(
+                weight, paired=getattr(raw_model, "paired_replay_vocab_gradient", False),
+            )
     decode_in_valid = (~prompt_mask.reshape(-1).index_select(0, valid_idx)
                        if dual and decode_positions is None else None)
 
@@ -200,12 +234,27 @@ def forward_loss_native_skip(
             return values.index_select(0, decode_positions)
         return values.masked_select(decode_in_valid)
 
+    def project_terms(loss, hidden, *args, offset, path=None):
+        if not checkpoint_vocab:
+            return loss(hidden, weight, *args)
+        if retain_projection or offset + hidden.size(0) <= retain_replay_rows:
+            if paired_input_project is not None:
+                logits = paired_input_project(path, offset, hidden.size(0))
+            elif replay_project is not None:
+                logits = replay_project(hidden)
+            else:
+                logits = F.linear(hidden, weight)
+            if compact_vocab_losses is not None and logits.dtype == torch.bfloat16 and logits.is_contiguous():
+                return compact_vocab_losses[loss](logits, *args)
+            return checkpoint(PROJECTED_VOCAB_LOSSES[loss], logits, *args, use_reentrant=False)
+        return checkpoint(loss, hidden, weight, *args, use_reentrant=False)
+
     auto_cfg = (
         {
             "labels": labels,
             "deep_rate": route_deep_rate,
             "use_router": use_router_for_interleave,
-            "noise_std": 0.15,
+            "noise_std": 0.15 if training else 0.0,
             "chunk": chunk,
             "router_noise": router_noise,
         }
@@ -225,15 +274,8 @@ def forward_loss_native_skip(
             for offset in range(0, n_valid, chunk):
                 sl = slice(offset, offset + chunk)
                 gold = gold_valid[sl]
-                if checkpoint_vocab:
-                    ce_d, top_ids, target_logp = checkpoint(
-                        deep_ce_and_targets, deep_valid[sl], weight, gold, use_reentrant=False)
-                    ce_s, kl_s = checkpoint(
-                        short_kl_terms, short_valid[sl], weight, top_ids, target_logp, gold,
-                        use_reentrant=False)
-                else:
-                    ce_d, top_ids, target_logp = deep_ce_and_targets(deep_valid[sl], weight, gold)
-                    ce_s, kl_s = short_kl_terms(short_valid[sl], weight, top_ids, target_logp, gold)
+                ce_d, top_ids, target_logp = project_terms(deep_ce_and_targets, deep_valid[sl], gold, offset=offset)
+                ce_s, kl_s = project_terms(short_kl_terms, short_valid[sl], top_ids, target_logp, gold, offset=offset)
                 targets = (top_ids, target_logp) if distill_inter else ()
                 prepared.append((ce_d, ce_s, kl_s, *targets))
             return select_decode(torch.cat([terms[2].detach() for terms in prepared]))
@@ -260,6 +302,13 @@ def forward_loss_native_skip(
             if not prepared:
                 short_valid = short.reshape(-1, short.shape[-1]).index_select(0, valid_idx)
             inter_valid = inter.reshape(-1, inter.shape[-1]).index_select(0, valid_idx)
+            if paired_input:
+                from qwen_replay_vocab import paired_input_replay_vocabulary_projector
+
+                paired_input_project = paired_input_replay_vocabulary_projector(
+                    weight, (deep_valid, short_valid, inter_valid),
+                    paired_forward=compact_vocab_losses is not None,
+                )
             ce_deep_parts = []
             ce_short_parts = []
             kl_short_parts = []
@@ -278,30 +327,18 @@ def forward_loss_native_skip(
                     args = (deep_valid[sl], short_valid[sl], inter_valid[sl], weight, gold)
                     ce_d, ce_i, ce_s, kl_s = (checkpoint(joint_head_terms, *args, use_reentrant=False)
                                              if checkpoint_vocab else joint_head_terms(*args))
-                elif checkpoint_vocab:
-                    ce_d, top_ids, target_logp = checkpoint(
-                        deep_ce_and_targets, deep_valid[sl], weight, gold, use_reentrant=False)
-                    ce_s, kl_s = checkpoint(
-                        short_kl_terms,
-                        short_valid[sl],
-                        weight,
-                        top_ids,
-                        target_logp,
-                        gold,
-                        use_reentrant=False,
-                    )
                 else:
-                    ce_d, top_ids, target_logp = deep_ce_and_targets(deep_valid[sl], weight, gold)
-                    ce_s, kl_s = short_kl_terms(short_valid[sl], weight, top_ids, target_logp, gold)
+                    ce_d, top_ids, target_logp = project_terms(
+                        deep_ce_and_targets, deep_valid[sl], gold, offset=offset, path=0,
+                    )
+                    ce_s, kl_s = project_terms(
+                        short_kl_terms, short_valid[sl], top_ids, target_logp, gold, offset=offset, path=1,
+                    )
                 if distill_inter:
-                    args = (inter_valid[sl], weight, top_ids, target_logp, gold)
-                    ce_i, kl_i = (checkpoint(short_kl_terms, *args, use_reentrant=False)
-                                  if checkpoint_vocab else short_kl_terms(*args))
+                    ce_i, kl_i = project_terms(short_kl_terms, inter_valid[sl], top_ids, target_logp, gold, offset=offset)
                     kl_inter_parts.append(kl_i)
                 elif prepared or not joint_vocab:
-                    args = (inter_valid[sl], weight, gold)
-                    ce_i = (checkpoint(ce_only_terms, *args, use_reentrant=False)
-                            if checkpoint_vocab else ce_only_terms(*args))
+                    ce_i = project_terms(ce_only_terms, inter_valid[sl], gold, offset=offset, path=2)
                 ce_deep_parts.append(ce_d)
                 ce_inter_parts.append(ce_i)
                 ce_short_parts.append(ce_s)
@@ -357,10 +394,7 @@ def forward_loss_native_skip(
         ce_deep_parts = []
         for offset in range(0, n_valid, chunk):
             sl = slice(offset, offset + chunk)
-            if checkpoint_vocab:
-                ce_d = checkpoint(ce_only_terms, deep_valid[sl], weight, gold_valid[sl], use_reentrant=False)
-            else:
-                ce_d = ce_only_terms(deep_valid[sl], weight, gold_valid[sl])
+            ce_d = project_terms(ce_only_terms, deep_valid[sl], gold_valid[sl], offset=offset)
             ce_deep_parts.append(ce_d)
         ce_deep_vec = torch.cat(ce_deep_parts, dim=0)
         zero = torch.zeros((), device=device, dtype=torch.float32)
@@ -417,7 +451,7 @@ def evaluate_subval_native(raw_model, subval_examples, fw_dev_rows, a, device):
     if raw_model.is_dynamic:
         s_arr = np.concatenate(pred_scores)
         tau_subval = float(np.quantile(s_arr, 1.0 - a.route_deep_rate))
-        weight = raw_model.embed_weight
+        weight = raw_model.output_weight
         with torch.autocast("cuda", dtype=torch.bfloat16):
             for start in range(0, len(subval_examples), a.eval_batch):
                 ex_batch = subval_examples[start : start + a.eval_batch]
@@ -468,7 +502,7 @@ def evaluate_subval_native(raw_model, subval_examples, fw_dev_rows, a, device):
     out = {
         "subval_math_tokens": total_math_toks,
         "subval_deep_ce": round(deep_ce_sum / total_math_toks, 6),
-        "fineweb_1024_ce": round(fw_ce_sum / fw_toks, 6),
+        f"fineweb_{a.context}_ce": round(fw_ce_sum / fw_toks, 6),
     }
     if raw_model.is_dynamic:
         kl_arr = np.concatenate(gain_kl)
@@ -494,6 +528,58 @@ def evaluate_subval_native(raw_model, subval_examples, fw_dev_rows, a, device):
     return out
 
 
+def warm_ddp_grad_buckets(student, model, optimizer, device):
+    """Build both DDP bucket layouts before allocating or restoring AdamW state."""
+    tokens = torch.arange(32, 48, device=device).unsqueeze(0)
+    for iteration in range(2):
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            deep, _, _, scores = student(tokens, dual=False)
+            loss = model.logits(deep[:, -1:]).float().square().mean()
+            if scores is not None:
+                loss = loss + scores.float().square().mean()
+        loss.backward()
+        optimizer.zero_grad(set_to_none=iteration == 0)
+    torch.cuda.synchronize(device)
+
+
+def validate_vocab_options(a, *, rocm):
+    if a.paired_replay_vocab_gradient and not a.fused_replay_vocab_gradient:
+        raise ValueError("--paired-replay-vocab-gradient requires --fused-replay-vocab-gradient")
+    if a.paired_replay_vocab_input_gradient and not a.paired_replay_vocab_gradient:
+        raise ValueError("--paired-replay-vocab-input-gradient requires --paired-replay-vocab-gradient")
+    if (a.fused_9b_sft or a.fused_replay_vocab_gradient) and (not rocm or not a.bf16_zero):
+        raise ValueError("Fused 9B SFT kernels require ROCm and --bf16-zero")
+    if a.fused_replay_vocab_gradient and (
+        a.mode != "dyn20_32" or a.seam_only
+        or a.context not in (1024, 2048, 4096) or a.batch_fineweb != 1 or a.chunk != 128
+        or not a.vocab_checkpoint or a.retain_replay_vocab_rows < a.context
+    ):
+        raise ValueError(
+            "--fused-replay-vocab-gradient requires dyn20_32 with a trainable head, "
+            "context 1024/2048/4096, one replay row, 128-token chunks and full replay projection retention"
+        )
+    if a.fused_9b_sft and not 1 <= a.chunk <= 4096:
+        raise ValueError("--fused-9b-sft requires vocabulary chunks of 1 to 4096 tokens")
+
+
+def verify_sft_inputs(a):
+    manifest = json.loads((a.data / "sft-data-manifest.json").read_text())
+    if manifest["context"] != a.context:
+        raise ValueError(f"Prepared SFT context {manifest['context']} != {a.context}")
+    if manifest["row_width"] != a.context + 1:
+        raise ValueError(f"Prepared replay row width must be {a.context + 1}")
+    files = ["math-subval-300.pt", "fineweb-dev-1024.u32", "fineweb-train-1024.u32"]
+    if not (a.seam_only and not a.seam_with_math):
+        files.append("math-train-grouped.pt")
+    checksums = manifest.get("sha256", {})
+    for name in files:
+        path = a.data / name
+        expected = checksums.get(name)
+        if expected is None or digest(path) != expected:
+            raise ValueError(f"Missing or mismatched SFT input SHA256: {path}")
+    return manifest
+
+
 def run_worker(a):
     if a.gsm8k_weight < 1 or a.inter_kl_weight < 0:
         raise ValueError("GSM8K weight must be positive and interleaved KL weight nonnegative")
@@ -504,6 +590,19 @@ def run_worker(a):
     world = int(os.environ.get("WORLD_SIZE", "1"))
     if a.bf16_zero and world < 2:
         raise ValueError("BF16 ZeRO requires at least two ranks")
+    if a.zero_allgather and (not a.bf16_zero or not torch.version.hip):
+        raise ValueError("--zero-allgather requires distributed BF16 ZeRO on ROCm")
+    if a.pipelined_adamw_gib is not None and (
+        not a.bf16_zero or not math.isfinite(a.pipelined_adamw_gib) or a.pipelined_adamw_gib < 0
+    ):
+        raise ValueError("Pipelined AdamW requires BF16 ZeRO and a finite, nonnegative GPU state budget")
+    if a.retain_grad_buckets and not a.bf16_zero:
+        raise ValueError("Retaining DDP gradient buckets requires BF16 ZeRO")
+    if a.retain_replay_vocab_rows < 0:
+        raise ValueError("--retain-replay-vocab-rows must be nonnegative")
+    if a.retain_replay_vocab_rows and a.joint_vocab:
+        raise ValueError("--retain-replay-vocab-rows requires separate vocabulary projections")
+    validate_vocab_options(a, rocm=bool(torch.version.hip))
     if a.fla_conv_backward and not a.bf16_zero:
         raise ValueError("--fla-conv-backward requires BF16 replicas (--bf16-zero)")
     if a.seam_with_math and not a.seam_only:
@@ -512,7 +611,10 @@ def run_worker(a):
         raise ValueError("Resume checkpoints require BF16 ZeRO and a positive interval")
     if a.archive_steps is not None and not a.bf16_zero:
         raise ValueError("BF16 archives require --bf16-zero")
-    if (a.checkpoint_long_middle_only or a.long_middle_checkpoint) and a.mode not in NATIVE_DYNAMIC_PRESETS:
+    if a.mode not in NATIVE_DYNAMIC_PRESETS and (
+        a.checkpoint_long_middle_only or a.long_middle_checkpoint or a.checkpoint_interleaved_by_width
+        or a.checkpoint_interleaved_threshold is not None
+    ):
         raise ValueError("Middle-only checkpointing requires a dynamic student")
     if a.reuse_oracle_kl and (a.mode not in NATIVE_DYNAMIC_PRESETS or a.joint_vocab):
         raise ValueError("Oracle KL reuse needs a dynamic student with separate vocab projections")
@@ -524,12 +626,21 @@ def run_worker(a):
         raise ValueError("Packing online Tail batches requires a dynamic student")
     if a.math_pad_to_multiple < 1:
         raise ValueError("--math-pad-to-multiple must be positive")
+    if a.layer_checkpoint_threshold < 0:
+        raise ValueError("--layer-checkpoint-threshold must be nonnegative")
+    if a.checkpoint_interleaved_threshold is not None and a.checkpoint_interleaved_threshold < 0:
+        raise ValueError("--checkpoint-interleaved-threshold must be nonnegative")
     if a.replay_micro_per_step < 1:
         raise ValueError("--replay-micro-per-step must be positive")
     if a.seam_only and (not a.max_steps or a.pair_equal_writer or a.init_checkpoint):
         raise ValueError("Seam-only expects --max-steps and starts from the base model")
+    manifest = verify_sft_inputs(a)
     device = torch.device("cuda", local)
     torch.cuda.set_device(device)
+    if a.fused_9b_sft or a.fused_replay_vocab_gradient:
+        arch = getattr(torch.cuda.get_device_properties(device), "gcnArchName", "").split(":", 1)[0]
+        if arch != "gfx90a":
+            raise ValueError("Fused 9B SFT kernels currently support gfx90a")
     gemm_table_sha256 = None
     if a.gemm_table is not None:
         if not torch.version.hip:
@@ -544,10 +655,6 @@ def run_worker(a):
     if world > 1:
         options = {"timeout": timedelta(minutes=30)} if a.resume_every else {}
         dist.init_process_group("nccl", device_id=device, **options)
-
-    manifest = json.loads((a.data / "sft-data-manifest.json").read_text())
-    if manifest["context"] != a.context:
-        raise ValueError(f"Prepared SFT context {manifest['context']} != {a.context}")
 
     subval_examples = torch.load(a.data / "math-subval-300.pt", map_location="cpu", weights_only=False)
     row_width = manifest["row_width"]
@@ -605,14 +712,7 @@ def run_worker(a):
     if warmup_steps < 0:
         raise ValueError("--warmup-steps cannot be negative")
 
-    if a.bf16_zero:
-        text_backbone = load_text_teacher(a.model)
-    else:
-        source = Qwen3_5ForConditionalGeneration.from_pretrained(
-            a.model, local_files_only=True, dtype=torch.bfloat16, attn_implementation="sdpa"
-        ).eval()
-        text_backbone = source.model.language_model
-        del source
+    text_backbone, head = load_native_skip_parts(a.model, text_only=a.bf16_zero)
     kernel = configure_delta_kernel(text_backbone, "native")
     if kernel != "fla.ops.gated_delta_rule.chunk":
         raise RuntimeError(f"Expected FLA chunk Gated DeltaNet kernel, got {kernel}")
@@ -620,8 +720,9 @@ def run_worker(a):
     raw_model = NativeSkipLM(
         text_backbone,
         mode=a.mode,
+        lm_head=head,
         route_writer_grad=True,
-        long_seq_ckpt_threshold=640,
+        long_seq_ckpt_threshold=a.layer_checkpoint_threshold,
     )
     dtype = torch.bfloat16 if a.bf16_zero else torch.float32
     raw_model.requires_grad_(True)
@@ -637,10 +738,34 @@ def run_worker(a):
     original_convs = (configure_fla_convolution(raw_model, implementation=stock_forward_fla_backward)
                       if a.fla_conv_backward else ())
     raw_model.checkpoint_vocab = a.vocab_checkpoint
+    raw_model.retain_math_vocab_projection = a.retain_math_vocab_projection
+    raw_model.retain_replay_vocab_rows = a.retain_replay_vocab_rows
+    if a.fused_9b_sft or a.fused_replay_vocab_gradient:
+        from qwen_replay_vocab import VOCABULARY, WIDTH
+
+        weight = raw_model.output_weight
+        if raw_model.lm_head is None or weight.shape != (VOCABULARY, WIDTH) or not weight.is_contiguous():
+            raise ValueError("Fused 9B SFT kernels require the independent Qwen3.5-9B output head")
+    raw_model.fused_replay_vocab_gradient = a.fused_replay_vocab_gradient
+    raw_model.paired_replay_vocab_gradient = a.paired_replay_vocab_gradient
+    raw_model.paired_replay_vocab_input_gradient = a.paired_replay_vocab_input_gradient
+    if a.fused_9b_sft:
+        from qwen9b_sft_operators import CompactGroupedKL, CompactHardCE, install_decoder_kernels
+
+        install_decoder_kernels(raw_model)
+        raw_model.compact_vocab_losses = {
+            deep_ce_and_targets: lambda logits, gold: CompactHardCE.apply(logits, gold, True),
+            ce_only_terms: lambda logits, gold: CompactHardCE.apply(logits, gold, False),
+            short_kl_terms: lambda logits, ids, target, gold: CompactGroupedKL.apply(
+                logits, ids.contiguous(), target.contiguous(), gold.contiguous(),
+            ),
+        }
     raw_model.joint_vocab = a.joint_vocab
     raw_model.reuse_oracle_kl = a.reuse_oracle_kl
     raw_model.prefetch_route_width = a.prefetch_route_width
     raw_model.online_tail_mode = a.online_tail_mode
+    raw_model.checkpoint_interleaved_by_width = a.checkpoint_interleaved_by_width
+    raw_model.checkpoint_interleaved_threshold = a.checkpoint_interleaved_threshold
     if a.checkpoint_long_middle_only or a.long_middle_checkpoint:
         if a.long_middle_checkpoint != "none":
             raw_model.checkpoint_middle_threshold = raw_model.long_seq_ckpt_threshold
@@ -650,10 +775,19 @@ def run_worker(a):
     groups = adamw_decay_groups(trainable, a.weight_decay)
     optimizer_options = dict(lr=a.lr, betas=(0.9, 0.95))
     if a.bf16_zero:
-        from torch.distributed.optim import ZeroRedundancyOptimizer
+        if a.zero_allgather:
+            from qwen_zero import AllGatherZeroRedundancyOptimizer as zero_optimizer
+        else:
+            from torch.distributed.optim import ZeroRedundancyOptimizer as zero_optimizer
 
-        opt = ZeroRedundancyOptimizer(groups, optimizer_class=FP32MasterAdamW,
-                                      parameters_as_bucket_view=True, **optimizer_options)
+        optimizer_class = FP32MasterAdamW
+        if a.pipelined_adamw_gib is not None:
+            from qwen_tiled_adamw import PipelinedTiledGPUAdamW
+
+            optimizer_class = PipelinedTiledGPUAdamW
+            optimizer_options.update(resident_gib=a.pipelined_adamw_gib, pinned_state=True)
+        opt = zero_optimizer(groups, optimizer_class=optimizer_class, parameters_as_bucket_view=True,
+                             **optimizer_options)
     else:
         opt = torch.optim.AdamW(groups, fused=True, **optimizer_options)
 
@@ -665,8 +799,15 @@ def run_worker(a):
             broadcast_buffers=False,
             gradient_as_bucket_view=True,
         )
+        if a.retain_grad_buckets:
+            warm_ddp_grad_buckets(student, raw_model, opt, device)
+            if rank == 0:
+                print(f"DDP gradient buckets ready ({torch.cuda.memory_allocated(device) / 2**30:.2f} GiB allocated)",
+                      flush=True)
 
     math_weight = 0.0 if replay_only else a.math_weight
+    math_route_mix = math_weight if a.seam_with_math else 1.0
+    replay_route_mix = 1.0 - math_weight
     design = {
         "scheme": "scheme_a_native_skip",
         "mode": a.mode,
@@ -723,8 +864,24 @@ def run_worker(a):
     }
     if a.long_middle_checkpoint:
         design["long_middle_checkpoint"] = a.long_middle_checkpoint
+    if a.checkpoint_interleaved_by_width:
+        design["checkpoint_interleaved_by_width"] = True
+    if a.checkpoint_interleaved_threshold is not None:
+        design["checkpoint_interleaved_threshold"] = a.checkpoint_interleaved_threshold
     if a.precompute_token_indices:
         design["precompute_token_indices"] = True
+    if a.pipelined_adamw_gib is not None:
+        design["pipelined_adamw_gib"] = a.pipelined_adamw_gib
+    if a.retain_grad_buckets:
+        design["retain_grad_buckets"] = True
+    if a.retain_math_vocab_projection:
+        design["retain_math_vocab_projection"] = True
+    if a.retain_replay_vocab_rows:
+        design["retain_replay_vocab_rows"] = a.retain_replay_vocab_rows
+    if a.layer_checkpoint_threshold != 640:
+        design["layer_checkpoint_threshold"] = a.layer_checkpoint_threshold
+    if raw_model.lm_head is not None:
+        design["independent_lm_head"] = True
     if a.prefetch_route_width:
         design["prefetch_route_width"] = True
     if a.cache_math_batches:
@@ -752,6 +909,22 @@ def run_worker(a):
                                               sort_keys=True).encode()).hexdigest()
         recovery = SFTRecovery(a.out, signature, rank, world, device)
         resumed = recovery.restore(raw_model, opt, mask_rng)
+
+    if a.fused_replay_vocab_gradient:
+        design["fused_replay_vocab_gradient"] = True
+    if a.paired_replay_vocab_gradient:
+        design["paired_replay_vocab_gradient"] = True
+    if a.paired_replay_vocab_input_gradient:
+        design["paired_replay_vocab_input_gradient"] = True
+    if a.fused_9b_sft:
+        design["fused_9b_sft"] = True
+    if a.zero_allgather:
+        # The transport and ownership-based clip leave the checkpoint partition and math intact.
+        design["zero_parameter_sync"] = "all-gather" if opt.uses_parameter_allgather else "broadcast"
+        design["zero_sharded_clip"] = True
+        if rank == 0:
+            print(f"ZeRO parameter sync: {design['zero_parameter_sync']}, sharded gradient clipping enabled",
+                  flush=True)
 
     best_score = math.inf
     best_step = 0
@@ -828,7 +1001,7 @@ def run_worker(a):
         lr_now = cosine_lr(step, total_steps, warmup_steps, a.lr, a.lr_min)
         for group in opt.param_groups:
             group["lr"] = lr_now
-        opt.zero_grad(set_to_none=True)
+        opt.zero_grad(set_to_none=not a.retain_grad_buckets)
 
         base_m = (step - 1) * math_micros
         end_m = base_m + math_micros
@@ -907,14 +1080,14 @@ def run_worker(a):
                     )
                     scaled = tok_loss_sum * math_token_scale
                     if raw_model.is_dynamic:
-                        scaled = scaled + (a.route_weight / math_micros) * r_loss
+                        scaled = scaled + (a.route_weight * math_route_mix / math_micros) * r_loss
                     scaled.backward()
                     step_math_deep_sum += st["deep_ce_sum"]
                     if raw_model.is_dynamic:
                         step_math_inter_sum += st["inter_ce_sum"]
                         step_math_short_sum += st["short_ce_sum"]
                         step_math_kl_sum += st["short_kl_sum"]
-                        step_route_sum += st["route_loss"] / math_micros
+                        step_route_sum += math_route_mix * st["route_loss"] / math_micros
                         if a.inter_kl_weight > 0:
                             step_inter_kl_sum += st["inter_kl_sum"]
                             step_inter_kl_tokens += st["inter_kl_tokens"]
@@ -963,20 +1136,23 @@ def run_worker(a):
                     token_indices=fw_token_indices,
                     active_width=fw_active_width,
                 )
-                route_term = a.route_weight * fw_route if a.seam_only else fw_route
-                loss = (1.0 - math_weight) * (fw_loss_sum / n_valid) + route_term
+                route_term = a.route_weight * replay_route_mix * fw_route if a.seam_only else fw_route
+                loss = replay_route_mix * (fw_loss_sum / n_valid) + route_term
                 (loss / replay_count if replay_count > 1 else loss).backward()
                 fw_local_valid += n_valid
                 fw_ce_sum = fw_st["deep_ce_sum"] if fw_ce_sum is None else fw_ce_sum + fw_st["deep_ce_sum"]
                 if a.seam_only and raw_model.is_dynamic:
-                    step_route_sum += fw_st["route_loss"] / replay_count
+                    step_route_sum += replay_route_mix * fw_st["route_loss"] / replay_count
         cum_fw_supervised += fw_local_valid * world
         if timed_start is not None:
             timed_input += fw_local_valid + sum(batch[0].numel() for batch in local_math_batches)
             timed_supervised += local_math_valid + fw_local_valid
 
-        grad_norm = (clip_bf16_grad_norm(student.parameters(), 1.) if a.bf16_zero
-                     else torch.nn.utils.clip_grad_norm_(student.parameters(), 1.))
+        if a.zero_allgather:
+            grad_norm = opt.clip_grad_norm_(student.parameters(), 1.)
+        else:
+            grad_norm = (clip_bf16_grad_norm(student.parameters(), 1.) if a.bf16_zero
+                         else torch.nn.utils.clip_grad_norm_(student.parameters(), 1.))
         if not torch.isfinite(grad_norm).item():
             raise FloatingPointError(f"Non-finite gradient norm at step {step} on {a.mode}")
         opt.step()
@@ -1010,9 +1186,9 @@ def run_worker(a):
                     "memory_gib": round(torch.cuda.max_memory_reserved() / (2**30), 2),
                 }
                 if replay_only:
-                    row["preadapt_replay_1024_ce"] = round(fw_ce, 5)
+                    row[f"preadapt_replay_{a.context}_ce"] = round(fw_ce, 5)
                 else:
-                    row["fineweb_1024_ce"] = round(fw_ce, 5)
+                    row[f"fineweb_{a.context}_ce"] = round(fw_ce, 5)
                     row["math_deep_ce"] = round(float(metrics_vec[0].item()) / global_math_tok, 5)
                 if raw_model.is_dynamic:
                     row["route_loss"] = round(float(metrics_vec[4].item()) / world, 5)
@@ -1124,17 +1300,33 @@ def run_worker(a):
 
 
 def run_launch(a):
-    indices, uuids, leases = reserve_cards(len(a.devices), a.devices)
+    if a.zero_allgather and (not a.rocm or not a.bf16_zero or len(a.devices) < 2):
+        raise ValueError("--zero-allgather requires --rocm, --bf16-zero and multiple devices")
+    validate_vocab_options(a, rocm=a.rocm)
+    verify_sft_inputs(a)
+    code_sha = os.environ.get("SKIPLLM_CODE_MANIFEST_SHA256")
+    if code_sha:
+        directory = Path(__file__).resolve().parent
+        manifest = directory / "SHA256SUMS"
+        if digest(manifest) != code_sha:
+            raise ValueError(f"Wrong code manifest SHA256: {manifest}")
+        subprocess.run(["sha256sum", "--check", "--strict", "--quiet", manifest.name], cwd=directory, check=True)
+    indices, uuids, leases = reserve_cards(len(a.devices), a.devices, rocm=a.rocm)
     try:
         prev_pp = os.environ.get("PYTHONPATH", "")
         pp = f"{FLA_RUNTIME}:{prev_pp}" if prev_pp else str(FLA_RUNTIME)
         env = dict(
             os.environ,
-            CUDA_VISIBLE_DEVICES=",".join(indices),
             OMP_NUM_THREADS="1",
             PYTHONPATH=pp,
             PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
         )
+        if a.rocm:
+            env.pop("CUDA_VISIBLE_DEVICES", None)
+            env.pop("HIP_VISIBLE_DEVICES", None)
+            env["ROCR_VISIBLE_DEVICES"] = ",".join(indices)
+        else:
+            env["CUDA_VISIBLE_DEVICES"] = ",".join(uuids)
         torchrun_bin = Path(sys.executable).with_name("torchrun")
         cmd = [
             str(torchrun_bin),
@@ -1190,6 +1382,8 @@ def run_launch(a):
             str(a.chunk),
             "--eval-every",
             str(a.eval_every),
+            "--eval-batch",
+            str(a.eval_batch),
             "--log-every",
             str(a.log_every),
             "--seed",
@@ -1215,6 +1409,26 @@ def run_launch(a):
             cmd.extend(["--replay-micro-per-step", str(a.replay_micro_per_step)])
         if a.bf16_zero:
             cmd.append("--bf16-zero")
+        if a.zero_allgather:
+            cmd.append("--zero-allgather")
+        if a.pipelined_adamw_gib is not None:
+            cmd.extend(("--pipelined-adamw-gib", str(a.pipelined_adamw_gib)))
+        if a.retain_grad_buckets:
+            cmd.append("--retain-grad-buckets")
+        if a.retain_math_vocab_projection:
+            cmd.append("--retain-math-vocab-projection")
+        if a.retain_replay_vocab_rows:
+            cmd.extend(("--retain-replay-vocab-rows", str(a.retain_replay_vocab_rows)))
+        if a.fused_replay_vocab_gradient:
+            cmd.append("--fused-replay-vocab-gradient")
+        if a.paired_replay_vocab_gradient:
+            cmd.append("--paired-replay-vocab-gradient")
+        if a.paired_replay_vocab_input_gradient:
+            cmd.append("--paired-replay-vocab-input-gradient")
+        if a.fused_9b_sft:
+            cmd.append("--fused-9b-sft")
+        if a.layer_checkpoint_threshold != 640:
+            cmd.extend(("--layer-checkpoint-threshold", str(a.layer_checkpoint_threshold)))
         if a.fla_conv_backward:
             cmd.append("--fla-conv-backward")
         if not a.vocab_checkpoint:
@@ -1241,6 +1455,10 @@ def run_launch(a):
             cmd.append("--checkpoint-long-middle-only")
         if a.long_middle_checkpoint:
             cmd.extend(["--long-middle-checkpoint", a.long_middle_checkpoint])
+        if a.checkpoint_interleaved_by_width:
+            cmd.append("--checkpoint-interleaved-by-width")
+        if a.checkpoint_interleaved_threshold is not None:
+            cmd.extend(("--checkpoint-interleaved-threshold", str(a.checkpoint_interleaved_threshold)))
         if a.benchmark_warmup is not None:
             cmd.extend(["--benchmark-warmup", str(a.benchmark_warmup)])
         if a.benchmark_eval:
@@ -1273,6 +1491,26 @@ def add_worker_args(p):
     p.add_argument("--stop-after-step", type=int, help="Exit after this recovery checkpoint for a restart check")
     p.add_argument("--init-checkpoint", type=Path, help="Load student weights before creating a fresh optimizer")
     p.add_argument("--bf16-zero", action="store_true", help="BF16 replicas and sharded FP32 AdamW")
+    p.add_argument("--zero-allgather", action="store_true",
+                   help="Use one all-gather for balanced BF16 ZeRO shards on ROCm and clip owned gradients")
+    p.add_argument("--pipelined-adamw-gib", type=float,
+                   help="Enable double-buffered AdamW and keep this many GiB of FP32 state on each GPU")
+    p.add_argument("--retain-grad-buckets", action="store_true",
+                   help="Build DDP gradient buckets before allocating AdamW state and retain their views")
+    p.add_argument("--retain-math-vocab-projection", action="store_true",
+                   help="Retain the BF16 vocabulary projection on math microbatches with at most 512 labels")
+    p.add_argument("--retain-replay-vocab-rows", type=int, default=0,
+                   help="Retain complete BF16 replay projection chunks within this row budget per loss")
+    p.add_argument("--fused-replay-vocab-gradient", action="store_true",
+                   help="Fuse ordered 9B BF16 weight-gradient accumulation on gfx90a replay")
+    p.add_argument("--paired-replay-vocab-gradient", action="store_true",
+                   help="Fuse two consecutive replay gradient additions in the same kernel")
+    p.add_argument("--paired-replay-vocab-input-gradient", action="store_true",
+                   help="Batch two replay input-gradient GEMMs against the same vocabulary weight")
+    p.add_argument("--fused-9b-sft", action="store_true",
+                   help="Use fused RMSNorm, SwiGLU and compact losses, with paired forwards when enabled")
+    p.add_argument("--layer-checkpoint-threshold", type=int, default=640,
+                   help="Checkpoint transformer layers on sequences longer than this threshold")
     p.add_argument("--fla-conv-backward", action="store_true",
                    help="Keep PyTorch Conv1d forward and use FLA's linear convolution backward")
     p.add_argument("--vocab-checkpoint", action=argparse.BooleanOptionalAction, default=True)
@@ -1293,6 +1531,10 @@ def add_worker_args(p):
                    help="Recompute only the optional Middle above the long-sequence threshold")
     p.add_argument("--long-middle-checkpoint", choices=("deep-only", "none"),
                    help="Recompute only the full-depth middle, or keep both middle paths in memory")
+    p.add_argument("--checkpoint-interleaved-by-width", action="store_true",
+                   help="Apply the recomputation threshold to the gathered interleaved Middle width")
+    p.add_argument("--checkpoint-interleaved-threshold", type=int,
+                   help="Set a separate recomputation threshold for the rectangular interleaved Middle width")
     p.add_argument("--benchmark-warmup", type=int, help="Time updates after this warmup, without checkpoint exports")
     p.add_argument("--benchmark-eval", action="store_true", help="Evaluate before and after the timed updates")
     p.add_argument("--batch-math", type=int, default=2)
@@ -1329,6 +1571,7 @@ def main():
     ln = sub.add_parser("launch")
     add_worker_args(ln)
     ln.add_argument("--devices", type=int, nargs="+", default=[0, 1, 2])
+    ln.add_argument("--rocm", action="store_true", help="Reserve and expose HIP devices")
     ln.set_defaults(run=run_launch)
 
     wk = sub.add_parser("worker")

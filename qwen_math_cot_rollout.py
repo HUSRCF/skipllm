@@ -1,14 +1,18 @@
 """Run non-thinking vLLM math CoT rollouts (single or sharded) and verify against registered keys."""
 
 import argparse
+import fcntl
+import hashlib
 import json
 import os
+import subprocess
+import tempfile
 import time
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
-from native_reader_gpu_availability import gpu_uuids, reserve_idle, reserve_idle_rocm, rocm_gpu_uuids
+from native_reader_gpu_availability import gpu_uuids, reserve_idle, reserve_idle_rocm, rocm_gpu_cards
 from teacher_rollouts import digest, numeric_stats, write_jsonl
 
 
@@ -17,6 +21,7 @@ def read_jsonl(path):
         return [json.loads(line) for line in f if line.strip()]
 
 STOP_TOKEN_IDS = (248044, 248046)
+SAMPLE_COUNTS = {"greedy": 1, "sample1": 1, "sample2": 2, "sample4": 4}
 COMPACT_TEACHER_SYSTEM = (
     "Output only compact mathematical steps, one short equation or deduction per line. "
     "Do not write introductory sentences, Markdown headings, bullet lists, or $$ display blocks. "
@@ -25,11 +30,12 @@ COMPACT_TEACHER_SYSTEM = (
 
 
 def reserve_cards(count, devices, *, rocm=False):
-    uuids = rocm_gpu_uuids(devices) if rocm else gpu_uuids(devices)
+    cards = rocm_gpu_cards(devices) if rocm else None
+    uuids = tuple(card["uuid"] for card in cards) if cards is not None else gpu_uuids(devices)
     indices, chosen, leases = [], [], []
     try:
-        for idx, uuid in zip(devices, uuids, strict=True):
-            res = reserve_idle_rocm(idx, uuid) if rocm else reserve_idle((uuid,))
+        for offset, (idx, uuid) in enumerate(zip(devices, uuids, strict=True)):
+            res = reserve_idle_rocm(cards[offset]["gpu"], uuid) if cards is not None else reserve_idle((uuid,))
             if res is not None:
                 indices.append(str(idx))
                 chosen.append(res[0])
@@ -43,6 +49,33 @@ def reserve_cards(count, devices, *, rocm=False):
     for lease in leases:
         lease.close()
     raise RuntimeError(f"Requested {count} idle GPUs from {devices}, found {len(indices)}")
+
+
+def reserve_shared_cards(devices, utilization):
+    uuids = gpu_uuids(devices)
+    leases = []
+    try:
+        for uuid in uuids:
+            lease = (Path(tempfile.gettempdir()) / f"skipllm-{os.getuid()}-{uuid}.lock").open("a")
+            leases.append(lease)
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        memory = subprocess.check_output(
+            ["nvidia-smi", "-i", ",".join(uuids), "--query-gpu=uuid,memory.total,memory.free",
+             "--format=csv,noheader,nounits"], text=True, timeout=15,
+        )
+        cards = {uuid: (int(total), int(free)) for uuid, total, free in
+                 (line.split(", ") for line in memory.splitlines())}
+        if set(cards) != set(uuids):
+            raise RuntimeError("Could not read shared-card GPU memory")
+        for uuid, (total, free) in cards.items():
+            if free < total * utilization + 2560:
+                raise RuntimeError(f"Shared GPU {uuid} has {free} MiB free and cannot fit the rollout plus 2560 MiB headroom")
+        print(f"Shared GPU free MiB before startup: {[cards[uuid][1] for uuid in uuids]}", flush=True)
+        return list(map(str, devices)), list(uuids), leases
+    except BaseException:
+        for lease in leases:
+            lease.close()
+        raise
 
 
 def detailed_report(prompts, raw_rows, audit_rows, verified_rows):
@@ -162,6 +195,60 @@ def part_out_dir(a, part):
     return a.out / part if len(a.partitions) > 1 else a.out
 
 
+def generate_raw_batches(llm, tokenizer, prompts, inputs, sp, mode_dir, a):
+    from experiment import write_json
+    from qwen_math_cot_v2 import sanitize_inline_breaks
+
+    size = a.generation_batch_size or len(prompts)
+    batch_dir = mode_dir / "batches"
+    rows, seconds = [], 0.0
+    if a.generation_batch_size:
+        batch_dir.mkdir(exist_ok=True)
+    for start in range(0, len(prompts), size):
+        batch = prompts[start:start + size]
+        batch_inputs = inputs[start:start + size]
+        if a.generation_batch_size:
+            file = batch_dir / f"batch-{start:06d}.jsonl"
+            meta = file.with_suffix(".meta.json")
+            recipe = json.dumps([str(a.model.resolve()), batch_inputs, sp.n, sp.max_tokens, sp.temperature,
+                                 sp.top_p, sp.seed], separators=(",", ":")).encode()
+            fingerprint = hashlib.sha256(recipe).hexdigest()
+            if a.reuse_raw and meta.is_file():
+                record = json.loads(meta.read_text())
+                if record["recipe_sha256"] != fingerprint or record["raw_sha256"] != digest(file):
+                    raise ValueError(f"Saved generation batch differs from the active recipe: {file}")
+                saved = read_jsonl(file)
+                if [(row["id"], row["sample"]) for row in saved] != [(row["id"], slot) for row in batch for slot in range(sp.n)]:
+                    raise ValueError(f"Saved generation batch has unexpected question IDs: {file}")
+                rows.extend(saved)
+                seconds += record["generation_seconds"]
+                continue
+        begin = time.monotonic()
+        outputs = llm.generate(batch_inputs, sampling_params=sp)
+        elapsed = time.monotonic() - begin
+        sampled = []
+        for row, output in zip(batch, outputs, strict=True):
+            if len(output.outputs) != sp.n:
+                raise RuntimeError(f"Expected {sp.n} draws for {row['id']}")
+            for slot, comp in enumerate(output.outputs):
+                tids = list(comp.token_ids)
+                body = tids[:-1] if comp.finish_reason == "stop" and tids and tids[-1] in STOP_TOKEN_IDS else tids
+                sampled.append({"id": row["id"], "sample": slot,
+                                "text": sanitize_inline_breaks(tokenizer.decode(body, skip_special_tokens=False)),
+                                "finish_reason": comp.finish_reason, "completion_tokens": len(tids)})
+        rows.extend(sampled)
+        seconds += elapsed
+        if a.generation_batch_size:
+            temporary = file.with_suffix(".part")
+            write_jsonl(temporary, sampled)
+            temporary.replace(file)
+            write_json(meta, {"recipe_sha256": fingerprint, "raw_sha256": digest(file),
+                              "questions": len(batch), "samples": len(sampled), "generation_seconds": elapsed,
+                              "generated_tokens": sum(row["completion_tokens"] for row in sampled)})
+            print(f"Saved {start + len(batch)}/{len(prompts)} questions", flush=True)
+    return rows, seconds
+
+
 def run_generate(a):
     plan = json.loads((a.data / "plan.json").read_text())
     work = {}
@@ -176,7 +263,7 @@ def run_generate(a):
         p_out = part_out_dir(a, part)
         pending = []
         for mode in modes_for_partition(a, part):
-            expected_count = len(prompts) * (1 if mode == "greedy" else 4)
+            expected_count = len(prompts) * SAMPLE_COUNTS[mode]
             m_dir = p_out / mode if a.num_shards == 1 else p_out / mode / f"shard-{a.shard_index}-of-{a.num_shards}"
             raw_path = m_dir / "raw.jsonl"
             if a.reuse_raw and raw_path.is_file() and len(read_jsonl(raw_path)) == expected_count:
@@ -191,12 +278,15 @@ def run_generate(a):
     load_sec = 0.0
     try:
         if need_gpu:
-            indices, uuids, leases = reserve_cards(a.tp, a.devices, rocm=a.rocm)
+            if a.shared_gpus:
+                indices, uuids, leases = reserve_shared_cards(a.devices, a.gpu_memory_utilization)
+            else:
+                indices, uuids, leases = reserve_cards(a.tp, a.devices, rocm=a.rocm)
             visibility = "ROCR_VISIBLE_DEVICES" if a.rocm else "CUDA_VISIBLE_DEVICES"
             os.environ[visibility] = ",".join(indices)
 
         from experiment import write_json
-        from qwen_math_cot_v2 import install_latex_parser, sanitize_inline_breaks, verify_completions
+        from qwen_math_cot_v2 import install_latex_parser, verify_completions
         from transformers import AutoTokenizer
 
         install_latex_parser()
@@ -271,7 +361,7 @@ def run_generate(a):
                         )
                         if mode == "greedy"
                         else SamplingParams(
-                            n=4,
+                            n=SAMPLE_COUNTS[mode],
                             temperature=a.temperature,
                             top_p=a.top_p,
                             seed=a.seed,
@@ -281,30 +371,10 @@ def run_generate(a):
                             include_stop_str_in_output=False,
                         )
                     )
-                    gen_start = time.monotonic()
-                    outputs = llm.generate(vllm_inputs, sampling_params=sp)
-                    gen_sec = time.monotonic() - gen_start
-
-                    raw_rows = []
-                    for row, out in zip(prompts, outputs, strict=True):
-                        for sample_idx, comp in enumerate(out.outputs):
-                            tids = list(comp.token_ids)
-                            body_ids = (
-                                tids[:-1]
-                                if comp.finish_reason == "stop" and tids and tids[-1] in STOP_TOKEN_IDS
-                                else tids
-                            )
-                            text = sanitize_inline_breaks(tok.decode(body_ids, skip_special_tokens=False))
-                            raw_rows.append(
-                                {
-                                    "id": row["id"],
-                                    "sample": sample_idx,
-                                    "text": text,
-                                    "finish_reason": comp.finish_reason,
-                                    "completion_tokens": len(tids),
-                                }
-                            )
-                    write_jsonl(raw_path, raw_rows)
+                    raw_rows, gen_sec = generate_raw_batches(llm, tok, prompts, vllm_inputs, sp, mode_dir, a)
+                    raw_temporary = raw_path.with_suffix(".part")
+                    write_jsonl(raw_temporary, raw_rows)
+                    raw_temporary.replace(raw_path)
                     tok_sum = sum(r["completion_tokens"] for r in raw_rows)
                     write_json(
                         mode_dir / "shard-meta.json",
@@ -315,6 +385,7 @@ def run_generate(a):
                             "num_shards": a.num_shards,
                             "prompts": len(prompts),
                             "traces": len(raw_rows),
+                            "raw_sha256": digest(raw_path),
                             "generated_tokens": tok_sum,
                             "engine_load_seconds": round(load_sec, 3),
                             "generation_seconds": round(gen_sec, 3),
@@ -332,7 +403,7 @@ def run_generate(a):
                     raw_rows = read_jsonl(raw_path)
                     print(f"[{part}/{mode}] reusing existing {len(raw_rows)} traces from {raw_path}", flush=True)
 
-                if a.num_shards == 1:
+                if a.num_shards == 1 and not a.raw_only:
                     total_gen_tokens = sum(r["completion_tokens"] for r in raw_rows)
                     verify_completions(
                         SimpleNamespace(
@@ -394,7 +465,7 @@ def run_merge(a):
                 meta_file = sdir / "shard-meta.json"
                 if meta_file.is_file():
                     shard_metas.append(json.loads(meta_file.read_text()))
-            expected = len(all_prompts) * (1 if mode == "greedy" else 4)
+            expected = len(all_prompts) * SAMPLE_COUNTS[mode]
             if len(merged_rows) != expected:
                 raise ValueError(f"Expected {expected} merged rows for {part}/{mode}, got {len(merged_rows)}")
             merged_rows.sort(key=lambda r: (order[r["id"]], r["sample"]))
@@ -445,6 +516,7 @@ def main():
     p.add_argument("--tp", type=int, default=2)
     p.add_argument("--devices", type=int, nargs="+")
     p.add_argument("--rocm", action="store_true", help="Reserve AMD GPUs with amd-smi. Pass physical indices with --devices.")
+    p.add_argument("--shared-gpus", action="store_true", help="Use explicitly selected CUDA devices with a conservative memory cap")
     p.add_argument("--enforce-eager", action="store_true")
     p.add_argument("--max-num-seqs", type=int)
     p.add_argument("--max-num-batched-tokens", type=int)
@@ -452,16 +524,23 @@ def main():
     p.add_argument("--max-model-len", type=int, default=2048)
     p.add_argument("--gpu-memory-utilization", type=float, default=0.88)
     p.add_argument("--teacher-style", choices=("default", "compact"), default="compact")
-    p.add_argument("--modes", nargs="+", choices=("greedy", "sample4"), default=["sample4"])
-    p.add_argument("--pilot-modes", nargs="+", choices=("greedy", "sample4"))
-    p.add_argument("--train-modes", nargs="+", choices=("greedy", "sample4"))
+    p.add_argument("--modes", nargs="+", choices=SAMPLE_COUNTS, default=["sample4"])
+    p.add_argument("--pilot-modes", nargs="+", choices=SAMPLE_COUNTS)
+    p.add_argument("--train-modes", nargs="+", choices=SAMPLE_COUNTS)
     p.add_argument("--temperature", type=float, default=0.7)
     p.add_argument("--top-p", type=float, default=0.95)
     p.add_argument("--seed", type=int, default=379)
     p.add_argument("--shard-index", type=int, default=0)
     p.add_argument("--num-shards", type=int, default=1)
+    p.add_argument("--raw-only", action="store_true", help="Leave scoring to the caller's verifier")
+    p.add_argument("--generation-batch-size", type=int, help="Write resumable batches of this many questions")
     p.add_argument("--reuse-raw", action="store_true", help="Reuse existing raw.jsonl if complete")
     a = p.parse_args()
+    if a.shared_gpus and (a.rocm or not a.enforce_eager or a.gpu_memory_utilization > 0.50
+                          or a.devices is None or len(a.devices) != a.tp or len(set(a.devices)) != a.tp):
+        p.error("Shared GPUs require explicit CUDA devices, eager mode and at most 0.50 GPU memory utilization")
+    if a.generation_batch_size is not None and a.generation_batch_size < 1:
+        p.error("Generation batch size must be positive")
     if a.devices is None:
         a.devices = [0] if a.rocm else list(range(8))
     if not a.partitions:

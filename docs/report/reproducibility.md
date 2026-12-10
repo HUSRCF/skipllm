@@ -24,6 +24,8 @@ python3 docs/report/plot-results.py
 | 原生跳層訓練 | [模型](../../qwen_native_skip.py)、[SFT](../../qwen_native_skip_sft.py) | 靜態、全深和動態 microbatch 同序，固定短／深切點及 loss |
 | 原生自由生成 | [評測入口](../../qwen_native_skip_eval.py)、[v3 封存](../../qwen_v3_final_eval.py) | prompt 及 key SHA、cap、checkpoint、路由門檻、判分器版本 |
 | 四檔 | [凍結代碼](../../results/qwen35-4b-multiskip-v4-20261206/code/qwen_native_multiskip.py)、[終點診斷](../../results/qwen35-4b-multiskip-v4-20261206/diagnostics/evaluate-terminal.py) | 同權重與獨立權重區分、三門檻、估計與實測走深率 |
+| 程式碼與理科採樣 | [Code 採樣](../../qwen_code_rollout.py)、[沙箱判分](../../qwen_code_verify.py)、[跨機分片](../../qwen_code_cluster.py)、[STEM 採樣](../../qwen_webinstruct_rollout.py)、[STEM 核驗](../../qwen_webinstruct_verify.py) | callable／標準 I/O 測例介面、單位與符號等價、三重 SHA256 收據 |
+| 9B `gfx90a` 算子與存盤 | [融合算子](../../qwen9b_sft_operators.py)、[成對詞表梯度](../../qwen_replay_vocab.py)、[分塊 AdamW](../../qwen_tiled_adamw.py)、[ZeRO 同步](../../qwen_zero.py)、[滾動存盤](../../qwen_sft_resume.py) | 4096 上下文、雙緩衝 FP32 狀態搬移、原地 all-gather 與讀回雜湊校驗 |
 | 9B 最終資料流 | [分割](evidence/9b-data-split.json)、[已 token 化 manifest](evidence/9b-data-tokenized.json) | 197,500 份合格軌跡、4097 個資料欄位含右移位置、各域等題級配置 |
 
 Science／Code 的標準預處理包含指定單位、答案型別確認、數學格式歸一、測例入口及參考解重跑。依 train 資料保留題目和通過軌跡。在數學生成的輸入、completion 邊界使用分別 tokenization，連接後只對回答正文與終止 token 計算標籤；跨題 pack 若啟用則以正確 seq lengths 和隔離卷積取得同樣的歷史。 [訓練資料系譜](methods-and-data.md)

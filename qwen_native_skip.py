@@ -1,6 +1,7 @@
 """Scheme A: Native Qwen3.5-0.8B middle-skip dual-path + Gather-Scatter interleaved training & cached decode."""
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -64,12 +65,13 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
-from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
+from transformers import AutoTokenizer, Qwen3_5Config, Qwen3_5ForConditionalGeneration
 from transformers.cache_utils import DynamicCache
 
 from native_reader_qwen35_pilot import (
     configure_delta_kernel,
     grouped_log_probs,
+    load_text_teacher,
     supports_packed_delta,
     teacher_terms,
     write_json,
@@ -155,6 +157,7 @@ class NativeSkipLM(nn.Module):
         text_model,
         mode="dyn15_24",
         *,
+        lm_head=None,
         route_writer_grad=True,
         long_seq_ckpt_threshold=640,
     ):
@@ -162,6 +165,9 @@ class NativeSkipLM(nn.Module):
         self.mode = mode
         self.config = text_model.config
         self.embed_tokens = text_model.embed_tokens
+        if lm_head is not None and lm_head.weight.shape != self.embed_tokens.weight.shape:
+            raise ValueError("The output head must match the embedding vocabulary and hidden width")
+        self.lm_head = lm_head if lm_head is not None and lm_head.weight is not self.embed_tokens.weight else None
         self.rotary_emb = text_model.rotary_emb
         self.norm = text_model.norm
         self.route_writer_grad = route_writer_grad
@@ -176,6 +182,8 @@ class NativeSkipLM(nn.Module):
         self.checkpoint_middle = False
         self.checkpoint_middle_threshold = float("inf")
         self.checkpoint_interleaved_middle = True
+        self.checkpoint_interleaved_by_width = False
+        self.checkpoint_interleaved_threshold = None
 
         all_layers = list(text_model.layers)
         if mode in ("native24", "native32"):
@@ -221,8 +229,12 @@ class NativeSkipLM(nn.Module):
     def embed_weight(self):
         return self.embed_tokens.weight
 
+    @property
+    def output_weight(self):
+        return self.embed_weight if self.lm_head is None else self.lm_head.weight
+
     def logits(self, hidden):
-        return F.linear(hidden, self.embed_tokens.weight)
+        return F.linear(hidden, self.output_weight)
 
     def make_cache(self):
         return DynamicCache(config=self.config)
@@ -345,7 +357,17 @@ class NativeSkipLM(nn.Module):
         cos_mid = cos_full.gather(1, gather_pos.unsqueeze(-1).expand(-1, -1, rot_dim))
         sin_mid = sin_full.gather(1, gather_pos.unsqueeze(-1).expand(-1, -1, rot_dim))
 
-        use_ckpt = self.training and seq_len > self.long_seq_ckpt_threshold
+        if self.checkpoint_interleaved_threshold is None:
+            checkpoint_width = h_mid_in.size(1) if self.checkpoint_interleaved_by_width else seq_len
+            use_ckpt = (
+                (self.training and checkpoint_width > self.long_seq_ckpt_threshold)
+                or self.should_checkpoint_middle(checkpoint_width, interleaved=True)
+            )
+        else:
+            use_ckpt = (
+                self.training and self.checkpoint_interleaved_middle
+                and (self.checkpoint_middle or h_mid_in.size(1) > self.checkpoint_interleaved_threshold)
+            )
         with torch.no_grad() if self.seam_only else nullcontext():
             h_mid_out = run_layer_range(
                 self.middle,
@@ -353,7 +375,7 @@ class NativeSkipLM(nn.Module):
                 (cos_mid, sin_mid),
                 gather_pos,
                 cache=None,
-                grad_ckpt=use_ckpt or self.should_checkpoint_middle(seq_len, interleaved=True),
+                grad_ckpt=use_ckpt,
             )
         # Zero out padded slots and scatter them into sentinel index `seq_len` so real slots are never overwritten
         h_mid_clean = h_mid_out * valid_k.unsqueeze(-1).to(h_mid_out.dtype)
@@ -439,7 +461,7 @@ class NativeSkipLM(nn.Module):
         labels = cfg["labels"]
         deep_rate = float(cfg["deep_rate"])
         use_router = bool(cfg.get("use_router", False))
-        noise_std = float(cfg.get("noise_std", 0.15))
+        noise_std = float(cfg.get("noise_std", 0.15)) if self.training else 0.0
         chunk = int(cfg.get("chunk", 256))
 
         active_mask = prompt_mask.clone()
@@ -453,20 +475,22 @@ class NativeSkipLM(nn.Module):
 
         if use_router:
             sc_dec = scores.detach().reshape(-1).index_select(0, dec_idx).float()
-            std = sc_dec.std(correction=0).clamp_min(1e-4)
-            noise = cfg.get("router_noise")
-            if noise is None:
-                noise = torch.randn_like(sc_dec)
-            elif noise.shape != sc_dec.shape:
-                raise ValueError("Supplied router noise must match the selected decode positions")
-            metric = sc_dec + noise_std * std * noise
+            metric = sc_dec
+            if noise_std > 0.0:
+                std = sc_dec.std(correction=0).clamp_min(1e-4)
+                noise = cfg.get("router_noise")
+                if noise is None:
+                    noise = torch.randn_like(sc_dec)
+                elif noise.shape != sc_dec.shape:
+                    raise ValueError("Supplied router noise must match the selected decode positions")
+                metric = sc_dec + noise_std * std * noise
         elif oracle_kl is not None:
             metric = oracle_kl.detach()
         else:
             gold_dec = labels.reshape(-1).index_select(0, dec_idx)
             d_dec = h_deep.detach().reshape(-1, h_deep.shape[-1]).index_select(0, dec_idx)
             s_dec = h_short.detach().reshape(-1, h_short.shape[-1]).index_select(0, dec_idx)
-            weight = self.embed_weight
+            weight = self.output_weight
             kl_parts = []
             for off in range(0, n_dec, chunk):
                 sl = slice(off, off + chunk)
@@ -588,17 +612,37 @@ class NativeSkipLM(nn.Module):
         return self.logits(self.norm(h)), go_deep, score
 
 
-def build_native_skip_model(model_path, mode, device, *, dtype=torch.float32, route_writer_grad=True, delta_mode="native"):
+def load_native_skip_parts(model_path, *, text_only=False):
+    if text_only:
+        from safetensors import safe_open
+
+        model_path = Path(model_path)
+        config = Qwen3_5Config.from_pretrained(model_path, local_files_only=True)
+        text_backbone = load_text_teacher(model_path)
+        if config.tie_word_embeddings:
+            return text_backbone, None
+        index = model_path / "model.safetensors.index.json"
+        shard_name = (json.loads(index.read_text())["weight_map"]["lm_head.weight"]
+                      if index.is_file() else "model.safetensors")
+        with safe_open(model_path / shard_name, framework="pt", device="cpu") as shard:
+            weight = shard.get_tensor("lm_head.weight")
+        head = nn.Linear(weight.shape[1], weight.shape[0], bias=False, device="meta", dtype=weight.dtype)
+        head.weight = nn.Parameter(weight)
+        return text_backbone, head
+
     source = Qwen3_5ForConditionalGeneration.from_pretrained(
         model_path,
         local_files_only=True,
         dtype=torch.bfloat16,
         attn_implementation="sdpa",
     ).eval()
-    text_backbone = source.model.language_model
+    return source.model.language_model, source.lm_head
+
+
+def build_native_skip_model(model_path, mode, device, *, dtype=torch.float32, route_writer_grad=True, delta_mode="native"):
+    text_backbone, head = load_native_skip_parts(model_path)
     kernel = configure_delta_kernel(text_backbone, delta_mode)
-    model = NativeSkipLM(text_backbone, mode=mode, route_writer_grad=route_writer_grad)
-    del source
+    model = NativeSkipLM(text_backbone, mode=mode, lm_head=head, route_writer_grad=route_writer_grad)
     return model.to(device=device, dtype=dtype), kernel
 
 

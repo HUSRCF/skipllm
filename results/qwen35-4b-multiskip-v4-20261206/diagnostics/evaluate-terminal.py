@@ -364,11 +364,38 @@ def role_depths(tokenizer, records):
             for role, hist in sorted(counts.items())}
 
 
+def grade_completion(record, prompt, key, matches):
+    from qwen_math_cot_v2 import CONTROLS, FINAL, sanitize_inline_breaks
+
+    completion = sanitize_inline_breaks(record["text"])
+    body, _, last = completion.strip().rpartition("\n")
+    final = FINAL.fullmatch(last.strip())
+    answer = final[1] if final else None
+    if record["finish_reason"] == "length":
+        return "truncated", answer
+    if record["finish_reason"] != "stop" or not body.strip() or not final or "####" in body:
+        return "invalid_final_line", answer
+    if CONTROLS.search(completion):
+        return "chat_control_in_completion", answer
+    signal.alarm(2)
+    try:
+        verdict = matches(answer, key, prompt["messages"][0]["content"])
+        return {True: "correct", False: "wrong_answer", None: "review_final_answer"}[verdict], answer
+    except TimeoutError:
+        return "grader_timeout", answer
+    finally:
+        signal.alarm(0)
+
+
+def grader_timeout(_signum, _frame):
+    raise TimeoutError
+
+
 def score_generation():
     from transformers import AutoTokenizer
 
     from qwen_math_cot_eval import paired_accuracy_comparison
-    from qwen_math_cot_v2 import CONTROLS, FINAL, install_latex_parser, sanitize_inline_breaks
+    from qwen_math_cot_v2 import install_latex_parser
     from v4_evaluation import matches
 
     directory = OUTPUT / "diamondhill"
@@ -396,9 +423,6 @@ def score_generation():
     report = {}
     pooled = defaultdict(dict)
 
-    def grader_timeout(_signum, _frame):
-        raise TimeoutError
-
     previous = signal.signal(signal.SIGALRM, grader_timeout)
     try:
         for panel, n in PANELS.items():
@@ -420,29 +444,11 @@ def score_generation():
                     if (not 0 < len(r["token_ids"]) == r["completion_tokens"] <= CAP
                             or len(r["decode_depths"]) != r["completion_tokens"] - 1):
                         raise ValueError(f"Invalid decode lengths: {panel}/{arm}/{ident}")
-                    completion = sanitize_inline_breaks(r["text"])
-                    body, _, last = completion.strip().rpartition("\n")
-                    final = FINAL.fullmatch(last.strip())
-                    if r["finish_reason"] == "length":
-                        status = "truncated"
-                    elif r["finish_reason"] != "stop" or not body.strip() or not final or "####" in body:
-                        status = "invalid_final_line"
-                    elif CONTROLS.search(completion):
-                        status = "chat_control_in_completion"
-                    else:
-                        signal.alarm(2)
-                        try:
-                            verdict = matches(final[1], keys[ident], prompts[ident]["messages"][0]["content"])
-                            status = {True: "correct", False: "wrong_answer", None: "review_final_answer"}[verdict]
-                        except TimeoutError:
-                            status = "grader_timeout"
-                        finally:
-                            signal.alarm(0)
+                    status, answer = grade_completion(r, prompts[ident], keys[ident], matches)
                     statuses[status] += 1
                     depths.update(r["decode_depths"])
                     pooled[arm][ident] = status == "correct"
-                    audits.append({"arm": arm, "id": ident, "status": status,
-                                   "final_answer": final[1] if final else None})
+                    audits.append({"arm": arm, "id": ident, "status": status, "final_answer": answer})
                 arms[arm] = {
                     "correct": statuses["correct"], "accuracy": statuses["correct"] / n, "statuses": dict(statuses),
                     "completion_tokens_mean": statistics.mean(r["completion_tokens"] for r in records),
