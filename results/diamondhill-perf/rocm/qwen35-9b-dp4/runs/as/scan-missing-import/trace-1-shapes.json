@@ -1,0 +1,264 @@
+{
+  "gemms": [
+    {
+      "op": "aten.mm.default",
+      "left": [
+        128,
+        248320
+      ],
+      "left_stride": [
+        248320,
+        1
+      ],
+      "right": [
+        248320,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "trace_key": "nn_4096_128_248320_ld_4096_248320_4096",
+      "traced_ms": 3762.4638261795044,
+      "calls": 768
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        128,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        248320
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        248320,
+        1
+      ],
+      "trace_key": "tn_248320_128_4096_ld_4096_4096_248320",
+      "traced_ms": 2183.7351248264313,
+      "calls": 768
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        4096,
+        4096
+      ],
+      "left_stride": [
+        1,
+        4096
+      ],
+      "right": [
+        4096,
+        12288
+      ],
+      "right_stride": [
+        12288,
+        1
+      ],
+      "out_stride": [
+        12288,
+        1
+      ],
+      "trace_key": "nt_12288_4096_4096_ld_12288_4096_12288",
+      "traced_ms": 1122.7351899147034,
+      "calls": 320
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        4096,
+        4096
+      ],
+      "left_stride": [
+        1,
+        4096
+      ],
+      "right": [
+        4096,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "trace_key": "nt_4096_4096_4096_ld_4096_4096_4096",
+      "traced_ms": 699.0731463432312,
+      "calls": 560
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        12288,
+        1318
+      ],
+      "left_stride": [
+        1,
+        12288
+      ],
+      "right": [
+        1318,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "trace_key": "nt_4096_12288_1318_ld_4096_12288_4096",
+      "traced_ms": 222.81586360931396,
+      "calls": 192
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        4096,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        1024
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        1024,
+        1
+      ],
+      "trace_key": "tn_1024_4096_4096_ld_4096_4096_1024",
+      "traced_ms": 119.65037575364113,
+      "calls": 320
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        1318,
+        8192
+      ],
+      "left_stride": [
+        8192,
+        1
+      ],
+      "right": [
+        8192,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "trace_key": "nn_4096_1318_8192_ld_4096_8192_4096",
+      "traced_ms": 77.0017249584198,
+      "calls": 96
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        4096,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        32
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        32,
+        1
+      ],
+      "trace_key": "tn_32_4096_4096_ld_4096_4096_32",
+      "traced_ms": 64.3159317560494,
+      "calls": 960
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        1318,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        32
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        32,
+        1
+      ],
+      "trace_key": "tn_32_1318_4096_ld_4096_4096_32",
+      "traced_ms": 14.583096984773874,
+      "calls": 288
+    },
+    {
+      "op": "aten.mm.default",
+      "left": [
+        32,
+        1318
+      ],
+      "left_stride": [
+        1,
+        32
+      ],
+      "right": [
+        1318,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ],
+      "trace_key": "nt_4096_32_1318_ld_4096_32_4096",
+      "traced_ms": 7.32994594797492,
+      "calls": 144
+    }
+  ]
+}

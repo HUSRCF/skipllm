@@ -1,0 +1,155 @@
+{
+  "calls_per_rank": [
+    {
+      "calls": 4896,
+      "graphs": 102,
+      "parameters": 48,
+      "queue_depth": 4
+    },
+    {
+      "calls": 4896,
+      "graphs": 102,
+      "parameters": 48,
+      "queue_depth": 4
+    },
+    {
+      "calls": 4896,
+      "graphs": 102,
+      "parameters": 48,
+      "queue_depth": 4
+    },
+    {
+      "calls": 4896,
+      "graphs": 102,
+      "parameters": 48,
+      "queue_depth": 4
+    }
+  ],
+  "post_allreduce_writer_gradient": {
+    "overlap": {
+      "sha256": "8a85189b8363d168bbd8a08b6d6047f47c4ad07d8f0812ce276e1988d151729f",
+      "tensors": 48,
+      "gradient_bytes": 4831838208
+    },
+    "reference": {
+      "sha256": "8a85189b8363d168bbd8a08b6d6047f47c4ad07d8f0812ce276e1988d151729f",
+      "tensors": 48,
+      "gradient_bytes": 4831838208
+    }
+  },
+  "equal_post_allreduce_writer_gradients": true,
+  "equality": {
+    "config": true,
+    "metrics": true,
+    "validation": true,
+    "workload_and_weights": true
+  },
+  "candidate": {
+    "layers": 0,
+    "benchmark": {
+      "timed_steps": 4,
+      "seconds": 91.18872452198411,
+      "input_tokens": 208512,
+      "supervised_tokens": 176667,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2286.598492226209,
+      "supervised_tokens_per_second": 1937.3776848628743,
+      "max_reserved_gib": 60.7890625,
+      "max_allocated_gib": 59.74975633621216,
+      "sampled_weights_sha256": "1a709b001a562ff4e64d3c2f6e5fa1faf17eac553c2f0c7b35216947ba817735",
+      "full_weights_sha256": "916a236e251d3a55a602d4d15c0c9762e7478c15a53acbcc8ad443d58a410e86",
+      "parameter_bytes": 17924391938
+    },
+    "verified_replay_calls": null,
+    "end_of_replay_forward_gib": {
+      "allocated": 50.76220893859863,
+      "reserved": 58.9921875
+    },
+    "rank0_timed_step_seconds": [
+      23.61,
+      21.77,
+      23.04,
+      22.76
+    ],
+    "median_stage_ms": {
+      "math": 9881.935546875,
+      "clip": 32.1484375,
+      "optimizer_and_sync": 1688.921875,
+      "replay_forward_0": 1352.927734375,
+      "replay_forward_1": 1355.099609375,
+      "replay_backward_0": 4059.888671875,
+      "replay_backward_1": 4526.8271484375,
+      "replay_forward_total": 2709.62109375,
+      "replay_backward_total": 8577.693359375
+    }
+  },
+  "reference": {
+    "layers": 0,
+    "benchmark": {
+      "timed_steps": 4,
+      "seconds": 91.37199501000578,
+      "input_tokens": 208512,
+      "supervised_tokens": 176667,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2282.012119546768,
+      "supervised_tokens_per_second": 1933.4917660564806,
+      "max_reserved_gib": 60.10546875,
+      "max_allocated_gib": 59.58178758621216,
+      "sampled_weights_sha256": "1a709b001a562ff4e64d3c2f6e5fa1faf17eac553c2f0c7b35216947ba817735",
+      "full_weights_sha256": "916a236e251d3a55a602d4d15c0c9762e7478c15a53acbcc8ad443d58a410e86",
+      "parameter_bytes": 17924391938
+    },
+    "verified_replay_calls": null,
+    "end_of_replay_forward_gib": {
+      "allocated": 50.59424018859863,
+      "reserved": 58.640625
+    },
+    "rank0_timed_step_seconds": [
+      23.67,
+      21.74,
+      23.14,
+      22.82
+    ],
+    "median_stage_ms": {
+      "math": 10023.06640625,
+      "clip": 32.2421875,
+      "optimizer_and_sync": 1694.078125,
+      "replay_forward_0": 1359.958984375,
+      "replay_forward_1": 1362.359375,
+      "replay_backward_0": 3984.28515625,
+      "replay_backward_1": 4520.744140625,
+      "replay_forward_total": 2721.693359375,
+      "replay_backward_total": 8496.142578125
+    }
+  },
+  "previous_reference": {
+    "layers": 0,
+    "benchmark": {
+      "timed_steps": 4,
+      "seconds": 90.97261186200194,
+      "input_tokens": 208512,
+      "supervised_tokens": 176667,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2292.0304884320103,
+      "supervised_tokens_per_second": 1941.9800793230986,
+      "max_reserved_gib": 60.10546875,
+      "max_allocated_gib": 59.58178758621216,
+      "sampled_weights_sha256": "1a709b001a562ff4e64d3c2f6e5fa1faf17eac553c2f0c7b35216947ba817735",
+      "full_weights_sha256": "916a236e251d3a55a602d4d15c0c9762e7478c15a53acbcc8ad443d58a410e86",
+      "parameter_bytes": 17924391938
+    },
+    "verified_replay_calls": null,
+    "end_of_replay_forward_gib": {
+      "allocated": 50.59424018859863,
+      "reserved": 58.640625
+    },
+    "rank0_timed_step_seconds": [
+      23.59,
+      21.6,
+      23.07,
+      22.71
+    ]
+  },
+  "speed_vs_reference": 1.0020097933048453,
+  "speed_vs_previous": 0.9976300506327395
+}

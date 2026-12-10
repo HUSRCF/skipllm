@@ -1,0 +1,143 @@
+{
+  "group_size": 2,
+  "minimum_grouped_sequence": 4096,
+  "candidate": {
+    "layers": 0,
+    "benchmark": {
+      "timed_steps": 4,
+      "seconds": 92.05001672098297,
+      "input_tokens": 208512,
+      "supervised_tokens": 176667,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2265.2032821681096,
+      "supervised_tokens_per_second": 1919.2500587534216,
+      "max_reserved_gib": 60.10546875,
+      "max_allocated_gib": 59.58178758621216,
+      "sampled_weights_sha256": "4e9ed1288cd22d44c64d864fae7019a1a8092b28cf002db200fff43923311998",
+      "full_weights_sha256": "d4385b1a29281e51251771c9afc8c6968c3a030c7aa1b41fda7747486ce9545e",
+      "parameter_bytes": 17924391938
+    },
+    "verified_replay_calls": null,
+    "end_of_replay_forward_gib": {
+      "allocated": 49.97032356262207,
+      "reserved": 58.193359375
+    },
+    "rank0_timed_step_seconds": [
+      23.75,
+      21.88,
+      23.46,
+      22.96
+    ],
+    "same_metrics": true,
+    "same_validation": true,
+    "same_full_weights": true,
+    "median_stage_ms": {
+      "math": 9925.744140625,
+      "clip": 32.1611328125,
+      "optimizer_and_sync": 1688.59765625,
+      "replay_forward_0": 1363.77783203125,
+      "replay_forward_1": 1363.02734375,
+      "replay_backward_0": 4266.91015625,
+      "replay_backward_1": 4538.31640625,
+      "replay_forward_total": 2727.126953125,
+      "replay_backward_total": 8817.32177734375
+    },
+    "end_forward_paired_memory_savings": {
+      "points": 32,
+      "minimum_gib": 0.625,
+      "median_gib": 0.625,
+      "maximum_gib": 0.625
+    },
+    "speed_vs_current_reference": 0.9950164917802351,
+    "speed_vs_reference_mean": 0.9957276516997261,
+    "speed_vs_faster_reference": 0.9950164917802351,
+    "oom": false
+  },
+  "previous_reference": {
+    "layers": 0,
+    "benchmark": {
+      "timed_steps": 4,
+      "seconds": 91.72220927098533,
+      "input_tokens": 208512,
+      "supervised_tokens": 176667,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2273.29892789618,
+      "supervised_tokens_per_second": 1926.1092968013083,
+      "max_reserved_gib": 60.10546875,
+      "max_allocated_gib": 59.58178758621216,
+      "sampled_weights_sha256": "4e9ed1288cd22d44c64d864fae7019a1a8092b28cf002db200fff43923311998",
+      "full_weights_sha256": "d4385b1a29281e51251771c9afc8c6968c3a030c7aa1b41fda7747486ce9545e",
+      "parameter_bytes": 17924391938
+    },
+    "verified_replay_calls": null,
+    "end_of_replay_forward_gib": {
+      "allocated": 50.59532356262207,
+      "reserved": 58.193359375
+    },
+    "rank0_timed_step_seconds": [
+      23.56,
+      21.78,
+      23.51,
+      22.86
+    ]
+  },
+  "current_reference": {
+    "layers": 0,
+    "benchmark": {
+      "timed_steps": 4,
+      "seconds": 91.59128470602445,
+      "input_tokens": 208512,
+      "supervised_tokens": 176667,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2276.5484802320393,
+      "supervised_tokens_per_second": 1928.8625611818682,
+      "max_reserved_gib": 60.10546875,
+      "max_allocated_gib": 59.58178758621216,
+      "sampled_weights_sha256": "4e9ed1288cd22d44c64d864fae7019a1a8092b28cf002db200fff43923311998",
+      "full_weights_sha256": "d4385b1a29281e51251771c9afc8c6968c3a030c7aa1b41fda7747486ce9545e",
+      "parameter_bytes": 17924391938
+    },
+    "verified_replay_calls": null,
+    "end_of_replay_forward_gib": {
+      "allocated": 50.59532356262207,
+      "reserved": 58.193359375
+    },
+    "rank0_timed_step_seconds": [
+      23.65,
+      21.77,
+      23.31,
+      22.87
+    ],
+    "median_stage_ms": {
+      "math": 9970.95703125,
+      "clip": 32.1484375,
+      "optimizer_and_sync": 1692.080078125,
+      "replay_forward_0": 1365.201171875,
+      "replay_forward_1": 1364.77783203125,
+      "replay_backward_0": 4199.185546875,
+      "replay_backward_1": 4472.181640625,
+      "replay_forward_total": 2730.416015625,
+      "replay_backward_total": 8665.32373046875
+    }
+  },
+  "cpu": {
+    "reference_boundaries": 5,
+    "candidates": {
+      "2": {
+        "saved_boundaries": 3,
+        "bitwise_equal": true,
+        "tensors": 23
+      },
+      "3": {
+        "saved_boundaries": 2,
+        "bitwise_equal": true,
+        "tensors": 23
+      },
+      "4": {
+        "saved_boundaries": 2,
+        "bitwise_equal": true,
+        "tensors": 23
+      }
+    }
+  }
+}

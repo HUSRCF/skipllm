@@ -1,0 +1,869 @@
+[
+  {
+    "op": "aten.mm.default",
+    "kind": "forward",
+    "rows": 64,
+    "left": [
+      64,
+      4096
+    ],
+    "left_stride": [
+      4096,
+      1
+    ],
+    "right": [
+      4096,
+      248320
+    ],
+    "right_stride": [
+      1,
+      4096
+    ],
+    "out_stride": [
+      248320,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_248320_64_4096_ld_4096_4096_248320"
+    ],
+    "baseline_us": 2332.184076309204,
+    "repeated_baseline_us": 2341.1827087402344,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 4035,
+        "us": 2308.682861328125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4015,
+        "us": 2333.5380859375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4075,
+        "us": 2376.14306640625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4093,
+        "us": 2400.31298828125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4693,
+        "us": 2405.188232421875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4534,
+        "us": 2410.197998046875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4069,
+        "us": 2430.123291015625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4160,
+        "us": 2496.34814453125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4688,
+        "us": 2511.1982421875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4183,
+        "us": 2534.968017578125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4139,
+        "us": 2540.708251953125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4455,
+        "us": 2565.26318359375,
+        "bitwise_equal": true
+      }
+    ],
+    "selected": null
+  },
+  {
+    "op": "aten.mm.default",
+    "kind": "dh",
+    "rows": 64,
+    "left": [
+      64,
+      248320
+    ],
+    "left_stride": [
+      248320,
+      1
+    ],
+    "right": [
+      248320,
+      4096
+    ],
+    "right_stride": [
+      4096,
+      1
+    ],
+    "out_stride": [
+      4096,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_4096_64_248320_ld_4096_248320_4096"
+    ],
+    "baseline_us": 1651.4619588851929,
+    "repeated_baseline_us": 1655.9820175170898,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 2679,
+        "us": 1460.3516845703125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2445,
+        "us": 1583.447021484375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2587,
+        "us": 1623.20703125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2412,
+        "us": 1962.227294921875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2413,
+        "us": 1652.511962890625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 2546,
+        "us": 1672.8270263671875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2385,
+        "us": 1732.60205078125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2294,
+        "us": 2016.867431640625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2639,
+        "us": 1969.517333984375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2310,
+        "us": 2053.747314453125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2459,
+        "us": 2055.537353515625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2502,
+        "us": 2101.822265625,
+        "bitwise_equal": false
+      }
+    ],
+    "selected": null
+  },
+  {
+    "op": "aten.mm.default",
+    "kind": "dw",
+    "rows": 64,
+    "left": [
+      248320,
+      64
+    ],
+    "left_stride": [
+      1,
+      248320
+    ],
+    "right": [
+      64,
+      4096
+    ],
+    "right_stride": [
+      4096,
+      1
+    ],
+    "out_stride": [
+      4096,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_4096_248320_64_ld_4096_248320_4096"
+    ],
+    "baseline_us": 3688.4045600891113,
+    "repeated_baseline_us": 3685.8041286468506,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 248,
+        "us": 3631.894287109375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 68,
+        "us": 3702.529296875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 201,
+        "us": 3874.929443359375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 168,
+        "us": 4079.659912109375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 97,
+        "us": 4166.85986328125,
+        "bitwise_equal": true
+      },
+      {
+        "index": 129,
+        "us": 4362.544921875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 148,
+        "us": 4507.890625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 135,
+        "us": 4645.45068359375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 804,
+        "us": 4673.13525390625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 235,
+        "us": 4683.8857421875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 85,
+        "us": 4668.845703125,
+        "bitwise_equal": true
+      },
+      {
+        "index": 62,
+        "us": 4736.810546875,
+        "bitwise_equal": true
+      }
+    ],
+    "selected": null
+  },
+  {
+    "op": "aten.mm.default",
+    "kind": "forward",
+    "rows": 128,
+    "left": [
+      128,
+      4096
+    ],
+    "left_stride": [
+      4096,
+      1
+    ],
+    "right": [
+      4096,
+      248320
+    ],
+    "right_stride": [
+      1,
+      4096
+    ],
+    "out_stride": [
+      248320,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_248320_128_4096_ld_4096_4096_248320"
+    ],
+    "baseline_us": 2697.503089904785,
+    "repeated_baseline_us": 2690.723180770874,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 4160,
+        "us": 2703.003173828125,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4455,
+        "us": 2733.203125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4183,
+        "us": 2665.458251953125,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4688,
+        "us": 2674.138427734375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4220,
+        "us": 2760.068115234375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4656,
+        "us": 2944.103515625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4139,
+        "us": 2869.653564453125,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4215,
+        "us": 2944.228515625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4035,
+        "us": 2895.548583984375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4692,
+        "us": 2927.108642578125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4705,
+        "us": 2938.9833984375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4234,
+        "us": 3080.15869140625,
+        "bitwise_equal": true
+      }
+    ],
+    "selected": null
+  },
+  {
+    "op": "aten.mm.default",
+    "kind": "dh",
+    "rows": 128,
+    "left": [
+      128,
+      248320
+    ],
+    "left_stride": [
+      248320,
+      1
+    ],
+    "right": [
+      248320,
+      4096
+    ],
+    "right_stride": [
+      4096,
+      1
+    ],
+    "out_stride": [
+      4096,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_4096_128_248320_ld_4096_248320_4096"
+    ],
+    "baseline_us": 4548.3856201171875,
+    "repeated_baseline_us": 4538.965702056885,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 2658,
+        "us": 2733.728515625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2590,
+        "us": 2686.318115234375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2591,
+        "us": 2967.518798828125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2294,
+        "us": 3028.378662109375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2659,
+        "us": 3249.0087890625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2680,
+        "us": 3374.88916015625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2675,
+        "us": 3622.234619140625,
+        "bitwise_equal": true,
+        "second_input_bitwise_equal": true
+      },
+      {
+        "index": 2550,
+        "us": 3452.919189453125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2681,
+        "us": 3670.939453125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2519,
+        "us": 3858.65478515625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2420,
+        "us": 4010.584716796875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2688,
+        "us": 4292.435546875,
+        "bitwise_equal": false
+      }
+    ],
+    "selected": {
+      "index": 2675,
+      "us": 3622.234619140625,
+      "bitwise_equal": true,
+      "second_input_bitwise_equal": true
+    }
+  },
+  {
+    "op": "aten.mm.default",
+    "kind": "dw",
+    "rows": 128,
+    "left": [
+      248320,
+      128
+    ],
+    "left_stride": [
+      1,
+      248320
+    ],
+    "right": [
+      128,
+      4096
+    ],
+    "right_stride": [
+      4096,
+      1
+    ],
+    "out_stride": [
+      4096,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_4096_248320_128_ld_4096_248320_4096"
+    ],
+    "baseline_us": 4978.9862632751465,
+    "repeated_baseline_us": 4971.486568450928,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 248,
+        "us": 4433.43603515625,
+        "bitwise_equal": true,
+        "second_input_bitwise_equal": true
+      },
+      {
+        "index": 201,
+        "us": 4712.130859375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 68,
+        "us": 4992.34619140625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 168,
+        "us": 5157.94677734375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 148,
+        "us": 5203.5869140625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 97,
+        "us": 5242.3271484375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 129,
+        "us": 5341.0322265625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 135,
+        "us": 5604.392578125,
+        "bitwise_equal": true
+      },
+      {
+        "index": 235,
+        "us": 5615.982421875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 804,
+        "us": 5631.98779296875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 733,
+        "us": 5658.29248046875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 734,
+        "us": 5791.6474609375,
+        "bitwise_equal": true
+      }
+    ],
+    "selected": {
+      "index": 248,
+      "us": 4433.43603515625,
+      "bitwise_equal": true,
+      "second_input_bitwise_equal": true
+    }
+  },
+  {
+    "op": "aten.mm.default",
+    "kind": "forward",
+    "rows": 256,
+    "left": [
+      256,
+      4096
+    ],
+    "left_stride": [
+      4096,
+      1
+    ],
+    "right": [
+      4096,
+      248320
+    ],
+    "right_stride": [
+      1,
+      4096
+    ],
+    "out_stride": [
+      248320,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_TN",
+      "tn_248320_256_4096_ld_4096_4096_248320"
+    ],
+    "baseline_us": 4107.865333557129,
+    "repeated_baseline_us": 4105.685710906982,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 4342,
+        "us": 4079.140625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4539,
+        "us": 4098.90576171875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4183,
+        "us": 4209.70556640625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4688,
+        "us": 4209.73095703125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4139,
+        "us": 4442.86572265625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 3903,
+        "us": 4484.24560546875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4863,
+        "us": 4485.7060546875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 4534,
+        "us": 4699.7666015625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4693,
+        "us": 4769.6865234375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4705,
+        "us": 4790.0068359375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4093,
+        "us": 4803.7861328125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 4035,
+        "us": 4867.81640625,
+        "bitwise_equal": false
+      }
+    ],
+    "selected": null
+  },
+  {
+    "op": "aten.mm.default",
+    "kind": "dh",
+    "rows": 256,
+    "left": [
+      256,
+      248320
+    ],
+    "left_stride": [
+      248320,
+      1
+    ],
+    "right": [
+      248320,
+      4096
+    ],
+    "right_stride": [
+      4096,
+      1
+    ],
+    "out_stride": [
+      4096,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_NN",
+      "nn_4096_256_248320_ld_4096_248320_4096"
+    ],
+    "baseline_us": 7011.669635772705,
+    "repeated_baseline_us": 6993.208885192871,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 2675,
+        "us": 4006.358154296875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2684,
+        "us": 4608.427734375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2616,
+        "us": 5362.46630859375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2567,
+        "us": 6004.28076171875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2422,
+        "us": 5856.31005859375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2540,
+        "us": 5968.76416015625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2520,
+        "us": 6349.498046875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2282,
+        "us": 7036.126953125,
+        "bitwise_equal": true
+      },
+      {
+        "index": 2462,
+        "us": 7226.87109375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2403,
+        "us": 7383.134765625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2461,
+        "us": 8565.4921875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 2426,
+        "us": 8549.5224609375,
+        "bitwise_equal": false
+      }
+    ],
+    "selected": null
+  },
+  {
+    "op": "aten.mm.default",
+    "kind": "dw",
+    "rows": 256,
+    "left": [
+      248320,
+      256
+    ],
+    "left_stride": [
+      1,
+      248320
+    ],
+    "right": [
+      256,
+      4096
+    ],
+    "right_stride": [
+      4096,
+      1
+    ],
+    "out_stride": [
+      4096,
+      1
+    ],
+    "signature": [
+      "GemmTunableOp_BFloat16_NT",
+      "nt_4096_248320_256_ld_4096_248320_4096"
+    ],
+    "baseline_us": 6588.728904724121,
+    "repeated_baseline_us": 6577.756881713867,
+    "candidates": 64,
+    "replay": [
+      {
+        "index": 248,
+        "us": 5836.1044921875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 201,
+        "us": 6052.45361328125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 148,
+        "us": 6554.65234375,
+        "bitwise_equal": true
+      },
+      {
+        "index": 129,
+        "us": 6756.435546875,
+        "bitwise_equal": true
+      },
+      {
+        "index": 97,
+        "us": 6787.1552734375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 68,
+        "us": 6906.6337890625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 168,
+        "us": 7228.6279296875,
+        "bitwise_equal": false
+      },
+      {
+        "index": 135,
+        "us": 7339.64697265625,
+        "bitwise_equal": true
+      },
+      {
+        "index": 804,
+        "us": 7476.73095703125,
+        "bitwise_equal": false
+      },
+      {
+        "index": 235,
+        "us": 7499.9150390625,
+        "bitwise_equal": false
+      },
+      {
+        "index": 733,
+        "us": 7534.38427734375,
+        "bitwise_equal": false
+      },
+      {
+        "index": 218,
+        "us": 7637.2138671875,
+        "bitwise_equal": false
+      }
+    ],
+    "selected": null
+  }
+]

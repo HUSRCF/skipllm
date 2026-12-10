@@ -1,0 +1,21 @@
+--- a/qwen_native_skip.py
++++ b/qwen_native_skip.py
+@@ -355,7 +355,8 @@
+         cos_mid = cos_full.gather(1, gather_pos.unsqueeze(-1).expand(-1, -1, rot_dim))
+         sin_mid = sin_full.gather(1, gather_pos.unsqueeze(-1).expand(-1, -1, rot_dim))
+ 
+-        use_ckpt = self.training and seq_len > self.long_seq_ckpt_threshold
++        middle_width = h_mid_in.size(1)
++        use_ckpt = self.training and middle_width > self.long_seq_ckpt_threshold
+         with torch.no_grad() if self.seam_only else nullcontext():
+             h_mid_out = run_layer_range(
+                 self.middle,
+@@ -363,7 +364,7 @@
+                 (cos_mid, sin_mid),
+                 gather_pos,
+                 cache=None,
+-                grad_ckpt=use_ckpt or self.should_checkpoint_middle(seq_len, interleaved=True),
++                grad_ckpt=use_ckpt or self.should_checkpoint_middle(middle_width, interleaved=True),
+             )
+         # Zero out padded slots and scatter them into sentinel index `seq_len` so real slots are never overwritten
+         h_mid_clean = h_mid_out * valid_k.unsqueeze(-1).to(h_mid_out.dtype)

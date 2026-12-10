@@ -1,0 +1,27 @@
+--- a/qwen_tiled_adamw.py
++++ b/qwen_tiled_adamw.py
+@@ -151,0 +152,5 @@
++    @staticmethod
++    def _copy_offloaded_tiles(destinations, sources, offloaded, stream):
++        for index in offloaded:
++            destinations[index].copy_(sources[index], non_blocking=True)
++
+@@ -185 +190,2 @@
+-                    working = [buffer[part] for buffer in flat]
++                    original = [buffer[part] for buffer in flat]
++                    working = original
+@@ -189,0 +196,3 @@
++                        working = original.copy()
++                        for index in offloaded:
++                            working[index] = scratch[index][:count]
+@@ -193,4 +202,2 @@
+-                            for index in offloaded:
+-                                working[index] = scratch[index][:count]
+-                                if not new:
+-                                    working[index].copy_(flat[index][part], non_blocking=True)
++                            if not new:
++                                self._copy_offloaded_tiles(working, original, offloaded, self.upload)
+@@ -210,2 +217 @@
+-                            for index in offloaded:
+-                                flat[index][part].copy_(working[index], non_blocking=True)
++                            self._copy_offloaded_tiles(original, working, offloaded, self.download)

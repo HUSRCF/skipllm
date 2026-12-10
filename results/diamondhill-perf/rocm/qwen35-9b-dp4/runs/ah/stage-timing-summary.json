@@ -1,0 +1,345 @@
+{
+  "profile": {
+    "timed_steps": 3,
+    "seconds": 45.291627146012615,
+    "input_tokens": 82304,
+    "supervised_tokens": 58398,
+    "writer_pairs": 0,
+    "input_tokens_per_second": 1817.2012176702262,
+    "supervised_tokens_per_second": 1289.3773900357926,
+    "max_reserved_gib": 62.05078125,
+    "max_allocated_gib": 61.80097961425781,
+    "sampled_weights_sha256": "1e4b0ee0000160bd3e5256502542b79841bb9c8a38b62f2cc95327a1f3843b2f",
+    "weights_sample_equal_all_ranks": true,
+    "phase_event_ms": {
+      "math.forward": {
+        "median": 3972.080955505371,
+        "min": 3345.6039123535156,
+        "max": 4515.936553955078
+      },
+      "math.backward": {
+        "median": 6373.882751464844,
+        "min": 5173.226089477539,
+        "max": 6711.090240478516
+      },
+      "replay.head_forward_or_recompute": {
+        "median": 374.0669424533844,
+        "min": 361.241334438324,
+        "max": 382.2073333263397
+      },
+      "replay.forward": {
+        "median": 733.8603210449219,
+        "min": 726.3438415527344,
+        "max": 741.5669250488281
+      },
+      "replay.backward": {
+        "median": 2276.418243408203,
+        "min": 2258.0675048828125,
+        "max": 2324.9119262695312
+      },
+      "grad_clip": {
+        "median": 123.87479400634766,
+        "min": 123.31910705566406,
+        "max": 124.04517364501953
+      },
+      "zero_model_sync": {
+        "median": 275.701416015625,
+        "min": 242.3304443359375,
+        "max": 323.3629150390625
+      },
+      "zero_step": {
+        "median": 1835.7965087890625,
+        "min": 1825.743408203125,
+        "max": 1848.878662109375
+      }
+    },
+    "local_adamw_ms": 1559.8387810023269,
+    "ddp_unoverlapped_ms": [
+      165.852025,
+      160.516827,
+      258.820232,
+      200.105235
+    ]
+  },
+  "paired_exit": 0,
+  "paired": {
+    "arms": [
+      {
+        "arm": "01-gpu-tiled-save-math-projection-pipeline-profile",
+        "timed_steps": 5,
+        "seconds": 75.28618782898411,
+        "input_tokens": 138112,
+        "supervised_tokens": 98161,
+        "writer_pairs": 0,
+        "input_tokens_per_second": 1834.4932049651322,
+        "supervised_tokens_per_second": 1303.838098735681,
+        "max_reserved_gib": 62.05078125,
+        "max_allocated_gib": 61.80097961425781,
+        "sampled_weights_sha256": "01cf7ef86e398b6ba2576d07dfda84a52ef4b206eadbac277214faece9be93c2",
+        "weights_sample_equal_all_ranks": true,
+        "phase_event_ms": {
+          "math.forward": {
+            "median": 3872.885124206543,
+            "min": 3346.3726654052734,
+            "max": 4545.459014892578
+          },
+          "math.backward": {
+            "median": 6211.975494384766,
+            "min": 5193.665985107422,
+            "max": 6720.085174560547
+          },
+          "replay.head_forward_or_recompute": {
+            "median": 375.90730607509613,
+            "min": 361.3908133506775,
+            "max": 385.6438820362091
+          },
+          "replay.forward": {
+            "median": 734.7503356933594,
+            "min": 726.7773742675781,
+            "max": 742.2465209960938
+          },
+          "replay.backward": {
+            "median": 2277.8448486328125,
+            "min": 2250.9074096679688,
+            "max": 2318.123291015625
+          },
+          "grad_clip": {
+            "median": 123.80475997924805,
+            "min": 123.38066101074219,
+            "max": 124.11538696289062
+          },
+          "zero_model_sync": {
+            "median": 267.3046417236328,
+            "min": 241.61561584472656,
+            "max": 344.0236511230469
+          },
+          "zero_step": {
+            "median": 1841.4730834960938,
+            "min": 1830.5032958984375,
+            "max": 1852.9794921875
+          }
+        },
+        "local_adamw_ms": 1574.3876444903435,
+        "ddp_unoverlapped_ms": [
+          151.886714,
+          145.631894,
+          143.772429,
+          150.680424
+        ]
+      },
+      {
+        "arm": "02-gpu-tiled-save-math-projection-pipeline-shard-clip-allgather-profile",
+        "timed_steps": 5,
+        "seconds": 74.36739985301392,
+        "input_tokens": 138112,
+        "supervised_tokens": 98161,
+        "writer_pairs": 0,
+        "input_tokens_per_second": 1857.1578443373892,
+        "supervised_tokens_per_second": 1319.9466458961022,
+        "max_reserved_gib": 62.05078125,
+        "max_allocated_gib": 61.80098009109497,
+        "sampled_weights_sha256": "01cf7ef86e398b6ba2576d07dfda84a52ef4b206eadbac277214faece9be93c2",
+        "weights_sample_equal_all_ranks": true,
+        "phase_event_ms": {
+          "math.forward": {
+            "median": 3634.8303451538086,
+            "min": 3078.707992553711,
+            "max": 4197.324035644531
+          },
+          "math.backward": {
+            "median": 6323.565322875977,
+            "min": 5283.11083984375,
+            "max": 6793.871398925781
+          },
+          "replay.head_forward_or_recompute": {
+            "median": 377.7518985271454,
+            "min": 365.7690281867981,
+            "max": 381.9055173397064
+          },
+          "replay.forward": {
+            "median": 746.059814453125,
+            "min": 733.4363098144531,
+            "max": 749.6881713867188
+          },
+          "replay.backward": {
+            "median": 2344.8517456054688,
+            "min": 2317.6353759765625,
+            "max": 2397.90234375
+          },
+          "grad_clip": {
+            "median": 31.6925106048584,
+            "min": 31.368741989135742,
+            "max": 32.28316879272461
+          },
+          "zero_model_sync": {
+            "median": 227.08065795898438,
+            "min": 207.96974182128906,
+            "max": 278.0461120605469
+          },
+          "zero_step": {
+            "median": 1835.7476196289062,
+            "min": 1819.96826171875,
+            "max": 1839.7139892578125
+          }
+        },
+        "local_adamw_ms": 1592.5165800144896,
+        "ddp_unoverlapped_ms": [
+          184.93806,
+          171.162475,
+          140.439704,
+          178.846988
+        ]
+      },
+      {
+        "arm": "03-gpu-tiled-save-math-projection-pipeline-profile",
+        "timed_steps": 5,
+        "seconds": 74.8914340720221,
+        "input_tokens": 138112,
+        "supervised_tokens": 98161,
+        "writer_pairs": 0,
+        "input_tokens_per_second": 1844.1628433390597,
+        "supervised_tokens_per_second": 1310.7106469025532,
+        "max_reserved_gib": 62.05078125,
+        "max_allocated_gib": 61.80097961425781,
+        "sampled_weights_sha256": "01cf7ef86e398b6ba2576d07dfda84a52ef4b206eadbac277214faece9be93c2",
+        "weights_sample_equal_all_ranks": true,
+        "phase_event_ms": {
+          "math.forward": {
+            "median": 3852.366195678711,
+            "min": 3317.7599182128906,
+            "max": 4391.789108276367
+          },
+          "math.backward": {
+            "median": 6209.37841796875,
+            "min": 5199.856231689453,
+            "max": 6719.799224853516
+          },
+          "replay.head_forward_or_recompute": {
+            "median": 375.2555512189865,
+            "min": 361.61737751960754,
+            "max": 383.01945996284485
+          },
+          "replay.forward": {
+            "median": 734.4795989990234,
+            "min": 725.9850463867188,
+            "max": 741.6865234375
+          },
+          "replay.backward": {
+            "median": 2275.9403076171875,
+            "min": 2243.9911499023438,
+            "max": 2306.3974609375
+          },
+          "grad_clip": {
+            "median": 123.7626953125,
+            "min": 123.48182678222656,
+            "max": 124.1861572265625
+          },
+          "zero_model_sync": {
+            "median": 279.41876220703125,
+            "min": 243.0141143798828,
+            "max": 303.2466125488281
+          },
+          "zero_step": {
+            "median": 1832.4392700195312,
+            "min": 1829.2901611328125,
+            "max": 1834.8009033203125
+          }
+        },
+        "local_adamw_ms": 1551.2987089896342,
+        "ddp_unoverlapped_ms": [
+          144.522667,
+          149.812554,
+          138.477047,
+          135.741936
+        ]
+      }
+    ],
+    "baseline_positions_per_second": 1839.3153154474692,
+    "improvement": 0.009700636285725261,
+    "improvement_against_faster_baseline": 0.007046558304363515,
+    "exact_curves": true,
+    "exact_routes_gradients_and_subval": true,
+    "exact_model_and_optimizer": true,
+    "first_norm_vector_all_ranks_bitwise_equal": true,
+    "first_clip_work": [
+      {
+        "parameters": 431,
+        "local_parameters": 107,
+        "elements": 8962195969,
+        "local_elements": 2240548993
+      },
+      {
+        "parameters": 431,
+        "local_parameters": 87,
+        "elements": 8962195969,
+        "local_elements": 2240548992
+      },
+      {
+        "parameters": 431,
+        "local_parameters": 114,
+        "elements": 8962195969,
+        "local_elements": 2240548992
+      },
+      {
+        "parameters": 431,
+        "local_parameters": 123,
+        "elements": 8962195969,
+        "local_elements": 2240548992
+      }
+    ],
+    "zero_sync": [
+      [
+        {
+          "shard_elements": [
+            2240548993,
+            2240548992,
+            2240548992,
+            2240548992
+          ],
+          "padding_elements": 3,
+          "dtype": "torch.bfloat16",
+          "calls": 7
+        }
+      ],
+      [
+        {
+          "shard_elements": [
+            2240548993,
+            2240548992,
+            2240548992,
+            2240548992
+          ],
+          "padding_elements": 3,
+          "dtype": "torch.bfloat16",
+          "calls": 7
+        }
+      ],
+      [
+        {
+          "shard_elements": [
+            2240548993,
+            2240548992,
+            2240548992,
+            2240548992
+          ],
+          "padding_elements": 3,
+          "dtype": "torch.bfloat16",
+          "calls": 7
+        }
+      ],
+      [
+        {
+          "shard_elements": [
+            2240548993,
+            2240548992,
+            2240548992,
+            2240548992
+          ],
+          "padding_elements": 3,
+          "dtype": "torch.bfloat16",
+          "calls": 7
+        }
+      ]
+    ]
+  }
+}

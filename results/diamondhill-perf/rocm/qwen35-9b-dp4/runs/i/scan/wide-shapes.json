@@ -1,0 +1,304 @@
+{
+  "gemms": [
+    {
+      "op": "aten.mm.default",
+      "kind": "forward",
+      "rows": 128,
+      "left": [
+        128,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        12288
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        12288,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "dh",
+      "rows": 128,
+      "left": [
+        128,
+        12288
+      ],
+      "left_stride": [
+        12288,
+        1
+      ],
+      "right": [
+        12288,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "dw",
+      "rows": 128,
+      "left": [
+        12288,
+        128
+      ],
+      "left_stride": [
+        1,
+        12288
+      ],
+      "right": [
+        128,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "forward",
+      "rows": 256,
+      "left": [
+        256,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        12288
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        12288,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "dh",
+      "rows": 256,
+      "left": [
+        256,
+        12288
+      ],
+      "left_stride": [
+        12288,
+        1
+      ],
+      "right": [
+        12288,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "dw",
+      "rows": 256,
+      "left": [
+        12288,
+        256
+      ],
+      "left_stride": [
+        1,
+        12288
+      ],
+      "right": [
+        256,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "forward",
+      "rows": 512,
+      "left": [
+        512,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        12288
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        12288,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "dh",
+      "rows": 512,
+      "left": [
+        512,
+        12288
+      ],
+      "left_stride": [
+        12288,
+        1
+      ],
+      "right": [
+        12288,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "dw",
+      "rows": 512,
+      "left": [
+        12288,
+        512
+      ],
+      "left_stride": [
+        1,
+        12288
+      ],
+      "right": [
+        512,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "forward",
+      "rows": 1024,
+      "left": [
+        1024,
+        4096
+      ],
+      "left_stride": [
+        4096,
+        1
+      ],
+      "right": [
+        4096,
+        12288
+      ],
+      "right_stride": [
+        1,
+        4096
+      ],
+      "out_stride": [
+        12288,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "dh",
+      "rows": 1024,
+      "left": [
+        1024,
+        12288
+      ],
+      "left_stride": [
+        12288,
+        1
+      ],
+      "right": [
+        12288,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ]
+    },
+    {
+      "op": "aten.mm.default",
+      "kind": "dw",
+      "rows": 1024,
+      "left": [
+        12288,
+        1024
+      ],
+      "left_stride": [
+        1,
+        12288
+      ],
+      "right": [
+        1024,
+        4096
+      ],
+      "right_stride": [
+        4096,
+        1
+      ],
+      "out_stride": [
+        4096,
+        1
+      ]
+    }
+  ]
+}

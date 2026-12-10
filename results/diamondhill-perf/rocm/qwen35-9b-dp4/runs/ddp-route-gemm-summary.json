@@ -1,0 +1,91 @@
+{
+  "benchmarks": {
+    "ddp25_forward": {
+      "path": "r/matched-global/01-gpu-tiled-save-math-projection-ddp25",
+      "input_positions_per_second": 1519.5449951112766,
+      "supervised_tokens_per_second": 1064.1902728039354,
+      "peak_reserved_gib": 61.875,
+      "matches_reference_curve_and_sample": true,
+      "rebuilt_bucket_count": 186,
+      "ddp_unoverlapped_ms": 199.3348275
+    },
+    "ddp128_forward": {
+      "path": "r/matched-global/02-gpu-tiled-save-math-projection-ddp128",
+      "input_positions_per_second": 1586.2935663447818,
+      "supervised_tokens_per_second": 1110.9366215193645,
+      "peak_reserved_gib": 61.875,
+      "matches_reference_curve_and_sample": false,
+      "rebuilt_bucket_count": 82,
+      "ddp_unoverlapped_ms": 173.909111
+    },
+    "ddp128_reverse": {
+      "path": "r/matched-global/03-gpu-tiled-save-math-projection-ddp128",
+      "input_positions_per_second": 1642.383872528004,
+      "supervised_tokens_per_second": 1150.2186160840654,
+      "peak_reserved_gib": 61.875,
+      "matches_reference_curve_and_sample": false,
+      "rebuilt_bucket_count": 82,
+      "ddp_unoverlapped_ms": 163.777484
+    },
+    "ddp25_reverse": {
+      "path": "r/matched-global/04-gpu-tiled-save-math-projection-ddp25",
+      "input_positions_per_second": 1638.0714044435322,
+      "supervised_tokens_per_second": 1147.1984445182102,
+      "peak_reserved_gib": 61.875,
+      "matches_reference_curve_and_sample": true,
+      "rebuilt_bucket_count": 186,
+      "ddp_unoverlapped_ms": 191.671088
+    },
+    "gemm99": {
+      "path": "s/extended/01-gpu-tiled-save-math-projection",
+      "input_positions_per_second": 1566.0278144414133,
+      "supervised_tokens_per_second": 1096.7438097790032,
+      "peak_reserved_gib": 61.875,
+      "matches_reference_curve_and_sample": true
+    },
+    "gemm25": {
+      "path": "s/reference/01-gpu-tiled-save-math-projection",
+      "input_positions_per_second": 1573.6697899057444,
+      "supervised_tokens_per_second": 1102.0957513011772,
+      "peak_reserved_gib": 61.875,
+      "matches_reference_curve_and_sample": true
+    },
+    "route_overlap": {
+      "path": "t/matched-global/01-gpu-tiled-save-math-projection-route-overlap",
+      "input_positions_per_second": 1565.7819290135933,
+      "supervised_tokens_per_second": 1096.571607651819,
+      "peak_reserved_gib": 61.875,
+      "matches_reference_curve_and_sample": true,
+      "route_gather_by_rank": [
+        {
+          "early": 38,
+          "late": 42
+        },
+        {
+          "early": 35,
+          "late": 45
+        },
+        {
+          "early": 37,
+          "late": 43
+        },
+        {
+          "early": 33,
+          "late": 47
+        }
+      ]
+    },
+    "route_reference": {
+      "path": "t/matched-global/02-gpu-tiled-save-math-projection",
+      "input_positions_per_second": 1633.2477711655915,
+      "supervised_tokens_per_second": 1143.820286167867,
+      "peak_reserved_gib": 61.875,
+      "matches_reference_curve_and_sample": true
+    }
+  },
+  "timed_steps": 4,
+  "input_positions": 105728,
+  "supervised_tokens": 74045,
+  "expanded_gemm_shapes": 96,
+  "added_gemm_entries": 74
+}

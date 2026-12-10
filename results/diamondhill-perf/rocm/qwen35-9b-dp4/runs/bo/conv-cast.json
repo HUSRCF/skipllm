@@ -1,0 +1,399 @@
+{
+  "cases": [
+    {
+      "length": 4096,
+      "layout": "projected",
+      "seed": 3133,
+      "checks": {
+        "prior": {
+          "bit_differences": 9,
+          "value_differences": 9,
+          "max_abs": 0.001953125
+        },
+        "False": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 9,
+            "value_differences": 9,
+            "max_abs": 0.001953125
+          },
+          "asm": {
+            "v_mul_f64": 32,
+            "v_add_f64": 32
+          },
+          "sampled_raw": [
+            -0.1772460862994194,
+            0.06323242001235485,
+            -0.3037109225988388
+          ],
+          "sampled_expected_raw": [
+            -0.1772460862994194,
+            0.06323242001235485,
+            -0.3037109225988388
+          ]
+        },
+        "True": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 9,
+            "value_differences": 9,
+            "max_abs": 0.001953125
+          },
+          "asm": {
+            "v_fma_f64": 8
+          },
+          "sampled_raw": [
+            -0.1772460862994194,
+            0.06323242001235485,
+            -0.3037109225988388
+          ],
+          "sampled_expected_raw": [
+            -0.1772460862994194,
+            0.06323242001235485,
+            -0.3037109225988388
+          ]
+        }
+      }
+    },
+    {
+      "length": 4096,
+      "layout": "contiguous",
+      "seed": 3133,
+      "checks": {
+        "prior": {
+          "bit_differences": 9,
+          "value_differences": 9,
+          "max_abs": 0.001953125
+        },
+        "False": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 9,
+            "value_differences": 9,
+            "max_abs": 0.001953125
+          },
+          "asm": {
+            "v_mul_f64": 32,
+            "v_add_f64": 32
+          },
+          "sampled_raw": [
+            -0.1772460862994194,
+            0.06323242001235485,
+            -0.3037109225988388
+          ],
+          "sampled_expected_raw": [
+            -0.1772460862994194,
+            0.06323242001235485,
+            -0.3037109225988388
+          ]
+        },
+        "True": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 9,
+            "value_differences": 9,
+            "max_abs": 0.001953125
+          },
+          "asm": {
+            "v_fma_f64": 8
+          },
+          "sampled_raw": [
+            -0.1772460862994194,
+            0.06323242001235485,
+            -0.3037109225988388
+          ],
+          "sampled_expected_raw": [
+            -0.1772460862994194,
+            0.06323242001235485,
+            -0.3037109225988388
+          ]
+        }
+      }
+    },
+    {
+      "length": 4096,
+      "layout": "varied_scale",
+      "seed": 3133,
+      "checks": {
+        "prior": {
+          "bit_differences": 151,
+          "value_differences": 151,
+          "max_abs": 0.125
+        },
+        "False": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 151,
+            "value_differences": 151,
+            "max_abs": 0.125
+          },
+          "asm": {
+            "v_mul_f64": 32,
+            "v_add_f64": 32
+          },
+          "sampled_raw": [
+            4.07812517369166,
+            -0.2802734263241291,
+            -0.026428223587572575
+          ],
+          "sampled_expected_raw": [
+            4.07812517369166,
+            -0.2802734263241291,
+            -0.026428223587572575
+          ]
+        },
+        "True": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 151,
+            "value_differences": 151,
+            "max_abs": 0.125
+          },
+          "asm": {
+            "v_fma_f64": 8
+          },
+          "sampled_raw": [
+            4.07812517369166,
+            -0.2802734263241291,
+            -0.026428223587572575
+          ],
+          "sampled_expected_raw": [
+            4.07812517369166,
+            -0.2802734263241291,
+            -0.026428223587572575
+          ]
+        }
+      }
+    },
+    {
+      "length": 1318,
+      "layout": "projected",
+      "seed": 3133,
+      "checks": {
+        "prior": {
+          "bit_differences": 4,
+          "value_differences": 4,
+          "max_abs": 0.001953125
+        },
+        "False": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 4,
+            "value_differences": 4,
+            "max_abs": 0.001953125
+          },
+          "asm": {
+            "v_mul_f64": 32,
+            "v_add_f64": 32
+          },
+          "sampled_raw": [
+            0.2231445387005806,
+            -0.1928710900247097,
+            -0.06213378917891532
+          ],
+          "sampled_expected_raw": [
+            0.2231445387005806,
+            -0.1928710900247097,
+            -0.06213378917891532
+          ]
+        },
+        "True": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 4,
+            "value_differences": 4,
+            "max_abs": 0.001953125
+          },
+          "asm": {
+            "v_fma_f64": 8
+          },
+          "sampled_raw": [
+            0.2231445387005806,
+            -0.1928710900247097,
+            -0.06213378917891532
+          ],
+          "sampled_expected_raw": [
+            0.2231445387005806,
+            -0.1928710900247097,
+            -0.06213378917891532
+          ]
+        }
+      }
+    },
+    {
+      "length": 1318,
+      "layout": "contiguous",
+      "seed": 3133,
+      "checks": {
+        "prior": {
+          "bit_differences": 4,
+          "value_differences": 4,
+          "max_abs": 0.001953125
+        },
+        "False": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 4,
+            "value_differences": 4,
+            "max_abs": 0.001953125
+          },
+          "asm": {
+            "v_mul_f64": 32,
+            "v_add_f64": 32
+          },
+          "sampled_raw": [
+            0.2231445387005806,
+            -0.1928710900247097,
+            -0.06213378917891532
+          ],
+          "sampled_expected_raw": [
+            0.2231445387005806,
+            -0.1928710900247097,
+            -0.06213378917891532
+          ]
+        },
+        "True": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 4,
+            "value_differences": 4,
+            "max_abs": 0.001953125
+          },
+          "asm": {
+            "v_fma_f64": 8
+          },
+          "sampled_raw": [
+            0.2231445387005806,
+            -0.1928710900247097,
+            -0.06213378917891532
+          ],
+          "sampled_expected_raw": [
+            0.2231445387005806,
+            -0.1928710900247097,
+            -0.06213378917891532
+          ]
+        }
+      }
+    },
+    {
+      "length": 1318,
+      "layout": "varied_scale",
+      "seed": 3133,
+      "checks": {
+        "prior": {
+          "bit_differences": 48,
+          "value_differences": 48,
+          "max_abs": 0.125
+        },
+        "False": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 48,
+            "value_differences": 48,
+            "max_abs": 0.125
+          },
+          "asm": {
+            "v_mul_f64": 32,
+            "v_add_f64": 32
+          },
+          "sampled_raw": [
+            -5.7968748807907104,
+            -15.031250312924385,
+            -1.1132812798023224
+          ],
+          "sampled_expected_raw": [
+            -5.7968748807907104,
+            -15.031250312924385,
+            -1.1132812798023224
+          ]
+        },
+        "True": {
+          "raw_at_mismatches": 0,
+          "native": {
+            "bit_differences": 0,
+            "value_differences": 0,
+            "max_abs": 0.0
+          },
+          "fused": {
+            "bit_differences": 48,
+            "value_differences": 48,
+            "max_abs": 0.125
+          },
+          "asm": {
+            "v_fma_f64": 8
+          },
+          "sampled_raw": [
+            -5.7968748807907104,
+            -15.031250312924385,
+            -1.1132812798023224
+          ],
+          "sampled_expected_raw": [
+            -5.7968748807907104,
+            -15.031250312924385,
+            -1.1132812798023224
+          ]
+        }
+      }
+    }
+  ],
+  "timings": {
+    "stock_ms": 1.4689198369565217,
+    "native_False_ms": 0.9379816469938859,
+    "native_True_ms": 0.9774595343548319
+  }
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/media/P4501/skipllm-runs/qwen35-9b-vocab-accumulate-20261207au/train/instrument_ordered_replay.py", line 3, in <module>
+    from instrument import replace_once, trainer
+  File "/media/P4501/skipllm-runs/qwen35-9b-vocab-accumulate-20261207au/train/instrument.py", line 31, in <module>
+    replace_once(
+  File "/media/P4501/skipllm-runs/qwen35-9b-vocab-accumulate-20261207au/train/instrument.py", line 9, in replace_once
+    raise ValueError(f"Expected one instrumentation point in {path}: {old!r}")
+ValueError: Expected one instrumentation point in qwen_native_skip_sft.py: '        if rank == 0:\n            sample = torch.cat([p.detach().flatten()[::4093] for p in raw_model.parameters()])\n'

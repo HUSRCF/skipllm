@@ -1,0 +1,284 @@
+{
+  "arms": [
+    {
+      "arm": "01-gpu-tiled-save-math-projection-pipeline",
+      "benchmark": {
+        "timed_steps": 24,
+        "seconds": 346.87885195799754,
+        "input_tokens": 673408,
+        "supervised_tokens": 475053,
+        "writer_pairs": 0,
+        "input_tokens_per_second": 1941.3348383704315,
+        "supervised_tokens_per_second": 1369.5069541383361,
+        "max_reserved_gib": 62.8046875,
+        "max_allocated_gib": 61.8009934425354,
+        "sampled_weights_sha256": "ffc23dd2e1a311eefd73578162c0cee2044b2be454dfa257b196b261b9dad6b3",
+        "weights_sample_equal_all_ranks": true
+      },
+      "final_states": [
+        {
+          "rank": 0,
+          "updates": 28,
+          "parameters": {
+            "sha256": "e65f544269e4170e05bcb5f4fe4cf6f69641b3ab098a2a299d3a6b591b1e57c0",
+            "tensors": 431,
+            "bytes": 17924391938
+          },
+          "optimizer_shard": {
+            "sha256": "fa89437a68c16eba3eec6035faaba02408611d5f1fac9e0f8140ac4ea8f51a49",
+            "tensors": 428,
+            "bytes": 26886588344
+          }
+        },
+        {
+          "rank": 1,
+          "updates": 28,
+          "parameters": {
+            "sha256": "e65f544269e4170e05bcb5f4fe4cf6f69641b3ab098a2a299d3a6b591b1e57c0",
+            "tensors": 431,
+            "bytes": 17924391938
+          },
+          "optimizer_shard": {
+            "sha256": "5be02e698a1470193108420a682beef3d01929d70ce35a48d2f9ee8c6c8a394e",
+            "tensors": 348,
+            "bytes": 26886588252
+          }
+        },
+        {
+          "rank": 2,
+          "updates": 28,
+          "parameters": {
+            "sha256": "e65f544269e4170e05bcb5f4fe4cf6f69641b3ab098a2a299d3a6b591b1e57c0",
+            "tensors": 431,
+            "bytes": 17924391938
+          },
+          "optimizer_shard": {
+            "sha256": "c84576c3182efe103c98d13ae4fdc9b4c052afe3c227765c7b72a9b54b700b98",
+            "tensors": 456,
+            "bytes": 26886588360
+          }
+        },
+        {
+          "rank": 3,
+          "updates": 28,
+          "parameters": {
+            "sha256": "e65f544269e4170e05bcb5f4fe4cf6f69641b3ab098a2a299d3a6b591b1e57c0",
+            "tensors": 431,
+            "bytes": 17924391938
+          },
+          "optimizer_shard": {
+            "sha256": "2c868293969280577e7ae890867b24619710ef4845f00bab4aa3fbf8f451819e",
+            "tensors": 492,
+            "bytes": 26886588396
+          }
+        }
+      ],
+      "timed_step_seconds": [
+        15.14,
+        14.95,
+        14.69,
+        14.67,
+        14.93,
+        15.16,
+        14.38,
+        14.39,
+        14.56,
+        15.43,
+        14.59,
+        15.85,
+        14.55,
+        13.78,
+        13.64,
+        14.27,
+        13.89,
+        13.84,
+        13.8,
+        14.1,
+        13.85,
+        14.41,
+        13.55,
+        14.45
+      ],
+      "slowest_rank_adamw_seconds": [
+        1.4724961330066435,
+        1.482927203993313,
+        1.4783420969906729,
+        1.4767404070007615,
+        1.4738447930139955,
+        1.46853649901459,
+        1.47476468901732,
+        1.4788637339952402,
+        1.4751169010123704,
+        1.4693672330176923,
+        1.471750536991749,
+        1.4691217690124176,
+        1.4704479099891614,
+        1.4654698749945965,
+        1.4707060079963412,
+        1.4663630310096778,
+        1.4767167470126878,
+        1.4788822820119094,
+        1.4796127009904012,
+        1.4721667870180681,
+        1.4663343229913153,
+        1.482147967995843,
+        1.4737835339910816,
+        1.4671271019906271
+      ],
+      "mean_local_adamw_seconds": 1.4734012610024365,
+      "median_local_adamw_seconds": 1.4731398334988626,
+      "optimizer_rank_median_seconds": [
+        1.4680899575032527,
+        1.469435106497258,
+        1.4576299089967506,
+        1.4603326659853337
+      ]
+    },
+    {
+      "arm": "02-gpu-tiled-save-math-projection",
+      "benchmark": {
+        "timed_steps": 24,
+        "seconds": 369.0262386390241,
+        "input_tokens": 673408,
+        "supervised_tokens": 475053,
+        "writer_pairs": 0,
+        "input_tokens_per_second": 1824.8241709953788,
+        "supervised_tokens_per_second": 1287.3149664154091,
+        "max_reserved_gib": 62.439453125,
+        "max_allocated_gib": 61.6134934425354,
+        "sampled_weights_sha256": "ffc23dd2e1a311eefd73578162c0cee2044b2be454dfa257b196b261b9dad6b3",
+        "weights_sample_equal_all_ranks": true
+      },
+      "final_states": [
+        {
+          "rank": 0,
+          "updates": 28,
+          "parameters": {
+            "sha256": "e65f544269e4170e05bcb5f4fe4cf6f69641b3ab098a2a299d3a6b591b1e57c0",
+            "tensors": 431,
+            "bytes": 17924391938
+          },
+          "optimizer_shard": {
+            "sha256": "fa89437a68c16eba3eec6035faaba02408611d5f1fac9e0f8140ac4ea8f51a49",
+            "tensors": 428,
+            "bytes": 26886588344
+          }
+        },
+        {
+          "rank": 1,
+          "updates": 28,
+          "parameters": {
+            "sha256": "e65f544269e4170e05bcb5f4fe4cf6f69641b3ab098a2a299d3a6b591b1e57c0",
+            "tensors": 431,
+            "bytes": 17924391938
+          },
+          "optimizer_shard": {
+            "sha256": "5be02e698a1470193108420a682beef3d01929d70ce35a48d2f9ee8c6c8a394e",
+            "tensors": 348,
+            "bytes": 26886588252
+          }
+        },
+        {
+          "rank": 2,
+          "updates": 28,
+          "parameters": {
+            "sha256": "e65f544269e4170e05bcb5f4fe4cf6f69641b3ab098a2a299d3a6b591b1e57c0",
+            "tensors": 431,
+            "bytes": 17924391938
+          },
+          "optimizer_shard": {
+            "sha256": "c84576c3182efe103c98d13ae4fdc9b4c052afe3c227765c7b72a9b54b700b98",
+            "tensors": 456,
+            "bytes": 26886588360
+          }
+        },
+        {
+          "rank": 3,
+          "updates": 28,
+          "parameters": {
+            "sha256": "e65f544269e4170e05bcb5f4fe4cf6f69641b3ab098a2a299d3a6b591b1e57c0",
+            "tensors": 431,
+            "bytes": 17924391938
+          },
+          "optimizer_shard": {
+            "sha256": "2c868293969280577e7ae890867b24619710ef4845f00bab4aa3fbf8f451819e",
+            "tensors": 492,
+            "bytes": 26886588396
+          }
+        }
+      ],
+      "timed_step_seconds": [
+        16.17,
+        16.03,
+        15.71,
+        15.19,
+        16.32,
+        15.99,
+        15.33,
+        15.45,
+        15.59,
+        16.4,
+        15.58,
+        16.21,
+        14.95,
+        15.34,
+        14.67,
+        15.31,
+        14.54,
+        14.87,
+        14.6,
+        15.1,
+        14.8,
+        15.12,
+        14.44,
+        15.32
+      ],
+      "slowest_rank_adamw_seconds": [
+        2.478903284005355,
+        2.5028057449962944,
+        2.487823927978752,
+        2.3561209389881697,
+        2.481790469988482,
+        2.4836699909938034,
+        2.499899009009823,
+        2.486285680992296,
+        2.4908430670038797,
+        2.4798653410107363,
+        2.4931098239903804,
+        2.496840110019548,
+        2.4684472139924765,
+        2.503743626002688,
+        2.485915080003906,
+        2.4865119089954533,
+        2.476795601978665,
+        2.478180190984858,
+        2.3882317449897528,
+        2.4867042709956877,
+        2.483566826005699,
+        2.4322968129999936,
+        2.4894974359776825,
+        2.47900361000211
+      ],
+      "mean_local_adamw_seconds": 2.474868821329437,
+      "median_local_adamw_seconds": 2.4847925354988547,
+      "optimizer_rank_median_seconds": [
+        2.4794778785144445,
+        2.479226686511538,
+        2.468282376488787,
+        2.4671223214972997
+      ]
+    }
+  ],
+  "throughput_gain_percent": 6.384761295193719,
+  "median_paired_time_saved_sec": 0.9799999999999995,
+  "paired_updates_faster": 24,
+  "back_half_throughput_gain_percent": 6.500921905668244,
+  "parameter_replica_hashes_equal_all_four_ranks": true,
+  "optimizer_shards_equal_between_arms": true,
+  "first_routes_equal": true,
+  "first_gradient_samples_equal": true,
+  "equal_step_metrics": true,
+  "equal_heldout": true,
+  "first_gradient_values": 136916,
+  "first_route_masks": 72
+}

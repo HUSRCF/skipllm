@@ -22,9 +22,10 @@ def deferred_projection_scope(model, selection, *, keep_final_down=False, copy_d
                 self.completed[slot].record()
 
     linear = F.linear
-    vocab = model.embed_weight if selection in ("vocab", "all-and-vocab") else None
+    vocab = getattr(model, "output_weight", model.embed_weight) if selection in ("vocab", "all-and-vocab") else None
     if vocab is not None and not vocab.requires_grad:
         vocab = None
+    tied_vocab = vocab is not None and vocab is model.embed_weight
     partials = {}
     previous_vocab_gradient = None
 
@@ -62,9 +63,12 @@ def deferred_projection_scope(model, selection, *, keep_final_down=False, copy_d
             try:
                 queue.finish()
                 if commit and vocab is not None:
-                    if vocab.grad is None or vocab not in partials:
-                        raise RuntimeError("The paired replay requires both the tied embedding and head gradients")
-                    partials[vocab].add_(vocab.grad)
+                    if vocab not in partials:
+                        raise RuntimeError("The paired replay did not compute a deferred output-head gradient")
+                    if tied_vocab and vocab.grad is None:
+                        raise RuntimeError("The paired replay did not compute the tied input-embedding gradient")
+                    if vocab.grad is not None:
+                        partials[vocab].add_(vocab.grad)
             finally:
                 if vocab is not None:
                     vocab.grad = previous_vocab_gradient

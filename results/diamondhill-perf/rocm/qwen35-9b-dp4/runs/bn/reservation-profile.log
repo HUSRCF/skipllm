@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/media/P4501/skipllm-runs/qwen35-9b-replay-trace-20261207bn.GzHeGM/qwen_native_skip_sft.py", line 1582, in <module>
+    main()
+  File "/media/P4501/skipllm-runs/qwen35-9b-replay-trace-20261207bn.GzHeGM/qwen_native_skip_sft.py", line 1578, in main
+    args.run(args)
+  File "/media/P4501/skipllm-runs/qwen35-9b-replay-trace-20261207bn.GzHeGM/qwen_native_skip_sft.py", line 1310, in run_launch
+    indices, uuids, leases = reserve_cards(len(a.devices), a.devices, rocm=a.rocm)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/PM4500/skipllm/results/qwen35-9b-native-probe-20261206/code/qwen_math_cot_rollout.py", line 45, in reserve_cards
+    raise RuntimeError(f"Requested {count} idle GPUs from {devices}, found {len(indices)}")
+RuntimeError: Requested 4 idle GPUs from [0, 1, 2, 3], found 0

@@ -1,0 +1,462 @@
+{
+  "preflight": {
+    "timings": {
+      "17": {
+        "reference_checkpoint": {
+          "forward_ms": 0.3029230013489723,
+          "backward_ms": 0.44848474860191345,
+          "total_ms": 0.7533677518367767,
+          "peak_extra_bytes": 50657792.0
+        },
+        "compact": {
+          "forward_ms": 0.2807627469301224,
+          "backward_ms": 0.0806007506325841,
+          "total_ms": 0.3624434946104884,
+          "peak_extra_bytes": 33790976.0
+        },
+        "reference_eager": {
+          "forward_ms": 0.2061619982123375,
+          "backward_ms": 0.2053619995713234,
+          "total_ms": 0.41216450184583664,
+          "peak_extra_bytes": 50657792
+        }
+      },
+      "71": {
+        "reference_checkpoint": {
+          "forward_ms": 0.4569242522120476,
+          "backward_ms": 0.750567227602005,
+          "total_ms": 1.209771491587162,
+          "peak_extra_bytes": 213910016.0
+        },
+        "compact": {
+          "forward_ms": 0.533885270357132,
+          "backward_ms": 0.07760100066661835,
+          "total_ms": 0.6116060148924589,
+          "peak_extra_bytes": 142681600.0
+        },
+        "reference_eager": {
+          "forward_ms": 0.36048300564289093,
+          "backward_ms": 0.40944400429725647,
+          "total_ms": 0.7700874954462051,
+          "peak_extra_bytes": 213910016
+        }
+      },
+      "128": {
+        "reference_checkpoint": {
+          "forward_ms": 0.7579672485589981,
+          "backward_ms": 1.3968137204647064,
+          "total_ms": 2.1540609896183014,
+          "peak_extra_bytes": 382992896.0
+        },
+        "compact": {
+          "forward_ms": 0.9230090081691742,
+          "backward_ms": 0.1289212517440319,
+          "total_ms": 1.0520500056445599,
+          "peak_extra_bytes": 255986176.0
+        },
+        "reference_eager": {
+          "forward_ms": 0.6607269942760468,
+          "backward_ms": 0.755206972360611,
+          "total_ms": 1.418173998594284,
+          "peak_extra_bytes": 382992896
+        }
+      }
+    },
+    "exact_ce_checks": 8,
+    "gradient_values_checked": 107770880,
+    "signed_zero_bit_differences": 5790470,
+    "projection_gradients_bitwise_equal": true
+  },
+  "paired_status": "0",
+  "arms": [
+    {
+      "arm": "gpu-tiled-save-math-projection-pipeline",
+      "exit": 0,
+      "path": "01-gpu-tiled-save-math-projection-pipeline"
+    },
+    {
+      "arm": "gpu-tiled-save-math-projection-pipeline-compact-ce",
+      "exit": 0,
+      "path": "02-gpu-tiled-save-math-projection-pipeline-compact-ce"
+    },
+    {
+      "arm": "gpu-tiled-save-math-projection-pipeline",
+      "exit": 0,
+      "path": "03-gpu-tiled-save-math-projection-pipeline"
+    }
+  ],
+  "paired": {
+    "benchmarks": [
+      {
+        "arm": "01-gpu-tiled-save-math-projection-pipeline",
+        "timed_steps": 6,
+        "seconds": 89.97505072399508,
+        "input_tokens": 166656,
+        "supervised_tokens": 118001,
+        "writer_pairs": 0,
+        "input_tokens_per_second": 1852.2468024078055,
+        "supervised_tokens_per_second": 1311.48578467576,
+        "max_reserved_gib": 62.05078125,
+        "max_allocated_gib": 61.80097961425781,
+        "sampled_weights_sha256": "6c0b1bae267dc6a635d9a54a6c0d36daeda7e4d0a432c9abb339745070849d0b",
+        "weights_sample_equal_all_ranks": true,
+        "optimizer_slowest_rank_median_seconds": 1.5716857645020355
+      },
+      {
+        "arm": "02-gpu-tiled-save-math-projection-pipeline-compact-ce",
+        "timed_steps": 6,
+        "seconds": 89.60686054299003,
+        "input_tokens": 166656,
+        "supervised_tokens": 118001,
+        "writer_pairs": 0,
+        "input_tokens_per_second": 1859.8575933819784,
+        "supervised_tokens_per_second": 1316.874615235376,
+        "max_reserved_gib": 62.16796875,
+        "max_allocated_gib": 61.80099391937256,
+        "sampled_weights_sha256": "f7775533b7caa883e7ee9012df9dcc2879cbffef11411076cc005f6c394dec4a",
+        "weights_sample_equal_all_ranks": true,
+        "optimizer_slowest_rank_median_seconds": 1.5858279555104673
+      },
+      {
+        "arm": "03-gpu-tiled-save-math-projection-pipeline",
+        "timed_steps": 6,
+        "seconds": 89.97131339900079,
+        "input_tokens": 166656,
+        "supervised_tokens": 118001,
+        "writer_pairs": 0,
+        "input_tokens_per_second": 1852.3237430237498,
+        "supervised_tokens_per_second": 1311.5402625800782,
+        "max_reserved_gib": 62.05078125,
+        "max_allocated_gib": 61.80097961425781,
+        "sampled_weights_sha256": "6c0b1bae267dc6a635d9a54a6c0d36daeda7e4d0a432c9abb339745070849d0b",
+        "weights_sample_equal_all_ranks": true,
+        "optimizer_slowest_rank_median_seconds": 1.5755239064892521
+      }
+    ],
+    "candidate_calls_by_rank": [
+      {
+        "math": {
+          "chunks": 242,
+          "rows": 23618
+        },
+        "replay": {
+          "chunks": 256,
+          "rows": 32768
+        }
+      },
+      {
+        "math": {
+          "chunks": 241,
+          "rows": 22995
+        },
+        "replay": {
+          "chunks": 256,
+          "rows": 32768
+        }
+      },
+      {
+        "math": {
+          "chunks": 229,
+          "rows": 21612
+        },
+        "replay": {
+          "chunks": 256,
+          "rows": 32768
+        }
+      },
+      {
+        "math": {
+          "chunks": 220,
+          "rows": 21039
+        },
+        "replay": {
+          "chunks": 256,
+          "rows": 32768
+        }
+      }
+    ],
+    "baseline_tokens_per_second": 1852.2852719167838,
+    "throughput_gain": 0.004088096785091144,
+    "first_gradient_sample_relative_l2": 0.004093626689596705,
+    "first_gradient_sample_changed_values": 60773,
+    "first_train_route_masks_match": true,
+    "max_training_inter_ce_delta": 0.008469999999999978,
+    "baselines_bitwise_equal": true,
+    "exact_step_metrics": false,
+    "exact_route_first_gradient_sample_and_subval": false,
+    "exact_full_model_and_optimizer_state": false
+  },
+  "accumulation_status": "0",
+  "accumulation": [
+    {
+      "retained_projection": true,
+      "oracle_order": false,
+      "loss_value_equal": true,
+      "gradient_bit_differences": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "contribution_samples_equal": true,
+      "reference_accumulation_order": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_accumulation_order": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "retained_projection": true,
+      "oracle_order": true,
+      "loss_value_equal": true,
+      "gradient_bit_differences": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "contribution_samples_equal": true,
+      "reference_accumulation_order": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_accumulation_order": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "retained_projection": false,
+      "oracle_order": false,
+      "loss_value_equal": true,
+      "gradient_bit_differences": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "contribution_samples_equal": true,
+      "reference_accumulation_order": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_accumulation_order": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "retained_projection": false,
+      "oracle_order": true,
+      "loss_value_equal": true,
+      "gradient_bit_differences": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "contribution_samples_equal": true,
+      "reference_accumulation_order": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "candidate_accumulation_order": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "first_step_shadow": {
+    "math": {
+      "chunks": 128,
+      "value_changes": 2776,
+      "bit_changes": 2776,
+      "elements": 3218227200
+    },
+    "replay": {
+      "chunks": 128,
+      "value_changes": 231,
+      "bit_changes": 231,
+      "elements": 4068474880
+    }
+  }
+}

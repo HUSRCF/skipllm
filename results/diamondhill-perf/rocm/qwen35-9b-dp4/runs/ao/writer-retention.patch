@@ -1,0 +1,104 @@
+--- a/qwen_native_skip.py
++++ b/qwen_native_skip.py
+@@ -273,17 +273,22 @@
+         pos_emb = self.rotary_emb(h, pos_ids)
+         return h, pos_emb, pos_ids
+ 
+-    def writer_blocks(self, hidden, pos_emb, pos_ids):
++    def writer_blocks(self, hidden, pos_emb, pos_ids, *, retain_writer_layers=0):
+         use_ckpt = self.training and hidden.size(1) > self.long_seq_ckpt_threshold
++        if use_ckpt and retain_writer_layers and hidden.requires_grad:
++            split = len(self.writer) - retain_writer_layers
++            hidden = run_layer_range(self.writer[:split], hidden, pos_emb, pos_ids, grad_ckpt=True)
++            return run_layer_range(self.writer[split:], hidden, pos_emb, pos_ids)
+         return run_layer_range(self.writer, hidden, pos_emb, pos_ids, cache=None, grad_ckpt=use_ckpt)
+ 
+-    def writer_features(self, ids):
++    def writer_features(self, ids, *, retain_writer_layers=0):
+         with torch.no_grad() if self.seam_only else nullcontext():
+             hidden, pos_emb, pos_ids = self.writer_inputs(ids)
+-            return self.writer_blocks(hidden, pos_emb, pos_ids), pos_emb, pos_ids
+-
+-    def forward_writer(self, ids):
+-        h_w, pos_emb, pos_ids = self.writer_features(ids)
++            hidden = self.writer_blocks(hidden, pos_emb, pos_ids, retain_writer_layers=retain_writer_layers)
++            return hidden, pos_emb, pos_ids
++
++    def forward_writer(self, ids, *, retain_writer_layers=0):
++        h_w, pos_emb, pos_ids = self.writer_features(ids, retain_writer_layers=retain_writer_layers)
+         feat = h_w if self.route_writer_grad else h_w.detach()
+         scores = self.route(feat).squeeze(-1)
+         return h_w, pos_emb, pos_ids, scores
+@@ -508,12 +513,12 @@
+ 
+     def forward(self, ids, *, dual=True, active_mask=None, prompt_mask=None,
+                 auto_interleave_cfg=None, prepare_oracle_kl=None, writer_features=None,
+-                return_active_mask=False):
++                return_active_mask=False, retain_writer_layers=0):
+         if not self.is_dynamic:
+             paths = self.forward_static(ids), None, None, None
+             return (*paths, None) if return_active_mask else paths
+         if writer_features is None:
+-            h_w, pos_emb, pos_ids, scores = self.forward_writer(ids)
++            h_w, pos_emb, pos_ids, scores = self.forward_writer(ids, retain_writer_layers=retain_writer_layers)
+         else:
+             h_w, pos_emb, pos_ids = writer_features
+             scores = self.route(h_w if self.route_writer_grad else h_w.detach()).squeeze(-1)
+--- a/qwen_native_skip_sft.py
++++ b/qwen_native_skip_sft.py
+@@ -259,6 +259,10 @@
+ 
+     with torch.autocast("cuda", dtype=torch.bfloat16):
+         writer_args = {} if writer_features is None else {"writer_features": writer_features}
++        if dual and training and not is_math_batch:
++            retain_writer_layers = getattr(raw_model, "retain_replay_writer_layers", 0)
++            if retain_writer_layers:
++                writer_args["retain_writer_layers"] = retain_writer_layers
+         if distill_inter:
+             writer_args["return_active_mask"] = True
+         paths = student(
+@@ -530,6 +534,9 @@
+         raise ValueError("--retain-replay-vocab-rows must be nonnegative")
+     if a.retain_replay_vocab_rows and a.joint_vocab:
+         raise ValueError("--retain-replay-vocab-rows requires separate vocabulary projections")
++    writer_layers = NATIVE_DYNAMIC_PRESETS.get(a.mode, (0, 0))[0]
++    if not 0 <= a.retain_replay_writer_layers <= writer_layers:
++        raise ValueError(f"--retain-replay-writer-layers must be between 0 and {writer_layers} for {a.mode}")
+     if a.fla_conv_backward and not a.bf16_zero:
+         raise ValueError("--fla-conv-backward requires BF16 replicas (--bf16-zero)")
+     if a.seam_with_math and not a.seam_only:
+@@ -668,6 +675,7 @@
+     raw_model.checkpoint_vocab = a.vocab_checkpoint
+     raw_model.retain_math_vocab_projection = a.retain_math_vocab_projection
+     raw_model.retain_replay_vocab_rows = a.retain_replay_vocab_rows
++    raw_model.retain_replay_writer_layers = a.retain_replay_writer_layers
+     raw_model.joint_vocab = a.joint_vocab
+     raw_model.reuse_oracle_kl = a.reuse_oracle_kl
+     raw_model.prefetch_route_width = a.prefetch_route_width
+@@ -784,6 +792,8 @@
+         design["retain_math_vocab_projection"] = True
+     if a.retain_replay_vocab_rows:
+         design["retain_replay_vocab_rows"] = a.retain_replay_vocab_rows
++    if a.retain_replay_writer_layers:
++        design["retain_replay_writer_layers"] = a.retain_replay_writer_layers
+     if a.layer_checkpoint_threshold != 640:
+         design["layer_checkpoint_threshold"] = a.layer_checkpoint_threshold
+     if raw_model.lm_head is not None:
+@@ -1308,6 +1318,8 @@
+             cmd.append("--retain-math-vocab-projection")
+         if a.retain_replay_vocab_rows:
+             cmd.extend(("--retain-replay-vocab-rows", str(a.retain_replay_vocab_rows)))
++        if a.retain_replay_writer_layers:
++            cmd.extend(("--retain-replay-writer-layers", str(a.retain_replay_writer_layers)))
+         if a.layer_checkpoint_threshold != 640:
+             cmd.extend(("--layer-checkpoint-threshold", str(a.layer_checkpoint_threshold)))
+         if a.fla_conv_backward:
+@@ -1382,6 +1394,8 @@
+                    help="Retain the BF16 vocabulary projection on math microbatches with at most 512 labels")
+     p.add_argument("--retain-replay-vocab-rows", type=int, default=0,
+                    help="Retain complete BF16 replay projection chunks within this row budget per loss")
++    p.add_argument("--retain-replay-writer-layers", type=int, default=0,
++                   help="Keep activations of this many final Writer layers in replay microbatches")
+     p.add_argument("--layer-checkpoint-threshold", type=int, default=640,
+                    help="Checkpoint transformer layers on sequences longer than this threshold")
+     p.add_argument("--fla-conv-backward", action="store_true",
