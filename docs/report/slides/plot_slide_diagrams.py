@@ -97,15 +97,21 @@ def make_motivation():
     rbox(ax, 0.02, 0.03, 0.54, 0.46, fc=BLUE_BG, ec=BLUE, lw=1.4, r=0.025)
     ax.text(0.05, 0.435, "2. Qwen3.5 Hybrid 4-Layer Cycle (×8 = 32L)",
             fontsize=11.5, fontweight="bold", color=NAVY, va="center")
-    blocks = [("GDN 1\nState S_t", "#D6EAF8"), ("GDN 2\nState S_t", "#D6EAF8"),
-              ("GDN 3\nConv4 + S_t", "#D6EAF8"), ("Full-Attn\nExact KV", "#D1F2EB")]
-    for i, (lbl, col) in enumerate(blocks):
-        bx = 0.045 + i * 0.125
-        rbox(ax, bx, 0.15, 0.11, 0.21, fc=col, ec=BLUE if i < 3 else TEAL, lw=1.3, r=0.015)
-        ax.text(bx + 0.055, 0.255, lbl, fontsize=8.3, fontweight="bold",
-                color=NAVY, ha="center", va="center")
-        if i < 3:
-            arrow(ax, bx + 0.112, 0.255, bx + 0.125, 0.255, color=NAVY, lw=1.3, style="->")
+    layers = [
+        ("GDN 1", "State S_t", "#D6EAF8", BLUE),
+        ("GDN 2", "State S_t", "#D6EAF8", BLUE),
+        ("GDN 3", "Conv4 + S_t", "#D6EAF8", BLUE),
+        ("Full-Attn", "Exact KV", "#D1F2EB", TEAL),
+    ]
+    row_x, row_width, row_height = 0.062, 0.456, 0.052
+    for index, (layer, state, fill, border) in enumerate(layers):
+        row_center = 0.36 - index * 0.073
+        rbox(ax, row_x, row_center - row_height / 2, row_width, row_height,
+             fc=fill, ec=border, lw=1.1, r=0.008)
+        ax.text(row_x + 0.022, row_center, layer, fontsize=8.8, fontweight="bold",
+                color=NAVY, va="center")
+        ax.text(row_x + row_width - 0.022, row_center, state, fontsize=8.3,
+                color=NAVY, ha="right", va="center")
     ax.text(0.29, 0.075, "Recurrent matrix S_t + 4-tap conv evolve every step",
             fontsize=8.8, color=NAVY, ha="center", style="italic")
 
