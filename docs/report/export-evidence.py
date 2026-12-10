@@ -91,6 +91,13 @@ SOURCES = {
     "9b-mi250-checkpoint-io": "results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/bo/production/production-p4501.json",
 }
 
+PUBLISHED_9B = {
+    "9b-stage2-native32-design": f"{NINE}/checkpoints/native32/design.json",
+    "9b-stage2-native32": f"{NINE}/checkpoints/native32/done.json",
+    "9b-math-three-arm-paired": f"{NINE}/paired-math-primary-three-arms.json",
+    "9b-timing-4090-batch1": f"{NINE}/timing-4090-batch1.json",
+}
+
 PANELS = {"evalplus": 542, "science": 778, "math-primary": 4337, "math-canonical-extra": 3376}
 ARMS = ("static24", "dynamic-online", "dynamic-full", "native32")
 
@@ -159,6 +166,9 @@ def local_progress():
 def refresh(remote_status):
     OUT.mkdir(parents=True, exist_ok=True)
     sources = dict(SOURCES)
+    for name, path in PUBLISHED_9B.items():
+        if (ROOT / path).is_file():
+            sources[name] = path
     for panel in PANELS:
         sources[f"9b-baseline-{panel}"] = f"results/qwen35-9b-baseline-eval-20261208/decode/{panel}/summary.json"
         for arm in ARMS:

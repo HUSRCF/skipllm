@@ -28,8 +28,9 @@ Stage 2 的每個已完成臂實際計數為 **25,448,404** 個多域回答監�
 | --- | ---: | ---: | ---: | ---: |
 | Dynamic，20↔32L | 0.163764 | 0.190587 | 0.305627 | 2.140976 |
 | Static24 | 0.240709 | — | — | 2.711556 |
+| Native32 | 0.156709 | — | — | 2.199174 |
 
-動態交錯跨度回收率 81.092%，route KL Spearman 0.87992。封存門檻為 **2.46875**，sub-val 走深 29.84%，約 23.58L。這些是教師強制診斷，部署成本應用面板上的 free decoding 讀數。 [動態完訓](evidence/9b-stage2-dynamic.json) · [靜態完訓](evidence/9b-stage2-static24.json) · [門檻鎖](evidence/9b-threshold.json)
+動態交錯跨度回收率 81.092%，route KL Spearman 0.87992。封存門檻為 **2.46875**，sub-val 走深 29.84%，約 23.58L。這些是教師強制診斷，部署成本應用面板上的 free decoding 讀數。 [動態完訓](evidence/9b-stage2-dynamic.json) · [靜態完訓](evidence/9b-stage2-static24.json) · [Native32 完訓](evidence/9b-stage2-native32.json) · [門檻鎖](evidence/9b-threshold.json)
 
 ## 完成的程式碼與理科面板
 
@@ -48,11 +49,27 @@ Stage 2 online 在 EvalPlus 實際 24.210L、Science 24.330L。兩個面板均�
 
 [Stock 與 Stage 1，EvalPlus](evidence/9b-baseline-evalplus.json) · [Stock 與 Stage 1，Science](evidence/9b-baseline-science.json) · [Stage 2 線上，EvalPlus](evidence/9b-dynamic-online-evalplus.json) · [Stage 2 線上，Science](evidence/9b-dynamic-online-science.json) · [四臂規格](evidence/9b-evaluation-plan.json)
 
+## 完成的三臂數學全集
+
+下表為 cap 512 的已完成 Stage 2 評測。4,337 題聯合主面板由 1,624 道 Hendrycks MATH、2,673 道 OlympiadBench 開放文本題和 40 道 AMC 題組成。MATH-500 的 162 道非重疊題已包含在 1,624 題中。完整對標利用額外的 3,376 道補集。
+
+| 面板 | Static24 | Dynamic-online | Dynamic-full |
+| --- | ---: | ---: | ---: |
+| **聯合非重疊，4,337** | **742（17.11%）** | **1,085（25.02%）** | **1,816（41.87%）** |
+| Hendrycks MATH 非重疊，1,624 | 376（23.15%） | 505（31.10%） | 848（52.22%） |
+| 其中無圖 Level 5，1,205 | 264（21.91%） | 372（30.87%） | 649（53.86%） |
+| OlympiadBench 開放文本，2,673 | 358（13.39%） | 567（21.21%） | 953（35.65%） |
+| AMC 2023，40 | 8 | 13 | 15 |
+| 完整 MATH-500，500 | 207（41.40%） | 281（56.20%） | 367（73.40%） |
+| 完整 Hendrycks MATH test，5,000 | 2,203（44.06%） | 2,762（55.24%） | 3,649（72.98%） |
+
+聯合主面板上，線上路由的實測解碼均深為 **24.008L**，Static24 為 24.000L。線上淨多答對 343 道，**+7.91 pp**，同題配對 95% CI **[+6.63, +9.18] pp**，586 勝／243 負，雙側 McNemar $p=1.79\times10^{-33}$。完整 MATH test 的線上組較 Static24 高 11.18 pp，標準全集提供描述性對標。全深組的聯合主集和補集分別有 2,889 與 2,248 道來自 MI250，解讀跨機準確率時保留裝置資訊。硬體等延遲關係將由獨占 4090 計時報告。 [三臂配對](evidence/9b-math-three-arm-paired.json) · [線上主集](evidence/9b-dynamic-online-math-primary.json) · [線上全集](evidence/9b-dynamic-online-math-canonical-extra.json)
+
 ## 全集與當前運轉
 
 每臂的公開註冊面板為 EvalPlus 542、Science 778、聯合非重疊數學主面板 4,337、Hendrycks MATH 完整集補集 3,376，合計 **9,033 道**。Native32-stock 和兩份 Stage 1 baseline 已有四面板彙整。正式 Stage 2 的即時分片數、已計分旗標、Native32 最新步及恢復點由 [9B 進度快照](evidence/9b-progress-snapshot.json) 記錄。正式的四臂速度點鎖定同一張獨占 4090、48 題、batch 1、每 8 題成塊輪換，與正確性 DP 分片分開。 [計時配置](evidence/9b-timing-plan.json)
 
-2026-12-09 22:22 UTC 觀測時，三個已啟動臂的 EvalPlus 與 Science 均已計分。其數學主面板寫入數依序為 Static24 **4,157／4,337**、Dynamic-online **1,084／4,337**、Dynamic-full **963／4,337**，含回收到本機的 MI250 分片。DiamondHill 的 Dynamic-full 主面板已有 **1,421／2,889** 道輸出，5 片完整落盤；其餘部分會在分片完成後回收。Native32 訓練為 **1,485／1,958** 步，持久恢復點在第 **1,400** 步，近期計算約 14.0 秒／步。 [同次快照](evidence/9b-progress-snapshot.json)
+截至 2026-12-10 的快照，三個先行臂各自完成 9,033 道，無失敗分片。DiamondHill 的 5,137 道 Dynamic-full 分片全部回收。Native32 訓練已達 **1,958／1,958** 步並完成最終驗證。接下來使用 RTX 4090 1、4、5、6 號分片解碼，7 號獨占計時完成後接續同一評測佇列。 [運轉快照](evidence/9b-progress-snapshot.json)
 
 在同一版 Dynamic BF16 權重與相同題幹上，4090／MI250 的八題全深抽查判分一致，三題文字不同，online 有一題判分差。因此線上評測使用原生 4090 分片，Dynamic-full 在 DiamondHill HIP 0–3 提交 2,889 道主面板加 2,248 道全集補集。自動回收核對問題 ID、checkpoint SHA、門檻與每片 hash，保留生成裝置。主機吞吐是排程資料。 [跨裝置抽查](evidence/9b-cross-device-parity.json) · [遠端分片配置](evidence/9b-offload-assignment.json)
 
