@@ -56,3 +56,15 @@ Science／Code 的標準預處理包含指定單位、答案型別確認、數�
 | 評測模板與截斷 | 報告同一 cap 的 matched 結果，保留格式錯誤、截斷、數值差和未決狀態。跨代資料量與 cap 同時變動時，另報相同 cap 前綴。 |
 
 [統一判分](evidence/v3-test-unified.json) · [重播稽核](evidence/v3-replay-audit.json) · [多域快照](evidence/9b-progress-snapshot.json)
+
+## 9B 四檔評測
+
+四檔訓練完成後，評測入口讀取訓練目錄的 `complete.json`、`plan.json`、`code/SHA256SUMS` 和 `four-gear/` 下的 `final.pt`、`done.json`、`design.json`、`subval-step-1958.json`。使用現場封存的四檔模型程式與原 9B 題單。可用 `--training` 指定已回收的訓練目錄，輸出預設在該目錄的 `evaluation/`。
+
+```bash
+conda run -n aris-vllm python qwen_9b_multiskip_eval.py prepare
+conda run -n aris-vllm python -u qwen_9b_multiskip_eval.py decode
+conda run -n aris-vllm python -u qwen_9b_multiskip_eval.py timing
+```
+
+三元門檻取自最終 sub-val，並與模型權重及開發集雜湊一同封存在 `locked-tau-star-9b-four-gear.json`。`decode` 的兩個臂可用 `--arm four-gear-online` 或 `--arm four-gear-full` 個別續跑。計時重用原 48 題，每 8 題隨機輪換 CPU 上的模型，單張 4090 每次只載入一份權重。報表記錄整題均值、P50、P90、純解碼毫秒／詞元及 20／24／28／32 層使用量。

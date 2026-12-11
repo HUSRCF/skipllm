@@ -95,7 +95,11 @@ PUBLISHED_9B = {
     "9b-stage2-native32-design": f"{NINE}/checkpoints/native32/design.json",
     "9b-stage2-native32": f"{NINE}/checkpoints/native32/done.json",
     "9b-math-three-arm-paired": f"{NINE}/paired-math-primary-three-arms.json",
+    "9b-math-native32-paired": f"{NINE}/paired-math-primary-native32.json",
     "9b-timing-4090-batch1": f"{NINE}/timing-4090-batch1.json",
+    "cap1024-followup": "results/qwen35-math-cap1024-20261210/complete.json",
+    "v4-native32-cap1024": "results/qwen35-4b-native32-cap1024-20261210/complete.json",
+    "cap1024-paired-seven-arms": "results/qwen35-math-cap1024-20261210/paired-seven-arms.json",
 }
 
 PANELS = {"evalplus": 542, "science": 778, "math-primary": 4337, "math-canonical-extra": 3376}
@@ -139,9 +143,10 @@ def local_progress():
         root = ROOT / NINE / "arms" / arm
         progress = root / "progress.json"
         grids = {}
+        completed = set()
         for panel, size in PANELS.items():
             dirs = (root / "decode" / panel / arm).glob("shard-*")
-            rows, remote_rows, finished = 0, 0, 0
+            rows, mi250_rows, r9700_rows, finished = 0, 0, 0, 0
             for d in dirs:
                 raw = d / "raw.jsonl"
                 full = raw.is_file()
@@ -152,14 +157,23 @@ def local_progress():
                     continue
                 rows += count
                 finished += int(full)
-                if (d / "diamondhill.json").is_file() and full:
-                    remote_rows += count
+                if full:
+                    completed.add((panel, d.name.split("-")[1]))
+                    mi250 = any((d / receipt).is_file() for receipt in ("diamondhill.json", "diamondhill-stack.json"))
+                    r9700 = (d / "x570.json").is_file()
+                    if mi250 and r9700:
+                        raise ValueError(f"Conflicting device receipts in {d}")
+                    mi250_rows += mi250 * count
+                    r9700_rows += r9700 * count
             summary = root / "decode" / panel / "summary.json"
             grids[panel] = {"questions": size, "rows_written": rows, "completed_raw_shards": finished,
-                            "imported_mi250_rows": remote_rows, "score_published": summary.is_file()}
+                            "imported_mi250_rows": mi250_rows, "imported_r9700_rows": r9700_rows,
+                            "score_published": summary.is_file()}
         p = json.loads(progress.read_text()) if progress.is_file() else {}
+        failed = [entry for entry in p.get("failed", [])
+                  if (entry["task"][0], str(entry["task"][2])) not in completed]
         current[arm] = {"controller_seen": progress.is_file(), "updated_utc": p.get("updated_utc"),
-                        "failed_shards": len(p.get("failed", [])), "panels": grids}
+                        "failed_shards": len(failed), "panels": grids}
     return current
 
 

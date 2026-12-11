@@ -1,0 +1,209 @@
+{
+  "updated_utc": "2026-12-10T17:03:06.975202+00:00",
+  "complete": true,
+  "old_cap": 512,
+  "new_cap": 1024,
+  "scope": "Only rows truncated at 512 on the original 4337-question panel are rerun.",
+  "combined_accuracy": "Original nontruncated scores plus regenerated capped rows.",
+  "cap_attribution": "A correct stop beyond position 512 also fails the matched 512 cap.",
+  "arms": {
+    "9b-dynamic-online": {
+      "followup_questions": 1089,
+      "received": 1089,
+      "verified": 1089,
+      "correct_1024": 56,
+      "correct_only_after_512": 23,
+      "correct_only_after_512_with_identical_prefix": 3,
+      "correct_within_512_same_decode": 33,
+      "still_truncated": 413,
+      "stopped_within_512": 251,
+      "original_prefix_matches": 130,
+      "original_panel_questions": 4337,
+      "original_panel_correct": 1085,
+      "all_shards_verified": true,
+      "combined_correct_1024": 1141,
+      "combined_correct_512_same_decode": 1118,
+      "combined_truncated_1024": 413
+    },
+    "9b-dynamic-full": {
+      "followup_questions": 1026,
+      "received": 1026,
+      "verified": 1026,
+      "correct_1024": 150,
+      "correct_only_after_512": 136,
+      "correct_only_after_512_with_identical_prefix": 106,
+      "correct_within_512_same_decode": 14,
+      "still_truncated": 378,
+      "stopped_within_512": 78,
+      "original_prefix_matches": 714,
+      "original_panel_questions": 4337,
+      "original_panel_correct": 1816,
+      "all_shards_verified": true,
+      "combined_correct_1024": 1966,
+      "combined_correct_512_same_decode": 1830,
+      "combined_truncated_1024": 378
+    },
+    "9b-static24": {
+      "followup_questions": 1285,
+      "received": 1285,
+      "verified": 1285,
+      "correct_1024": 50,
+      "correct_only_after_512": 34,
+      "correct_only_after_512_with_identical_prefix": 6,
+      "correct_within_512_same_decode": 16,
+      "still_truncated": 529,
+      "stopped_within_512": 282,
+      "original_prefix_matches": 171,
+      "original_panel_questions": 4337,
+      "original_panel_correct": 742,
+      "all_shards_verified": true,
+      "combined_correct_1024": 792,
+      "combined_correct_512_same_decode": 758,
+      "combined_truncated_1024": 529
+    },
+    "4b-dynamic-online": {
+      "followup_questions": 1080,
+      "received": 1080,
+      "verified": 1080,
+      "correct_1024": 50,
+      "correct_only_after_512": 25,
+      "correct_only_after_512_with_identical_prefix": 9,
+      "correct_within_512_same_decode": 25,
+      "still_truncated": 303,
+      "stopped_within_512": 292,
+      "original_prefix_matches": 139,
+      "original_panel_questions": 4337,
+      "original_panel_correct": 841,
+      "all_shards_verified": true,
+      "combined_correct_1024": 891,
+      "combined_correct_512_same_decode": 866,
+      "combined_truncated_1024": 303
+    },
+    "4b-dynamic-full": {
+      "followup_questions": 1040,
+      "received": 1040,
+      "verified": 1040,
+      "correct_1024": 77,
+      "correct_only_after_512": 62,
+      "correct_only_after_512_with_identical_prefix": 20,
+      "correct_within_512_same_decode": 15,
+      "still_truncated": 283,
+      "stopped_within_512": 179,
+      "original_prefix_matches": 295,
+      "original_panel_questions": 4337,
+      "original_panel_correct": 1356,
+      "all_shards_verified": true,
+      "combined_correct_1024": 1433,
+      "combined_correct_512_same_decode": 1371,
+      "combined_truncated_1024": 283
+    },
+    "4b-static24": {
+      "followup_questions": 1182,
+      "received": 1182,
+      "verified": 1182,
+      "correct_1024": 48,
+      "correct_only_after_512": 36,
+      "correct_only_after_512_with_identical_prefix": 11,
+      "correct_within_512_same_decode": 12,
+      "still_truncated": 325,
+      "stopped_within_512": 316,
+      "original_prefix_matches": 199,
+      "original_panel_questions": 4337,
+      "original_panel_correct": 652,
+      "all_shards_verified": true,
+      "combined_correct_1024": 700,
+      "combined_correct_512_same_decode": 664,
+      "combined_truncated_1024": 325
+    }
+  },
+  "online_minus_full": {
+    "9b": {
+      "original_512": {
+        "count": 4337,
+        "arm_a_acc": 0.4187,
+        "arm_b_acc": 0.2502,
+        "diff_b_minus_a": -0.1685,
+        "paired_ci95": [
+          -0.1823,
+          -0.1552
+        ],
+        "b_only_wins": 145,
+        "a_only_wins": 876,
+        "mcnemar_exact_p": 5.81183798345489e-128,
+        "mcnemar_log10_p": -127.23568650102786
+      },
+      "matched_512": {
+        "count": 4337,
+        "arm_a_acc": 0.422,
+        "arm_b_acc": 0.2578,
+        "diff_b_minus_a": -0.1642,
+        "paired_ci95": [
+          -0.1782,
+          -0.151
+        ],
+        "b_only_wins": 160,
+        "a_only_wins": 872,
+        "mcnemar_exact_p": 3.880725846278087e-119,
+        "mcnemar_log10_p": -118.41108703689258
+      },
+      "extended_1024": {
+        "count": 4337,
+        "arm_a_acc": 0.4533,
+        "arm_b_acc": 0.2631,
+        "diff_b_minus_a": -0.1902,
+        "paired_ci95": [
+          -0.2047,
+          -0.1766
+        ],
+        "b_only_wins": 147,
+        "a_only_wins": 972,
+        "mcnemar_exact_p": 1.26090328061427e-149,
+        "mcnemar_log10_p": -148.89931822532742
+      }
+    },
+    "4b": {
+      "original_512": {
+        "count": 4337,
+        "arm_a_acc": 0.3127,
+        "arm_b_acc": 0.1939,
+        "diff_b_minus_a": -0.1187,
+        "paired_ci95": [
+          -0.1307,
+          -0.1063
+        ],
+        "b_only_wins": 149,
+        "a_only_wins": 664,
+        "mcnemar_exact_p": 2.575139254872689e-78,
+        "mcnemar_log10_p": -77.58919928080238
+      },
+      "matched_512": {
+        "count": 4337,
+        "arm_a_acc": 0.3161,
+        "arm_b_acc": 0.1997,
+        "diff_b_minus_a": -0.1164,
+        "paired_ci95": [
+          -0.1288,
+          -0.1038
+        ],
+        "b_only_wins": 165,
+        "a_only_wins": 670,
+        "mcnemar_exact_p": 7.181125000095311e-73,
+        "mcnemar_log10_p": -72.14380751354867
+      },
+      "extended_1024": {
+        "count": 4337,
+        "arm_a_acc": 0.3304,
+        "arm_b_acc": 0.2054,
+        "diff_b_minus_a": -0.125,
+        "paired_ci95": [
+          -0.1376,
+          -0.1123
+        ],
+        "b_only_wins": 171,
+        "a_only_wins": 713,
+        "mcnemar_exact_p": 2.5621656407247195e-79,
+        "mcnemar_log10_p": -78.59139279710212
+      }
+    }
+  }
+}

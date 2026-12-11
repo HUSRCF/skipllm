@@ -1,0 +1,30 @@
+{
+  "updated_utc": "2026-12-10T18:50:01.255189+00:00",
+  "complete": true,
+  "old_cap": 512,
+  "new_cap": 1024,
+  "scope": "Only rows truncated at 512 on the original 4337-question panel are rerun.",
+  "combined_accuracy": "Original nontruncated scores plus regenerated capped rows.",
+  "cap_attribution": "A correct stop beyond position 512 also fails the matched 512 cap.",
+  "arms": {
+    "4b-native32": {
+      "followup_questions": 994,
+      "received": 994,
+      "verified": 994,
+      "correct_1024": 90,
+      "correct_only_after_512": 67,
+      "correct_only_after_512_with_identical_prefix": 31,
+      "correct_within_512_same_decode": 23,
+      "still_truncated": 269,
+      "stopped_within_512": 191,
+      "original_prefix_matches": 268,
+      "original_panel_questions": 4337,
+      "original_panel_correct": 1308,
+      "all_shards_verified": true,
+      "combined_correct_1024": 1398,
+      "combined_correct_512_same_decode": 1331,
+      "combined_truncated_1024": 269
+    }
+  },
+  "online_minus_full": {}
+}
