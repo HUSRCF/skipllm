@@ -98,8 +98,8 @@ def make_motivation():
     ax.text(0.05, 0.435, "2. Qwen3.5 Hybrid 4-Layer Cycle (×8 = 32L)",
             fontsize=11.5, fontweight="bold", color=NAVY, va="center")
     layers = [
-        ("GDN 1", "State S_t", "#D6EAF8", BLUE),
-        ("GDN 2", "State S_t", "#D6EAF8", BLUE),
+        ("GDN 1", "Conv4 + S_t", "#D6EAF8", BLUE),
+        ("GDN 2", "Conv4 + S_t", "#D6EAF8", BLUE),
         ("GDN 3", "Conv4 + S_t", "#D6EAF8", BLUE),
         ("Full-Attn", "Exact KV", "#D1F2EB", TEAL),
     ]
@@ -146,8 +146,7 @@ def make_arch_multigear():
     ax.axis("off")
 
     # Left-to-right flow
-    # Prefill badge on top
-    rbox(ax, 0.02, 0.82, 0.96, 0.13, fc=LIGHT, ec=BORDER, lw=1.1, r=0.02)
+    # Prefill context above the decode flow
     ax.text(0.04, 0.885, "Prefill (Prompt):", fontsize=10.5, fontweight="bold", color=BLUE, va="center")
     ax.text(0.18, 0.885, "Execute all 32 layers once  →  Initialize every GDN state S_0, Conv4 window, and Full-Attention KV cache.",
             fontsize=10, color=NAVY, va="center")
@@ -216,7 +215,6 @@ def make_gather_scatter():
     ax.axis("off")
 
     # Left half: Gather-Scatter
-    rbox(ax, 0.015, 0.05, 0.53, 0.90, fc="#FAFBFD", ec=BORDER, lw=1.3, r=0.025)
     ax.text(0.04, 0.89, "A. Parallel Sample-Isolated Gather–Scatter (No Token Loops)",
             fontsize=11.5, fontweight="bold", color=BLUE, va="center")
 
@@ -250,11 +248,11 @@ def make_gather_scatter():
     ax.text(0.072, 0.46, "Skipped\nR1, R3, R2'\n(identity)", fontsize=7.8, color=SLATE, ha="center", va="center")
 
     rbox(ax, 0.125, 0.11, 0.395, 0.13, fc=BLUE_BG, ec=BLUE, lw=1.6, r=0.02)
-    ax.text(0.322, 0.175, "Scatter Merge → Permanent Tail  (100% FP32 Parity)",
+    ax.text(0.322, 0.175, "Scatter active and skipped tokens into the Tail",
             fontsize=9.1, fontweight="bold", color=BLUE, ha="center", va="center")
 
     # Right half: Self-Distillation & 2-Stage Seam Warmup
-    rbox(ax, 0.565, 0.05, 0.42, 0.90, fc="#FAFBFD", ec=BORDER, lw=1.3, r=0.025)
+    ax.axvline(0.555, ymin=0.11, ymax=0.90, color=BORDER, lw=0.8)
     ax.text(0.59, 0.89, "B. Label-Free Self-Distillation & Seam Warmup",
             fontsize=11.5, fontweight="bold", color=BLUE, va="center")
 
@@ -294,7 +292,6 @@ def make_data_four_arm():
     ax.axis("off")
 
     # Left: Data Scaling Bars / Funnel
-    rbox(ax, 0.015, 0.05, 0.52, 0.90, fc="#FAFBFD", ec=BORDER, lw=1.3, r=0.025)
     ax.text(0.04, 0.89, "Decontaminated CoT Data Scaling (Zero Benchmark Overlap)",
             fontsize=11.3, fontweight="bold", color=BLUE, va="center")
 
@@ -311,26 +308,24 @@ def make_data_four_arm():
         rbox(ax, 0.165, y, w, 0.082, fc=col, ec=NAVY, lw=1.1, r=0.01)
         ax.text(0.178 + w, y + 0.04, desc, fontsize=8.6, fontweight="bold", color=col if col in (BLUE, TEAL) else NAVY, va="center")
 
-    rbox(ax, 0.035, 0.085, 0.48, 0.11, fc=TEAL_BG, ec=TEAL, lw=1.2, r=0.015)
-    ax.text(0.275, 0.14, "Compact prompt: 76%→18% trunc  |  48.8k outputs: 0 regressions",
-            fontsize=8.0, fontweight="bold", color=TEAL, ha="center", va="center")
+    ax.text(0.04, 0.14, "Compact prompts reduced truncation from 76% to 18%",
+            fontsize=8.8, color=TEAL, va="center")
 
     # Right: Four-Arm Paired Control Visual
-    rbox(ax, 0.56, 0.05, 0.425, 0.90, fc="#FAFBFD", ec=BORDER, lw=1.3, r=0.025)
+    ax.axvline(0.55, ymin=0.12, ymax=0.90, color=BORDER, lw=0.8)
     ax.text(0.585, 0.89, "Matched-Stream Four-Arm Paired Control",
             fontsize=11.3, fontweight="bold", color=BLUE, va="center")
 
     arms = [
-        ("1. Native (24L / 32L)", "Single-path full SFT", "Capacity ceiling check", BLUE_BG, BLUE),
-        ("2. Dynamic-full (24L / 32L)", "Dynamic ckpt @ 100% deep", "Tests full-depth retention vs. Native", BLUE_BG, BLUE),
-        ("3. Static (18L / 24L)", "Fixed middle-pruned SFT", "Equal-depth static baseline", AMBER_BG, AMBER),
-        ("4. Dynamic-online (~17.6 / 23.7L)", "Prior router @ locked sub-val τ*", "Deployed single-pass SkipLLM", TEAL_BG, TEAL),
+        ("Native (24L / 32L)", "Single-path SFT at full depth", BLUE),
+        ("Dynamic-full (24L / 32L)", "Dynamic checkpoint with every token routed deep", BLUE),
+        ("Static (18L / 24L)", "Fixed-depth model with the middle layers pruned", AMBER),
+        ("Dynamic-online (~17.6 / 23.7L)", "One-pass routing with the threshold locked on validation", TEAL),
     ]
-    for idx, (title, sub, role, fc, ec) in enumerate(arms):
-        y = 0.69 - idx * 0.195
-        rbox(ax, 0.585, y, 0.375, 0.15, fc=fc, ec=ec, lw=1.5, r=0.018)
-        ax.text(0.60, y + 0.102, title, fontsize=9.6, fontweight="bold", color=ec if ec != BLUE else NAVY, va="center")
-        ax.text(0.60, y + 0.042, f"{sub}  →  {role}", fontsize=8.3, color=NAVY, va="center")
+    for idx, (title, description, color) in enumerate(arms):
+        y = 0.75 - idx * 0.17
+        ax.text(0.585, y, title, fontsize=10.3, fontweight="bold", color=color, va="center")
+        ax.text(0.585, y - 0.065, description, fontsize=8.8, color=NAVY, va="center")
 
     fig.tight_layout(pad=0.1)
     fig.savefig(OUT / "fig_data_four_arm.png", dpi=300)
@@ -539,8 +534,7 @@ def make_systems_offload():
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    # Left Card: E2E Speed vs RTX 4090 & 9B DP4 Jump
-    rbox(ax, 0.015, 0.04, 0.49, 0.92, fc="#FAFBFD", ec=BORDER, lw=1.3, r=0.025)
+    # Single-GCD throughput and 9B DP4
     ax.text(0.04, 0.90, "E2E Training Speed: Single MI250 GCD vs. RTX 4090",
             fontsize=11.2, fontweight="bold", color=BLUE, va="center")
 
@@ -562,16 +556,15 @@ def make_systems_offload():
         rbox(ax, x_base, y, tuned * scale, 0.066, fc=col, ec=NAVY, lw=1.1, r=0.008)
         ax.text(x_base + tuned * scale + 0.010, y + 0.033, tag, fontsize=8.1, fontweight="bold", color=col, va="center")
 
-    # Bottom sub-card: 9B DP4 context=4096 2.06x E2E
-    rbox(ax, 0.032, 0.08, 0.455, 0.25, fc=BLUE_BG, ec=BLUE, lw=1.5, r=0.02)
+    # 9B DP4 at context 4096
     ax.text(0.050, 0.275, "Qwen3.5-9B 3-Path DP4 (context = 4,096)", fontsize=9.5, fontweight="bold", color=NAVY, va="center")
     rbox(ax, 0.050, 0.18, 0.105, 0.05, fc="#94A3B8", ec=NAVY, lw=0.8, r=0.008)
     ax.text(0.165, 0.205, "1,197 pos/s (Untuned)", fontsize=8.1, color=SLATE, va="center")
     rbox(ax, 0.050, 0.11, 0.215, 0.055, fc=BLUE, ec=NAVY, lw=1.1, r=0.008)
     ax.text(0.275, 0.137, "2,460 pos/s (2.06× E2E)", fontsize=8.6, fontweight="bold", color=BLUE, va="center")
 
-    # Right Card: Multi-Tier Rollout & Eval Offload Flowchart
-    rbox(ax, 0.525, 0.04, 0.46, 0.92, fc="#FAFBFD", ec=BORDER, lw=1.3, r=0.025)
+    # Multi-tier rollout and evaluation offload
+    ax.axvline(0.515, ymin=0.10, ymax=0.92, color=BORDER, lw=0.8)
     ax.text(0.55, 0.90, "Multi-Tier Rollout & Eval Offload (~99% Local GPU)",
             fontsize=11.0, fontweight="bold", color=BLUE, va="center")
 
@@ -596,8 +589,7 @@ def make_systems_offload():
 
     arrow(ax, 0.755, 0.335, 0.755, 0.26, color=TEAL, lw=2.0)
 
-    # Yield Banner
-    rbox(ax, 0.55, 0.08, 0.41, 0.17, fc=TEAL_BG, ec=TEAL, lw=1.6, r=0.02)
+    # Aggregate rollout yield
     ax.text(0.755, 0.19, "125,369 Verified Problems  /  197,500 Traces", fontsize=10.2, fontweight="bold", color=TEAL, ha="center", va="center")
     ax.text(0.755, 0.12, "Math + Sci + Code  (~99% local GPUs + ~1.4k API tail rescue)", fontsize=8.1, color=NAVY, ha="center", va="center")
 
@@ -675,27 +667,105 @@ def make_elastic_serving():
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    rbox(ax, 0.03, 0.56, 0.94, 0.36, fc=BLUE_BG, ec=BLUE, lw=1.8, r=0.03)
-    ax.text(0.50, 0.80, "One Hybrid Checkpoint Resident in VRAM (17.3 GiB for 9B BF16)",
-            fontsize=11.0, fontweight="bold", color=NAVY, ha="center", va="center")
-    ax.text(0.50, 0.66, "Online Scalar Threshold  τ   ←——  Continuous Elastic Dial  ——→",
-            fontsize=10.0, fontweight="bold", color=BLUE, ha="center", va="center")
+    ax.text(0.50, 0.87, "One 9B checkpoint in GPU memory", fontsize=16, fontweight="bold",
+            color=NAVY, ha="center", va="center")
+    ax.text(0.50, 0.75, "17.3 GiB in BF16", fontsize=11, color=SLATE, ha="center", va="center")
+    ax.text(0.50, 0.59, "Router threshold τ", fontsize=11.5, fontweight="bold",
+            color=NAVY, ha="center", va="center")
 
-    arrow(ax, 0.32, 0.55, 0.22, 0.40, color=TEAL, lw=2.2)
-    arrow(ax, 0.68, 0.55, 0.78, 0.40, color=BLUE, lw=2.2)
-
-    rbox(ax, 0.03, 0.06, 0.44, 0.33, fc=TEAL_BG, ec=TEAL, lw=1.7, r=0.025)
-    ax.text(0.25, 0.30, "Fast Routine Mode (τ = τ*)", fontsize=10.2, fontweight="bold", color=TEAL, ha="center", va="center")
-    ax.text(0.25, 0.16, "1.30–1.32× E2E  |  ~25% Fewer Decode Layers\n85–93% Retention (MATH L1–2 / MBPP+ / GPQA-D)",
-            fontsize=8.1, color=NAVY, ha="center", va="center")
-
-    rbox(ax, 0.53, 0.06, 0.44, 0.33, fc="#F0F5FA", ec=BLUE, lw=1.7, r=0.025)
-    ax.text(0.75, 0.30, "Full-Depth Mode (τ → -∞)", fontsize=10.2, fontweight="bold", color=BLUE, ha="center", va="center")
-    ax.text(0.75, 0.16, "Full 32L Capacity  |  No Math/Code Tax\nCloses 59.7% 9B Olympiad Retention Gap",
-            fontsize=8.2, color=NAVY, ha="center", va="center")
+    arrow(ax, 0.47, 0.53, 0.25, 0.36, color=TEAL, lw=1.7)
+    arrow(ax, 0.53, 0.53, 0.75, 0.36, color=BLUE, lw=1.7)
+    ax.text(0.25, 0.27, "Online mode (τ = τ*)", fontsize=12.0, fontweight="bold",
+            color=TEAL, ha="center", va="center")
+    ax.text(0.25, 0.13, "1.304× end-to-end vs Native32\n85–93% retention on selected benchmarks",
+            fontsize=9.4, color=NAVY, ha="center", va="center")
+    ax.text(0.75, 0.27, "Full depth (τ → −∞)", fontsize=12.0, fontweight="bold",
+            color=BLUE, ha="center", va="center")
+    ax.text(0.75, 0.13, "Runs all 32 layers\nMatches Native32 on math and code",
+            fontsize=9.4, color=NAVY, ha="center", va="center")
 
     fig.tight_layout(pad=0.1)
     fig.savefig(OUT / "fig_elastic_serving.png", dpi=300)
+    plt.close(fig)
+
+
+def make_9b_timing():
+    timing = json.loads((EVIDENCE / "9b-timing-4090-batch1.json").read_text(encoding="utf-8"))
+    arms = timing["arms"]
+    labels = ["Online", "Static24", "Native32", "Dynamic-full"]
+    keys = ["dynamic-online", "static24", "native32", "dynamic-full"]
+    colors = [TEAL, AMBER, BLUE, "#94A3B8"]
+    rows = np.arange(len(labels))
+    metrics = [
+        ("End-to-end (s/problem)", [arms[key]["mean_ms_per_problem"] / 1_000 for key in keys], 6.5, ".2f"),
+        ("Decode (ms/token)", [arms[key]["decode_only_ms_per_token"] for key in keys], 45, ".1f"),
+    ]
+    fig, axes = plt.subplots(1, 2, sharey=True, figsize=(7.3, 3.9), dpi=300)
+    fig.text(0.02, 0.96, "9B timing on RTX 4090", fontsize=13, fontweight="bold", color=NAVY, va="top")
+    fig.text(0.02, 0.86, f"{timing['num_problems']} paired problems, batch {timing['batch_size']}, cap {timing['max_new_tokens']}",
+             fontsize=9.5, color=SLATE, va="top")
+    for ax, (heading, values, limit, precision) in zip(axes, metrics):
+        ax.set_title(heading, loc="left", fontsize=11.0, color=NAVY, pad=12)
+        ax.barh(rows, values, height=0.53, color=colors, zorder=3)
+        ax.set_xlim(0, limit)
+        ax.set_yticks(rows, labels, fontsize=9)
+        ax.tick_params(axis="both", length=0, colors=SLATE, labelsize=10)
+        ax.grid(axis="x", color=GRAY_BG, zorder=0)
+        ax.spines[:].set_visible(False)
+        for row, value in zip(rows, values):
+            ax.text(value + limit * 0.024, row, format(value, precision), va="center", fontsize=10, color=NAVY)
+    axes[0].invert_yaxis()
+    fig.subplots_adjust(left=0.205, right=0.975, bottom=0.13, top=0.73, wspace=0.26)
+    fig.savefig(OUT / "fig_9b_timing.png", dpi=300)
+    plt.close(fig)
+
+
+def make_negative_controls():
+    pilot = json.loads((EVIDENCE / "v2-retrofit-pilot.json").read_text(encoding="utf-8"))["modes"]
+    web = json.loads((EVIDENCE / "web250m-budget-audit.json").read_text(encoding="utf-8"))
+    matched = web["score_budget_diagnostic"]["equal_26_layers"]
+    gemma = json.loads((EVIDENCE / "gemma-e4b-branches.json").read_text(encoding="utf-8"))["single_request_12"]
+    fig, (math, prose, decode) = plt.subplots(1, 3, figsize=(12.2, 4.3), dpi=300)
+    baseline_colors = [BLUE, RED]
+
+    for ax in (math, prose, decode):
+        ax.spines[:].set_visible(False)
+        ax.tick_params(length=0, labelsize=9.5, colors=SLATE)
+
+    math.set_title("Shared-KV retrofit", loc="left", fontsize=12.5, color=NAVY, fontweight="bold", pad=24)
+    math_values = [pilot[name]["accuracy"] * 100 for name in ("native24", "dynamic-full")]
+    math_bars = math.bar([0, 1], math_values, color=baseline_colors, width=0.52, zorder=3)
+    math.bar_label(math_bars, fmt="%.1f%%", padding=5, fontsize=11, color=NAVY)
+    math.set_xticks([0, 1], ["Native24", "Shared-KV"])
+    math.set_ylim(0, 46)
+    math.set_yticks([0, 10, 20, 30, 40])
+    math.set_ylabel("Math accuracy (%)", color=SLATE)
+    math.grid(axis="y", color=GRAY_BG, zorder=0)
+
+    prose.set_title("FineWeb at 26 layers", loc="left", fontsize=12.5, color=NAVY, fontweight="bold", pad=24)
+    delta = matched["delta_vs_static26"]
+    lo, hi = matched["paired_ci95_vs_static26"]
+    prose.axvline(0, color="#94A3B8", lw=1.3, ls="--")
+    prose.errorbar(delta, 0, xerr=[[delta - lo], [hi - delta]], color=RED, fmt="o", lw=2, capsize=5, ms=6)
+    prose.text(delta, 0.15, f"{delta:+.4f} BPB", ha="center", va="bottom", fontsize=11, color=NAVY)
+    prose.set_xlim(-0.001, 0.0075)
+    prose.set_ylim(-0.55, 0.55)
+    prose.set_yticks([])
+    prose.set_xticks([0, 0.002, 0.004, 0.006], ["0", "+0.002", "+0.004", "+0.006"])
+    prose.set_xlabel("Dynamic minus Static26 (95% paired CI)", color=SLATE, fontsize=9.5)
+
+    decode.set_title("Gemma cross-cycle skip", loc="left", fontsize=12.5, color=NAVY, fontweight="bold", pad=24)
+    seconds = [gemma[name]["seconds"] for name in ("native", "raw-spread8-ffn")]
+    bars = decode.bar([0, 1], seconds, color=baseline_colors, width=0.52, zorder=3)
+    decode.bar_label(bars, fmt="%.1f s", padding=5, fontsize=11, color=NAVY)
+    decode.set_xticks([0, 1], ["Native", "Skip 8 attention layers"])
+    decode.set_ylim(0, 375)
+    decode.set_yticks([0, 100, 200, 300])
+    decode.set_ylabel("Total time for 12 problems (s)", color=SLATE)
+    decode.grid(axis="y", color=GRAY_BG, zorder=0)
+
+    fig.subplots_adjust(left=0.064, right=0.985, bottom=0.15, top=0.82, wspace=0.39)
+    fig.savefig(OUT / "fig_negative_controls.png", dpi=300)
     plt.close(fig)
 
 
@@ -705,10 +775,12 @@ if __name__ == "__main__":
     make_gather_scatter()
     make_data_four_arm()
     make_v3_bars()
+    make_9b_timing()
     make_5arm_routing()
     make_multigear_mix()
     make_9b_multidomain()
     make_systems_offload()
     make_cap1024_decay()
+    make_negative_controls()
     make_elastic_serving()
-    print("Generated 11 visual assets in", OUT)
+    print("Generated 13 visual assets in", OUT)
