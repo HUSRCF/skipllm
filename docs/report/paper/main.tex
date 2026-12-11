@@ -32,17 +32,10 @@
   pdfauthor={Siming HUANG}
 }
 
-% Compact NeurIPS float & heading spacing without altering 5.5in x 9in geometry
+% Modest float separation for multi-table layout (100% native NeurIPS parskip, maketitle & headings)
 \setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\floatsep}{5pt plus 2pt minus 2pt}
 \setlength{\intextsep}{5pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{3.5pt}
-\setlength{\belowcaptionskip}{1.5pt}
-\setlength{\parskip}{3.8pt}
-\makeatletter
-\renewcommand{\section}{\@startsection{section}{1}{\z@}{-1.35ex \@plus -0.3ex \@minus -0.2ex}{0.75ex \@plus 0.2ex}{\large\bf\raggedright}}
-\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-1.05ex \@plus -0.25ex \@minus -0.15ex}{0.45ex \@plus 0.15ex}{\normalsize\bf\raggedright}}
-\makeatother
 
 \newcommand{\deeptok}[1]{\begingroup\setlength{\fboxsep}{0.9pt}\colorbox{deepbg}{\textcolor{deeptxt}{\textbf{#1}}}\endgroup}
 \newcommand{\skiptok}[1]{\begingroup\setlength{\fboxsep}{0.7pt}\colorbox{skipbg}{\textcolor{black!75}{#1}}\endgroup}
@@ -59,157 +52,164 @@
 \begin{document}
 
 \maketitle
-\vspace{-1.45em}
 
 \begin{abstract}
-\vspace{-0.35em}
-Chain-of-thought (CoT) decoding interleaves low-entropy syntactic or answer-copying tokens with compute-intensive symbolic and arithmetic steps, yet standard inference executes every layer on every token. Extending token-wise layer skipping to modern hybrid backbones—such as Qwen3.5, built from repeating $3\times\text{Gated DeltaNet (GDN)} + 1\times\text{Full-Attention}$ cycles—poses a state-consistency challenge: discarding recurrent GDN states collapses multi-step reasoning, whereas naive token loops prevent parallel training. We propose \textsc{SkipLLM}, a state-preserving selective middle-skipping framework partitioning a hybrid decoder into a permanent \emph{Writer}, an optional \emph{Middle} span (or nested 4-layer gears), and a permanent \emph{Tail}. Skipped decode tokens freeze Middle GDN recurrent/convolutional states and omit Middle KV insertion while preserving true global RoPE positions, aligned during post-training via a parallel sample-isolated \emph{Gather--Scatter} operator and top-64 self-distillation. Across sealed 6,101-item tests (0.8B/4B), 4,337 unseen competition problems (4B/9B), and coding/science suites (9B), \textsc{SkipLLM} delivers $1.30\text{--}1.32\times$ end-to-end ($1.332\times$ per-token) single-GPU \texttt{batch=1} speedup over full depth with no math or coding full-depth capacity tax, beating equal-depth static pruning by $+6.33$~pp (0.8B), $+11.05$~pp (4B v3), $+4.36$~pp (4B v4), and $+7.91$~pp (9B, $p=1.79\times 10^{-33}$). Nested four-gear routing ($20/24/28/32\text{L}$) further beats same-weight binary skipping by $+4.87$~pp ($p=0.0096$) and fixed $24\text{L}$ by $+18.16$~pp.
+Hybrid reasoning models combine recurrent and attention layers whose histories must remain usable when tokens skip computation. \textsc{SkipLLM} keeps a permanent Writer and Tail, freezes skipped Middle GDN states and convolution buffers, and omits Middle KV writes while retaining global RoPE positions. Sample-isolated Gather--Scatter and top-64 self-distillation train the resulting sparse histories in parallel. At similar mean decode depths, locked Online routing gains $+6.33$~pp (0.8B) and $+11.05$~pp (4B-v3) on the 6,101-item sealed test, and $+4.36$~pp (4B-v4) and $+7.91$~pp (1-epoch 9B) on 4,337 held-out competition problems screened against post-training data. On isolated RTX~4090 \texttt{batch=1}, 4B-v4 and 9B Online run $1.30\text{--}1.32\times$ faster per problem than Native32. Separately, forcing the same dynamic checkpoint to full depth yields math and code scores close to single-path SFT. On 534 internal items, 4B four-gear routing gains $+4.87$~pp over same-weight binary routing ($p=0.00955$).
 \end{abstract}
 
 \section{Introduction}
-Autoregressive CoT reasoning turns complex mathematical, scientific, and programming tasks into long token sequences, making single-stream (\texttt{batch=1}) latency memory-bandwidth bound on per-token weight reads. Across a derivation, computational demand is highly uneven: emitting connectives, delimiters, or restating an already-computed result after \texttt{\#\#\#\#} requires far less depth than evaluating a new right-hand-side scalar or resolving a logical branch. Fixed middle-layer pruning cuts step cost uniformly, but permanently severing upper-middle circuits imposes a severe accuracy ceiling.
+Autoregressive CoT reasoning turns complex mathematical, scientific, and programming tasks into long token sequences, making single-stream (\texttt{batch=1}) latency memory-bandwidth bound on per-token weight reads. Across a derivation, compute demand is highly uneven: emitting connectives, delimiters, or restating an already-computed result after \texttt{\#\#\#\#} requires far less depth than evaluating a new right-hand-side scalar or resolving a logical branch. Fixed middle-layer pruning cuts step cost uniformly, but permanently severing upper-middle circuits imposes a sharp accuracy ceiling.
 
-Adapting dynamic depth to hybrid sequence models~\cite{lieber2024jamba,yang2025gateddeltanet,qwen35team2025} introduces three obstacles absent in pure Transformers. First, replacing upper layers with a stateless shared-KV reader~\cite{sun2024yoco} avoids cache gaps, yet our retrofit on Qwen3.5-0.8B dropped math accuracy by $-29.00$~pp because multi-step carry tracking relies on pretrained recurrent GDN states. Second, parallel teacher-forced training must expose downstream layers to the exact sparse-state history produced by skipped decode tokens without sequential Python loops. Third, coarse binary skips ($20\!\leftrightarrow\!32\text{L}$) compound approximation errors on $300{+}$-token Olympiad proofs. We test three falsifiable hypotheses:
+Hybrid recurrent--attention backbones~\cite{lieber2024jamba,yang2025gateddeltanet,qwen35team2026} pose three challenges. A shared-KV retrofit on Qwen3.5-0.8B lost $29$~pp on math. Parallel training must reproduce the sparse cache history of sequential decoding. Binary routing also retains less full-depth accuracy on harder, longer 9B derivations. We test three hypotheses:
 \begin{itemize}[leftmargin=1.45em, itemsep=0.5pt, topsep=0.5pt]
-  \item \textbf{H1 (State-Frozen Equivalence \& Equal-Cost Dominance):} Freezing middle GDN/KV states on skipped steps under true global RoPE indices matches parallel Gather--Scatter training and beats equal-depth static pruning while preserving full-depth math and coding capacity.
+  \item \textbf{H1 (State-Frozen Equivalence and Matched-Depth Accuracy).} Parallel Gather--Scatter reproduces sequential decoding under the same sparse routing mask, and Online beats static pruning at similar mean decode depth.
   \item \textbf{H2 (Emergent Semantic Allocation):} Supervised only by deep-vs.-short KL divergence, a prior router concentrates depth on newly evaluated quantities over copied numbers, beating random, periodic, positional, and digit-literal schedules on identical weights.
   \item \textbf{H3 (Multi-Gear Granularity):} Subdividing a 12-layer middle span into nested 4-layer cycles ($20/24/28/32\text{L}$) bridges the binary skip cliff at matched mean layer budget.
 \end{itemize}
-\textbf{Contributions.} (1) State-preserving middle skipping and nested four-gear routing for hybrid GDN/Attention decoders with verified FP32 Gather--Scatter parity ($4.5\times 10^{-6}$ mean logit error, $100\%$ top-1 match); (2) a decontaminated multi-domain CoT post-training pipeline ($125{,}369$ verified Math, Science, and Code problems) with frozen-backbone seam warmup, top-64 self-distillation, and unified symbolic/sandbox verification; and (3) paired statistical and hardware \texttt{batch=1} evaluations across 0.8B, 4B, and 9B scales, bounded by negative controls on uniform text and stateless retrofits.
+\textbf{Contributions.} (1) State-preserving middle skipping and nested four-gear routing for hybrid GDN/Attention decoders with verified FP32 Gather--Scatter parity ($4.5\times 10^{-6}$ mean logit error, $100\%$ top-1 match); (2) a decontaminated CoT pipeline ($125{,}369$ verified Math, Science, and Code items) with frozen-backbone seam warmup, top-64 self-distillation, and unified symbolic/sandbox verification; and (3) paired statistical and hardware \texttt{batch=1} evaluations across 0.8B, 4B, and 9B scales, bounded by negative controls on uniform prose and stateless retrofits.
 
 \section{Related Work}
-\textbf{Early Exit and the KV-Cache Gap.} Conditional depth builds on ACT~\cite{graves2016act} and LayerDrop~\cite{fan2020layerdrop}. During autoregressive decoding, early-exit schemes like CALM~\cite{schuster2022calm} and LayerSkip~\cite{elhoushi2024layerskip} halt easy tokens early, leaving deeper KV caches unpopulated when a subsequent token requires full depth. SkipDecode~\cite{delcorro2023skipdecode} forces monotonically decreasing exit depths with sequence position—unsuited to CoT where hard arithmetic steps occur late—while SwiftKV~\cite{qiao2024swiftkv} targets prompt prefill. Lossless speculative verifiers (LayerSkip self-speculation~\cite{elhoushi2024layerskip}, EAGLE~\cite{li2024eagle}) validate drafts through all $D$ layers without cutting full-model weight reads per verification pass; \textsc{SkipLLM} orthogonally reduces single-pass per-token compute via a permanent Tail and state-frozen Middle bypass.
+\textbf{Early Exit and the KV-Cache Gap.} ACT and LayerDrop enable conditional depth~\cite{graves2016act,fan2020layerdrop}. CALM and LayerSkip must handle missing deeper representations~\cite{schuster2022calm,elhoushi2024layerskip}. SkipDecode constrains exit depths to decrease monotonically~\cite{delcorro2023skipdecode}. SwiftKV optimizes prefill~\cite{qiao2024swiftkv}, and LayerSkip and EAGLE verify speculative drafts at full depth~\cite{elhoushi2024layerskip,li2024eagle}.
 
-\textbf{Token Routing and Hybrid Recurrent--Attention Models.} Mixture-of-Depths~\cite{raposo2024mod} routes tokens per layer under batch capacity caps during pretraining, requiring auxiliary predictors to approximate causal top-$k$ thresholds at inference. YOCO~\cite{sun2024yoco} pretrains a single shared KV cache across upper layers, failing as a post-hoc retrofit on stateful backbones. Hybrid architectures interleave linear recurrences~\cite{gu2023mamba,lieber2024jamba,yang2025gateddeltanet} with periodic attention (Qwen3.5's $3\,\text{GDN}+1\,\text{Attn}$ cycle~\cite{qwen35team2025}), where skipping layers perturbs both recurrent matrices $S_t$ and 4-tap causal convolutions—which \textsc{SkipLLM} resolves via cycle-aligned state freezing and sample-isolated Gather--Scatter training.
+\textbf{Token Routing and Hybrid Models.} Mixture-of-Depths routes tokens with per-layer capacity limits~\cite{raposo2024mod}. Lawson and Aitchison learn variable central skips~\cite{lawson2025skipmiddle}. FlexiDepth uses a router and adapter and reports token-role differences in depth~\cite{luo2025flexidepth}. YOCO shares an upper KV cache~\cite{sun2024yoco}. Mamba uses selective state updates~\cite{gu2023mamba}. We test KL-supervised routing on Qwen3.5's recurrent--attention blocks with frozen Middle states and same-checkpoint policy controls.
 
 \begin{figure}[t]
 \centering
-\resizebox{0.985\textwidth}{!}{%
+\resizebox{0.99\textwidth}{!}{%
 \begin{tikzpicture}[
     font=\small,
     >=Latex,
-    box/.style={draw, rounded corners=2.2pt, minimum height=0.76cm, align=center, inner sep=3.2pt},
+    box/.style={draw, rounded corners=2.4pt, minimum height=0.76cm, align=center, inner sep=3.3pt},
     perm/.style={box, fill=gray!12},
     mid/.style={box, fill=blue!8, draw=blue!55!black},
     skip/.style={box, fill=green!8, draw=green!50!black},
-    gate/.style={draw, rounded corners=7pt, minimum height=0.54cm, minimum width=1.28cm, fill=orange!12, draw=orange!65!black, font=\footnotesize\bfseries}
+    gate/.style={draw, rounded corners=7pt, minimum height=0.56cm, minimum width=1.24cm, fill=orange!12, draw=orange!65!black, font=\footnotesize\bfseries}
 ]
-\node[perm, minimum width=1.82cm] (writer) at (1.05, 0.72) {Writer\\[-1.5pt]{\scriptsize $L_1\text{--}L_w$}};
-\node[gate] (router) at (3.32, 0.72) {$r_\phi(h_i^{(w)})$};
-\node[mid, minimum width=4.02cm] (middle) at (7.60, 1.26) {Middle $L_{w+1}\text{--}L_{t-1}$ {\scriptsize (or gears $B_1,B_2,B_3$)}\\[-1.5pt]{\scriptsize Advance GDN $S_i$, conv window \& KV at $p_i$}};
-\node[skip, minimum width=4.02cm] (bypass) at (7.60, 0.18) {State-Frozen Bypass ($h_i^{(w)}$)\\[-1.5pt]{\scriptsize Hold $S_i = S_{i-1}$, freeze conv \& omit KV}};
-\node[draw, circle, inner sep=1.5pt, fill=gray!10] (join) at (10.18, 0.72) {$\bullet$};
-\node[perm, minimum width=1.92cm] (tail) at (11.68, 0.72) {Tail $L_t\text{--}L_D$\\[-1.5pt]{\scriptsize True RoPE $p_i$}};
+% Panel (a) title
+\node[font=\footnotesize\bfseries, text=black!85] at (5.55, 2.30) {(a) Stateful \texttt{batch=1} Decode Step (global position $p_i$)};
 
-\draw[->, thick] (-0.22, 0.72) -- node[above, font=\scriptsize]{$x_i$} (writer.west);
+\node[perm, minimum width=1.66cm] (writer) at (0.95, 1.00) {Writer\\[-1.2pt]{\scriptsize $L_1\text{--}L_w$}};
+\node[gate] (router) at (2.98, 1.00) {$r_\phi(h_i^{(w)})$};
+\node[mid, minimum width=3.92cm] (middle) at (6.44, 1.66) {Middle $L_{w+1}\text{--}L_{t-1}$ {\scriptsize (or $B_{1..3}$)}\\[-1.5pt]{\scriptsize Advance GDN $S_i$, conv \& KV at $p_i$}};
+\node[skip, minimum width=3.92cm] (bypass) at (6.44, 0.34) {State-Frozen Bypass ($h_i^{(w)}$)\\[-1.5pt]{\scriptsize Hold $S_i\!=\!S_{i-1}$, freeze conv, omit KV}};
+\node[draw, circle, inner sep=1.6pt, fill=gray!10] (join) at (9.12, 1.00) {$\bullet$};
+\node[perm, minimum width=1.76cm] (tail) at (10.50, 1.00) {Tail $L_t\text{--}L_D$\\[-1.2pt]{\scriptsize True RoPE $p_i$}};
+
+\draw[->, thick] (-0.30, 1.00) -- node[above, font=\scriptsize]{$x_i$} (writer.west);
 \draw[->, thick] (writer.east) -- (router.west);
-\draw[->, thick, blue!60!black] (router.north) |- node[pos=0.72, above, font=\scriptsize]{$g_i\!=\!1$} (middle.west);
-\draw[->, thick, green!45!black] (router.south) |- node[pos=0.72, below, font=\scriptsize]{$g_i\!=\!0$} (bypass.west);
+\draw[->, thick, blue!60!black] (router.north) |- node[pos=0.70, above, font=\scriptsize]{$g_i\!=\!1$} (middle.west);
+\draw[->, thick, green!45!black] (router.south) |- node[pos=0.70, below, font=\scriptsize]{$g_i\!=\!0$} (bypass.west);
 \draw[->, thick, blue!60!black] (middle.east) -| (join.north);
 \draw[->, thick, green!45!black] (bypass.east) -| (join.south);
 \draw[->, thick] (join.east) -- (tail.west);
-\draw[->, thick] (tail.east) -- ++(0.52, 0) node[right, font=\scriptsize]{$y_i$};
+\draw[->, thick] (tail.east) -- ++(0.42, 0) node[right, font=\scriptsize]{$y_i$};
 
-\node[perm, minimum width=2.18cm] (tw) at (14.72, 1.24) {Writer Seq $H^{(w)}$\\[-1.5pt]{\scriptsize Prompt $\cup$ Decode}};
-\node[mid, minimum width=2.52cm] (tg) at (17.70, 1.24) {Ordered Gather\\[-1.5pt]{\scriptsize $\{t: a_t\!=\!1\}$, pos $p_t$}};
-\node[mid, minimum width=2.60cm] (tm) at (17.70, 0.18) {Isolated Middle\\[-1.5pt]{\scriptsize Masked conv / GDN}};
-\node[skip, minimum width=2.18cm] (ts) at (14.72, 0.18) {Scatter + Tail\\[-1.5pt]{\scriptsize $h_t^{(w)}$ if $a_t\!=\!0$}};
+% Vertical panel divider
+\draw[dashed, gray!65, line width=0.65pt] (12.40, -0.08) -- (12.40, 2.46);
+
+% Panel (b) title
+\node[font=\footnotesize\bfseries, text=black!85] at (15.60, 2.30) {(b) Parallel Gather--Scatter Training};
+
+\node[perm, minimum width=2.22cm] (tw) at (13.98, 1.66) {Writer Seq $H^{(w)}$\\[-1.5pt]{\scriptsize Prompt $\cup$ Decode}};
+\node[mid, minimum width=2.42cm] (tg) at (17.16, 1.66) {Ordered Gather\\[-1.5pt]{\scriptsize $\{t: a_t\!=\!1\}$, pos $p_t$}};
+\node[mid, minimum width=2.42cm] (tm) at (17.16, 0.34) {Isolated Middle\\[-1.5pt]{\scriptsize Masked conv / GDN}};
+\node[skip, minimum width=2.22cm] (ts) at (13.98, 0.34) {Scatter + Tail\\[-1.5pt]{\scriptsize $h_t^{(w)}$ if $a_t\!=\!0$}};
 
 \draw[->, thick] (tw.east) -- (tg.west);
 \draw[->, thick] (tg.south) -- (tm.north);
 \draw[->, thick] (tm.west) -- (ts.east);
-\draw[dashed, ->, green!45!black, thick] (tw.south) -- node[left, font=\scriptsize]{$a_t\!=\!0$} (ts.north);
+\draw[dashed, ->, green!45!black, thick] (tw.south) -- node[right, xshift=1.8pt, font=\scriptsize]{$a_t\!=\!0$} (ts.north);
 \end{tikzpicture}%
 }
-\caption{\textbf{\textsc{SkipLLM} architecture.} \emph{Left:} Stateful \texttt{batch=1} decode freezes middle GDN/KV states on shallow steps while executing a permanent Tail at true global RoPE position $p_i$. \emph{Right:} Sample-isolated Gather--Scatter training aligns parallel supervision with sparse-cache inference.}
+\caption{\textbf{\textsc{SkipLLM} architecture.} \textbf{(a)} Stateful \texttt{batch=1} decode freezes middle GDN/KV states on skips while running Tail at RoPE $p_i$. \textbf{(b)} Sample-isolated Gather--Scatter aligns parallel training.}
 \label{fig:method}
 \end{figure}
 
 \section{Methodology}
 \subsection{Stateful Writer--Middle--Tail Partition and Nested Multi-Gear Routing}
-For a $D$-layer hybrid decoder of 4-layer cycles ($3\,\text{GDN}+1\,\text{FullAttn}$), we align skip boundaries with complete cycles (Fig.~\ref{fig:method}): $15\!\leftrightarrow\!24\text{L}$ on Qwen3.5-0.8B ($L_1\text{--}L_{11}$ Writer, $L_{12}\text{--}L_{20}$ Middle, $L_{21}\text{--}L_{24}$ Tail, vs.\ $18\text{L}$ static) and $20\!\leftrightarrow\!32\text{L}$ on 4B/9B ($L_1\text{--}L_{16}$ Writer, $L_{17}\text{--}L_{28}$ Middle, $L_{29}\text{--}L_{32}$ Tail, vs.\ $24\text{L}$ static $L_1\text{--}L_{16}+L_{25}\text{--}L_{32}$). Prompt prefill executes all $D$ layers. At decode step $i$ (global position $p_i$), a lightweight MLP router $s_i = r_\phi(h_i^{(w)})$ determines $g_i = \mathbb{I}[s_i > \tau]$:
+For Qwen3.5's four-layer cycles ($3\,\text{GDN}+1\,\text{FullAttn}$), 4B/9B use cycle-aligned Writer $L_1$--$L_{16}$, Middle $L_{17}$--$L_{28}$, and Tail $L_{29}$--$L_{32}$ ($20\!\leftrightarrow\!32\text{L}$). 0.8B uses Writer $L_1$--$L_{12}$, a nine-layer Middle $L_{13}$--$L_{21}$, and Tail $L_{22}$--$L_{24}$ ($15\!\leftrightarrow\!24\text{L}$). Static pruning retains $L_1$--$L_{12}$ plus $L_{19}$--$L_{24}$ at 0.8B and $L_1$--$L_{16}$ plus $L_{25}$--$L_{32}$ at 4B/9B. Prefill runs all layers of the chosen network. At decode position $p_i$, the prior router sets $g_i=\mathbb{I}[r_\phi(h_i^{(w)})>\tau]$.
 \begin{equation}
-\widetilde{h}_i = g_i\,\mathrm{Tail}\!\left(\mathrm{Middle}(h_i^{(w)};\mathcal{C}_{\mathrm{mid}}, p_i);\mathcal{C}_{\mathrm{tail}}, p_i\right) + (1-g_i)\,\mathrm{Tail}\!\left(h_i^{(w)};\mathcal{C}_{\mathrm{tail}}, p_i\right).
+\widetilde{h}_i = \mathrm{Tail}(z_i;\mathcal{C}_{\mathrm{tail}},p_i),
+\qquad
+z_i = \begin{cases}
+\mathrm{Middle}(h_i^{(w)};\mathcal{C}_{\mathrm{mid}},p_i), & g_i=1,\\
+h_i^{(w)}, & g_i=0.
+\end{cases}
 \label{eq:routing}
 \end{equation}
-When $g_i=0$, Middle GDN layers hold their recurrent states and conv buffers constant ($S_i^{(\ell)} = S_{i-1}^{(\ell)}$) and Middle attention omits KV insertion; when $g_i=1$ resumes, RoPE uses true position $p_i$ rather than sparse cache length. For multi-gear routing on 32L models, $L_{17}\text{--}L_{28}$ is split into three 4-layer blocks $(B_1,B_2,B_3)$ gated by nested prior subsets $M_3 \subseteq M_2 \subseteq M_1$ from $h_i^{(16)}$, yielding depths $\{20,24,28,32\}\text{L}$ with mean cost $20 + 4(q_1 + q_2 + q_3)$; quotas $(0.48,0.30,0.12)$ match $23.6\text{L}$.
+State preservation here means carrying Middle recurrent and convolution states forward unchanged ($S_i^{(\ell)}=S_{i-1}^{(\ell)}$) on skipped steps, with no Middle KV insertion. These states summarize the executed history. Middle and Tail use the original $p_i$ for RoPE. For four gears, nested subsets $M_3\subseteq M_2\subseteq M_1$ select three successive four-layer blocks, giving $20/24/28/32$ layers. Exceedance rates $(q_1,q_2,q_3)=(0.48,0.30,0.12)$ yield $20+4\sum_k q_k=23.6$ mean layers.
 
 \subsection{Parallel Gather--Scatter Training and Top-64 Self-Distillation}
-Given active mask $a_t \in \{0,1\}$ ($a_t=1$ on prompt and routed decode tokens), \texttt{Gather} compacts $\{h_t^{(w)} : a_t=1\}$ with original positions $\{p_t\}$, runs Middle layers with strict sample-boundary isolation across attention, GDN recurrence, and causal convolution, and \texttt{Scatter} merges deep outputs with bypassed $h_t^{(w)}$ into the Tail. Across 1,383 FP32 decode steps (16 sequences), Gather--Scatter matches sequential cached decoding with $100\%$ top-1 token agreement and $4.5\times 10^{-6}$ mean logit difference ($98.1\text{--}98.5\%$ in BF16). Training jointly optimizes full, short, and interleaved paths:
+Gather compacts prompt and active decode inputs in order with their original positions. Sample-isolated Middle execution updates only those positions, and Scatter merges the outputs with bypassed Writer states before Tail. With the same sparse mask, this matches sequential cached decoding on 1,383 FP32 steps ($100\%$ top-1 agreement, $4.5\times10^{-6}$ mean logit difference, $98.1$--$98.5\%$ top-1 in BF16). The dynamic objective is
 \begin{equation}
-\begin{aligned}
-\mathcal{L}_{\mathrm{sup}} &= 0.50\,\mathcal{L}_{\mathrm{CE}}^{\mathrm{inter}} + 0.35\,\mathcal{L}_{\mathrm{CE}}^{\mathrm{deep}} + 0.15\big(0.5\,\mathcal{L}_{\mathrm{CE}}^{\mathrm{short}} + 0.5\,\mathcal{D}_{\mathrm{KL}}^{64}(\mathrm{sg}[p_{\mathrm{deep}}]\Vert p_{\mathrm{short}})\big) \\[-2pt]
-&\quad + \lambda_{\mathrm{ikl}}\,\mathcal{D}_{\mathrm{KL},\mathrm{skip}}^{64}(\mathrm{sg}[p_{\mathrm{deep}}]\Vert p_{\mathrm{inter}}) + 0.05\,\mathcal{L}_{\mathrm{route}},
-\end{aligned}
+\mathcal{L}_{\mathrm{sup}} = 0.50\,\mathcal{L}_{\mathrm{CE}}^{\mathrm{inter}} + 0.35\,\mathcal{L}_{\mathrm{CE}}^{\mathrm{deep}} + 0.15\,\mathcal{L}_{\mathrm{short}}^{64} + \lambda_{\mathrm{ikl}}\,\mathcal{D}_{\mathrm{KL},\mathrm{skip}}^{64}(\mathrm{sg}[p_{\mathrm{deep}}]\Vert p_{\mathrm{inter}}) + 0.05\,\mathcal{L}_{\mathrm{route}},
 \label{eq:loss}
 \end{equation}
-mixed $0.80{:}0.20$ with FineMath-4plus/FineWeb-Edu replay. $\mathcal{D}_{\mathrm{KL}}^{64}$ evaluates KL over $p_{\mathrm{deep}}$'s top-64 tokens plus a tail bucket, $\lambda_{\mathrm{ikl}}\in\{0,0.20\}$ distills skipped interleaved steps, and $\mathcal{L}_{\mathrm{route}}$ applies margin-weighted BCE against the top-$\rho$ ($\rho=0.30$) quantile of $\Delta_t = \mathcal{D}_{\mathrm{KL}}^{64}(p_{\mathrm{deep},t}\Vert p_{\mathrm{short},t})$, annealing masks from oracle $\Delta_t$ to noisy router scores. To prevent unaligned seam gradients from degrading lower layers (full-parameter FineMath pre-adaptation cut 0.8B full-depth accuracy from $36.75\%$ to $30.25\%$), Stage~1 freezes Writer and embeddings/head for seam warmup before full-parameter Stage-2 SFT, locking $\tau^*$ strictly on held-out \texttt{sub-val}.
+mixed $0.80{:}0.20$ with FineMath-4plus/FineWeb-Edu replay, where $\mathcal{L}_{\mathrm{short}}^{64} = 0.5\mathcal{L}_{\mathrm{CE}}^{\mathrm{short}} + 0.5\mathcal{D}_{\mathrm{KL}}^{64}(\mathrm{sg}[p_{\mathrm{deep}}]\Vert p_{\mathrm{short}})$. $\mathcal{D}_{\mathrm{KL}}^{64}$ computes KL on $p_{\mathrm{deep}}$'s top-64 tokens plus a tail bucket, $\lambda_{\mathrm{ikl}}\in\{0,0.20\}$ distills skipped steps, and $\mathcal{L}_{\mathrm{route}}$ uses margin-weighted BCE on the top-$\rho$ ($\rho=0.30$) quantile of $\Delta_t = \mathcal{D}_{\mathrm{KL}}^{64}(p_{\mathrm{deep},t}\Vert p_{\mathrm{short},t})$, annealing masks from oracle $\Delta_t$ to router scores. Full-parameter FineMath pre-adaptation lowered 0.8B full-depth accuracy from $36.75\%$ to $30.25\%$. Stage~1 freezes the dynamic trunk through Middle and the embeddings/head. We lock $\tau^*$ on \texttt{sub-val} after Stage-2 SFT.
 
 \subsection{Dataset Curation, Decontamination, and Four-Arm Control}
-Enforcing a compact derivation prompt ending in \texttt{\#\#\#\# <answer>} cut 180-token teacher truncation from $76\%$ to $<19\%$ ($327/400$ solved). We built three decontaminated pools: \textbf{registered-v3} ($62{,}964$ questions / $114{,}270$ traces across GSM8K~\cite{cobbe2021gsm8k}, MATH~\cite{hendrycks2021math}, open MathQA~\cite{amini2019mathqa}); \textbf{4B-v4} ($86{,}636$ questions / $151{,}407$ traces adding DeepScaleR, NuminaMath, DAPO, Nemotron after quarantining 265 mislabeled items); and \textbf{9B multi-domain} ($125{,}369$ questions / $197{,}500$ traces at context $4096$: $89.6\text{k}$ template-decontaminated Math, $9.0\text{k}$ unit-verified Science, $26.9\text{k}$ \texttt{bwrap}-tested Python programs). Each scale pairs four matched-stream arms: \textbf{Native} (single-path SFT), \textbf{Dynamic-full} (forced full depth, testing capacity tax), \textbf{Static} (middle-pruned SFT), and \textbf{Dynamic-online} (locked $\tau^*$).
+Compact teacher prompts reduce truncation from $76.3\%$ to $25.4\%$ at cap 180 (four draws per question on the same 400 items). Registered-v3 combines GSM8K, MATH, open MathQA~\cite{cobbe2021gsm8k,hendrycks2021math,amini2019mathqa}, and NuminaMath-1.5~\cite{li2024numinamath} ($62{,}964$ items). V4 has $86{,}636$ math items, and the 9B pool has $125{,}369$ math, science, and sandbox-tested code items (Table~\ref{tab:genealogy}). The four evaluation arms share the Stage-2 data stream. Native and Static optimize single-path CE. Static concentrates supervision on its fixed retained path, while the dynamic loss gives its auxiliary short-path term weight $0.15$ and also supervises shallow tokens through the interleaved path (Eq.~\ref{eq:loss}). Dynamic-full and Dynamic-online run the same checkpoint with full depth and locked $\tau^*$, respectively.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Locked multi-scale accuracy and isolated RTX~4090 \texttt{batch=1} latency.} \emph{Top:} Sealed \texttt{v3} 6,101-item test (\texttt{cap=384}, unified verifier; $N{=}160$ paired timing). \emph{Bottom:} Disjoint 4,337-item unseen competition suite (\texttt{cap=512}: 1,624 non-overlap MATH, 2,673 OlympiadBench~\cite{he2024olympiadbench}, 40 AMC23; timing on 162 non-overlap MATH-500 for 4B-v4 and 48 items for 9B). Paired $\Delta$ compares \textbf{Online vs.\ Static}.}
+\caption{\textbf{Locked multi-scale accuracy and isolated RTX~4090 \texttt{batch=1} latency.} V3 uses 6,101 sealed items at cap 384 and 160 separate timing items. The held-out competition suite at cap 512 combines 1,624 non-overlap MATH, 2,673 OlympiadBench~\cite{he2024olympiadbench}, and 40 AMC23 items. Timing uses 162 MATH-500 items for 4B-v4 and 48 for 9B. Panel C gives full MATH-500 for reference. $\Delta$ is Online $-$ Static.}
 \label{tab:main}
 \resizebox{\textwidth}{!}{%
 \scriptsize
-\setlength{\tabcolsep}{3.8pt}
-\renewcommand{\arraystretch}{1.03}
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{0.98}
 \begin{tabular}{llrrrrrccr}
 \toprule
-Suite \& Scale & Arm & Mean L & Overall Acc. & Sub-panel A & Sub-panel B & Sub-panel C & Online $-$ Static (95\% CI) & McNemar $p$ & 4090 Latency \\
+Suite \& Scale & Arm & Mean L & Overall & Panel A & Panel B & Panel C & Onl $-$ Stat (pp [95\% CI]) & McNemar $p$ & 4090 s (ms/t) \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{\textbf{v3 Sealed Test}\\0.8B ($N\!=\!6{,}101$)\\{\tiny A:GSM B:MATH C:MQA}}}
- & Native24 & 24.00 & 47.60\% & 59.44\% & 45.44\% & 41.68\% & --- & --- & --- \\
- & Dynamic-full & 24.00 & 46.75\% & 57.39\% & 44.64\% & 41.82\% & --- & --- & --- \\
- & Static18 & 18.00 & 27.29\% & 35.63\% & 26.60\% & 21.12\% & \multirow{2}{*}{\textbf{+6.33 pp} {\tiny [+5.11, +7.52]}} & \multirow{2}{*}{$3.95\!\times\!10^{-25}$} & 2.881 s/prob \\
- & \textbf{Dynamic-online} & \textbf{17.55} & \textbf{33.62\%} & \textbf{44.96\%} & \textbf{31.19\%} & \textbf{28.81\%} & & & \textbf{2.856 s/prob} \\
+\multirow{4}{*}{\shortstack[l]{\textbf{v3 Sealed Test}\\0.8B ($N\!=\!6{,}101$)\\A:GSM B:MATH C:MQA}}
+ & Native24 & 24.00 & 47.60\% & 59.44\% & 45.44\% & 41.68\% & --- & --- & 3.773 (30.5) \\
+ & Dynamic-full & 24.00 & 46.75\% & 57.39\% & 44.64\% & 41.82\% & --- & --- & 3.812 (30.5) \\
+ & Static18 & 18.00 & 27.29\% & 35.63\% & 26.60\% & 21.12\% & \multirow{2}{*}{\textbf{+6.33} [+5.11, +7.52]} & \multirow{2}{*}{$3.95\!\times\!10^{-25}$} & 2.881 (23.5) \\
+ & \textbf{Dynamic-online} & \textbf{17.55} & \textbf{33.62\%} & \textbf{44.96\%} & \textbf{31.19\%} & \textbf{28.81\%} & & & \textbf{2.856 (23.0)} \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{\textbf{v3 Sealed Test}\\4B ($N\!=\!6{,}101$)\\{\tiny A:GSM B:MATH C:MQA}}}
- & Native32 & 32.00 & 71.86\% & 84.91\% & 68.57\% & 67.50\% & --- & --- & 5.221 s/prob$^\dagger$ \\
- & Dynamic-full & 32.00 & 72.61\% & 83.62\% & 69.99\% & 68.56\% & --- & --- & --- \\
- & Static24 & 24.00 & 50.09\% & 61.03\% & 47.75\% & 45.45\% & \multirow{2}{*}{\textbf{+11.05 pp} {\tiny [+9.82, +12.21]}} & \multirow{2}{*}{$2.57\!\times\!10^{-68}$} & 3.689 s/prob \\
- & \textbf{Dynamic-online} & \textbf{23.65} & \textbf{61.14\%} & \textbf{74.30\%} & \textbf{57.55\%} & \textbf{57.40\%} & & & \textbf{3.632 s/prob} \\
+\multirow{4}{*}{\shortstack[l]{\textbf{v3 Sealed Test}\\4B ($N\!=\!6{,}101$)\\A:GSM B:MATH C:MQA}}
+ & Native32 & 32.00 & 71.86\% & 84.91\% & 68.57\% & 67.50\% & --- & --- & 5.098 (37.7) \\
+ & Dynamic-full & 32.00 & 72.61\% & 83.62\% & 69.99\% & 68.56\% & --- & --- & 4.861 (37.7) \\
+ & Static24 & 24.00 & 50.09\% & 61.03\% & 47.75\% & 45.45\% & \multirow{2}{*}{\textbf{+11.05} [+9.82, +12.21]} & \multirow{2}{*}{$2.57\!\times\!10^{-68}$} & 3.689 (28.7) \\
+ & \textbf{Dynamic-online} & \textbf{23.65} & \textbf{61.14\%} & \textbf{74.30\%} & \textbf{57.55\%} & \textbf{57.40\%} & & & \textbf{3.632 (28.2)} \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{\textbf{v4 Competitions}\\4B ($N\!=\!4{,}337$)\\{\tiny A:MATH B:Olymp C:M500}}}
- & Native32 & 32.00 & 30.16\% & 38.12\% & 25.25\% & 64.40\% & --- & --- & 11.815 s {\tiny (37.1 ms/t)} \\
- & Dynamic-full & 32.00 & 31.27\% & 39.35\% & 26.19\% & 64.60\% & --- & --- & 11.625 s {\tiny (37.2 ms/t)} \\
- & Static24 & 24.00 & 15.03\% & 20.32\% & 11.75\% & 40.80\% & \multirow{2}{*}{\textbf{+4.36 pp} {\tiny [+3.25, +5.53]}} & \multirow{2}{*}{$1.52\!\times\!10^{-13}$} & 9.063 s {\tiny (28.3 ms/t)} \\
- & \textbf{Dynamic-online} & \textbf{23.83} & \textbf{19.39\%} & \textbf{26.42\%} & \textbf{15.04\%} & \textbf{50.80\%} & & & \textbf{8.951 s} {\tiny (\textbf{28.1 ms/t})} \\
+\multirow{4}{*}{\shortstack[l]{\textbf{v4 Competitions}\\4B ($N\!=\!4{,}337$)\\A:MATH B:Olymp C:M500}}
+ & Native32 & 32.00 & 30.16\% & 38.12\% & 25.25\% & 64.40\% & --- & --- & 11.815 (37.1) \\
+ & Dynamic-full & 32.00 & 31.27\% & 39.35\% & 26.19\% & 64.60\% & --- & --- & 11.625 (37.2) \\
+ & Static24 & 24.00 & 15.03\% & 20.32\% & 11.75\% & 40.80\% & \multirow{2}{*}{\textbf{+4.36} [+3.25, +5.53]} & \multirow{2}{*}{$1.52\!\times\!10^{-13}$} & 9.063 (28.3) \\
+ & \textbf{Dynamic-online} & \textbf{23.83} & \textbf{19.39\%} & \textbf{26.42\%} & \textbf{15.04\%} & \textbf{50.80\%} & & & \textbf{8.951 (28.1)} \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{\textbf{Stage-2 Comp.}\\9B ($N\!=\!4{,}337$)\\{\tiny A:MATH B:Olymp C:M500}}}
- & Native32 (1 ep) & 32.00 & 40.72\% & 49.94\% & 35.02\% & 72.00\% & --- & --- & 4.984 s {\tiny (37.8 ms/t)} \\
- & Dynamic-full & 32.00 & 41.87\% & 52.22\% & 35.65\% & 73.40\% & --- & --- & 5.596 s {\tiny (37.6 ms/t)} \\
- & Static24 & 24.00 & 17.11\% & 23.15\% & 13.39\% & 41.40\% & \multirow{2}{*}{\textbf{+7.91 pp} {\tiny [+6.63, +9.18]}} & \multirow{2}{*}{$1.79\!\times\!10^{-33}$} & 3.752 s {\tiny (29.0 ms/t)} \\
- & \textbf{Dynamic-online} & \textbf{24.01} & \textbf{25.02\%} & \textbf{31.10\%} & \textbf{21.21\%} & \textbf{56.20\%} & & & \textbf{3.824 s} {\tiny (\textbf{28.4 ms/t})} \\
+\multirow{4}{*}{\shortstack[l]{\textbf{Stage-2 Comp.}\\9B (1 ep, $N\!=\!4{,}337$)\\A:MATH B:Olymp C:M500}}
+ & Native32 (1 ep) & 32.00 & 40.72\% & 49.94\% & 35.02\% & 72.00\% & --- & --- & 4.984 (37.8) \\
+ & Dynamic-full & 32.00 & 41.87\% & 52.22\% & 35.65\% & 73.40\% & --- & --- & 5.596 (37.6) \\
+ & Static24 & 24.00 & 17.11\% & 23.15\% & 13.39\% & 41.40\% & \multirow{2}{*}{\textbf{+7.91} [+6.63, +9.18]} & \multirow{2}{*}{$1.79\!\times\!10^{-33}$} & 3.752 (29.0) \\
+ & \textbf{Dynamic-online} & \textbf{24.01} & \textbf{25.02\%} & \textbf{31.10\%} & \textbf{21.21\%} & \textbf{56.20\%} & & & \textbf{3.824 (28.4)} \\
 \bottomrule
 \end{tabular}%
 }
-\vspace{1pt}
-{\raggedright\tiny $^\dagger$4B v3 Native32 from 48-item 4-arm timing (Online 3.697\,s vs.\ Static24 3.699\,s, $1.41\times$ speedup). Sub-panel C in v4/9B lists full 500-item MATH-500 descriptively; the 4,337 competition test deduplicates shared items (pre-audit grader readings in Appendix~B).\par}
 \end{table}
 
 \section{Empirical Analysis}
 \subsection{Multi-Scale Accuracy, Full-Depth Retention, and Hardware Latency}
-Table~\ref{tab:main} and Fig.~\ref{fig:plots}(left) summarize locked evaluations across 0.8B, 4B, and 9B. On the sealed 6,101-item \texttt{v3} test (unified rescoring, 0 true-to-false regressions), \textsc{SkipLLM} beats static pruning by \textbf{+6.33~pp} on 0.8B ($17.55\text{L}$ vs.\ $18\text{L}$, $p=3.95\times 10^{-25}$) and \textbf{+11.05~pp} on 4B ($23.65\text{L}$ vs.\ $24\text{L}$, $+674$ wins, $p=2.57\times 10^{-68}$), while \texttt{Dynamic-full} matches \texttt{Native} ($-0.85$~pp on 0.8B; $+0.75$~pp overall, $+1.42$~pp MATH on 4B; $+1.11$~pp on 4B-v4). On 4,337 unseen competition problems, \textbf{4B-v4} ($\lambda_{\mathrm{ikl}}=0.20$, 2 epochs) gains \textbf{+4.36~pp} over \texttt{Static24} ($+10.00$~pp on MATH-500) at \textbf{$1.320\times$} end-to-end RTX~4090 \texttt{batch=1} speedup over \texttt{Native32} ($8.951\text{s}$ vs.\ $11.815\text{s}$; \texttt{Static24} $9.063\text{s}$). At \textbf{9B} (1-epoch SFT), \texttt{Online} ($24.01\text{L}$) expands the competition gain to \textbf{+7.91~pp} ($p=1.79\times 10^{-33}$) at \textbf{$1.332\times$} per-token ($28.41$ vs.\ $37.83\text{ ms}$) and \textbf{$1.304\times$} per-problem ($3.824\text{s}$ vs.\ $4.984\text{s}$; $+1.9\%$ vs.\ \texttt{Static24} $3.752\text{s}$) speedup over \texttt{Native32}, beating \texttt{Static24} across domains (Table~\ref{tab:mechanisms}, left) by \textbf{+12.19~pp} on HumanEval+~\cite{liu2023evalplus}, \textbf{+6.87~pp} on MBPP+, \textbf{+13.96~pp} on SciBench~\cite{wang2024scibench}, and \textbf{+17.67~pp} on GPQA-Diamond~\cite{rein2024gpqa} ($89.2\%$ retention); 9B \texttt{Full} matches \texttt{Native32} on Math ($+1.15$~pp, CI $[-0.12,+2.35]$) and EvalPlus, trailing by $3.6\text{--}4.5$~pp on 1-epoch Science.
+On the sealed 6,101-item v3 test (Table~\ref{tab:main}), Online gains $+6.33$~pp over Static18 at 0.8B and $+11.05$~pp over Static24 at 4B. At $23.65\text{L}$, 4B Online exceeds 0.8B Native24 by $13.54$~pp. On 4,337 held-out competition problems, 2-epoch 4B-v4 Online ($\lambda_{\mathrm{ikl}}=0.20$) gains $+4.36$~pp over Static24. On the 162 non-overlap MATH-500 items, it gains $+3.09$~pp and runs $1.320\times$ faster per problem than Native32. With one SFT epoch, 9B improves over 4B-v4 by $10.60$~pp at full depth and $2.08$~pp for Static24. The higher 9B short-path KL suggests room for further seam adaptation (Appendix~\ref{app:scaling}). At $24.01\text{L}$, 9B Online beats Static24 by $7.91$~pp ($p=1.79\times10^{-33}$). On 48 RTX~4090 timing items, 9B Online runs $1.332\times$ faster per token and $1.304\times$ faster per problem than Native32, with a $1.9\%$ longer mean latency than Static24. On code and science, Online uses $24.2$--$24.3\text{L}$ and gains $+12.19$/$+6.87$~pp on HumanEval+/MBPP+ and $+13.96$/$+17.67$~pp on SciBench/GPQA-Diamond. At full depth, 9B scores near Native32 on math ($+1.15$~pp, 95\% CI $[-0.12,+2.35]$) and on EvalPlus~\cite{liu2023evalplus}, with $-3.6$ to $-4.5$~pp on SciBench and GPQA-Diamond~\cite{wang2024scibench,rein2024gpqa} (Table~\ref{tab:mechanisms}).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.495\textwidth]{../figures/paired-accuracy.pdf}\hfill
-\includegraphics[width=0.495\textwidth]{../figures/multigear-depth.pdf}
-\caption{\emph{Left:} Paired online-minus-static accuracy gains and 95\% CIs at locked 0.8B, 4B, and 9B operating points. \emph{Right:} Same-checkpoint fixed-depth ladder vs.\ binary and four-tier nested routing on the 534-item panel (hollow circle: independently trained 4B-v4 binary model).}
+\includegraphics[width=0.432\textwidth,trim=6pt 6pt 6pt 6pt,clip]{../figures/paired-accuracy.pdf}\hfill
+\includegraphics[width=0.432\textwidth,trim=6pt 6pt 6pt 6pt,clip]{../figures/multigear-depth.pdf}
+\caption{\emph{Left:} Paired online-minus-static gains (95\% CIs) at 0.8B/4B/9B. \emph{Right:} Same-checkpoint depth ladder vs.\ binary and four-gear routing ($N{=}534$; hollow circle: indep.\ v4 binary).}
 \label{fig:plots}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{\emph{Left:} 9B cross-domain EvalPlus (\texttt{cap=1024}) and Science (\texttt{cap=512}) accuracy. \emph{Right:} Same-checkpoint 5-arm routing falsification on 534 items (400 pilot + 134 GSM8K \texttt{sub-val}).}
+\caption{\emph{Left:} 9B EvalPlus (\texttt{cap=1024}) \& Science (\texttt{cap=512}). \emph{Right:} Same-weight 5-arm controls.}
 \label{tab:mechanisms}
 \resizebox{\textwidth}{!}{%
 \scriptsize
 \setlength{\tabcolsep}{3.3pt}
-\renewcommand{\arraystretch}{1.03}
+\renewcommand{\arraystretch}{0.97}
 \begin{tabular}{lrrrr}
 \toprule
 9B Stage-2 Arm & HEval+ (164) & MBPP+ (378) & SciBench (580) & GPQA-D (198) \\
@@ -236,7 +236,7 @@ Position front-loaded & 22.10\% (118) & 48.50\% (259) \\
 \end{table}
 
 \subsection{Mechanistic Falsification, Multi-Gear Granularity, and Qualitative Analysis}
-On identical weights and layer budgets (Table~\ref{tab:mechanisms}, right), our learned router beats random, periodic, and positional schedules by $+19.66$~pp (0.8B) and $+12.36\text{--}20.04$~pp (4B), and exceeds a \emph{digit-literal heuristic} by \textbf{+8.61~pp} on 4B ($68.54\%$ vs.\ $59.93\%$). Across 6,101 \texttt{v3} test items, newly computed first RHS numbers route deeply \textbf{$35.37\times$} (0.8B: $54.71\%$ vs.\ $1.55\%$) and \textbf{$31.30\times$} (4B: $39.54\%$ vs.\ $1.26\%$) more often than final copied answers (H2). Upgrading 4B to \textbf{four nested gears} ($20/24/28/32\text{L}$, Fig.~\ref{fig:plots} right) steers $29.4\text{--}35.9\%$ of tokens into $24\text{L}/28\text{L}$ and only $\sim\!10\%$ to $32\text{L}$, achieving \textbf{72.10\%} at $23.32\text{L}$: \textbf{+4.87~pp} over same-weight binary ($67.23\%$, $p=0.0096$), \textbf{+18.16~pp} and $-267.7\text{ ms/prob}$ over forced $24\text{L}$ ($53.93\%$), and matching forced $28\text{L}$ ($71.16\%$) while saving $4.68$ layers (H3).
+The five policies share self-distilled weights and similar mean depths (Table~\ref{tab:mechanisms}, right), isolating the routing policy's contribution at these operating points. Our router beats random, periodic, and positional schedules by $+19.66$~pp (0.8B) and $+12.36\text{--}20.04$~pp (4B), and exceeds a \emph{digit-literal heuristic} by \textbf{+8.61~pp} on 4B ($68.54\%$ vs.\ $59.93\%$). Across 6,101 \texttt{v3} items, first RHS evaluations route deeply \textbf{$35.37\times$} ($54.71\%$ vs.\ $1.55\%$, 0.8B) and \textbf{$31.30\times$} ($39.54\%$ vs.\ $1.26\%$, 4B) over copied answers (H2). On $N{=}534$, 4B \textbf{four gears} ($20/24/28/32\text{L}$, Fig.~\ref{fig:plots} right) route $29.4\text{--}35.9\%$ of tokens to $24\text{L}/28\text{L}$ and $\sim\!10\%$ to $32\text{L}$, reaching \textbf{72.10\%} at $23.32\text{L}$: \textbf{+4.87~pp} vs.\ same-ckpt binary ($67.23\%$, $p=0.0096$), \textbf{+18.16~pp} vs.\ forced $24\text{L}$ ($53.93\%$; $+14.38$~pp, $-267.7\text{ ms}$ on $N{=}160$), matching $28\text{L}$ ($71.16\%$, $-4.68\text{L}$), and tying indep.\ v4 binary ($70.97\%$; $+1.12$~pp, CI $[-2.55,+4.68]$; $111/160$, $-139\text{ ms}$ on $N{=}160$, H3).
 
 \vspace{1pt}
 \noindent\fbox{\parbox{0.982\textwidth}{\raggedright\scriptsize
@@ -245,9 +245,9 @@ On identical weights and layer budgets (Table~\ref{tab:mechanisms}, right), our 
 \vspace{-2pt}
 
 \section{Discussion and Conclusion}
-\textbf{Regime Boundaries and Negative Controls.} Three controls delimit when selective skipping works (Appendices~A--C): (1) \emph{State preservation:} a stateless shared-KV retrofit on 0.8B collapses math accuracy to $7.00\%$ vs.\ $36.00\%$ stateful \texttt{Native24}, confirming GDN states are indispensable. (2) \emph{Entropy heterogeneity:} pretraining a 250M model on 5B FineWeb tokens yields $+0.0050$ \emph{worse} BPB than static $26\text{L}$ at strict equal $26.00\text{L}$ depth on uniform prose, yet $+1.03$/$+2.27$~pp gains on LAMBADA/ARC-Easy where difficulty localizes. (3) \emph{Long-chain binary decay:} on 1-epoch 9B ($20\text{L}$ short KL $20.4\%$ above 2-epoch 4B-v4), \texttt{Online/Full} retention is $93.2\%$ on MATH L1 ($115$ tok) and $89.2\%$ on GPQA, vs.\ $56.4\%$ on $307$-token MATH L5. Extending \texttt{cap=512\,$\to$\,1024} across 4B and 9B keeps \texttt{Online}\,$-$\,\texttt{Static24} intact (\textbf{+4.40~pp} on 4B; \textbf{+8.05~pp} on 9B) and 4B \texttt{Full} ahead of \texttt{Native32} ($33.04\%$ vs.\ $32.23\%$), yet $513\text{--}1024$ finish precision scales $10.7\%\!\to\!23.9\%$ for \texttt{Full} while stalling at $5.2\%\text{--}5.4\%$ for binary \texttt{Online}—confirming early $20\text{L}$ drift over truncation and motivating 9B multi-gear routing. Premature wrong stops in static models (box above) also require Both-Correct and per-token timing.
+\textbf{Regime Boundaries.} A 0.8B stateless shared-KV retrofit drops math accuracy from $36.00\%$ to $7.00\%$. At equal 26L on FineWeb, dynamic 250M loses $0.0050$ BPB versus static while gaining $+1.03$/$+2.27$~pp on LAMBADA/ARC-Easy. On 9B, Online/Full retention drops from $93.2\%$ on MATH L1 to $56.4\%$ on L5. At cap 1,024, Online still leads Static24 by $+4.40$~pp (4B-v4) and $+8.05$~pp (9B), while the gap to Full widens (Appendix~\ref{app:scaling}).
 
-\textbf{Limitations, Ethics, and Conclusion.} Speedups target memory-bound \texttt{batch=1} inference; high-batch serving requires ragged middle-layer bucketing, and minor cross-device BF16 variance requires single-card latency pairing. All benchmarks and training pools derive from decontaminated public corpora with \texttt{bwrap}-sandboxed code grading, and cutting executed decode layers by $\sim\!25\%$ accelerates routine queries with instant full-depth fallback via $\tau$. Overall, \textsc{SkipLLM} establishes state-frozen middle skipping and nested multi-gear routing as a strong Pareto advance for hybrid reasoning models.
+\textbf{Limitations and Conclusion.} Speedups target memory-bound \texttt{batch=1} decoding. Higher batches need kernels that handle mixed depths. A single resident checkpoint serves both Online and full-depth requests. Choose $\tau$ before decoding to run an entire request at full depth. Changing $\tau$ mid-decode affects future updates. Recovering dense states requires replaying the prefix at full depth. Further 9B seam training and mixed-depth serving remain open experiments.
 
 \clearpage
 \bibliographystyle{unsrtnat}
@@ -285,24 +285,24 @@ Experiment \& Setting & Arm / Metric & Mean Depth & Outcome & Paired Difference 
 \multirow{3}{*}{\shortstack[l]{\textbf{Gemma-4 E4B Cutpoints}\\42L hybrid sliding/global\\(Dev $N\!=\!48$ / $N\!=\!12$ free)}}
  & Tail 4L pruned + distilled & 38.00L & 89.58\% (43/48) & Preserves cycle periodicity \\
  & Cross-cycle 4L pruned + dist. & 38.00L & 60.42\% (29/48) & $-29.17$~pp from breaking cycle alignment \\
- & Skip 8 Attn, keep FFN ($N\!=\!12$) & --- & 0.00\% \phantom{0}(0/12) & $51.6\text{ ms/tok}$ step, but $3.06\times$ tok explosion \\
+ & Skip 8 Attn, keep FFN ($N\!=\!12$) & --- & 0.00\% \phantom{0}(0/12) & $51.6\text{ ms/tok}$ step, but $3.07\times$ generated tokens \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
 \textbf{Key Takeaways from Negative Controls.}
-(1) \emph{Per-token latency vs.\ end-to-end problem latency:} Skipping 8 cross-cycle attention sublayers while keeping FFNs on Gemma-4 E4B reduced fixed-history step time from $56.15$ to $51.62\text{ ms/tok}$, yet free generation on 12 math items ballooned from $1{,}818$ to $5{,}588$ tokens ($106.9\text{s} \to 305.5\text{s}$) with accuracy collapsing from $11/12$ to $0/12$. Hence all evaluations throughout this paper report completion length, truncation rate, and end-to-end \texttt{ms/problem} alongside \texttt{ms/token}.
+(1) \emph{Per-token latency vs.\ end-to-end problem latency:} Skipping 8 cross-cycle attention sublayers while keeping FFNs on Gemma-4 E4B reduced fixed-history step time from $56.15$ to $51.62\text{ ms/tok}$, yet free generation on 12 math items ballooned from $1{,}818$ to $5{,}588$ tokens ($106.9\text{s} \to 305.5\text{s}$) with accuracy collapsing from $11/12$ to $0/12$. The paired hardware panels track generation length and report both per-token and end-to-end latency. Truncation is reported for generation-budget comparisons.
 (2) \emph{Seam warmup vs.\ broad pre-adaptation:} On Qwen3.5-0.8B, running 4,000 full-parameter steps on FineMath before math SFT improved short-path cross-entropy but degraded full-depth pilot accuracy from $36.75\%$ to $30.25\%$. Conversely, freezing the Writer and output head during a brief seam-only warmup achieved $93/400$ at $17.87\text{L}$ ($+8.00$~pp over pre-adapted \texttt{Static18}, McNemar $p=0.00045$) while preserving backbone representations.
 
 \section{Data Genealogy, Decontamination, and Unified Verification}
 \label{app:data}
 
-Table~\ref{tab:genealogy} documents the six post-training dataset snapshots, verifiable via SHA256 digests in \texttt{docs/report/evidence/manifest.json}.
+Table~\ref{tab:genealogy} records the post-training snapshots and the final registered-v3 source counts. The v3 pool adds 113 recovered v2 questions and 47,065 NuminaMath-1.5 questions to the 15,786-question v2 SFT split. NuminaMath contributes 39,192 questions from the main 60,000-candidate draw and 7,873 from the 12,000-candidate reserve. The raw column counts upstream training rows, while candidates count the screened rollout pools.
 
 \begin{table}[!htbp]
 \centering
-\caption{\textbf{Post-training dataset genealogy and decontamination summary.}}
+\caption{\textbf{Post-training dataset snapshots and registered-v3 source accounting.} The lower panel counts final unique questions and retained trajectories after verification and deduplication.}
 \label{tab:genealogy}
 \resizebox{\textwidth}{!}{%
 \footnotesize
@@ -313,18 +313,33 @@ Dataset Snapshot & Train Questions & Verified Traces & Scope, Cap \& Decontamina
 \midrule
 \texttt{v2-core-rollout} & 16,086 & 56,924 & 9B compact teacher prompt, 4 draws/item, \texttt{cap=384} \\
 \texttt{v2-sft} & 15,786 & 30,798 & Top-2 deduped traces + 300-item sealed \texttt{sub-val} \\
-\texttt{registered-v3} & 62,964 & 114,270 & Shared 0.8B/4B stream; disjoint from 6,101 sealed test \& 400 pilot \\
+\texttt{registered-v3} & 62,964 & 114,270 & Shared 0.8B/4B stream screened against 6,101 test and 400 pilot items \\
 \texttt{4B-v4-audited} & 86,636 & 151,407 & \texttt{cap=448}; 265 mislabeled quarantined; 0 overlap with 4,337 public panel \\
 \texttt{math-rebuilt-v4} & 89,562 & 156,805 & Template-aware $n$-gram dedup stripping boilerplate instruction headers \\
 \texttt{9B-multidomain} & 125,369 & 197,500 & Context 4096: 89.6k Math (26.2M tok) + 9.0k Science + 26.9k Code (7.5M tok) \\
 \bottomrule
 \end{tabular}%
 }
+\par\smallskip
+{\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+Registered-v3 Source & Raw Train Rows & Candidates & Final Items & Traces \\
+\midrule
+GSM8K & 7,473 & 7,473 & 7,066 & 13,928 \\
+Hendrycks MATH & 7,500 & 4,548 & 3,972 & 7,686 \\
+MathQA & 29,837 & 6,103 & 4,861 & 9,398 \\
+NuminaMath-1.5 & 896,215 & 72,000 & 47,065 & 83,258 \\
+\midrule
+Total & 941,025 & 90,124 & 62,964 & 114,270 \\
+\bottomrule
+\end{tabular}\par}
 \end{table}
 
 \textbf{Unified Mathematical Verifier and Pre-Registered Rescoring.} An independent post-hoc audit of the original \texttt{v2/v3} answer grader identified five false-negative patterns affecting equivalent mathematical expressions: stripping \texttt{\textbackslash text\{...\}} expressions without numeric anchors, rejecting valid $\ge\!7$-digit combinatorics integers or thin-space \texttt{\textbackslash!} thousands separators, unbraced \texttt{\textbackslash sqrt6} tokens, and escaped closing braces inside \texttt{\textbackslash boxed\{...\}}. Re-evaluating all $48{,}808$ locked \texttt{v3} test generations (8 arms $\times$ 6,101 items) without touching model weights, thresholds $\tau^*$, or generated tokens yielded \textbf{zero \texttt{true\_to\_false} regressions} while rescuing valid large-number and symbolic derivations, lifting \texttt{Online} $-$ \texttt{Static} from $+6.31$ to $+6.33$~pp on 0.8B and from $+10.67$ to $+11.05$~pp on 4B (original grader accuracies: 0.8B Native24 $46.78\%$ [$2{,}854/6{,}101$], Dynamic-full $45.99\%$ [$2{,}806/6{,}101$], Online $33.01\%$ [$2{,}014/6{,}101$], Static18 $26.70\%$ [$1{,}629/6{,}101$]; 4B Native32 $70.41\%$ [$4{,}296/6{,}101$], Dynamic-full $70.99\%$ [$4{,}331/6{,}101$], Online $59.86\%$ [$3{,}652/6{,}101$], Static24 $49.19\%$ [$3{,}001/6{,}101$]). Document-level $n$-gram auditing of the FineMath/FineWeb~\cite{penedo2024fineweb} replay bank against both the 400-item pilot and 6,101-item test set confirmed zero problem-stem leakage.
 
 \section{Extended Competition, Tail-Latency, and 9B Scaling Analysis}
+\label{app:scaling}
 \label{app:extended}
 
 \begin{figure}[!htbp]
@@ -334,7 +349,7 @@ Dataset Snapshot & Train Questions & Verified Traces & Scope, Cap \& Decontamina
 \label{fig:comp_lat}
 \end{figure}
 
-\textbf{Four-Gear Token Allocation and Tail-Latency Decomposition.} On the 4B four-gear checkpoint ($\tau = (0.03589, 0.03564, 0.02905)$ calibrated to conditional quantiles on 286 clean \texttt{sub-val} items), decode tokens distribute across $(20\text{L},24\text{L},28\text{L},32\text{L})$ at $(53.42\%, 18.56\%, 17.35\%, 10.67\%)$ on Pilot and $(61.16\%, 15.16\%, 14.19\%, 9.48\%)$ on GSM8K; $309/311$ ($99.36\%$) of copied final numbers on GSM8K take the shallowest $20\text{L}$ gear, whereas $49.31\%$ of first RHS evaluations engage $24\text{L}\text{--}32\text{L}$. On the 160-problem RTX~4090 \texttt{batch=1} benchmark, four-gear routing lowers mean latency vs.\ independent v4 binary by $-154.6\text{ms}$ ($3.381\text{s}$ vs.\ $3.536\text{s}$; P50 $3.015\text{s}$ vs.\ $3.154\text{s}$), while P90 is slightly higher ($5.742\text{s}$ vs.\ $5.606\text{s}$): pairing the 16 slowest four-gear items shows mean depth rises modestly to $24.26\text{L}$, decomposing the $+355\text{ms}$ tail difference into $\sim\!185\text{ms}$ completion-length variance ($243.5$ vs.\ $236.9$ tokens) and $\sim\!170\text{ms}$ step-depth cost.
+\textbf{Four-Gear Token Allocation and Tail-Latency Decomposition.} On the 4B four-gear checkpoint ($\tau = (0.03589, 0.03564, 0.02905)$ calibrated to conditional quantiles on 286 clean \texttt{sub-val} items), decode tokens distribute across $(20\text{L},24\text{L},28\text{L},32\text{L})$ at $(53.42\%, 18.56\%, 17.35\%, 10.67\%)$ on Pilot and $(61.16\%, 15.16\%, 14.19\%, 9.48\%)$ on GSM8K; $309/311$ ($99.36\%$) of copied final numbers on GSM8K take the shallowest $20\text{L}$ gear, whereas $49.31\%$ of first RHS evaluations engage $24\text{L}\text{--}32\text{L}$. On the 534-item panel, four-gear routing exceeds same-checkpoint binary by $+4.87$~pp (95\% CI $[+1.31,+8.61]$, $p=0.0096$) and forced $24\text{L}$ by $+18.16$~pp (95\% CI $[+13.86,+22.47]$), while tying the independently trained 4B-v4 binary checkpoint in accuracy ($+1.12$~pp, 95\% CI $[-2.55,+4.68]$, $p=0.614$, the interval includes zero). On the paired 160-problem RTX~4090 \texttt{batch=1} forced-$24\text{L}$ repeat, four-gear beats forced $24\text{L}$ by $+14.38$~pp ($111$ vs.\ $88/160$, CI $[+6.25,+22.50]$) and $-267.7\text{ms/prob}$ ($3.314\text{s}$ vs.\ $3.582\text{s}$, CI $[-420.6,-133.4]$) while tying independent v4 binary at $111/160$ ($-139.0\text{ms/prob}$, $3.314\text{s}$ vs.\ $3.453\text{s}$); in the three-router 160-problem timing run, four-gear averages $-154.6\text{ms}$ faster than independent v4 binary ($3.381\text{s}$ vs.\ $3.536\text{s}$; P50 $3.015\text{s}$ vs.\ $3.154\text{s}$), with P90 slightly higher ($5.742\text{s}$ vs.\ $5.606\text{s}$): pairing the 16 slowest four-gear items shows mean depth rises modestly to $24.26\text{L}$, decomposing the $+355\text{ms}$ tail difference into $\sim\!185\text{ms}$ completion-length variance ($243.5$ vs.\ $236.9$ tokens) and $\sim\!170\text{ms}$ step-depth cost.
 
 \begin{table}[!htbp]
 \centering
@@ -368,7 +383,11 @@ $351\text{--}512$ tok & 423 & 25.1\% & 11.6\% & 24.8\% \\
 }
 \end{table}
 
-\textbf{9B Teacher-Forced Diagnostics and Scaling Corridor.} On the identical 300-item \texttt{sub-val} ($33{,}123$ math tokens), moving from 2-epoch 4B-v4 (\texttt{dyn-kl020}) to 1-epoch 9B Stage-2 lowered \texttt{subval\_deep\_ce} by $-17.3\%$ ($0.1979 \to 0.1638$), whereas \texttt{subval\_short\_ce} barely moved ($0.3115 \to 0.3056$) and \texttt{subval\_short\_kl} increased from $0.1124$ to $0.1353$ (interleaved CE gap recovery $81.09\%$, router Spearman $\rho_{\mathrm{KL}} = 0.8799$, $\tau^* = 2.46875$). Consequently, while 9B \texttt{Dynamic-full} surged $+10.60$~pp over 4B-v4 on the 4,337 competition suite ($31.27\% \to 41.87\%$, matching 9B \texttt{Native32} on full 5,000-item Hendrycks MATH at $72.98\%$ vs.\ $72.40\%$ and full MATH-500 at $73.40\%$ vs.\ $72.00\%$) and \texttt{Static24} rose only $+2.08$~pp ($15.03\% \to 17.11\%$), 9B \texttt{Dynamic-online} increased corridor recovery $(\text{Online}-\text{Static})/(\text{Full}-\text{Static})$ from $26.85\%$ to $31.95\%$ ($+7.91$~pp net gain), with remaining losses concentrated in $>260$-token derivations (Table~\ref{tab:9b_decay}). On the isolated RTX~4090 48-problem \texttt{batch=1} timing suite, 9B \texttt{Dynamic-online} ($23.32\text{L}$) decoded at $28.412\text{ ms/tok}$ ($3.824\text{s/prob}$, median $3.375\text{s}$), vs.\ \texttt{Static24} at $28.987\text{ ms/tok}$ ($3.752\text{s/prob}$, median $3.362\text{s}$), \texttt{Dynamic-full} at $37.589\text{ ms/tok}$ ($5.596\text{s/prob}$), and \texttt{Native32} at $37.834\text{ ms/tok}$ ($4.984\text{s/prob}$).
+\textbf{9B Teacher-Forced Diagnostics and Training Budget.} On the common 300-item sub-val set (33,123 answer tokens), 4B-v4 to 9B deep CE falls from $0.1979$ to $0.1638$, short CE changes from $0.3115$ to $0.3056$, and short KL rises from $0.1124$ to $0.1353$. The 9B router recovers $81.09\%$ of the teacher-forced CE gap ($\rho_{\mathrm{KL}}=0.8799$, $\tau^*=2.46875$). On the competition suite, 9B Full improves over 4B-v4 from $31.27\%$ to $41.87\%$, Static24 from $15.03\%$ to $17.11\%$, and Online from $19.39\%$ to $25.02\%$. Full scores $41.87\%$ versus $40.72\%$ for Native32, which shares the Stage-2 stream and starts from stock without seam warmup. On the standard 5,000-item Hendrycks MATH set, these arms score $72.98\%$ and $72.40\%$. On full MATH-500, they score $73.40\%$ and $72.00\%$. The 9B Online/Full gap is largest on long derivations (Table~\ref{tab:9b_decay}).
+\par
+The 9B run uses one Stage-2 epoch, with about 89.6k math examples in the mix versus about 173.3k math-example exposures over two 4B-v4 epochs. The larger full-depth gain and persistent short-path KL are consistent with slower adaptation of the $L_{16}\!\to\!L_{29}$ boundary. Static24 has its own $L_{16}\!\to\!L_{25}$ boundary and also gains less than Full. Static's single-path CE and Dynamic's $0.15$ auxiliary short-path weight describe how the objectives allocate supervision. The larger model also uses a different backbone, dataset mix, and warmup. A within-9B checkpoint or epoch sweep would identify the effect of more Stage-2 training. The reported $25.02\%$ is the observed Online score at this budget.
+\par
+On the isolated RTX~4090 48-item \texttt{batch=1} timing suite, Online ($23.32\text{L}$) takes $28.412\,\text{ms/tok}$ and $3.824\,\text{s/problem}$ (P50 $3.375$ s). Static24 takes $28.987\,\text{ms/tok}$ and $3.752\,\text{s/problem}$ (P50 $3.362$ s). Dynamic-full takes $37.589\,\text{ms/tok}$ and $5.596\,\text{s/problem}$, and Native32 takes $37.834\,\text{ms/tok}$ and $4.984\,\text{s/problem}$.
 
 \begin{table}[!htbp]
 \centering
@@ -396,31 +415,35 @@ Scale & Arm ($N\!=\!4{,}337$) & Rerun @512 & Orig.\ 512 Acc. & Matched 512 Acc. 
 }
 \end{table}
 
-\textbf{Falsifying the 512-Token Truncation Hypothesis Across 4B and 9B Scales.} Table~\ref{tab:cap1024} tests three hypotheses by doubling the competition generation budget to \texttt{cap=1024}: (1)~\emph{Invariance of equal-depth dominance:} \texttt{Dynamic-online}'s paired advantage over \texttt{Static24} holds undiminished at \textbf{+4.40~pp} on 4B-v4 (454 wins vs.\ 263 losses, 95\% CI $[+3.23,+5.63]$, McNemar $p=9.51\times 10^{-13}$; $+4.66$~pp under \emph{Matched 512}) and \textbf{+8.05~pp} on 9B (610 wins vs.\ 261 losses, 95\% CI $[+6.71,+9.38]$, $p=5.97\times 10^{-33}$; $+8.30$~pp under \emph{Matched 512}). (2)~\emph{Zero full-depth capacity tax is not a verbosity artifact:} continuing all four 4B-v4 arms lowers residual truncation to $6.20\%\text{--}7.49\%$, and \texttt{Dynamic-full} still edges out \texttt{Native32} by \textbf{+0.81~pp} ($33.04\%$ vs.\ $32.23\%$, 414 vs.\ 379 wins, 95\% CI $[-0.48,+2.10]$, $p=0.227$), confirming genuine full-depth reasoning parity. (3)~\emph{Scale-divergent late-completion precision isolates binary skip drift:} among derivations newly terminating between tokens 513 and 1,024, full-depth $32\text{L}$ answer precision more than doubles with scale from $10.7\%\text{--}12.5\%$ on 4B to \textbf{$23.9\%$} ($136/570$; $33.1\%$ on non-overlap MATH) on 9B, whereas binary $20\!\leftrightarrow\!32\text{L}$ \texttt{Dynamic-online} stalls at \textbf{$5.2\%$} ($25/485$) on 4B and \textbf{$5.4\%$} ($23/425$) on 9B—widening \texttt{Full}\,$-$\,\texttt{Online} from \emph{Matched 512} to \emph{Extended 1024} by $+0.86$~pp on 4B ($-11.64 \to -12.50$~pp, $2.1\times$ precision ratio) and $+2.61$~pp on 9B ($-16.42 \to -19.02$~pp, $4.4\times$ ratio). Stronger 32L backbones genuinely solve $>500$-token Olympiad chains, whereas binary 12-layer skipping accumulates irreversible latent drift well before token 512, motivating nested four-gear ($20/24/28/32\text{L}$) routing at 9B scale.
+\textbf{Sensitivity to the 512-Token Generation Cap.} At cap 1,024, Online leads Static24 by $+4.40$~pp on 4B-v4 (95\% CI $[+3.23,+5.63]$, McNemar $p=9.51\times10^{-13}$) and $+8.05$~pp on 9B (CI $[+6.71,+9.38]$, $p=5.97\times10^{-33}$). On 4B-v4, Full and Native32 score $33.04\%$ and $32.23\%$ ($+0.81$~pp, CI $[-0.48,+2.10]$). From Matched 512 to Extended 1,024, the Full $-$ Online gap grows from $+11.64$ to $+12.50$~pp on 4B-v4 and from $+16.42$ to $+19.02$~pp on 9B. Among 9B outputs ending between tokens 513 and 1,024, Full answers $136/570$ correctly ($23.9\%$) and Online $23/425$ ($5.4\%$). Each arm defines its own completion cohort. The wider gap despite a higher cap motivates tests of routing and state-history effects.
 
 \section{System Implementation and Reproducibility Manifest}
 \label{app:repro}
 
 \begin{table}[!htbp]
 \centering
-\caption{\textbf{End-to-end (E2E) training throughput on AMD MI250 (\texttt{gfx90a}, single GCD vs.\ single RTX~4090 at matched tokens/step, plus 9B DP4 scaling) and multi-tier rollout offload summary.}}
+\caption{\textbf{End-to-end training throughput at matched update sizes.} Single-GCD MI250 and RTX~4090 results use the same number of tokens per update. The last row is a four-GCD 9B kernel comparison in input positions per second.}
 \label{tab:sys_e2e}
 \resizebox{\textwidth}{!}{%
 \scriptsize
-\setlength{\tabcolsep}{4.4pt}
-\begin{tabular}{llrrrr}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{lrrrr}
 \toprule
-Training Workload & Step Budget & MI250 Untuned $\to$ Tuned E2E & RTX~4090 E2E & MI250 / 4090 Ratio & E2E Speedup \\
+Training Workload & Tokens/Update & MI250 & RTX~4090 & MI250 / 4090 \\
 \midrule
-\texttt{TorchTitan} 26L ($d\!=\!768$ roofline anchor) & $16\text{k--}32\text{k}$ tok/step & $37.74\text{k} \to 55.52\text{k tok/s}$ & $70.87\text{k tok/s}$ & $70.4\% \to \mathbf{78.3\%}$ & $\mathbf{1.47\times}$ \\
-Native Reader FineWeb ($21\!\leftrightarrow\!36\text{L}$, 2-path) & $32\text{k} \to 524\text{k}$ tok/step & $24.82\text{k} \to 46.79\text{k tok/s}$ & $49.53\text{k tok/s}$ & $71.9\% \to \mathbf{94.5\%}$ & $\mathbf{1.89\times}$ \\
-Qwen3.5-0.8B dynamic distillation & $4{,}096$ tok/step & $4.58\text{k} \to 7.53\text{k tok/s}$ {\tiny ($8.34\text{k}$ peak)} & $7.30\text{k tok/s}$ & $78.3\% \to \mathbf{103.1\%}$ & $\mathbf{1.64\times}$ {\tiny ($1.82\times$)} \\
-Qwen3.5-9B 3-path SFT (\texttt{context=4096}, DP4) & $64$ math $+8\times 4096$ replay & $1{,}197 \to \mathbf{2{,}460\text{ pos/s}}$ {\tiny ($60.73\text{ GiB}$)} & \emph{OOM (24\,GiB)} & --- & $\mathbf{2.06\times}$ \\
+TorchTitan 26L (two MI250 configurations) & 32,768 & $53.61\text{k} \to 55.52\text{k}$ tok/s & $70.87\text{k}$ tok/s & $75.6\% \to 78.3\%$ \\
+Native Reader FineWeb (two paths) & 524,288 & $46.79\text{k}$ tok/s & $49.53\text{k}$ tok/s & $94.5\%$ \\
+Qwen3.5-0.8B distillation, microbatch 2 & 4,096 & $3.51\text{k}$ tok/s & $4.48\text{k}$ tok/s & $78.3\%$ \\
+Qwen3.5-0.8B distillation, microbatch 8 & 4,096 & $7.53\text{k}$ tok/s & $7.30\text{k}$ tok/s & $103.1\%$ \\
+\midrule
+Qwen3.5-9B 3-path SFT (DP4) & Mixed, context 4096 & $2{,}361.5 \to 2{,}460.0$ pos/s & --- & --- \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\textbf{End-to-End \texttt{gfx90a} Training Parity vs.\ RTX~4090 and Multi-Tier Rollout Offload.} Table~\ref{tab:sys_e2e} summarizes the end-to-end systems throughput underlying our three-scale training and data-synthesis pipeline. Benchmarking single-GCD AMD MI250 (\texttt{gfx90a}) against an isolated RTX~4090 at matched update budgets, anchoring on \texttt{TorchTitan} (26L) and layering \texttt{gfx90a}-tuned Wave64 fused kernels raised single-GCD E2E throughput from $70.4\%$ to $78.3\%$ of an RTX~4090 on \texttt{TorchTitan}, $94.5\%$ on two-path Native FineWeb pretraining, and $\mathbf{103.1\%}$ ($1.64\times$ E2E speedup, $8.34\text{k tok/s}$ peak) on Qwen3.5-0.8B dynamic distillation. Scaling three-path Qwen3.5-9B ($d\!=\!4096$, untied $248{,}320\times 4{,}096$ \texttt{lm\_head}) to \texttt{context=4096} across four MI250 GCDs (64\,GiB/GCD) with pipelined host-pinned AdamW offload and fused vocabulary/SwiGLU operators (\texttt{qwen9b\_sft\_operators.py}) doubled E2E step throughput from $1{,}197$ to $\mathbf{2{,}460\text{ input pos/s}}$ ($\mathbf{2.06\times}$) inside $60.73\text{ GiB}$ peak reserved memory with bit-exact checkpoint parity; at \texttt{batch=1} inference, a 32-layer 9B BF16 checkpoint occupies $17.29\text{ GiB}$ on a single 24\,GiB RTX~4090. For data synthesis ($\sim\!99\%$ generated on local GPUs, supplemented by $\sim\!1.4\text{k}$ [$<\!0.8\%$] API fallback traces on unresolved Code and Science tails), a two-dimensional multi-tier rollout offload combined (i)~a \texttt{4B\,$\to$\,9B\,$\to$\,27B} teacher cascade—where compact prompts cut truncation from $76\%$ to $18\%$ ($2.4\times$ usable yield) and on-policy 4B passes resolved $42.8\%$ of expansion prompts directly—with (ii)~SHA-256-receipted shard dispatch across five local hardware tiers ($8\times$ RTX~4090, $8\times$ MI250 GCDs halving bidirectional rollout/full-depth evaluation wall-time, dual Radeon PRO W7900 at $431.9\text{ tok/s}$, R9700 at $310.8\text{ tok/s}$, and high-memory AI~Max nodes for 4,096-context code), producing $125{,}369$ verified problems ($197{,}500$ trajectories, $37.0\text{M}$ completion tokens). All aggregate tables and figures in this paper can be verified deterministically from the repository root via \texttt{python3 docs/report/export-evidence.py {-}{-}check} and regenerated via \texttt{python3 docs/report/plot-results.py}.
+\textbf{Training Throughput and Rollout Sources.} At 16,384 tokens per update, equivalent-batch MI250/4090 ratios were $70.4\%$ on TorchTitan and $71.9\%$ on two-path FineWeb. The 9B DP4 reverse-order pair gains $4.17\%$ at identical work, with bit-identical checkpoint weights. A separate long-batch check peaks at 60.73 GiB reserved per GCD. The 9B BF16 inference probe uses 17.29 GiB on an RTX~4090.
+\par
+Local GPUs generated most rollouts, with at least 2,481 external AMD API fallbacks ($1.26\%$ of 197,500 verified trajectories). The 4B/9B/27B cascade produced 125,369 verified questions across local accelerators and API fallback. The compact-prompt pilot raised solved questions from 135 to 327 of 400 under cap 180. Verify the archived aggregates with \texttt{python3 docs/report/export-evidence.py {-}{-}check}.
 
 \end{document}

@@ -1,0 +1,76 @@
+{
+  "production": {
+    "benchmark": {
+      "timed_steps": 6,
+      "seconds": 127.68649858800927,
+      "input_tokens": 314112,
+      "supervised_tokens": 265457,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2460.025166901221,
+      "supervised_tokens_per_second": 2078.974699247712,
+      "max_reserved_gib": 60.06640625,
+      "max_allocated_gib": 59.58188724517822,
+      "sampled_weights_sha256": "d96193e52275d5560d961555d9009d78f12a986c16801f28ff75417e0b8200c4",
+      "full_weights_sha256": "eab98a854b506bc02e7f35750ccd28a0c44a207662218efd0d135558f6c7b937",
+      "parameter_bytes": 17924391938
+    },
+    "replay_backward_ms": 7306.0594482421875
+  },
+  "reference": {
+    "benchmark": {
+      "timed_steps": 6,
+      "seconds": 133.0140326390101,
+      "input_tokens": 314112,
+      "supervised_tokens": 265457,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2361.4952029345345,
+      "supervised_tokens_per_second": 1995.7067290819605,
+      "max_reserved_gib": 60.10546875,
+      "max_allocated_gib": 59.58178758621216,
+      "sampled_weights_sha256": "d96193e52275d5560d961555d9009d78f12a986c16801f28ff75417e0b8200c4",
+      "full_weights_sha256": "eab98a854b506bc02e7f35750ccd28a0c44a207662218efd0d135558f6c7b937",
+      "parameter_bytes": 17924391938
+    },
+    "replay_backward_ms": 7807.092041015625
+  },
+  "long_math_stress": {
+    "benchmark": {
+      "timed_steps": 3,
+      "seconds": 133.03361773199867,
+      "input_tokens": 337856,
+      "supervised_tokens": 213292,
+      "writer_pairs": 0,
+      "input_tokens_per_second": 2539.628747679582,
+      "supervised_tokens_per_second": 1603.2939916712248,
+      "max_reserved_gib": 60.73046875,
+      "max_allocated_gib": 60.24794101715088,
+      "sampled_weights_sha256": "f98d86d70eb5270e90c8fa19223db4bee65249679316a3c49d0cc5ff2249212c",
+      "full_weights_sha256": "bb8fa4f646051ab378b7840a703d99579b66e48205241ba53c267c981050ed6b",
+      "parameter_bytes": 17924391938
+    },
+    "replay_backward_ms": 7328.01513671875
+  },
+  "equality": {
+    "config": true,
+    "current_reference": {
+      "curves": true,
+      "validation": true,
+      "outputs": true
+    },
+    "previous_probe": {
+      "curves": true,
+      "validation": true,
+      "outputs": true
+    },
+    "long_math_probe": {
+      "curves": true,
+      "validation": true,
+      "outputs": true
+    }
+  },
+  "production_ratio": 1.0417235503355022,
+  "previous_ratio": 1.0346221110990592,
+  "average_order_ratio": 1.0381667586807644,
+  "long_math_examples": 64,
+  "max_math_supervised": 4037
+}

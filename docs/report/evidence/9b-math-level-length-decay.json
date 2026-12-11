@@ -1,0 +1,149 @@
+{
+  "total_math_questions": 7713,
+  "hendrycks_math_questions": 5000,
+  "dynamic_full_solved_math_questions": 4617,
+  "source_audits_sha256": {
+    "static24/math-primary/audit.jsonl": "4c2334f7fc35f43013e0418d27504e04db0289d12d72bff2adfd880d1a94fa06",
+    "static24/math-canonical-extra/audit.jsonl": "ef71dd5f504335b09a9a49ee8f532d58117321ed9588f5b6ab97e54b97685f10",
+    "dynamic-online/math-primary/audit.jsonl": "744c5dbfad4977b40c8e7722adcc785d1be5f3f3c0f3a94a14ca2788f929be09",
+    "dynamic-online/math-canonical-extra/audit.jsonl": "370495f18036d604b05b5d044976b4ae7471a7235bbf821b83c2a845921d8fcf",
+    "dynamic-full/math-primary/audit.jsonl": "47eb84f1fb33bc20824f9069f38a1131e60e02611a9fd58400ed83455075b777",
+    "dynamic-full/math-canonical-extra/audit.jsonl": "b57b7dca3d0f5264f5bfb4dcfda1527b167ffc1b662f00c22d70b24defc2db94",
+    "native32/math-primary/audit.jsonl": "b344d50c4cd7d8af82873f4cb2368e776a638f736a2a0390256aba2a3e715dac",
+    "native32/math-canonical-extra/audit.jsonl": "b48ebcaf3d2cc7311a3611ee3759cf5dc6059c11879d75bdd7ba97a057eee4d2"
+  },
+  "hendrycks_math_by_level": {
+    "Level 1": {
+      "questions": 437,
+      "online_mean_completion_tokens": 114.63,
+      "full_mean_completion_tokens": 112.22,
+      "online_mean_decode_layers": 23.402,
+      "correct": {
+        "static24": 349,
+        "dynamic-online": 384,
+        "dynamic-full": 412,
+        "native32": 415
+      },
+      "accuracy": {
+        "static24": 0.7986,
+        "dynamic-online": 0.8787,
+        "dynamic-full": 0.9428,
+        "native32": 0.9497
+      },
+      "online_over_full_retention": 0.932
+    },
+    "Level 2": {
+      "questions": 894,
+      "online_mean_completion_tokens": 161.09,
+      "full_mean_completion_tokens": 155.27,
+      "online_mean_decode_layers": 23.459,
+      "correct": {
+        "static24": 546,
+        "dynamic-online": 672,
+        "dynamic-full": 794,
+        "native32": 791
+      },
+      "accuracy": {
+        "static24": 0.6107,
+        "dynamic-online": 0.7517,
+        "dynamic-full": 0.8881,
+        "native32": 0.8848
+      },
+      "online_over_full_retention": 0.8463
+    },
+    "Level 3": {
+      "questions": 1131,
+      "online_mean_completion_tokens": 196.93,
+      "full_mean_completion_tokens": 193.07,
+      "online_mean_decode_layers": 23.465,
+      "correct": {
+        "static24": 562,
+        "dynamic-online": 712,
+        "dynamic-full": 912,
+        "native32": 905
+      },
+      "accuracy": {
+        "static24": 0.4969,
+        "dynamic-online": 0.6295,
+        "dynamic-full": 0.8064,
+        "native32": 0.8002
+      },
+      "online_over_full_retention": 0.7807
+    },
+    "Level 4": {
+      "questions": 1214,
+      "online_mean_completion_tokens": 247.63,
+      "full_mean_completion_tokens": 240.44,
+      "online_mean_decode_layers": 23.666,
+      "correct": {
+        "static24": 467,
+        "dynamic-online": 605,
+        "dynamic-full": 841,
+        "native32": 862
+      },
+      "accuracy": {
+        "static24": 0.3847,
+        "dynamic-online": 0.4984,
+        "dynamic-full": 0.6928,
+        "native32": 0.71
+      },
+      "online_over_full_retention": 0.7194
+    },
+    "Level 5": {
+      "questions": 1324,
+      "online_mean_completion_tokens": 306.94,
+      "full_mean_completion_tokens": 310.74,
+      "online_mean_decode_layers": 23.862,
+      "correct": {
+        "static24": 279,
+        "dynamic-online": 389,
+        "dynamic-full": 690,
+        "native32": 647
+      },
+      "accuracy": {
+        "static24": 0.2107,
+        "dynamic-online": 0.2938,
+        "dynamic-full": 0.5211,
+        "native32": 0.4887
+      },
+      "online_over_full_retention": 0.5638
+    }
+  },
+  "conditional_retention_by_full_solved_length": {
+    "1-100": {
+      "full_solved_questions": 847,
+      "p_online_given_full": 0.9091,
+      "p_static24_given_full": 0.7863,
+      "p_native32_given_full": 0.9728,
+      "online_truncation_rate": 0.0024
+    },
+    "101-180": {
+      "full_solved_questions": 1745,
+      "p_online_given_full": 0.7989,
+      "p_static24_given_full": 0.6436,
+      "p_native32_given_full": 0.945,
+      "online_truncation_rate": 0.0092
+    },
+    "181-260": {
+      "full_solved_questions": 997,
+      "p_online_given_full": 0.6028,
+      "p_static24_given_full": 0.4112,
+      "p_native32_given_full": 0.8656,
+      "online_truncation_rate": 0.0401
+    },
+    "261-350": {
+      "full_solved_questions": 605,
+      "p_online_given_full": 0.3884,
+      "p_static24_given_full": 0.2512,
+      "p_native32_given_full": 0.7438,
+      "online_truncation_rate": 0.1025
+    },
+    "351-512": {
+      "full_solved_questions": 423,
+      "p_online_given_full": 0.2506,
+      "p_static24_given_full": 0.1158,
+      "p_native32_given_full": 0.5508,
+      "online_truncation_rate": 0.2482
+    }
+  }
+}

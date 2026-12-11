@@ -56,7 +56,9 @@ KL 使用深路徑 top-64 詞元與其餘機率的尾桶，深路目標截斷梯
 | template-aware 重建數學池 | 89,562／156,805 | 9B 數學域。保留正式 4B-v4 的來源差異 |
 | 9B 最終混合資料 | 125,369／197,500 | 合併上述數學池及驗證的 Science／Code，context 4096 |
 
-v2 有 GSM8K、MATH 與開放式 MathQA。後續加入 NuminaMath、DeepScaleR、DAPO、Nemotron 等通過核驗的題幹和短軌跡。MathQA 正確選項轉為開放答案前核對參考公式和指定單位。樣本保留完整停止符，短軌跡以去重的等題權重輪換。驗收檢查包括截斷、控制標記、回溯詞、等價答案與選擇題殘留。9B 使用的多域比例和新增樣本詳見 [9B 資料清單](evidence/9b-data-split.json)。
+registered-v3 保留 15,786 道 v2 SFT 題與 113 道救回題，合計 7,066 道 GSM8K、3,972 道 MATH、4,861 道開放式 MathQA。NuminaMath-1.5 主批 60,000 道候選留 39,192 道，備用批 12,000 道留 7,873 道。按最終題號與來源統計，共 62,964 道唯一題、114,270 條軌跡。 [v3 來源與摘要校驗](evidence/v3-training-sources.json)
+
+後續版本加入 DeepScaleR、DAPO、Nemotron 等通過核驗的題幹和短軌跡。MathQA 正確選項轉為開放答案前核對參考公式和指定單位。樣本保留完整停止符，短軌跡以去重的等題權重輪換。驗收檢查包括截斷、控制標記、回溯詞、等價答案與選擇題殘留。9B 使用的多域比例和新增樣本詳見 [9B 資料清單](evidence/9b-data-split.json)。
 
 9B 理科只接受具可判答案的題型，判分先核對單位，再採數值容差或符號等價。程式碼驗收要用正確的 callable 或標準 I/O 介面跑測例，保留通過的最短完整程式。訓練程式碼以來源題目和參考實作核驗，EvalPlus 另行隔離。 [理科蒐集](evidence/9b-science-collection.json) · [程式碼收件](evidence/9b-code-collection.json)
 

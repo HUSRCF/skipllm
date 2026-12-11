@@ -1,0 +1,669 @@
+{
+  "model": "models/Qwen3.5-9B",
+  "partition": "pilot",
+  "mode": "sample4",
+  "enable_thinking": false,
+  "max_tokens": 180,
+  "sampling": {
+    "n": 4,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "seed": 379
+  },
+  "gpu_indices": [
+    "0",
+    "1"
+  ],
+  "gpu_uuids": [
+    "GPU-243d044f-1fa5-4efc-55ef-e456a11bde7e",
+    "GPU-4cc58bdd-dfba-b754-4ddf-976885e4abfb"
+  ],
+  "engine_load_seconds": 42.27,
+  "generation_seconds": 89.04,
+  "generated_tokens": 273588,
+  "tokens_per_second": 3072.63,
+  "prompt_tokens": {
+    "n": 400,
+    "sum": 43434,
+    "p50": 110,
+    "p90": 143,
+    "p99": 181,
+    "max": 203
+  },
+  "slices": {
+    "all": {
+      "questions": 400,
+      "samples": 1600,
+      "question_solved": 135,
+      "question_solve_rate": 0.3375,
+      "question_all_truncated": 263,
+      "sample_verified": 374,
+      "unique_verified_traces": 363,
+      "sample_accuracy": 0.2338,
+      "truncated": 1221,
+      "truncation_rate": 0.7631,
+      "status_counts": {
+        "truncated": 1221,
+        "answer_verified": 363,
+        "duplicate_correct_trace": 11,
+        "invalid_final_line": 1,
+        "review_final_answer": 3,
+        "wrong_answer": 1
+      },
+      "tokens_all": {
+        "n": 1600,
+        "sum": 273588,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 170.99,
+        "in_80_180": 1581,
+        "under_80": 19
+      },
+      "tokens_non_truncated": {
+        "n": 379,
+        "sum": 53808,
+        "p50": 147,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 141.97
+      },
+      "tokens_verified": {
+        "n": 363,
+        "sum": 51697,
+        "p50": 147,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 142.42,
+        "in_80_180": 347,
+        "under_80": 16
+      }
+    },
+    "mathqa": {
+      "questions": 200,
+      "samples": 800,
+      "question_solved": 65,
+      "question_solve_rate": 0.325,
+      "question_all_truncated": 135,
+      "sample_verified": 185,
+      "unique_verified_traces": 179,
+      "sample_accuracy": 0.2313,
+      "truncated": 614,
+      "truncation_rate": 0.7675,
+      "status_counts": {
+        "truncated": 614,
+        "answer_verified": 179,
+        "duplicate_correct_trace": 6,
+        "wrong_answer": 1
+      },
+      "tokens_all": {
+        "n": 800,
+        "sum": 135787,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 169.73,
+        "in_80_180": 784,
+        "under_80": 16
+      },
+      "tokens_non_truncated": {
+        "n": 186,
+        "sum": 25267,
+        "p50": 143,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 135.84
+      },
+      "tokens_verified": {
+        "n": 179,
+        "sum": 24525,
+        "p50": 144,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 137.01,
+        "in_80_180": 166,
+        "under_80": 13
+      }
+    },
+    "math": {
+      "questions": 200,
+      "samples": 800,
+      "question_solved": 70,
+      "question_solve_rate": 0.35,
+      "question_all_truncated": 128,
+      "sample_verified": 189,
+      "unique_verified_traces": 184,
+      "sample_accuracy": 0.2362,
+      "truncated": 607,
+      "truncation_rate": 0.7588,
+      "status_counts": {
+        "truncated": 607,
+        "answer_verified": 184,
+        "duplicate_correct_trace": 5,
+        "invalid_final_line": 1,
+        "review_final_answer": 3
+      },
+      "tokens_all": {
+        "n": 800,
+        "sum": 137801,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 172.25,
+        "in_80_180": 797,
+        "under_80": 3
+      },
+      "tokens_non_truncated": {
+        "n": 193,
+        "sum": 28541,
+        "p50": 151,
+        "p90": 175,
+        "p99": 180,
+        "max": 180,
+        "mean": 147.88
+      },
+      "tokens_verified": {
+        "n": 184,
+        "sum": 27172,
+        "p50": 151,
+        "p90": 175,
+        "p99": 180,
+        "max": 180,
+        "mean": 147.67,
+        "in_80_180": 181,
+        "under_80": 3
+      }
+    },
+    "mathqa/geometry": {
+      "questions": 100,
+      "samples": 400,
+      "question_solved": 35,
+      "question_solve_rate": 0.35,
+      "question_all_truncated": 65,
+      "sample_verified": 103,
+      "unique_verified_traces": 100,
+      "sample_accuracy": 0.2575,
+      "truncated": 296,
+      "truncation_rate": 0.74,
+      "status_counts": {
+        "truncated": 296,
+        "answer_verified": 100,
+        "duplicate_correct_trace": 3,
+        "wrong_answer": 1
+      },
+      "tokens_all": {
+        "n": 400,
+        "sum": 67715,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 169.29,
+        "in_80_180": 397,
+        "under_80": 3
+      },
+      "tokens_non_truncated": {
+        "n": 104,
+        "sum": 14435,
+        "p50": 138,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 138.8
+      },
+      "tokens_verified": {
+        "n": 100,
+        "sum": 13961,
+        "p50": 138,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 139.61,
+        "in_80_180": 98,
+        "under_80": 2
+      }
+    },
+    "mathqa/non_geometry": {
+      "questions": 100,
+      "samples": 400,
+      "question_solved": 30,
+      "question_solve_rate": 0.3,
+      "question_all_truncated": 70,
+      "sample_verified": 82,
+      "unique_verified_traces": 79,
+      "sample_accuracy": 0.205,
+      "truncated": 318,
+      "truncation_rate": 0.795,
+      "status_counts": {
+        "truncated": 318,
+        "answer_verified": 79,
+        "duplicate_correct_trace": 3
+      },
+      "tokens_all": {
+        "n": 400,
+        "sum": 68072,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 170.18,
+        "in_80_180": 387,
+        "under_80": 13
+      },
+      "tokens_non_truncated": {
+        "n": 82,
+        "sum": 10832,
+        "p50": 145,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 132.1
+      },
+      "tokens_verified": {
+        "n": 79,
+        "sum": 10564,
+        "p50": 148,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 133.72,
+        "in_80_180": 68,
+        "under_80": 11
+      }
+    },
+    "mathqa/general": {
+      "questions": 52,
+      "samples": 208,
+      "question_solved": 18,
+      "question_solve_rate": 0.3462,
+      "question_all_truncated": 34,
+      "sample_verified": 48,
+      "unique_verified_traces": 46,
+      "sample_accuracy": 0.2308,
+      "truncated": 160,
+      "truncation_rate": 0.7692,
+      "status_counts": {
+        "answer_verified": 46,
+        "duplicate_correct_trace": 2,
+        "truncated": 160
+      },
+      "tokens_all": {
+        "n": 208,
+        "sum": 35370,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 170.05,
+        "in_80_180": 202,
+        "under_80": 6
+      },
+      "tokens_non_truncated": {
+        "n": 48,
+        "sum": 6570,
+        "p50": 150,
+        "p90": 174,
+        "p99": 180,
+        "max": 180,
+        "mean": 136.88
+      },
+      "tokens_verified": {
+        "n": 46,
+        "sum": 6341,
+        "p50": 149,
+        "p90": 174,
+        "p99": 180,
+        "max": 180,
+        "mean": 137.85,
+        "in_80_180": 41,
+        "under_80": 5
+      }
+    },
+    "mathqa/physics": {
+      "questions": 23,
+      "samples": 92,
+      "question_solved": 7,
+      "question_solve_rate": 0.3043,
+      "question_all_truncated": 16,
+      "sample_verified": 19,
+      "unique_verified_traces": 18,
+      "sample_accuracy": 0.2065,
+      "truncated": 73,
+      "truncation_rate": 0.7935,
+      "status_counts": {
+        "truncated": 73,
+        "answer_verified": 18,
+        "duplicate_correct_trace": 1
+      },
+      "tokens_all": {
+        "n": 92,
+        "sum": 15623,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 169.82,
+        "in_80_180": 88,
+        "under_80": 4
+      },
+      "tokens_non_truncated": {
+        "n": 19,
+        "sum": 2483,
+        "p50": 148,
+        "p90": 179,
+        "p99": 180,
+        "max": 180,
+        "mean": 130.68
+      },
+      "tokens_verified": {
+        "n": 18,
+        "sum": 2444,
+        "p50": 148,
+        "p90": 179,
+        "p99": 180,
+        "max": 180,
+        "mean": 135.78,
+        "in_80_180": 15,
+        "under_80": 3
+      }
+    },
+    "mathqa/gain": {
+      "questions": 16,
+      "samples": 64,
+      "question_solved": 3,
+      "question_solve_rate": 0.1875,
+      "question_all_truncated": 13,
+      "sample_verified": 11,
+      "unique_verified_traces": 11,
+      "sample_accuracy": 0.1719,
+      "truncated": 53,
+      "truncation_rate": 0.8281,
+      "status_counts": {
+        "truncated": 53,
+        "answer_verified": 11
+      },
+      "tokens_all": {
+        "n": 64,
+        "sum": 10665,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 166.64,
+        "in_80_180": 61,
+        "under_80": 3
+      },
+      "tokens_non_truncated": {
+        "n": 11,
+        "sum": 1125,
+        "p50": 96,
+        "p90": 157,
+        "p99": 174,
+        "max": 174,
+        "mean": 102.27
+      },
+      "tokens_verified": {
+        "n": 11,
+        "sum": 1125,
+        "p50": 96,
+        "p90": 157,
+        "p99": 174,
+        "max": 174,
+        "mean": 102.27,
+        "in_80_180": 8,
+        "under_80": 3
+      }
+    },
+    "math/algebra": {
+      "questions": 140,
+      "samples": 560,
+      "question_solved": 49,
+      "question_solve_rate": 0.35,
+      "question_all_truncated": 89,
+      "sample_verified": 137,
+      "unique_verified_traces": 133,
+      "sample_accuracy": 0.2446,
+      "truncated": 419,
+      "truncation_rate": 0.7482,
+      "status_counts": {
+        "truncated": 419,
+        "answer_verified": 133,
+        "duplicate_correct_trace": 4,
+        "invalid_final_line": 1,
+        "review_final_answer": 3
+      },
+      "tokens_all": {
+        "n": 560,
+        "sum": 96208,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 171.8,
+        "in_80_180": 559,
+        "under_80": 1
+      },
+      "tokens_non_truncated": {
+        "n": 141,
+        "sum": 20788,
+        "p50": 149,
+        "p90": 175,
+        "p99": 180,
+        "max": 180,
+        "mean": 147.43
+      },
+      "tokens_verified": {
+        "n": 133,
+        "sum": 19582,
+        "p50": 149,
+        "p90": 175,
+        "p99": 180,
+        "max": 180,
+        "mean": 147.23,
+        "in_80_180": 132,
+        "under_80": 1
+      }
+    },
+    "math/geometry": {
+      "questions": 60,
+      "samples": 240,
+      "question_solved": 21,
+      "question_solve_rate": 0.35,
+      "question_all_truncated": 39,
+      "sample_verified": 52,
+      "unique_verified_traces": 51,
+      "sample_accuracy": 0.2167,
+      "truncated": 188,
+      "truncation_rate": 0.7833,
+      "status_counts": {
+        "truncated": 188,
+        "answer_verified": 51,
+        "duplicate_correct_trace": 1
+      },
+      "tokens_all": {
+        "n": 240,
+        "sum": 41593,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 173.3,
+        "in_80_180": 238,
+        "under_80": 2
+      },
+      "tokens_non_truncated": {
+        "n": 52,
+        "sum": 7753,
+        "p50": 153,
+        "p90": 175,
+        "p99": 179,
+        "max": 180,
+        "mean": 149.1
+      },
+      "tokens_verified": {
+        "n": 51,
+        "sum": 7590,
+        "p50": 153,
+        "p90": 175,
+        "p99": 180,
+        "max": 180,
+        "mean": 148.82,
+        "in_80_180": 49,
+        "under_80": 2
+      }
+    },
+    "math/Level 1": {
+      "questions": 30,
+      "samples": 120,
+      "question_solved": 17,
+      "question_solve_rate": 0.5667,
+      "question_all_truncated": 12,
+      "sample_verified": 52,
+      "unique_verified_traces": 52,
+      "sample_accuracy": 0.4333,
+      "truncated": 67,
+      "truncation_rate": 0.5583,
+      "status_counts": {
+        "truncated": 67,
+        "answer_verified": 52,
+        "review_final_answer": 1
+      },
+      "tokens_all": {
+        "n": 120,
+        "sum": 19761,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 164.68,
+        "in_80_180": 120,
+        "under_80": 0
+      },
+      "tokens_non_truncated": {
+        "n": 53,
+        "sum": 7701,
+        "p50": 152,
+        "p90": 169,
+        "p99": 174,
+        "max": 180,
+        "mean": 145.3
+      },
+      "tokens_verified": {
+        "n": 52,
+        "sum": 7532,
+        "p50": 152,
+        "p90": 167,
+        "p99": 174,
+        "max": 180,
+        "mean": 144.85,
+        "in_80_180": 52,
+        "under_80": 0
+      }
+    },
+    "math/Level 2": {
+      "questions": 71,
+      "samples": 284,
+      "question_solved": 31,
+      "question_solve_rate": 0.4366,
+      "question_all_truncated": 39,
+      "sample_verified": 80,
+      "unique_verified_traces": 78,
+      "sample_accuracy": 0.2817,
+      "truncated": 201,
+      "truncation_rate": 0.7077,
+      "status_counts": {
+        "truncated": 201,
+        "answer_verified": 78,
+        "duplicate_correct_trace": 2,
+        "invalid_final_line": 1,
+        "review_final_answer": 2
+      },
+      "tokens_all": {
+        "n": 284,
+        "sum": 48763,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 171.7,
+        "in_80_180": 284,
+        "under_80": 0
+      },
+      "tokens_non_truncated": {
+        "n": 83,
+        "sum": 12583,
+        "p50": 153,
+        "p90": 176,
+        "p99": 179,
+        "max": 179,
+        "mean": 151.6
+      },
+      "tokens_verified": {
+        "n": 78,
+        "sum": 11840,
+        "p50": 153,
+        "p90": 175,
+        "p99": 179,
+        "max": 179,
+        "mean": 151.79,
+        "in_80_180": 78,
+        "under_80": 0
+      }
+    },
+    "math/Level 3": {
+      "questions": 99,
+      "samples": 396,
+      "question_solved": 22,
+      "question_solve_rate": 0.2222,
+      "question_all_truncated": 77,
+      "sample_verified": 57,
+      "unique_verified_traces": 54,
+      "sample_accuracy": 0.1439,
+      "truncated": 339,
+      "truncation_rate": 0.8561,
+      "status_counts": {
+        "truncated": 339,
+        "answer_verified": 54,
+        "duplicate_correct_trace": 3
+      },
+      "tokens_all": {
+        "n": 396,
+        "sum": 69277,
+        "p50": 180,
+        "p90": 180,
+        "p99": 180,
+        "max": 180,
+        "mean": 174.94,
+        "in_80_180": 393,
+        "under_80": 3
+      },
+      "tokens_non_truncated": {
+        "n": 57,
+        "sum": 8257,
+        "p50": 150,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 144.86
+      },
+      "tokens_verified": {
+        "n": 54,
+        "sum": 7800,
+        "p50": 150,
+        "p90": 176,
+        "p99": 180,
+        "max": 180,
+        "mean": 144.44,
+        "in_80_180": 51,
+        "under_80": 3
+      }
+    }
+  }
+}

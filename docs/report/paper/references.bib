@@ -23,7 +23,7 @@
 
 @article{delcorro2023skipdecode,
   title   = {{SkipDecode}: Autoregressive Skip Decoding with Batching and Caching for Efficient {LLM} Inference},
-  author  = {Del Corro, Luciano and Giorgi, Allie and Rosset, Corby and Awadallah, Ahmed and Mukherjee, Subhabrata},
+  author  = {Del Corro, Luciano and Del Giorno, Allie and Agarwal, Sahaj and Yu, Bin and Awadallah, Ahmed and Mukherjee, Subhabrata},
   journal = {arXiv preprint arXiv:2307.02628},
   year    = {2023}
 }
@@ -37,7 +37,7 @@
 
 @inproceedings{elhoushi2024layerskip,
   title     = {{LayerSkip}: Enabling Early Exit Inference and Self-Speculative Decoding},
-  author    = {Elhoushi, Mostafa and Shrivastava, Akshat and Liskovich, Diana and Hosmer, Basil and Wasti, Bram and Lai, Liangzhen and Mahmoud, Anas and Acun, Bilge and Agarwal, Saurabh and Roman, Ahmed and others},
+  author    = {Elhoushi, Mostafa and Shrivastava, Akshat and Liskovich, Diana and Hosmer, Basil and Wasti, Bram and Lai, Liangzhen and Mahmoud, Anas and Acun, Bilge and Agarwal, Saurabh and Roman, Ahmed and Aly, Ahmed and Chen, Beidi and Wu, Carole-Jean},
   booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
   pages     = {12622--12642},
   year      = {2024}
@@ -45,17 +45,32 @@
 
 @inproceedings{sun2024yoco,
   title     = {You Only Cache Once: Decoder-Decoder Architectures for Language Models},
-  author    = {Sun, Yutao and Dong, Li and Zhu, Yi and Leng, Shaohan and Yu, Zhenyu and Wang, Wenhui and Wei, Furu},
+  author    = {Sun, Yutao and Dong, Li and Zhu, Yi and Huang, Shaohan and Wang, Wenhui and Ma, Shuming and Zhang, Quanlu and Wang, Jianyong and Wei, Furu},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   volume    = {37},
   year      = {2024}
 }
 
 @article{qiao2024swiftkv,
-  title   = {{SwiftKV}: Fast Prefill-Optimized Inference with Knowledge-Preserving Token Generation},
-  author  = {Qiao, Aurick and Rasley, Jeff and Rajbhandari, Samyam and He, Yuxiong},
+  title   = {{SwiftKV}: Fast Prefill-Optimized Inference with Knowledge-Preserving Model Transformation},
+  author  = {Qiao, Aurick and Yao, Zhewei and Rajbhandari, Samyam and He, Yuxiong},
   journal = {arXiv preprint arXiv:2410.03960},
   year    = {2024}
+}
+
+@article{lawson2025skipmiddle,
+  title   = {Learning to Skip the Middle Layers of Transformers},
+  author  = {Lawson, Tim and Aitchison, Laurence},
+  journal = {arXiv preprint arXiv:2506.21103},
+  year    = {2025}
+}
+
+@inproceedings{luo2025flexidepth,
+  title     = {Adaptive Layer-skipping in Pre-trained {LLMs}},
+  author    = {Luo, Xuan and Wang, Weizhi and Yan, Xifeng},
+  booktitle = {Second Conference on Language Modeling (COLM)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2503.23798}
 }
 
 @inproceedings{li2024eagle,
@@ -74,7 +89,7 @@
 
 @article{lieber2024jamba,
   title   = {Jamba: A Hybrid Transformer-{Mamba} Language Model},
-  author  = {Lieber, Opher and Lenz, Barak and Bata, Hofit and Cohen, Gal and Osin, Jhonathan and Dalmedigos, Itay and Safahi, Erez and Meirom, Shaked and Belinkov, Yonatan and Shalev-Shwartz, Shai and others},
+  author  = {Lieber, Opher and Lenz, Barak and Bata, Hofit and Cohen, Gal and Osin, Jhonathan and Dalmedigos, Itay and Safahi, Erez and Meirom, Shaked and Belinkov, Yonatan and Shalev-Shwartz, Shai and Abend, Omri and Alon, Raz and Asida, Tomer and Bergman, Amir and Glozman, Roman and Gokhman, Michael and Manevich, Avshalom and Ratner, Nir and Rozen, Noam and Shwartz, Erez and Zusman, Mor and Shoham, Yoav},
   journal = {arXiv preprint arXiv:2403.19887},
   year    = {2024}
 }
@@ -86,16 +101,17 @@
   year      = {2025}
 }
 
-@misc{qwen35team2025,
-  title        = {{Qwen3.5}: Hybrid {Gated DeltaNet} and Attention Language Models},
+@misc{qwen35team2026,
+  title        = {{Qwen3.5}: Towards Native Multimodal Agents},
   author       = {{Qwen Team}},
-  howpublished = {\url{https://huggingface.co/Qwen}},
-  year         = {2025}
+  year         = {2026},
+  month        = feb,
+  url          = {https://qwen.ai/blog?id=qwen3.5}
 }
 
 @article{cobbe2021gsm8k,
   title   = {Training Verifiers to Solve Math Word Problems},
-  author  = {Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Chen, Mark and Jun, Heewoo and Kaiser, Lukasz and Plappert, Matthias and Tworek, Jerry and Hilton, Jacob and Nakano, Reiichiro and others},
+  author  = {Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Chen, Mark and Jun, Heewoo and Kaiser, Lukasz and Plappert, Matthias and Tworek, Jerry and Hilton, Jacob and Nakano, Reiichiro and Hesse, Christopher and Schulman, John},
   journal = {arXiv preprint arXiv:2110.14168},
   year    = {2021}
 }
@@ -117,7 +133,7 @@
 
 @inproceedings{he2024olympiadbench,
   title     = {{OlympiadBench}: A Challenging Benchmark for Promoting {AGI} with Olympiad-Level Bilingual Multimodal Scientific Problems},
-  author    = {He, Chaoqun and Luo, Renjie and Bai, Yuzhuo and Hu, Shengding and Thai, Zhen Leng and Shen, Junhao and Hu, Jinyi and Han, Xu and Huang, Yujie and Zhang, Yuxiang and others},
+  author    = {He, Chaoqun and Luo, Renjie and Bai, Yuzhuo and Hu, Shengding and Thai, Zhen Leng and Shen, Junhao and Hu, Jinyi and Han, Xu and Huang, Yujie and Zhang, Yuxiang and Liu, Jie and Qi, Lei and Liu, Zhiyuan and Sun, Maosong},
   booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
   pages     = {3828--3850},
   year      = {2024}
@@ -147,7 +163,15 @@
 
 @inproceedings{penedo2024fineweb,
   title     = {The {FineWeb} Datasets: Decanting the Web for the Finest Text Data at Scale},
-  author    = {Penedo, Guilherme and Kydl{\'\i}{\v{c}}ek, Hynek and Lozhkov, Anton and Mitchell, Margaret and Raffel, Colin and Von Werra, Leandro and Wolf, Thomas},
+  author    = {Penedo, Guilherme and Kydl{\'\i}{\v{c}}ek, Hynek and {Ben Allal}, Loubna and Lozhkov, Anton and Mitchell, Margaret and Raffel, Colin and von Werra, Leandro and Wolf, Thomas},
   booktitle = {NeurIPS Track on Datasets and Benchmarks},
   year      = {2024}
+}
+
+@misc{li2024numinamath,
+  title        = {{NuminaMath}},
+  author       = {Li, Jia and Beeching, Edward and Tunstall, Lewis and Lipkin, Ben and Soletskyi, Roman and Huang, Shengyi Costa and Rasul, Kashif and Yu, Longhui and Jiang, Albert and Shen, Ziju and Qin, Zihan and Dong, Bin and Zhou, Li and Fleureau, Yann and Lample, Guillaume and Polu, Stanislas},
+  year         = {2024},
+  howpublished = {Project Numina dataset, version 1.5},
+  url          = {https://huggingface.co/datasets/project-numina/NuminaMath-1.5}
 }

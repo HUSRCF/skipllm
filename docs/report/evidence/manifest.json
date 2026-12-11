@@ -1,6 +1,6 @@
 {
-  "revision_before_report": "bf1b86aa15959ba0e831b6fb64c2f705a8cd8b22d9cf460305c7a5ad761a2191",
-  "observed_at_utc": "2026-12-11T06:04:42+00:00",
+  "revision_before_report": "729d5e2b338d2711d8c6ebbf1d7b6c56220f5550c9a688bac1d9be902f732cfe",
+  "observed_at_utc": "2026-12-11T14:41:12+00:00",
   "entries": {
     "web250m-fineweb.json": {
       "run_store_path": "results/native-reader/web250m/evaluation/fineweb-heldout.json",
@@ -67,6 +67,16 @@
       "source_sha256": "d9941aae881dcae5baf742b1d5877e00a5a6cb1d66a37e3c33c5005097fadf5a",
       "archive_sha256": "f1b7242ed47bc65f3a4e1bfc503101389519a6e706258783c5766e0f4e7bd228"
     },
+    "v2-pilot-default-cap180.json": {
+      "run_store_path": "results/qwen35-math-cot-pilot/qwen35-9b/sample4/pilot-report.json",
+      "source_sha256": "362d43f0168fb0bdf5d86ac2150429328570d1786b7b7edf80bea13e115e2ff1",
+      "archive_sha256": "eb6650791c816d04237b2feade5129cd7510237b2657e5e0e341e606bcc42047"
+    },
+    "v2-pilot-compact-cap180.json": {
+      "run_store_path": "results/qwen35-math-cot-pilot/diagnostics-9b/compact_cap180_sample4/pilot-report.json",
+      "source_sha256": "b8cb901a539fb7e5e3b58c6e488006df8b704cc380ce73bbc0157c7867404447",
+      "archive_sha256": "b8cb901a539fb7e5e3b58c6e488006df8b704cc380ce73bbc0157c7867404447"
+    },
     "v2-rollout.json": {
       "run_store_path": "results/qwen35-math-cot-v2-rollout/train/sample4/rollout-report.json",
       "source_sha256": "a792b1c38f51529124dae71042d6c4fb95033ed283bc17b957bc54d2b0a2def8",
@@ -117,6 +127,11 @@
       "source_sha256": "fca09fccd5bf76933693b160842e06e9acb4a8c92300b69acf0304a9bc31c465",
       "archive_sha256": "8443a5d1db4ad4a483888ae15f785ba8436198c0c35f9aaa7c8ea6e3f2470051"
     },
+    "v3-training-sources.json": {
+      "run_store_path": "results/qwen35-v3-priority1-audit/training-source-composition.json",
+      "source_sha256": "71f30629246919e2f7ad1974c5b61995e4ad182c0233d861bed9b0cd0a760420",
+      "archive_sha256": "71f30629246919e2f7ad1974c5b61995e4ad182c0233d861bed9b0cd0a760420"
+    },
     "v3-08b-timing.json": {
       "run_store_path": "results/qwen35-08b-v3-endgame/eval-pilot/timing-4090-batch1.json",
       "source_sha256": "8efd86d85b1b599a4fddfd33f929ff66fe42fbed5b89e2e53afa753bd297f3c1",
@@ -126,6 +141,11 @@
       "run_store_path": "results/qwen35-4b-v3-seam-20261204t055845z/eval-pilot/timing-4090-batch1-four-arm.json",
       "source_sha256": "f91c33dad7fc45069a57aec95a9a3253118dfefde0a8d174149d77b789e69979",
       "archive_sha256": "36bd9779e805ec0bf43113882f6eb91b31be478edf3708ea07471712b89f3bfa"
+    },
+    "v3-stage1-timing-160.json": {
+      "run_store_path": "results/qwen35-v3-tonight-pipeline/stage1-timing-pareto/stage1-timing-summary.json",
+      "source_sha256": "2cc87d05ff38f0977d24dfe93c13f2db6b32b42c9a91487f71652d195aa15fa8",
+      "archive_sha256": "eaf65350f1c5b9a7b962b40364ce9658b0eb5c62260ff9f2beaeb62b03c4a77f"
     },
     "v3-routing-controls.json": {
       "run_store_path": "results/qwen35-v3-tonight-pipeline/stage2-mechanisms-public-bench/stage2-routing-falsification-5arm.json",
@@ -317,6 +337,11 @@
       "source_sha256": "08ec178522d2014dd001151d3de5e1f7e21a7393eca49008b187f6c333ee853d",
       "archive_sha256": "08ec178522d2014dd001151d3de5e1f7e21a7393eca49008b187f6c333ee853d"
     },
+    "9b-mi250-fused-sft-repeat.json": {
+      "run_store_path": "results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/bm/summary.json",
+      "source_sha256": "b87070588fa8179cc375d0a323e4477c2e01f212d1fa478be7a0674d64f85f47",
+      "archive_sha256": "b87070588fa8179cc375d0a323e4477c2e01f212d1fa478be7a0674d64f85f47"
+    },
     "9b-mi250-replay-events.json": {
       "run_store_path": "results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/bn/event-profile/events/replay-operator-events.json",
       "source_sha256": "92ce0f19f2a5c3c27f21a0011714a352cb391b3640431070ac7c6eafb80fcc77",
@@ -326,6 +351,21 @@
       "run_store_path": "results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/bo/production/production-p4501.json",
       "source_sha256": "18aa72a8ec959cc5294b971a9e503ed426a4f759424ac9a8b89d18ba69e7cbfe",
       "archive_sha256": "3afd587323a96b709da19f015cd25faa85ee24639faa4cf911a25f5e57b89732"
+    },
+    "mi250-4090-paired-throughput.json": {
+      "run_store_path": "results/diamondhill-perf/paired-throughput.json",
+      "source_sha256": "4dc6b88de850d94e9f6e9760fbc8608addb81b6dc8f05c6b2b0822843eb637fd",
+      "archive_sha256": "4dc6b88de850d94e9f6e9760fbc8608addb81b6dc8f05c6b2b0822843eb637fd"
+    },
+    "mi250-4090-fineweb-matched.json": {
+      "run_store_path": "results/diamondhill-perf/rocm/parity-ffn-deferred-weight/training/reader-kv/vocab-deferred-weight-matched-hip2.json",
+      "source_sha256": "8f27cb9e5ca8875139bd6d16770a0e7169384e0cb71e084bef42698cef36cfd1",
+      "archive_sha256": "1fded5333bda49fcc2cc2cb660b5edce95e4b5dd04d07eea2c02f171aadc842f"
+    },
+    "mi250-4090-qwen08b-b8.json": {
+      "run_store_path": "results/diamondhill-perf/4090/qwen-b8-fla-conv-repeat.json",
+      "source_sha256": "dbb1ad99d5d9b5ecc120454dcd9bfaf37e55a72a410867411076dc8752f27977",
+      "archive_sha256": "dbb1ad99d5d9b5ecc120454dcd9bfaf37e55a72a410867411076dc8752f27977"
     },
     "9b-stage2-native32-design.json": {
       "run_store_path": "results/qwen35-9b-stage2-eval-20261209/checkpoints/native32/design.json",
@@ -346,6 +386,11 @@
       "run_store_path": "results/qwen35-9b-stage2-eval-20261209/paired-math-primary-native32.json",
       "source_sha256": "c074572c6a31aa250cc39183616eef0aa560bdfc4a0f966c1b409c7e79bddeca",
       "archive_sha256": "c074572c6a31aa250cc39183616eef0aa560bdfc4a0f966c1b409c7e79bddeca"
+    },
+    "9b-math-level-length-decay.json": {
+      "run_store_path": "results/qwen35-9b-stage2-eval-20261209/math-level-length-decay.json",
+      "source_sha256": "7646f69f4e75164b46dd05c57a27fc9dc29aecdedc46a280b905d93890b4a398",
+      "archive_sha256": "7646f69f4e75164b46dd05c57a27fc9dc29aecdedc46a280b905d93890b4a398"
     },
     "9b-timing-4090-batch1.json": {
       "run_store_path": "results/qwen35-9b-stage2-eval-20261209/timing-4090-batch1.json",
@@ -469,8 +514,8 @@
     },
     "9b-progress-snapshot.json": {
       "run_store_path": "results/qwen35-9b-stage2-eval-20261209/arms",
-      "observed_at_utc": "2026-12-11T06:04:42+00:00",
-      "archive_sha256": "c1f91eeee74e12732d0038605084e7aa4edba32a7a8c9ae897afa58fc76b8de4"
+      "observed_at_utc": "2026-12-11T14:41:12+00:00",
+      "archive_sha256": "3360299a45b353301b650521af3374ff9b45cb199deef9d825fe6f4cb04ce707"
     }
   }
 }
