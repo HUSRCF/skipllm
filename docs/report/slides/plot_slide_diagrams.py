@@ -272,7 +272,7 @@ def make_gather_scatter():
 
     # Bottom 2-stage warmup timeline
     rbox(ax, 0.59, 0.11, 0.16, 0.15, fc=GRAY_BG, ec=SLATE, lw=1.3, r=0.015)
-    ax.text(0.67, 0.185, "Stage 1 (300 steps)\nFreeze Writer+Head\nWarm Seam & Router", fontsize=8.0, fontweight="bold", color=NAVY, ha="center", va="center")
+    ax.text(0.67, 0.185, "Stage 1 Warmup\nFreeze Writer+Head\nWarm Seam & Router", fontsize=8.0, fontweight="bold", color=NAVY, ha="center", va="center")
     arrow(ax, 0.755, 0.185, 0.785, 0.185, color=NAVY, lw=1.8)
     rbox(ax, 0.79, 0.11, 0.175, 0.15, fc=TEAL_BG, ec=TEAL, lw=1.5, r=0.015)
     ax.text(0.877, 0.185, "Stage 2 Joint SFT\nUnfreeze All + Replay\n(Avoids -6.5 pp shock)", fontsize=8.0, fontweight="bold", color=TEAL, ha="center", va="center")
@@ -363,7 +363,7 @@ def make_v3_bars():
                     color=TEAL if bold else "#152536")
 
     # Gain annotations
-    ax.annotate("+6.33 pp", xy=(0 - 0.5 * w, online[0] + 4.8), xytext=(0 - 1.48 * w, 49.5),
+    ax.annotate("+6.33 pp", xy=(-0.5 * w, online[0] + 4.8), xytext=(-0.25, 53),
                 fontsize=9.5, fontweight="bold", color=TEAL,
                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.5))
     ax.annotate("+11.05 pp\n(+674 items)", xy=(1 - 0.5 * w, online[1] + 4.8), xytext=(1 - 1.68 * w, 78.5),
@@ -461,11 +461,17 @@ def make_multigear_mix():
             ax.text(g20[i] / 2, y[i], f"{g20[i]:.1f}%", ha="center", va="center", fontsize=8.5, fontweight="bold", color=NAVY)
         mid = g24[i] + g28[i]
         if mid > 15:
-            ax.text(g20[i] + mid / 2, y[i], f"{mid:.1f}% (24+28L)", ha="center", va="center", fontsize=8.0, fontweight="bold", color="white")
+            left, right = g20[i], g20[i] + mid
+            rail = y[i] + h / 2 + 0.09
+            ax.plot([left, left, right, right], [rail - 0.04, rail, rail, rail - 0.04],
+                    color=NAVY, lw=0.8)
+            ax.text((left + right) / 2, rail + 0.03, f"{mid:.1f}% (24+28L)", ha="center", va="bottom",
+                    fontsize=8.0, fontweight="bold", color=NAVY)
         if g32[i] > 9:
             ax.text(g20[i] + mid + g32[i] / 2, y[i], f"{g32[i]:.1f}%", ha="center", va="center", fontsize=8.2, fontweight="bold", color="white")
 
     ax.set_xlim(0, 100)
+    ax.set_ylim(-0.42, 2.62)
     ax.set_yticks(y)
     ax.set_yticklabels(roles, fontsize=8.8, fontweight="bold", color=NAVY)
     ax.set_xlabel("Token Share Across Four Gears (%)", fontsize=9.2, fontweight="bold", color=NAVY)
@@ -505,13 +511,15 @@ def make_9b_multidomain():
 
     for idx in range(len(tasks)):
         ax.text(x[idx] - w, static24[idx] + 1.1, f"{static24[idx]:.1f}", ha="center", va="bottom", fontsize=8.0, color=NAVY)
-        ax.text(x[idx], online[idx] + 1.2, f"{online[idx]:.1f}%\n({gains[idx]})", ha="center", va="bottom",
+        ax.text(x[idx], online[idx] + 1.2, f"{online[idx]:.1f}", ha="center", va="bottom",
                 fontsize=8.3, fontweight="bold", color=TEAL)
         ax.text(x[idx] + w, dyn_full[idx] + 1.1, f"{dyn_full[idx]:.1f}", ha="center", va="bottom", fontsize=8.0, color=BLUE)
 
     ax.set_ylim(0, 92)
     ax.set_xticks(x)
-    ax.set_xticklabels(tasks, fontsize=9.8, fontweight="bold", color=NAVY)
+    ax.set_xticklabels([f"{task}\n{gain}" for task, gain in zip(tasks, gains)],
+                      fontsize=9.8, fontweight="bold", color=NAVY)
+    ax.set_xlabel("Gains shown for SkipLLM Online versus Static24", fontsize=9, color=SLATE, labelpad=6)
     ax.set_ylabel("Accuracy / Pass@1 (%)", fontsize=10, fontweight="bold", color=NAVY)
     ax.set_title("Qwen3.5-9B Multi-Domain Transfer under One Locked Threshold (τ* = 2.46875)",
                  fontsize=11.5, fontweight="bold", color=BLUE, pad=8)
@@ -610,9 +618,12 @@ def make_cap1024_decay():
     x = np.arange(len(levels))
     ax1.plot(x, retain, marker="o", markersize=8, lw=2.6, color=BLUE)
     ax1.fill_between(x, retain, 45, color=BLUE, alpha=0.10)
-    for xi, yi in zip(x, retain):
+    for xi, yi in zip(x[:-1], retain[:-1]):
         ax1.text(xi, yi + 2.0, f"{yi:.1f}%", ha="center", fontsize=9.2, fontweight="bold",
-                 color=TEAL if yi > 80 else (AMBER if yi < 60 else NAVY))
+                 color=TEAL if yi > 80 else NAVY)
+    ax1.annotate(f"{retain[-1]:.1f}%", xy=(x[-1], retain[-1]), xytext=(0, -7),
+                 textcoords="offset points", ha="center", va="top", fontsize=9.2,
+                 fontweight="bold", color=AMBER)
     ax1.set_ylim(45, 103)
     ax1.set_xticks(x)
     ax1.set_xticklabels(levels, fontsize=9.2, fontweight="bold", color=NAVY)
@@ -639,9 +650,10 @@ def make_cap1024_decay():
                  ha="center", va="bottom", fontsize=8.3, fontweight="bold",
                  color=TEAL if idx == 1 else (BLUE if idx == 2 else NAVY))
 
-    ax2.annotate("+8.05 pp intact!", xy=(1 + w / 2, 26.5), xytext=(0.05, 36.5),
-                 fontsize=9.3, fontweight="bold", color=TEAL,
-                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.6))
+    left, right = w / 2, 1 + w / 2
+    ax2.plot([left, left, right, right], [38, 39.2, 39.2, 38], color=TEAL, lw=1.4)
+    ax2.text((left + right) / 2, 40, "+8.05 pp", fontsize=9.3,
+             fontweight="bold", color=TEAL, ha="center", va="bottom")
 
     ax2.set_ylim(0, 56)
     ax2.set_xticks(xa)

@@ -444,7 +444,7 @@ def add_training_diagram(slide):
     add_diagram_line(slide, "Short Path to Router", (15.25, 6.02), (16.30, 5.28), C_AMBER).begin_connect(path_boxes[2], 3)
 
     warmup = add_diagram_box(slide, "Stage 1 Seam Warmup", 11.04, 7.24, 3.63, 1.06, [
-        ("Stage 1 (300 steps)", 17.5, C_HKUST, True, False, 3),
+        ("Stage 1 Warmup", 17.5, C_HKUST, True, False, 3),
         ("Freeze Writer + Head", 15.0, C_HKUST, True, False, 0),
         ("Warm Seam & Router", 15.0, C_HKUST, True, False, 0),
     ], C_GRAY_BG, C_SLATE)
@@ -822,12 +822,12 @@ def build_deck():
                                    "Related work and hypotheses", "1:22–2:02", 3)
 
     rows_data = [
-        ["Paradigm", "1-Pass batch=1", "Non-Monotonic", "Hybrid GDN+KV", "No Verify Pass", "Wall Speedup"],
+        ["Paradigm", "1-Pass batch=1", "Non-Monotonic", "Hybrid GDN+KV", "No Verify Pass", "Speedup"],
         ["Early Exit (CALM / SkipDecode)", "✓", "✗  (monotonic)", "✗  (missing KV)", "✓", "~"],
-        ["Batch MoD (Raposo'24)", "✗  (batch top-k)", "✓", "✗  (from scratch)", "✓", "~"],
+        ["Batch MoD (Raposo'24)", "✗  (batch top-k)", "✓", "✗  Pretrain", "✓", "~"],
         ["Shared-KV (YOCO / SwiftKV)", "✓", "✗  (fixed depth)", "✗  (-29 pp pilot)", "✓", "✓"],
         ["Speculative (LayerSkip / EAGLE)", "~", "✓", "✓", "✗  (32L verify)", "✓"],
-        ["SkipLLM (Ours)", "✓  Single pass", "✓  Any step", "✓  State-frozen", "✓  Zero verify", "✓  1.30–1.32× E2E"],
+        ["SkipLLM (Ours)", "✓  Single pass", "✓  Any step", "✓  State-frozen", "✓  Zero verify", "✓  1.30–1.32×"],
     ]
     tbl_shp = s3.shapes.add_table(6, 6, Inches(0.60), Inches(1.40), Inches(18.80), Inches(5.15))
     tbl = tbl_shp.table
@@ -899,7 +899,7 @@ def build_deck():
     s6 = clone_hkust_content_slide(prs, tpl_content,
                                    "Training data and the four evaluation arms", "3:32–4:06", 6)
     add_setup_diagram(s6)
-    add_caption(s6, "The audit removed 265 wrong-key items and 805 multiple-choice items. "
+    add_caption(s6, "The 4B-v4 audit quarantined 265 mislabeled questions. "
                     "Evaluation uses paired 95% confidence intervals and exact McNemar tests.")
     set_notes(s6, notes.get(6, ""))
 
@@ -947,13 +947,22 @@ def build_deck():
     add_text(s9, 10.22, 3.22, 9.00, 0.60, [
         ("Dynamic-online: 43 tokens, mean 24.00L", 19.5, C_TEAL, True, False, 0),
     ])
-    for row, (excerpt, decision, color) in enumerate([
-        ("0.30 × 60 = 18 minutes", "‘18’ at 32L", C_HKUST),
-        ("18 × 60 = 1080 seconds", "‘108’ at 32L", C_HKUST),
-        ("#### 1080 <eos>", "All 7 copy tokens at 20L", C_TEAL),
+    for row, (prefix, highlight, suffix, decision, color) in enumerate([
+        ("0.30 × 60 = ", "18", " minutes", "‘18’ at 32L", C_HKUST),
+        ("18 × 60 = ", "108", "0 seconds", "‘108’ at 32L", C_HKUST),
+        ("#### 1080 <eos>", "", "", "All 7 copy tokens at 20L", C_TEAL),
     ]):
         y = 4.02 + row * 0.69
-        add_text(s9, 10.22, y, 5.14, 0.59, [(excerpt, 21.0, C_INK, False, False, 0)])
+        excerpt = add_text(s9, 10.22, y, 5.14, 0.59, [(prefix, 21.0, C_INK, False, False, 0)])
+        if highlight:
+            paragraph = excerpt.text_frame.paragraphs[0]
+            for text, run_color, bold in [(highlight, C_HKUST, True), (suffix, C_INK, False)]:
+                run = paragraph.add_run()
+                run.text = text
+                run.font.name = FONT_MAIN
+                run.font.size = Pt(21)
+                run.font.color.rgb = run_color
+                run.font.bold = bold
         add_text(s9, 15.42, y, 3.80, 0.59, [(decision, 17.5, color, True, False, 0)])
     add_rule(s9, 10.31, 6.54, 8.72, 0.014)
     add_annotation(s9, 10.22, 6.93, 9.00, 2.40, "Static24: wrong answer in 23 tokens",
@@ -968,8 +977,8 @@ def build_deck():
                                     "Binary routing vs four execution depths", "6:12–6:50", 10)
     add_picture_fit(s10, FIGURES / "multigear-depth.png", 0.58, 1.40, 9.75, 7.20)
     add_picture_fit(s10, ASSETS / "fig_multigear_mix.png", 10.50, 1.46, 8.90, 6.93)
-    add_caption(s10, "Four-gear routing gained 4.87 pp over binary routing on the same checkpoint. "
-                     "In a separate 160-problem timing test, four-gear was 268 ms/problem faster than forced 24L.")
+    add_caption(s10, "Four gears gained 4.87 pp over same-checkpoint binary and 1.12 pp over independent binary "
+                     "(95% CI −2.55 to +4.68). In a separate 160-problem test, four gears ran 268 ms/problem faster than forced 24L.")
     set_notes(s10, notes.get(10, ""))
 
     # =========================================================================
@@ -1053,12 +1062,13 @@ def build_deck():
         ("• [Qiao et al., 2024] SwiftKV: Knowledge-Preserving Generation.", 16.5, C_INK, False, False, 8),
         ("• [Li et al., ICML'24] EAGLE: Feature-Level Speculative Sampling.", 16.5, C_INK, False, False, 8),
         ("• [Yang et al., ICLR'25] Gated Delta Networks: Delta Rule Mamba2.", 16.5, C_INK, False, False, 8),
-        ("• [Qwen Team, 2025] Qwen3.5 Hybrid Gated DeltaNet & Attention LMs.", 16.5, C_INK, False, False, 8),
+        ("• [Qwen Team, 2026] Qwen3.5: Towards Native Multimodal Agents.", 16.5, C_INK, False, False, 8),
         ("• [Benchmarks] GSM8K, MATH, OlympiadBench, EvalPlus, SciBench, GPQA.", 16.5, C_INK, False, False, 0),
     ]
     add_text(s16, 0.72, 2.08, 8.94, 6.66, refs_left)
     add_text(s16, 10.26, 2.08, 8.98, 6.66, refs_right)
-    add_caption(s16, "Reproducibility: docs/report/evidence/manifest.json (88 SHA256-verified records).")
+    evidence_count = len(json.loads((EVIDENCE / "manifest.json").read_text(encoding="utf-8"))["entries"])
+    add_caption(s16, f"Reproducibility: docs/report/evidence/manifest.json ({evidence_count} SHA256-verified records).")
     set_notes(s16, notes.get(16, ""))
 
     # Remove unused original Template Slides 2 and 3 (indices 2 then 1)

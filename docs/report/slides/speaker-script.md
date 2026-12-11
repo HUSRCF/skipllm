@@ -193,20 +193,22 @@ In the real 9B trace on the right at exactly 24.00 layers, blue 32-layer compute
 
 ---
 
-## Slide 10 — Granularity Analysis: Four-Tier Nested Skipping (`20/24/28/32L`) (`6:12–6:50` · 38s · 82 words)
+## Slide 10 — Granularity Analysis: Four-Tier Nested Skipping (`20/24/28/32L`) (`6:12–6:50` · 38s · 91 words)
 
 **Spoken Script (Verbatim)**
 
-Slide 10 upgrades binary skipping to **four nested gears**: 20, 24, 28, and 32 layers.
+Next, we upgrade binary skipping to four nested gears: 20, 24, 28, and 32 layers.
 
 *[Pointer cue: Point to the teal four-depth point above the fixed-depth curve]*
 
-On the same 4B checkpoint across 534 problems, four-gear routing hits **72.10 percent** at 23.32 layers—beating same-weight binary by **plus 4.87 points** ($p = 0.0096$), beating forced 24 layers by **plus 18.16 points** while running **268 milliseconds faster**, and matching forced 28-layer accuracy with **4.68 fewer layers**. Intermediate 24- and 28-layer gears absorb roughly a third of tokens, leaving only 10 percent at full 32 layers and confirming Hypothesis H3.
+On the left, at roughly 23 layers, four-gear routing beats same-weight binary by nearly 5 points, outperforms forced 24 layers by 18 points, and matches 28-layer accuracy with nearly 5 fewer layers. In a separate timing test, it also ran faster than fixed 24 layers.
+
+On the right, the middle gears handle over a third of all tokens, leaving only 11 percent at full 32 layers, while 95 percent of copied final answers stay at 20.
 
 **雙語梗概 / Bilingual Synopsis**
 
 - **中文梗概**：展示四檔嵌套跳層（`20/24/28/32L`）對二元 12 層斷崖的彌合效應（驗證 H3）：左圖同權重深度階梯顯示四檔在 `23.32L` 達 `72.10%`，顯著擊敗同權重二元（`+4.87 pp`，$p=0.0096$）與強制固定 `24L`（`+18.16 pp`，且 160 題計時每題快 `267.7 ms`），甚至追平固定 `28L`（少跑 `4.68` 層），其中 `24L/28L` 中間檔承接了約三分之一詞元，僅約 `10%` 詞元需動用 `32L`。
-- **English Synopsis**: Demonstrate Hypothesis H3 via nested four-gear routing (`20/24/28/32L`): intermediate `24L/28L` gears absorb 29–36% of decode tokens, lifting accuracy by `+4.87 pp` over same-checkpoint binary skipping and `+18.16 pp` (`-267.7 ms/problem`) over forced `24L`, matching fixed `28L` while saving 4.68 layers.
+- **English Synopsis**: On 534 problems, four-gear routing gained 4.87 pp over same-checkpoint binary routing and 18.16 pp over forced 24L. It gained 1.12 pp over independently trained binary routing (95% CI −2.55 to +4.68 pp). On a separate 160-problem timing set, it was 267.7 ms/problem faster than forced 24L.
 
 ---
 
@@ -301,5 +303,5 @@ While high-batch serving requires ragged kernels and Olympiad chains motivate 9B
 
 **雙語梗概 / Bilingual Synopsis**
 
-- **中文梗概**：備查參考文獻與 `docs/report/evidence/manifest.json`（88 份 SHA256 校驗檔案）索引頁；口頭報告在 Slide 15 致謝後停留 2 秒展示畫面即可，無需朗讀。
-- **English Synopsis**: Unnumbered bibliography and reproducibility ledger (`88` SHA256-verified JSON artifacts); display briefly for 2 seconds after thanking the audience without reading aloud.
+- **中文梗概**：備查參考文獻與 `docs/report/evidence/manifest.json`（94 份 SHA256 校驗檔案）索引頁；口頭報告在 Slide 15 致謝後停留 2 秒展示畫面即可，無需朗讀。
+- **English Synopsis**: Display the unnumbered bibliography and reproducibility ledger (94 SHA256-verified JSON artifacts) for 2 seconds after thanking the audience.

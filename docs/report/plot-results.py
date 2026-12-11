@@ -95,7 +95,7 @@ def multigear_depth():
     ax.plot(depths, fixed_acc, "-o", color=GRAY, label="Fixed depth, same checkpoint")
     for arm, label, color, hollow, dx, dy in (
         ("four-main", "Four depths (same ckpt)", TEAL, False, 9, 10),
-        ("same-weight-binary", "Binary (same ckpt)", BLUE, False, 9, -8),
+        ("same-weight-binary", "Binary (same ckpt)", BLUE, False, -9, -8),
         ("v4-terminal-binary", "Indep. v4 binary", AMBER, True, -9, 3),
     ):
         counts = {}
