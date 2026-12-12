@@ -69,9 +69,9 @@ Hybrid recurrent--attention backbones~\cite{lieber2024jamba,yang2025gateddeltane
 \textbf{Contributions.} (1) State-preserving middle skipping and nested four-gear routing for hybrid GDN/Attention decoders with verified FP32 Gather--Scatter parity ($4.5\times 10^{-6}$ mean logit error, $100\%$ top-1 match); (2) a decontaminated CoT pipeline ($125{,}369$ verified Math, Science, and Code items) with frozen-backbone seam warmup, top-64 self-distillation, and unified symbolic/sandbox verification; and (3) paired statistical and hardware \texttt{batch=1} evaluations across 0.8B, 4B, and 9B scales, bounded by negative controls on uniform prose and stateless retrofits.
 
 \section{Related Work}
-\textbf{Early Exit and the KV-Cache Gap.} ACT and LayerDrop enable conditional depth~\cite{graves2016act,fan2020layerdrop}. CALM and LayerSkip must handle missing deeper representations~\cite{schuster2022calm,elhoushi2024layerskip}. SkipDecode constrains exit depths to decrease monotonically~\cite{delcorro2023skipdecode}. SwiftKV optimizes prefill~\cite{qiao2024swiftkv}, and LayerSkip and EAGLE verify speculative drafts at full depth~\cite{elhoushi2024layerskip,li2024eagle}.
+\textbf{Early Exit and the KV-Cache Gap.} ACT and LayerDrop enable conditional depth~\cite{graves2016act,fan2020layerdrop}. CALM and LayerSkip must handle missing deeper representations~\cite{schuster2022calm,elhoushi2024layerskip}. SkipDecode constrains exit depths to decrease monotonically~\cite{delcorro2023skipdecode}. FiRST~\cite{jain2025first} uses the prompt during prefill to choose which layers to skip throughout decoding. SwiftKV optimizes prefill~\cite{qiao2024swiftkv}, and LayerSkip and EAGLE verify speculative drafts at full depth~\cite{elhoushi2024layerskip,li2024eagle}.
 
-\textbf{Token Routing and Hybrid Models.} Mixture-of-Depths routes tokens with per-layer capacity limits~\cite{raposo2024mod}. Lawson and Aitchison learn variable central skips~\cite{lawson2025skipmiddle}. FlexiDepth uses a router and adapter and reports token-role differences in depth~\cite{luo2025flexidepth}. YOCO shares an upper KV cache~\cite{sun2024yoco}. Mamba uses selective state updates~\cite{gu2023mamba}. We test KL-supervised routing on Qwen3.5's recurrent--attention blocks with frozen Middle states and same-checkpoint policy controls.
+\textbf{Token Routing and Hybrid Models.} Mixture-of-Depths routes tokens with per-layer capacity limits~\cite{raposo2024mod}. GateSkip~\cite{laitenberger2026gateskip} ranks tokens by attention and MLP residual gates under per-layer budgets. Lawson and Aitchison learn variable central skips~\cite{lawson2025skipmiddle}. FlexiDepth uses a router and adapter and reports token-role differences in depth~\cite{luo2025flexidepth}. YOCO shares an upper KV cache~\cite{sun2024yoco}. Mamba uses selective state updates~\cite{gu2023mamba}. SkipLLM routes each token over Qwen3.5's recurrent--attention blocks, retaining the Middle's recurrent state across skipped steps. We compare routing policies on shared checkpoints.
 
 \begin{figure}[t]
 \centering
@@ -145,7 +145,7 @@ Gather compacts prompt and active decode inputs in order with their original pos
 \mathcal{L}_{\mathrm{sup}} = 0.50\,\mathcal{L}_{\mathrm{CE}}^{\mathrm{inter}} + 0.35\,\mathcal{L}_{\mathrm{CE}}^{\mathrm{deep}} + 0.15\,\mathcal{L}_{\mathrm{short}}^{64} + \lambda_{\mathrm{ikl}}\,\mathcal{D}_{\mathrm{KL},\mathrm{skip}}^{64}(\mathrm{sg}[p_{\mathrm{deep}}]\Vert p_{\mathrm{inter}}) + 0.05\,\mathcal{L}_{\mathrm{route}},
 \label{eq:loss}
 \end{equation}
-mixed $0.80{:}0.20$ with FineMath-4plus/FineWeb-Edu replay, where $\mathcal{L}_{\mathrm{short}}^{64} = 0.5\mathcal{L}_{\mathrm{CE}}^{\mathrm{short}} + 0.5\mathcal{D}_{\mathrm{KL}}^{64}(\mathrm{sg}[p_{\mathrm{deep}}]\Vert p_{\mathrm{short}})$. $\mathcal{D}_{\mathrm{KL}}^{64}$ computes KL on $p_{\mathrm{deep}}$'s top-64 tokens plus a tail bucket, $\lambda_{\mathrm{ikl}}\in\{0,0.20\}$ distills skipped steps, and $\mathcal{L}_{\mathrm{route}}$ uses margin-weighted BCE on the top-$\rho$ ($\rho=0.30$) quantile of $\Delta_t = \mathcal{D}_{\mathrm{KL}}^{64}(p_{\mathrm{deep},t}\Vert p_{\mathrm{short},t})$, annealing masks from oracle $\Delta_t$ to router scores. Full-parameter FineMath pre-adaptation lowered 0.8B full-depth accuracy from $36.75\%$ to $30.25\%$. Dynamic Stage~1 trains only the Tail, final norm, and router. We lock $\tau^*$ on \texttt{sub-val} after Stage-2 SFT.
+mixed $0.80{:}0.20$ with replay from FineMath-4+~\cite{benallal2025smollm2} and FineWeb-Edu, where $\mathcal{L}_{\mathrm{short}}^{64} = 0.5\mathcal{L}_{\mathrm{CE}}^{\mathrm{short}} + 0.5\mathcal{D}_{\mathrm{KL}}^{64}(\mathrm{sg}[p_{\mathrm{deep}}]\Vert p_{\mathrm{short}})$. $\mathcal{D}_{\mathrm{KL}}^{64}$ computes KL on $p_{\mathrm{deep}}$'s top-64 tokens plus a tail bucket, $\lambda_{\mathrm{ikl}}\in\{0,0.20\}$ distills skipped steps, and $\mathcal{L}_{\mathrm{route}}$ uses margin-weighted BCE on the top-$\rho$ ($\rho=0.30$) quantile of $\Delta_t = \mathcal{D}_{\mathrm{KL}}^{64}(p_{\mathrm{deep},t}\Vert p_{\mathrm{short},t})$, annealing masks from oracle $\Delta_t$ to router scores. Full-parameter FineMath pre-adaptation lowered 0.8B full-depth accuracy from $36.75\%$ to $30.25\%$. Dynamic Stage~1 trains only the Tail, final norm, and router. We lock $\tau^*$ on \texttt{sub-val} after Stage-2 SFT.
 
 \subsection{Dataset Curation, Decontamination, and Four-Arm Control}
 Compact teacher prompts reduce truncation from $76.3\%$ to $25.4\%$ at cap 180 (four draws per question on the same 400 items). Registered-v3 combines GSM8K, MATH, open MathQA~\cite{cobbe2021gsm8k,hendrycks2021math,amini2019mathqa}, and NuminaMath-1.5~\cite{li2024numinamath} ($62{,}964$ items). V4 has $86{,}636$ math items, and the 9B pool has $125{,}369$ math, science, and sandbox-tested code items (Table~\ref{tab:genealogy}). The four evaluation arms share the Stage-2 data stream. Native and Static optimize single-path CE. Static concentrates supervision on its fixed retained path, while the dynamic loss gives its auxiliary short-path term weight $0.15$ and also supervises shallow tokens through the interleaved path (Eq.~\ref{eq:loss}). Dynamic-full and Dynamic-online run the same checkpoint with full depth and locked $\tau^*$, respectively.
@@ -250,13 +250,16 @@ We initialize from Qwen's post-trained \texttt{Qwen3.5-0.8B}, \texttt{Qwen3.5-4B
 Within each paired panel, arms share prompts, generation caps, and verifiers. We use greedy argmax decoding with native thinking disabled and a fixed threshold after development calibration. Paired 95\% accuracy intervals use 4,096 question-level bootstrap draws and the 2.5th and 97.5th percentiles. We report two-sided exact McNemar tests. For H2, we label newly computed numeric results on arithmetic right-hand sides and prior values copied after \texttt{\#\#\#\#}. Character-span overlap maps digits to the original generated token pieces and route records, excluding the first token from full-depth prefill.
 
 \section{Discussion and Conclusion}
-\textbf{Regime Boundaries.} A 0.8B stateless shared-KV retrofit drops math accuracy from $36.00\%$ to $7.00\%$. At equal 26L on FineWeb, dynamic 250M loses $0.0050$ BPB versus static. The same cutoff gains $+1.03$/$+2.27$~pp on LAMBADA/ARC-Easy. On 9B, Online/Full retention drops from $93.2\%$ on MATH L1 to $56.4\%$ on L5. At cap 1,024, Online still leads Static24 by $+4.40$~pp (4B-v4) and $+8.05$~pp (9B), while the gap to Full widens (Appendix~\ref{app:scaling}).
+\textbf{Regime Boundaries.} A 0.8B stateless shared-KV retrofit drops math accuracy from $36.00\%$ to $7.00\%$. In a separate ablation, Borobia et al.~\cite{borobia2026component} report $3.8\%$ mean acceptance for two-token greedy drafts on WikiText-2 using only the linear-attention layers of Qwen3.5-0.8B-Base. At equal 26L on FineWeb, dynamic 250M loses $0.0050$ BPB versus static. The same cutoff gains $+1.03$/$+2.27$~pp on LAMBADA/ARC-Easy. On 9B, Online/Full retention drops from $93.2\%$ on MATH L1 to $56.4\%$ on L5. At cap 1,024, Online still leads Static24 by $+4.40$~pp (4B-v4) and $+8.05$~pp (9B), while the gap to Full widens (Appendix~\ref{app:scaling}).
 
 \textbf{Limitations and Conclusion.} Eager \texttt{batch=1} timings include weight reads and operator dispatch. Compiled serving or CUDA Graphs could reduce dispatch overhead. Higher batches need mixed-depth kernels. A single resident checkpoint serves both Online and full-depth requests. Choose $\tau$ before decoding to run an entire request at full depth. Changing $\tau$ mid-decode affects future updates. Recovering dense states requires full-depth prefix replay. Further 9B seam training remains open.
 
 \clearpage
+\begingroup
+\setlength{\bibsep}{4pt plus 1pt minus 1pt}
 \bibliographystyle{unsrtnat}
 \bibliography{references}
+\endgroup
 
 \clearpage
 \appendix
@@ -304,6 +307,8 @@ Experiment \& Setting & Arm / Metric & Mean Depth & Outcome & Paired Difference 
 \label{app:data}
 
 Table~\ref{tab:genealogy} records the post-training snapshots and the final registered-v3 source counts. The v3 pool adds 113 recovered v2 questions and 47,065 NuminaMath-1.5 questions to the 15,786-question v2 SFT split. NuminaMath contributes 39,192 questions from the main 60,000-candidate draw and 7,873 from the 12,000-candidate reserve. The raw column counts upstream training rows, while candidates count the screened rollout pools.
+
+For 9B, the science pool includes STEM questions from WebInstruct-verified~\cite{ma2025generalreasoner}, and the code pool includes KodCode prompts~\cite{xu2025kodcode}. We regenerate solutions and check science answers against reference answers. We retain generated code that passes the corresponding tests in a sandbox.
 
 \begin{table}[!htbp]
 \centering
@@ -474,6 +479,13 @@ Qwen3.5-9B 3-path SFT (DP4) & Mixed, context 4096 & $2{,}361.5 \to 2{,}460.0$ po
 
 \textbf{Training Throughput and Rollout Sources.} At 16,384 tokens per update, equivalent-batch MI250/4090 ratios were $70.4\%$ on TorchTitan and $71.9\%$ on two-path FineWeb. The 9B DP4 reverse-order pair gains $4.17\%$ at identical work, with bit-identical checkpoint weights. A separate long-batch check peaks at 60.73 GiB reserved per GCD. The 9B BF16 inference probe uses 17.29 GiB on an RTX~4090.
 \par
-Local GPUs generated most rollouts, with at least 2,481 external AMD API fallbacks ($1.26\%$ of 197,500 verified trajectories). The 4B/9B/27B cascade produced 125,369 verified questions across local accelerators and API fallback. The compact-prompt pilot raised solved questions from 135 to 327 of 400 under cap 180. The \href{https://github.com/HUSRCF/skipllm}{project repository} includes the evidence archive and its verifier, \texttt{python3 docs/report/export-evidence.py {-}{-}check}.
+Local GPUs generated most rollouts, with at least 2,481 external AMD API fallbacks ($1.26\%$ of 197,500 verified trajectories). Figure~\ref{fig:data-provenance} shows the data sources and evaluation splits. The compact prompt raised pilot solves from 135 to 327 of 400 at cap 180. Verify the \href{https://github.com/HUSRCF/skipllm}{evidence archive} with \mbox{\texttt{python3 docs/report/export-evidence.py {-}{-}check}}.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\linewidth]{../figures/skipllm-training-and-data.pdf}
+\caption{\textbf{Rollout provenance, 9B training data, and evaluation splits.}}
+\label{fig:data-provenance}
+\end{figure}
 
 \end{document}
