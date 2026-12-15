@@ -1,0 +1,126 @@
+{
+  "recipe_sha256": "e5dea40c42d93845c8f323f18662e98032823bb827a3235ab3a5bad9cb337ec6",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "batch_size": 1,
+  "num_problems": 48,
+  "max_new_tokens": 512,
+  "timing_schedule": "randomized_model_blocks",
+  "timing_block_size": 8,
+  "max_reserved_gib": 16.78125,
+  "arms": {
+    "four-gear-online": {
+      "problems": 48,
+      "mean_ms_per_problem": 4088.4798779928437,
+      "p50_ms_per_problem": 3718.865874921903,
+      "p90_ms_per_problem": 6371.678830031306,
+      "mean_prefill_ms": 65.60685606867385,
+      "overall_ms_per_token": 29.190396273041276,
+      "decode_ms_per_token": 28.928525101477177,
+      "mean_decode_layers": 23.525992509363295,
+      "decode_depth_counts": {
+        "20": 3527,
+        "24": 1177,
+        "28": 1206,
+        "32": 765
+      },
+      "generated_tokens": {
+        "n": 48,
+        "sum": 6723,
+        "p50": 133,
+        "p90": 217,
+        "p99": 475,
+        "max": 475
+      },
+      "truncation_rate": 0.0
+    },
+    "four-gear-full": {
+      "problems": 48,
+      "mean_ms_per_problem": 5156.800824217498,
+      "p50_ms_per_problem": 4989.246911602095,
+      "p90_ms_per_problem": 7764.040458481759,
+      "mean_prefill_ms": 68.9448322809767,
+      "overall_ms_per_token": 38.09271153623268,
+      "decode_ms_per_token": 37.86311435859737,
+      "mean_decode_layers": 32.0,
+      "decode_depth_counts": {
+        "32": 6450
+      },
+      "generated_tokens": {
+        "n": 48,
+        "sum": 6498,
+        "p50": 131,
+        "p90": 206,
+        "p99": 301,
+        "max": 301
+      },
+      "truncation_rate": 0.0
+    },
+    "dynamic-online": {
+      "problems": 48,
+      "mean_ms_per_problem": 3898.6135850136634,
+      "p50_ms_per_problem": 3514.674438163638,
+      "p90_ms_per_problem": 5201.3033722527325,
+      "mean_prefill_ms": 76.22714831571405,
+      "overall_ms_per_token": 29.248742119514823,
+      "decode_ms_per_token": 28.893629757716784,
+      "mean_decode_layers": 23.320314960629922,
+      "decode_depth_counts": {
+        "20": 4593,
+        "32": 1757
+      },
+      "generated_tokens": {
+        "n": 48,
+        "sum": 6398,
+        "p50": 123,
+        "p90": 181,
+        "p99": 383,
+        "max": 383
+      },
+      "truncation_rate": 0.0
+    },
+    "static24": {
+      "problems": 48,
+      "mean_ms_per_problem": 3775.2631955372635,
+      "p50_ms_per_problem": 3332.7230429276824,
+      "p90_ms_per_problem": 5880.539561994374,
+      "mean_prefill_ms": 62.198919641862936,
+      "overall_ms_per_token": 29.365197437334086,
+      "decode_ms_per_token": 29.107804220640084,
+      "mean_decode_layers": 24.0,
+      "decode_depth_counts": {
+        "24": 6123
+      },
+      "generated_tokens": {
+        "n": 48,
+        "sum": 6171,
+        "p50": 115,
+        "p90": 201,
+        "p99": 399,
+        "max": 399
+      },
+      "truncation_rate": 0.0
+    },
+    "native32": {
+      "problems": 48,
+      "mean_ms_per_problem": 4964.32038207422,
+      "p50_ms_per_problem": 4349.287359509617,
+      "p90_ms_per_problem": 7691.13898971118,
+      "mean_prefill_ms": 75.31520972649257,
+      "overall_ms_per_token": 37.90763257072265,
+      "decode_ms_per_token": 37.619789719892744,
+      "mean_decode_layers": 32.0,
+      "decode_depth_counts": {
+        "32": 6238
+      },
+      "generated_tokens": {
+        "n": 48,
+        "sum": 6286,
+        "p50": 114,
+        "p90": 195,
+        "p99": 290,
+        "max": 290
+      },
+      "truncation_rate": 0.0
+    }
+  }
+}

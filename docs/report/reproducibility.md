@@ -67,4 +67,4 @@ conda run -n aris-vllm python -u qwen_9b_multiskip_eval.py decode
 conda run -n aris-vllm python -u qwen_9b_multiskip_eval.py timing
 ```
 
-三元門檻取自最終 sub-val，並與模型權重及開發集雜湊一同封存在 `locked-tau-star-9b-four-gear.json`。`decode` 的兩個臂可用 `--arm four-gear-online` 或 `--arm four-gear-full` 個別續跑。計時重用原 48 題，每 8 題隨機輪換 CPU 上的模型，單張 4090 每次只載入一份權重。報表記錄整題均值、P50、P90、純解碼毫秒／詞元及 20／24／28／32 層使用量。
+三元門檻取自最終 sub-val，並與模型權重及開發集雜湊一同封存在 `locked-tau-star-9b-four-gear.json`。`decode` 的兩個臂可用 `--arm four-gear-online` 或 `--arm four-gear-full` 個別續跑。計時重用原 48 題，每 8 題隨機輪換 CPU 上的模型，單張 4090 每次只載入一份權重。報表記錄整題均值、P50、P90、純解碼毫秒／詞元及 20／24／28／32 層使用量。兩輪全軌跡版（`9B-v2`）的共享訓練排程生成、正式代碼快照、跨尺度五點補充與事後診斷入口分別保存於 [排程腳本](../../results/qwen35-9b-v2-20261212/ops-probes/code-formal/qwen_9b_v2_schedule.py)、[正式啟動腳本](../../results/qwen35-9b-v2-20261212/ops-probes/run-formal.sh)、[跨尺度補充](../../results/qwen35-9b-v2-20261212/supplement.py) 與 [消融紀錄](../../results/qwen35-9b-v2-20261212/ablation-20261214/README.md)。

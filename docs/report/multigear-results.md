@@ -42,4 +42,4 @@
 
 ## 外部面板的狀態
 
-4,337 題公開 DP 面板保留 v4 二元的已評輸出和同一 cap 512。前置檢查最長提示 3,276 tokens，提示加生成上限為 3,788。四檔公開讀數在本索引以可查證的 preflight、MI250 smoke 為準，534 題診斷和 160 題計時已有完結產物。 [面板前置檢查](evidence/multigear-public-preflight.json) · [MI250 smoke](evidence/multigear-public-smoke.json)
+4,337 題公開競賽數學面板（`cap=512`）已完成 4B 四檔與 4B-v4 二元的同題配對評測：4B 四檔線上組答對 **1,009／4,337 題（23.26%，實測均深 25.73L）**，較獨立訓練的 4B-v4 二元線上組（**841／4,337，19.39%，實測均深 23.84L**）淨增 **+168 題（+3.87 pp，配對 95% CI [+2.56, +5.14]，459 勝／291 負，雙側精確 McNemar $p=9.19\times10^{-10}$）**；由於 4B 四檔在公開長鏈競賽集上的實測均深較二元高 1.89 層，跨模型比較應與各自實際層數並列解讀。9B 同架構四檔（`dyn20_24_28_32`）則在更淺的 **23.85L** 下於同一批 4,337 題達到 **28.41%（1,232／4,337）**，較 9B 二元線上組（24.01L，25.02%）在更低平均層數下顯著領先 **+3.39 pp**（$p=1.44\times10^{-7}$），完整跨尺度與五點帕累托結果見 [9B 進度紀錄](qwen35-9b-progress.md#9b-四檔漸進路由與兩輪消融)。 [跨尺度四檔公開面板](evidence/multigear-public-supplement.json) · [面板前置檢查](evidence/multigear-public-preflight.json) · [MI250 smoke](evidence/multigear-public-smoke.json)

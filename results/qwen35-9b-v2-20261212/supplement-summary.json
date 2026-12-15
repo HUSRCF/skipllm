@@ -1,0 +1,175 @@
+{
+  "public_math_questions": 4337,
+  "generation_cap": 512,
+  "cross_scale": {
+    "4b_binary": {
+      "questions": 4337,
+      "correct": 841,
+      "accuracy": 0.19391284297901776,
+      "public_mean_layers": 23.837604487344883
+    },
+    "4b_four_gear": {
+      "questions": 4337,
+      "correct": 1009,
+      "accuracy": 0.23264929674890478,
+      "public_mean_layers": 25.73054031029283
+    },
+    "9b_binary": {
+      "questions": 4337,
+      "correct": 1085,
+      "accuracy": 0.250172930597187,
+      "public_mean_layers": 24.008096746179536
+    },
+    "9b_four_gear": {
+      "questions": 4337,
+      "correct": 1232,
+      "accuracy": 0.28406732764583814,
+      "public_mean_layers": 23.847814993571415
+    }
+  },
+  "paired_comparisons": {
+    "4b_four_minus_binary": {
+      "count": 4337,
+      "arm_a_acc": 0.1939,
+      "arm_b_acc": 0.2326,
+      "diff_b_minus_a": 0.0387,
+      "paired_ci95": [
+        0.0256,
+        0.0514
+      ],
+      "b_only_wins": 459,
+      "a_only_wins": 291,
+      "mcnemar_exact_p": 9.186123285589554e-10,
+      "mcnemar_log10_p": -9.03686773027755
+    },
+    "9b_four_minus_binary": {
+      "count": 4337,
+      "arm_a_acc": 0.2502,
+      "arm_b_acc": 0.2841,
+      "diff_b_minus_a": 0.0339,
+      "paired_ci95": [
+        0.0217,
+        0.0466
+      ],
+      "b_only_wins": 461,
+      "a_only_wins": 314,
+      "mcnemar_exact_p": 1.443562242359956e-07,
+      "mcnemar_log10_p": -6.840564485818106
+    }
+  },
+  "9b_frontier": {
+    "22.5": {
+      "questions": 4337,
+      "correct": 874,
+      "accuracy": 0.20152178925524555,
+      "public_mean_layers": 22.524911049565844,
+      "timing": {
+        "mean_ms_per_problem": 3600.1377542755413,
+        "p50_ms_per_problem": 3169.2102879751474,
+        "p90_ms_per_problem": 5120.193329220638,
+        "mean_decode_layers": 22.362085929813052,
+        "decode_ms_per_token": 27.72712880611437,
+        "verdicts": {
+          "correct": 32,
+          "wrong_answer": 16
+        }
+      }
+    },
+    "locked": {
+      "questions": 4337,
+      "correct": 1232,
+      "accuracy": 0.28406732764583814,
+      "public_mean_layers": 23.847814993571415,
+      "timing": {
+        "mean_ms_per_problem": 4111.286716690908,
+        "p50_ms_per_problem": 3790.688340552151,
+        "p90_ms_per_problem": 6533.686419669539,
+        "mean_decode_layers": 23.525992509363295,
+        "decode_ms_per_token": 29.007935739969938,
+        "verdicts": {
+          "correct": 39,
+          "wrong_answer": 9
+        }
+      }
+    },
+    "25.2": {
+      "questions": 4337,
+      "correct": 1555,
+      "accuracy": 0.3585427715010376,
+      "public_mean_layers": 25.715834022058196,
+      "timing": {
+        "mean_ms_per_problem": 4210.371170522801,
+        "p50_ms_per_problem": 3794.0766061656177,
+        "p90_ms_per_problem": 6313.31138801761,
+        "mean_decode_layers": 25.098962366424036,
+        "decode_ms_per_token": 30.722370610219166,
+        "verdicts": {
+          "correct": 40,
+          "wrong_answer": 8
+        }
+      }
+    },
+    "27.0": {
+      "questions": 4337,
+      "correct": 1690,
+      "accuracy": 0.3896702789946968,
+      "public_mean_layers": 27.60190169130304,
+      "timing": {
+        "mean_ms_per_problem": 4359.107698381801,
+        "p50_ms_per_problem": 4304.674439597875,
+        "p90_ms_per_problem": 6751.26922368072,
+        "mean_decode_layers": 26.905732484076434,
+        "decode_ms_per_token": 32.72959975085286,
+        "verdicts": {
+          "correct": 39,
+          "wrong_answer": 9
+        }
+      }
+    },
+    "32.0": {
+      "questions": 4337,
+      "correct": 1837,
+      "accuracy": 0.4235646760433479,
+      "public_mean_layers": 32.0,
+      "timing": {
+        "mean_ms_per_problem": 5188.014274472759,
+        "p50_ms_per_problem": 4999.101993395016,
+        "p90_ms_per_problem": 7892.258387291804,
+        "mean_decode_layers": 32.0,
+        "decode_ms_per_token": 38.031656684700486,
+        "verdicts": {
+          "correct": 40,
+          "wrong_answer": 8
+        }
+      }
+    }
+  },
+  "timing_both_correct": {
+    "22.5": {
+      "both_correct": 29,
+      "mean_ms": 3620.945972358358,
+      "full_mean_ms": 5058.300906535366,
+      "speedup": 1.3969556422961054
+    },
+    "25.2": {
+      "both_correct": 39,
+      "mean_ms": 4045.0158778410882,
+      "full_mean_ms": 4986.653517000377,
+      "speedup": 1.2327896027102523
+    },
+    "27.0": {
+      "both_correct": 39,
+      "mean_ms": 4205.236792695732,
+      "full_mean_ms": 4979.1191906596605,
+      "speedup": 1.184028257174036
+    },
+    "locked": {
+      "both_correct": 38,
+      "mean_ms": 3772.9380501826345,
+      "full_mean_ms": 5045.781583022816,
+      "speedup": 1.337361365575183
+    }
+  },
+  "existing_9b_full_backend": "DiamondHill MI250",
+  "supplement_backend": "RTX 4090"
+}

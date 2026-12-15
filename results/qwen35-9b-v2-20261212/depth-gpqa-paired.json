@@ -1,0 +1,123 @@
+{
+  "method": "Count transitions between official outcomes on matched GPQA-Diamond IDs, without rescoring. For wrong, untruncated answers only, wrong_letter denotes a final line of #### followed by a single A-D letter with optional parentheses. other_final includes textual or numeric answers and is not assumed correct. These are descriptive transitions, not causal effects.",
+  "four-gear-online": {
+    "v1_audit_sha256": "86d8324826e2a646574ba1bc7442d40cfe3736524fe43500e0a6d18c94d6dd6e",
+    "v2_audit_sha256": "00012d0a5855cbc3783fa047af546bd494c6456c0b03d330b5bac4dcfae55f76",
+    "paired": {
+      "count": 198,
+      "arm_a_acc": 0.3535,
+      "arm_b_acc": 0.3586,
+      "diff_b_minus_a": 0.0051,
+      "paired_ci95": [
+        -0.0606,
+        0.0707
+      ],
+      "b_only_wins": 23,
+      "a_only_wins": 22,
+      "mcnemar_exact_p": 1.0,
+      "mcnemar_log10_p": 0.0
+    },
+    "v1": {
+      "correct": 70,
+      "wrong_letter": 64,
+      "truncated": 46,
+      "other_final": 18
+    },
+    "v2": {
+      "correct": 71,
+      "wrong_letter": 59,
+      "other_final": 30,
+      "truncated": 38
+    },
+    "v1_to_v2": {
+      "correct": {
+        "correct": 48,
+        "truncated": 4,
+        "wrong_letter": 14,
+        "other_final": 4
+      },
+      "wrong_letter": {
+        "wrong_letter": 32,
+        "truncated": 10,
+        "other_final": 7,
+        "correct": 15
+      },
+      "other_final": {
+        "other_final": 11,
+        "truncated": 4,
+        "correct": 1,
+        "wrong_letter": 2
+      },
+      "truncated": {
+        "correct": 7,
+        "truncated": 20,
+        "other_final": 8,
+        "wrong_letter": 11
+      }
+    },
+    "v2_minus_v1_correct_by_other_outcome": {
+      "wrong_letter": 1,
+      "other_final": -3,
+      "truncated": 3
+    }
+  },
+  "four-gear-full": {
+    "v1_audit_sha256": "3de453f9fd1a2d4c849c569ba56930e95dc4340e4a5135d213819b77af0e914d",
+    "v2_audit_sha256": "9bfa12fce5e5d1fb03a7921abe39ddc9da2572cae4e588843818ae6c60c47e30",
+    "paired": {
+      "count": 198,
+      "arm_a_acc": 0.5556,
+      "arm_b_acc": 0.3838,
+      "diff_b_minus_a": -0.1717,
+      "paired_ci95": [
+        -0.2475,
+        -0.096
+      ],
+      "b_only_wins": 15,
+      "a_only_wins": 49,
+      "mcnemar_exact_p": 2.436457216293327e-05,
+      "mcnemar_log10_p": -4.6132412103409095
+    },
+    "v1": {
+      "wrong_letter": 51,
+      "correct": 110,
+      "truncated": 34,
+      "other_final": 3
+    },
+    "v2": {
+      "correct": 76,
+      "truncated": 49,
+      "other_final": 14,
+      "wrong_letter": 59
+    },
+    "v1_to_v2": {
+      "correct": {
+        "truncated": 16,
+        "wrong_letter": 25,
+        "correct": 61,
+        "other_final": 8
+      },
+      "wrong_letter": {
+        "other_final": 2,
+        "wrong_letter": 27,
+        "truncated": 13,
+        "correct": 9
+      },
+      "other_final": {
+        "other_final": 2,
+        "wrong_letter": 1
+      },
+      "truncated": {
+        "wrong_letter": 6,
+        "correct": 6,
+        "truncated": 20,
+        "other_final": 2
+      }
+    },
+    "v2_minus_v1_correct_by_other_outcome": {
+      "wrong_letter": -16,
+      "other_final": -8,
+      "truncated": -10
+    }
+  }
+}

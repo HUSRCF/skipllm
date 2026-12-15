@@ -1,0 +1,57 @@
+{
+  "review_only": true,
+  "merged": false,
+  "training_eligible": false,
+  "requires_manual_review": true,
+  "decision": "Post-hoc review only. Exclude six flagged cases and take next eligible originals in the registered order. No model generations or key changes.",
+  "review_paths": [
+    "zh-amd/review-v2/zh-aligned.review.jsonl",
+    "p4-rocm-20261215/science-mcq.screened.review.jsonl"
+  ],
+  "files_sha256": {
+    "p4-rocm-20261215/science-mcq.screened.review.jsonl": "e2ab5c022e31b36ac6101569946a49046887baf6b8b59d157c2a1a6add4f3897",
+    "p4-rocm-20261215/science-holds.jsonl": "e37adeb49a377ceeb4d4ead8d95bc91318d22cb81a0475ee1e6a3737f333a97f",
+    "zh-amd/review-v2/zh-aligned.review.jsonl": "b77a06f314104503c91c61f8647154eab8e11f7d155f09a592d6f1016ad8265a",
+    "p4-rocm-20261215/review-manifest.json": "45f14fc139a6682d8d1e2db2f195c0d2bedac7699b64a043535d9547792c8360",
+    "p4-rocm-20261215/context-check.json": "4a55ce583f51de81a477be1af69a4af0889a75520e904ae8c72d67bc741b18ee",
+    "p4-rocm-20261215/screen.py": "f0fb49ab5d9e853c15f46f3cdf31a2362cc320a5edb365f40049c9c4df09818d",
+    "p4-rocm-20261215/find_risks.py": "8534e97e12a96db68d5fc222e6a71cbc90431926b64297f6eb0b7bafd60502d7"
+  },
+  "held": {
+    "webinstruct:1286239": "Missing skydiver graph. The answer assumes a terminal-velocity segment.",
+    "webinstruct:1057127": "Missing displacement plot. The answer assumes endpoint coordinates.",
+    "webinstruct:1032396": "The referenced silver reaction equation is missing. The answer assumes the side of the equation.",
+    "webinstruct:90302": "The reaction is unspecified and a choice includes an extraneous elimination marker.",
+    "webinstruct:556351": "An option ends with the extraneous word Eliminate, providing a cue.",
+    "webinstruct:89687": "Both of these and Neither of these have ambiguous referents after permutation."
+  },
+  "added": [
+    "arc-train:Mercury_SC_400403",
+    "arc-train:Mercury_SC_413079",
+    "arc-train:Mercury_7187233",
+    "arc-train:Mercury_7121940",
+    "arc-train:Mercury_7248115",
+    "arc-train:Mercury_7144743"
+  ],
+  "p1_origin_hits": 0,
+  "duplicate_source_ids": 0,
+  "duplicate_stems": 0,
+  "excluded_ape": 52,
+  "science_categories": {
+    "ARC-Challenge": 784,
+    "Physics": 94,
+    "Chemistry": 66,
+    "Other STEM": 13,
+    "Computer Science": 17,
+    "Engineering": 1,
+    "ARC-Easy": 974
+  },
+  "candidates": {
+    "zh_math": 2598,
+    "science_mcq": 1949
+  },
+  "supervised_tokens": {
+    "zh_math": 265398,
+    "science_mcq": 208090
+  }
+}

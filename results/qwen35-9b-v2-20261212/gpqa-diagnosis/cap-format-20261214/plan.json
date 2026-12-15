@@ -1,0 +1,23 @@
+{
+  "inventory": "0dce2819e42630e3248680b6a63016cfd8059bfb5df11e1d5602f2d0b2c15787",
+  "worker": "05383fe69e10cddfec60698ad7f9b9e3b4da2fda16a57301c2da03b031ee184d",
+  "entry": "58ce59307579af10989d49711f477c72f2c0b65ec19ea48dd8b991d2fd5f1c61",
+  "diagnostic": true,
+  "context": 4096,
+  "original": 512,
+  "extended": 1024,
+  "arms": [
+    "four-v1",
+    "four-v2",
+    "native-v1",
+    "native-v2"
+  ],
+  "panels": [
+    "GPQA-Diamond"
+  ],
+  "questions": 198,
+  "generation": "Batch 1, full 32 layers, unmodified prompt, no thinking, BF16. Reuse compliant greedy outputs. Replay locked prefixes token by token and extend only length stops. Record disagreements.",
+  "choice": "At an emitted #### choose the argmax among the four single tokens space+A through space+D, then stop. Reuse valid greedy letter answers. No rescue of length stops.",
+  "deadline": "Extra diagnostic only for length stops. After cap-3 tokens append newline, ####, best of the four letter tokens. No extra generation beyond the cap. Can guess.",
+  "scoring": "Original official scorer. Primary: unconstrained 512 vs 1024, identical questions. Format-only and deadline separate for both caps. Paired comparisons unadjusted."
+}

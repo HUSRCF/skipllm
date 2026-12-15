@@ -1,0 +1,65 @@
+{
+  "devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cache_parity": {
+    "kernel": "fla.ops.gated_delta_rule.chunk",
+    "torch": "2.12.0a0+git78258b9",
+    "hip": "7.14.60850",
+    "binary": {
+      "positions": 224,
+      "matching_argmax": 222,
+      "top1_rate": 0.9910714285714286,
+      "mean_abs_diff": 0.03397715836763382,
+      "max_abs_diff": 1.15625
+    },
+    "multi": {
+      "positions": 224,
+      "matching_argmax": 220,
+      "top1_rate": 0.9821428571428571,
+      "mean_abs_diff": 0.03359026461839676,
+      "max_abs_diff": 1.15625
+    }
+  },
+  "seam_smoke": {
+    "timed_steps": 3,
+    "seconds": 39.686325773000135,
+    "input_tokens": 122880,
+    "supervised_tokens": 122880,
+    "writer_pairs": 0,
+    "input_tokens_per_second": 3096.2805854806334,
+    "supervised_tokens_per_second": 3096.2805854806334,
+    "max_reserved_gib": 24.876953125,
+    "max_allocated_gib": 24.55414390563965,
+    "sampled_weights_sha256": "e3319d1625b33f61597ccf9c09d3030c9c2b16ae9de2a8c5da66f6184f1c84f6"
+  },
+  "long_smoke": {
+    "timed_steps": 3,
+    "seconds": 85.22423113501281,
+    "input_tokens": 142720,
+    "supervised_tokens": 133512,
+    "writer_pairs": 0,
+    "input_tokens_per_second": 1674.6410979513794,
+    "supervised_tokens_per_second": 1566.596708728171,
+    "max_reserved_gib": 52.21875,
+    "max_allocated_gib": 52.19080114364624,
+    "sampled_weights_sha256": "c45e42fe6c0ea4fae0cfb8acd4a8e4fcb69b0995d1174ed47f4b783c2c26fa2f"
+  },
+  "sft_smoke": {
+    "timed_steps": 4,
+    "seconds": 158.27875083999243,
+    "input_tokens": 233024,
+    "supervised_tokens": 185329,
+    "writer_pairs": 0,
+    "input_tokens_per_second": 1472.238053202538,
+    "supervised_tokens_per_second": 1170.9025944193436,
+    "max_reserved_gib": 52.21875,
+    "max_allocated_gib": 52.19080114364624,
+    "sampled_weights_sha256": "fe3e029ec5f194e69428eeb3b4c6b44db8cc7288ef8e74ca3e7f233133cd9923"
+  },
+  "optimizer_device_gib": 3,
+  "estimated_compute_hours": 27.400969152345287
+}

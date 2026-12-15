@@ -1,0 +1,811 @@
+{
+  "science": {
+    "four-gear-online": {
+      "SciBench": {
+        "correct": 222,
+        "n": 580,
+        "truncated": 53,
+        "statuses": {
+          "correct": 222,
+          "truncated": 53,
+          "wrong_answer": 279,
+          "review_final_answer": 26
+        }
+      },
+      "GPQA-Diamond": {
+        "correct": 70,
+        "n": 198,
+        "truncated": 46,
+        "statuses": {
+          "correct": 70,
+          "wrong_answer": 82,
+          "truncated": 46
+        }
+      },
+      "mean_layers": 24.548575809451624
+    },
+    "four-gear-full": {
+      "SciBench": {
+        "correct": 300,
+        "n": 580,
+        "truncated": 33,
+        "statuses": {
+          "correct": 300,
+          "wrong_answer": 224,
+          "truncated": 33,
+          "review_final_answer": 23
+        }
+      },
+      "GPQA-Diamond": {
+        "correct": 110,
+        "n": 198,
+        "truncated": 34,
+        "statuses": {
+          "correct": 110,
+          "wrong_answer": 54,
+          "truncated": 34
+        }
+      },
+      "mean_layers": 32.0
+    },
+    "dynamic-online": {
+      "SciBench": {
+        "correct": 179,
+        "n": 580,
+        "truncated": 48,
+        "statuses": {
+          "correct": 179,
+          "wrong_answer": 326,
+          "truncated": 48,
+          "review_final_answer": 27
+        }
+      },
+      "GPQA-Diamond": {
+        "correct": 74,
+        "n": 198,
+        "truncated": 42,
+        "statuses": {
+          "correct": 74,
+          "wrong_answer": 82,
+          "truncated": 42
+        }
+      },
+      "mean_layers": 24.329974980194518
+    },
+    "dynamic-full": {
+      "SciBench": {
+        "correct": 291,
+        "n": 580,
+        "truncated": 38,
+        "statuses": {
+          "correct": 291,
+          "wrong_answer": 224,
+          "truncated": 38,
+          "review_final_answer": 27
+        }
+      },
+      "GPQA-Diamond": {
+        "correct": 83,
+        "n": 198,
+        "truncated": 45,
+        "statuses": {
+          "correct": 83,
+          "truncated": 45,
+          "wrong_answer": 70
+        }
+      },
+      "mean_layers": 32.0
+    },
+    "native32": {
+      "SciBench": {
+        "correct": 312,
+        "n": 580,
+        "truncated": 40,
+        "statuses": {
+          "wrong_answer": 203,
+          "correct": 312,
+          "truncated": 40,
+          "review_final_answer": 25
+        }
+      },
+      "GPQA-Diamond": {
+        "correct": 92,
+        "n": 198,
+        "truncated": 51,
+        "statuses": {
+          "correct": 92,
+          "truncated": 51,
+          "wrong_answer": 55
+        }
+      },
+      "mean_layers": 32.0
+    },
+    "static24": {
+      "SciBench": {
+        "correct": 98,
+        "n": 580,
+        "truncated": 71,
+        "statuses": {
+          "wrong_answer": 385,
+          "truncated": 71,
+          "correct": 98,
+          "review_final_answer": 26
+        }
+      },
+      "GPQA-Diamond": {
+        "correct": 39,
+        "n": 198,
+        "truncated": 62,
+        "statuses": {
+          "correct": 39,
+          "wrong_answer": 97,
+          "truncated": 62
+        }
+      },
+      "mean_layers": 24.0
+    }
+  },
+  "science_full_paired": {
+    "dynamic-full": {
+      "SciBench": {
+        "paired": {
+          "count": 580,
+          "arm_a_acc": 0.5017,
+          "arm_b_acc": 0.5172,
+          "diff_b_minus_a": 0.0155,
+          "paired_ci95": [
+            -0.0155,
+            0.0483
+          ],
+          "b_only_wins": 49,
+          "a_only_wins": 40,
+          "mcnemar_exact_p": 0.39657015814551616,
+          "mcnemar_log10_p": -0.40167996950627227
+        },
+        "truncation_cohorts": {
+          "neither_truncates": {
+            "n": 523,
+            "four_gear_correct": 296,
+            "reference_correct": 284
+          },
+          "both_truncate": {
+            "n": 14,
+            "four_gear_correct": 0,
+            "reference_correct": 0
+          },
+          "only_four_gear_truncates": {
+            "n": 19,
+            "four_gear_correct": 0,
+            "reference_correct": 7
+          },
+          "only_reference_truncates": {
+            "n": 24,
+            "four_gear_correct": 4,
+            "reference_correct": 0
+          }
+        },
+        "subjects": {
+          "atkins": {
+            "n": 105,
+            "four_gear_correct": 60,
+            "reference_correct": 60
+          },
+          "calculus": {
+            "n": 42,
+            "four_gear_correct": 25,
+            "reference_correct": 25
+          },
+          "chemmc": {
+            "n": 38,
+            "four_gear_correct": 28,
+            "reference_correct": 28
+          },
+          "class": {
+            "n": 56,
+            "four_gear_correct": 15,
+            "reference_correct": 19
+          },
+          "diff": {
+            "n": 50,
+            "four_gear_correct": 24,
+            "reference_correct": 22
+          },
+          "fund": {
+            "n": 71,
+            "four_gear_correct": 40,
+            "reference_correct": 40
+          },
+          "matter": {
+            "n": 47,
+            "four_gear_correct": 14,
+            "reference_correct": 13
+          },
+          "quan": {
+            "n": 33,
+            "four_gear_correct": 15,
+            "reference_correct": 10
+          },
+          "stat": {
+            "n": 72,
+            "four_gear_correct": 51,
+            "reference_correct": 52
+          },
+          "thermo": {
+            "n": 66,
+            "four_gear_correct": 28,
+            "reference_correct": 22
+          }
+        }
+      },
+      "GPQA-Diamond": {
+        "paired": {
+          "count": 198,
+          "arm_a_acc": 0.4192,
+          "arm_b_acc": 0.5556,
+          "diff_b_minus_a": 0.1364,
+          "paired_ci95": [
+            0.0707,
+            0.202
+          ],
+          "b_only_wins": 37,
+          "a_only_wins": 10,
+          "mcnemar_exact_p": 9.848878492846325e-05,
+          "mcnemar_log10_p": -4.006613220476863
+        },
+        "truncation_cohorts": {
+          "neither_truncates": {
+            "n": 141,
+            "four_gear_correct": 97,
+            "reference_correct": 78
+          },
+          "only_reference_truncates": {
+            "n": 23,
+            "four_gear_correct": 13,
+            "reference_correct": 0
+          },
+          "both_truncate": {
+            "n": 22,
+            "four_gear_correct": 0,
+            "reference_correct": 0
+          },
+          "only_four_gear_truncates": {
+            "n": 12,
+            "four_gear_correct": 0,
+            "reference_correct": 5
+          }
+        },
+        "subjects": {}
+      }
+    },
+    "native32": {
+      "SciBench": {
+        "paired": {
+          "count": 580,
+          "arm_a_acc": 0.5379,
+          "arm_b_acc": 0.5172,
+          "diff_b_minus_a": -0.0207,
+          "paired_ci95": [
+            -0.0552,
+            0.0155
+          ],
+          "b_only_wins": 47,
+          "a_only_wins": 59,
+          "mcnemar_exact_p": 0.28528442186565817,
+          "mcnemar_log10_p": -0.5447219426173611
+        },
+        "truncation_cohorts": {
+          "neither_truncates": {
+            "n": 521,
+            "four_gear_correct": 290,
+            "reference_correct": 307
+          },
+          "only_reference_truncates": {
+            "n": 26,
+            "four_gear_correct": 10,
+            "reference_correct": 0
+          },
+          "both_truncate": {
+            "n": 14,
+            "four_gear_correct": 0,
+            "reference_correct": 0
+          },
+          "only_four_gear_truncates": {
+            "n": 19,
+            "four_gear_correct": 0,
+            "reference_correct": 5
+          }
+        },
+        "subjects": {
+          "atkins": {
+            "n": 105,
+            "four_gear_correct": 60,
+            "reference_correct": 66
+          },
+          "calculus": {
+            "n": 42,
+            "four_gear_correct": 25,
+            "reference_correct": 26
+          },
+          "chemmc": {
+            "n": 38,
+            "four_gear_correct": 28,
+            "reference_correct": 26
+          },
+          "class": {
+            "n": 56,
+            "four_gear_correct": 15,
+            "reference_correct": 15
+          },
+          "diff": {
+            "n": 50,
+            "four_gear_correct": 24,
+            "reference_correct": 22
+          },
+          "fund": {
+            "n": 71,
+            "four_gear_correct": 40,
+            "reference_correct": 40
+          },
+          "matter": {
+            "n": 47,
+            "four_gear_correct": 14,
+            "reference_correct": 19
+          },
+          "quan": {
+            "n": 33,
+            "four_gear_correct": 15,
+            "reference_correct": 13
+          },
+          "stat": {
+            "n": 72,
+            "four_gear_correct": 51,
+            "reference_correct": 52
+          },
+          "thermo": {
+            "n": 66,
+            "four_gear_correct": 28,
+            "reference_correct": 33
+          }
+        }
+      },
+      "GPQA-Diamond": {
+        "paired": {
+          "count": 198,
+          "arm_a_acc": 0.4646,
+          "arm_b_acc": 0.5556,
+          "diff_b_minus_a": 0.0909,
+          "paired_ci95": [
+            0.0202,
+            0.1616
+          ],
+          "b_only_wins": 36,
+          "a_only_wins": 18,
+          "mcnemar_exact_p": 0.019834326728068286,
+          "mcnemar_log10_p": -1.702582536971903
+        },
+        "truncation_cohorts": {
+          "neither_truncates": {
+            "n": 135,
+            "four_gear_correct": 95,
+            "reference_correct": 87
+          },
+          "only_reference_truncates": {
+            "n": 29,
+            "four_gear_correct": 15,
+            "reference_correct": 0
+          },
+          "both_truncate": {
+            "n": 22,
+            "four_gear_correct": 0,
+            "reference_correct": 0
+          },
+          "only_four_gear_truncates": {
+            "n": 12,
+            "four_gear_correct": 0,
+            "reference_correct": 5
+          }
+        },
+        "subjects": {}
+      }
+    }
+  },
+  "canonical": {
+    "four-gear-online": {
+      "math500": {
+        "full": {
+          "correct": 289,
+          "n": 500
+        },
+        "seen_in_v3": {
+          "correct": 228,
+          "n": 338
+        },
+        "nonoverlap": {
+          "correct": 61,
+          "n": 162
+        }
+      },
+      "minerva_math": {
+        "full": {
+          "correct": 2945,
+          "n": 5000
+        },
+        "seen_in_v3": {
+          "correct": 2363,
+          "n": 3376
+        },
+        "nonoverlap": {
+          "correct": 582,
+          "n": 1624
+        }
+      }
+    },
+    "four-gear-full": {
+      "math500": {
+        "full": {
+          "correct": 369,
+          "n": 500
+        },
+        "seen_in_v3": {
+          "correct": 288,
+          "n": 338
+        },
+        "nonoverlap": {
+          "correct": 81,
+          "n": 162
+        }
+      },
+      "minerva_math": {
+        "full": {
+          "correct": 3659,
+          "n": 5000
+        },
+        "seen_in_v3": {
+          "correct": 2817,
+          "n": 3376
+        },
+        "nonoverlap": {
+          "correct": 842,
+          "n": 1624
+        }
+      }
+    },
+    "dynamic-online": {
+      "math500": {
+        "full": {
+          "correct": 281,
+          "n": 500
+        },
+        "seen_in_v3": {
+          "correct": 234,
+          "n": 338
+        },
+        "nonoverlap": {
+          "correct": 47,
+          "n": 162
+        }
+      },
+      "minerva_math": {
+        "full": {
+          "correct": 2762,
+          "n": 5000
+        },
+        "seen_in_v3": {
+          "correct": 2257,
+          "n": 3376
+        },
+        "nonoverlap": {
+          "correct": 505,
+          "n": 1624
+        }
+      }
+    },
+    "dynamic-full": {
+      "math500": {
+        "full": {
+          "correct": 367,
+          "n": 500
+        },
+        "seen_in_v3": {
+          "correct": 288,
+          "n": 338
+        },
+        "nonoverlap": {
+          "correct": 79,
+          "n": 162
+        }
+      },
+      "minerva_math": {
+        "full": {
+          "correct": 3649,
+          "n": 5000
+        },
+        "seen_in_v3": {
+          "correct": 2801,
+          "n": 3376
+        },
+        "nonoverlap": {
+          "correct": 848,
+          "n": 1624
+        }
+      }
+    },
+    "native32": {
+      "math500": {
+        "full": {
+          "correct": 360,
+          "n": 500
+        },
+        "seen_in_v3": {
+          "correct": 277,
+          "n": 338
+        },
+        "nonoverlap": {
+          "correct": 83,
+          "n": 162
+        }
+      },
+      "minerva_math": {
+        "full": {
+          "correct": 3620,
+          "n": 5000
+        },
+        "seen_in_v3": {
+          "correct": 2809,
+          "n": 3376
+        },
+        "nonoverlap": {
+          "correct": 811,
+          "n": 1624
+        }
+      }
+    },
+    "static24": {
+      "math500": {
+        "full": {
+          "correct": 207,
+          "n": 500
+        },
+        "seen_in_v3": {
+          "correct": 173,
+          "n": 338
+        },
+        "nonoverlap": {
+          "correct": 34,
+          "n": 162
+        }
+      },
+      "minerva_math": {
+        "full": {
+          "correct": 2203,
+          "n": 5000
+        },
+        "seen_in_v3": {
+          "correct": 1827,
+          "n": 3376
+        },
+        "nonoverlap": {
+          "correct": 376,
+          "n": 1624
+        }
+      }
+    }
+  },
+  "timing": {
+    "four-gear-online": {
+      "n": 48,
+      "mean_layers": 23.525992509363295,
+      "decode_ms_per_tok": 28.928525101477177,
+      "total_ms_per_tok": 29.190396273041276,
+      "mean_tokens": 140.0625,
+      "mean_decode_steps": 139.0625,
+      "mean_prefill_ms": 65.60685606867385,
+      "mean_decode_ms": 4022.8730219241697,
+      "mean_ms_per_problem": 4088.4798779928437,
+      "p50_ms_per_problem": 3718.865874921903
+    },
+    "four-gear-full": {
+      "n": 48,
+      "mean_layers": 32.0,
+      "decode_ms_per_tok": 37.86311435859737,
+      "total_ms_per_tok": 38.09271153623268,
+      "mean_tokens": 135.375,
+      "mean_decode_steps": 134.375,
+      "mean_prefill_ms": 68.9448322809767,
+      "mean_decode_ms": 5087.855991936522,
+      "mean_ms_per_problem": 5156.800824217498,
+      "p50_ms_per_problem": 4989.246911602095
+    },
+    "dynamic-online": {
+      "n": 48,
+      "mean_layers": 23.320314960629922,
+      "decode_ms_per_tok": 28.893629757716784,
+      "total_ms_per_tok": 29.248742119514823,
+      "mean_tokens": 133.29166666666666,
+      "mean_decode_steps": 132.29166666666666,
+      "mean_prefill_ms": 76.22714831571405,
+      "mean_decode_ms": 3822.386436697949,
+      "mean_ms_per_problem": 3898.6135850136634,
+      "p50_ms_per_problem": 3514.674438163638
+    },
+    "static24": {
+      "n": 48,
+      "mean_layers": 24.0,
+      "decode_ms_per_tok": 29.107804220640084,
+      "total_ms_per_tok": 29.365197437334086,
+      "mean_tokens": 128.5625,
+      "mean_decode_steps": 127.5625,
+      "mean_prefill_ms": 62.198919641862936,
+      "mean_decode_ms": 3713.0642758954004,
+      "mean_ms_per_problem": 3775.2631955372635,
+      "p50_ms_per_problem": 3332.7230429276824
+    },
+    "native32": {
+      "n": 48,
+      "mean_layers": 32.0,
+      "decode_ms_per_tok": 37.619789719892744,
+      "total_ms_per_tok": 37.90763257072265,
+      "mean_tokens": 130.95833333333334,
+      "mean_decode_steps": 129.95833333333334,
+      "mean_prefill_ms": 75.31520972649257,
+      "mean_decode_ms": 4889.005172347727,
+      "mean_ms_per_problem": 4964.32038207422,
+      "p50_ms_per_problem": 4349.287359509617
+    }
+  },
+  "timing_four_gear_minus_binary": {
+    "observed_diff_ms": 189.86629297918034,
+    "extra_decode_tokens_at_binary_rate_ms": 195.633951484541,
+    "decode_rate_difference_at_four_gear_length_ms": 4.852633741679674,
+    "prefill_difference_ms": -10.620292247040197,
+    "same_length_count": 11
+  },
+  "timing_both_correct": {
+    "available": false,
+    "reason": "The timing records omit answers, token IDs, and verdicts; the timed v2 pilot IDs do not occur in the scored 9B panels.",
+    "matched_scored_ids_by_arm": {
+      "four-gear-online": {
+        "evalplus": 0,
+        "science": 0,
+        "math-primary": 0,
+        "math-canonical-extra": 0
+      },
+      "four-gear-full": {
+        "evalplus": 0,
+        "science": 0,
+        "math-primary": 0,
+        "math-canonical-extra": 0
+      },
+      "dynamic-online": {
+        "evalplus": 0,
+        "science": 0,
+        "math-primary": 0,
+        "math-canonical-extra": 0
+      },
+      "dynamic-full": {
+        "evalplus": 0,
+        "science": 0,
+        "math-primary": 0,
+        "math-canonical-extra": 0
+      },
+      "native32": {
+        "evalplus": 0,
+        "science": 0,
+        "math-primary": 0,
+        "math-canonical-extra": 0
+      },
+      "static24": {
+        "evalplus": 0,
+        "science": 0,
+        "math-primary": 0,
+        "math-canonical-extra": 0
+      }
+    }
+  },
+  "v4_native32": {
+    "cap": 512,
+    "native32": {
+      "minerva_math": {
+        "correct": 619,
+        "n": 1624
+      },
+      "olympiadbench": {
+        "correct": 675,
+        "n": 2673
+      },
+      "amc2023": {
+        "correct": 14,
+        "n": 40
+      },
+      "math500": {
+        "correct": 53,
+        "n": 162
+      }
+    },
+    "pooled": {
+      "n": 4337,
+      "correct": 1308
+    }
+  },
+  "source_sha256": {
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/complete.json": "b4eaaa399f5aa62a871ab91237bf5d6f5289fecc492f1097fcb776e370a85434",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/evaluation-plan.json": "887853d9b0f9345fbbcf6dcbc1c51883f1d7fdab8e96091b5bc6a157a5f2f17a",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/complete.json": "9c2f85a842570e34faccd719c21415eb9b3d3cf63843ef28c8800a7d2bfc14a7",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/evaluation-plan.json": "31aa8ed4625b2a7b1b81fe7d9fa231c23f543309a39817f491962182fae933ff",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/complete.json": "d23f6609ec1ed99f24f9acae7661918d44204132c8c50df1b086821a1be7fead",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/evaluation-plan.json": "7c5eea0936b691022ad0e71c327d8a16313ca881da591828273097ee0e8835f8",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/complete.json": "e90bbdfd4c609d5b37b30f2ad0affb132d9772079efa5cacce1cc15f922b2d68",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/evaluation-plan.json": "3ab527d517245857d7f7a04c3290aa2c741d2c74741830af4f339dfc53b1443c",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/complete.json": "ba5419a5246ca48eb76b633dddc15e2a671e7815fcb8fdb449f54c71266b544e",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/evaluation-plan.json": "cb7e1a4e33ace711e0b71167aa4b48592e052256b540cc4a220c1a6dc1d5ab44",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/complete.json": "3329d9b3db002c3c97702c25558f8ea765aa173ca26f20fa4673faf607bf2d0d",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/evaluation-plan.json": "44b41dfbcf9f00864da9033b652f19868d78700cd89dbcad23ed4dc55f5267c1",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/decode/science/summary.json": "81ed3fc5c6ac62630ca826fb527f565ff8debb12e2389ed9970f26a804202d2a",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/decode/science/four-gear-online/audit.jsonl": "86d8324826e2a646574ba1bc7442d40cfe3736524fe43500e0a6d18c94d6dd6e",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/decode/math-canonical-extra/summary.json": "f987e25b1ff85f6341dd60716a6a2f14cf6f84cf22658f34fd3f79015fedc3f4",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/decode/science/summary.json": "cf6e5d09291bc0d927117c1a9496b54df6b156d5b63ba5818e170a4dd54aee90",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/decode/science/four-gear-full/audit.jsonl": "3de453f9fd1a2d4c849c569ba56930e95dc4340e4a5135d213819b77af0e914d",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/decode/math-canonical-extra/summary.json": "03acf2c55636f86f6b2967843cc8ed110c8febd1e1ca5ac1f2d868df9179b02a",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/decode/science/summary.json": "29510455131413ee9eb5dbf17aa3f12316b017174e2395bdd6bc1d00fa26605e",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/decode/science/dynamic-online/audit.jsonl": "0555bdad7a711737b29dfc50087a2e02b242dded535cf99540dbe3ed70923b3e",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/decode/math-canonical-extra/summary.json": "a3ffb71a4e1b995d06aaa4a7176c44bd588d5ae7e5d698642d2bd87b151db485",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/decode/science/summary.json": "d655ab587bfd22014d3e8ed61376e9c3f5f25df677fd8bb427baf821287d6d54",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/decode/science/dynamic-full/audit.jsonl": "1a59fc558676aa763e354a5fb1daff72812b6f69161a7f22f31c054e09761f85",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/decode/math-canonical-extra/summary.json": "11fb892f05971d963d0f01d20b4d1b072dbddf2212811d2e4a17a2af6f1006ff",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/decode/science/summary.json": "4fcffafb5a8eedd90c92d256908fc35a4c55f60afcc48a3b48990e632f5d0b5f",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/decode/science/native32/audit.jsonl": "1681cdcab9fa9382a7b80cb0d7259a4953e4ad7bfaadf34f5ae514d657f4c9a9",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/decode/math-canonical-extra/summary.json": "e4f906fc43d881c13b46aa4b870765e8879e28285eae241ada420ad4d8b7cc53",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/decode/science/summary.json": "1f00f36b541834f1826a004e3276eb39dfcfa9d19e1507f3cf5b3ed6ce77caca",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/decode/science/static24/audit.jsonl": "ccb0c7609d41f0ac39c7bfb23e18f82ded05eb419f58b2b02ab02e527a1b6ae3",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/decode/math-canonical-extra/summary.json": "384f0e9ea8662c02039189030c0efd78a46ada1fad8380d8b717da1035ed5a81",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/panels/science/test-key.jsonl": "4bd45ed66f24e6012f5fa32dcb9878aa4aa108c5da5587440a1e41da2bad6335",
+    "results/qwen35-9b-multiskip-20261210/evaluation/timing-recipe.json": "e5dea40c42d93845c8f323f18662e98032823bb827a3235ab3a5bad9cb337ec6",
+    "/data/zhuoxu/datasets/skipllm-math-cot/registered-v2/pilot-prompts.jsonl": "757bdae3dce62ba7f63abe1ad8d076147ca653ac054beb7d71c1381e4dfa2a8e",
+    "results/qwen35-9b-multiskip-20261210/evaluation/timing-4090-batch1.json": "31bdebe759c57bd3efad1c8c9629008e846b761808edd7d5f58d39462951bcd8",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/panels/evalplus/test-prompts.jsonl": "02e53517099bae88fa391f51a296ca95abf223c7bfc728bd524a764260ac8896",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/panels/science/test-prompts.jsonl": "5aed7c30a7236951e01ef21ddaae2a23e13e9d107c62bbebc5c08921f766e38e",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/panels/math-primary/test-prompts.jsonl": "82aae9160e772a4c16c90e7ac3a183d3ffa26c7198e99628c5833c9b6add8be3",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-online/panels/math-canonical-extra/test-prompts.jsonl": "8bd1679eeb18cf4203c608212c042ef1e1c655d63a544f67c7d10a524a007a62",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/panels/evalplus/test-prompts.jsonl": "02e53517099bae88fa391f51a296ca95abf223c7bfc728bd524a764260ac8896",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/panels/science/test-prompts.jsonl": "5aed7c30a7236951e01ef21ddaae2a23e13e9d107c62bbebc5c08921f766e38e",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/panels/math-primary/test-prompts.jsonl": "82aae9160e772a4c16c90e7ac3a183d3ffa26c7198e99628c5833c9b6add8be3",
+    "results/qwen35-9b-multiskip-20261210/evaluation/arms/four-gear-full/panels/math-canonical-extra/test-prompts.jsonl": "8bd1679eeb18cf4203c608212c042ef1e1c655d63a544f67c7d10a524a007a62",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/panels/evalplus/test-prompts.jsonl": "02e53517099bae88fa391f51a296ca95abf223c7bfc728bd524a764260ac8896",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/panels/science/test-prompts.jsonl": "5aed7c30a7236951e01ef21ddaae2a23e13e9d107c62bbebc5c08921f766e38e",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/panels/math-primary/test-prompts.jsonl": "82aae9160e772a4c16c90e7ac3a183d3ffa26c7198e99628c5833c9b6add8be3",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-online/panels/math-canonical-extra/test-prompts.jsonl": "8bd1679eeb18cf4203c608212c042ef1e1c655d63a544f67c7d10a524a007a62",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/panels/evalplus/test-prompts.jsonl": "02e53517099bae88fa391f51a296ca95abf223c7bfc728bd524a764260ac8896",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/panels/science/test-prompts.jsonl": "5aed7c30a7236951e01ef21ddaae2a23e13e9d107c62bbebc5c08921f766e38e",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/panels/math-primary/test-prompts.jsonl": "82aae9160e772a4c16c90e7ac3a183d3ffa26c7198e99628c5833c9b6add8be3",
+    "results/qwen35-9b-stage2-eval-20261209/arms/dynamic-full/panels/math-canonical-extra/test-prompts.jsonl": "8bd1679eeb18cf4203c608212c042ef1e1c655d63a544f67c7d10a524a007a62",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/panels/evalplus/test-prompts.jsonl": "02e53517099bae88fa391f51a296ca95abf223c7bfc728bd524a764260ac8896",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/panels/science/test-prompts.jsonl": "5aed7c30a7236951e01ef21ddaae2a23e13e9d107c62bbebc5c08921f766e38e",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/panels/math-primary/test-prompts.jsonl": "82aae9160e772a4c16c90e7ac3a183d3ffa26c7198e99628c5833c9b6add8be3",
+    "results/qwen35-9b-stage2-eval-20261209/arms/native32/panels/math-canonical-extra/test-prompts.jsonl": "8bd1679eeb18cf4203c608212c042ef1e1c655d63a544f67c7d10a524a007a62",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/panels/evalplus/test-prompts.jsonl": "02e53517099bae88fa391f51a296ca95abf223c7bfc728bd524a764260ac8896",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/panels/science/test-prompts.jsonl": "5aed7c30a7236951e01ef21ddaae2a23e13e9d107c62bbebc5c08921f766e38e",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/panels/math-primary/test-prompts.jsonl": "82aae9160e772a4c16c90e7ac3a183d3ffa26c7198e99628c5833c9b6add8be3",
+    "results/qwen35-9b-stage2-eval-20261209/arms/static24/panels/math-canonical-extra/test-prompts.jsonl": "8bd1679eeb18cf4203c608212c042ef1e1c655d63a544f67c7d10a524a007a62",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/evaluation-complete.json": "418cf7a1bf8495106a82c4a8565425a3251c7aed38b6875ba25eea94d7a9db8c",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/primary-results-ready.json": "9f49baa019f6e6035c7027c5dd1757344c7c5aa0db10012a2cc26ae0924a699d",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/nonoverlap/minerva_math/summary.json": "8fe45b2561c9e41dd0417d6315c08bdb6d99690eb8c24998e90bf1865199c6b9",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/nonoverlap/minerva_math/native32/audit.jsonl": "0aecd0eade34e0e4843449cc5a45795fa847d4fb6cdf92d245d55ba1cf9b8797",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/nonoverlap/minerva_math/plan.json": "93dbab20aee82b12d03504b34a9496c870e990dd6e9904254815db7d884de723",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/nonoverlap/minerva_math/test-prompts.jsonl": "e366d67e81bc6013ead42d2564a6026fd0c288d8c9310aaa4ecc5380327b5ff6",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/nonoverlap/olympiadbench/summary.json": "256ff062400a9739b8ee1153c4a5d0c7c815a0118d2a485a96f5d32b7759108e",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/nonoverlap/olympiadbench/native32/audit.jsonl": "a6562f11ea964a4e05f189af8395a760ac2d9b322c7a88ac649786e327d7bfd8",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/olympiadbench/plan.json": "4779b34ab6f0d13f4ef535654eab0af7017a4a3a5a60476504b17e365d1da27b",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/olympiadbench/test-prompts.jsonl": "64e11e5733eb39a37b55d27ac9c4e80963d1d9f0d58f6e1771e91467f81c6a01",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/nonoverlap/amc2023/summary.json": "6a71b91ab59222427a2e145683892a729a3cd2b8b51e4d3e951f3b514a1bf744",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/nonoverlap/amc2023/native32/audit.jsonl": "218d511d0a2d9c1b67686da82b58f0d3377794de6094ae4ee467a6ec279c02d3",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/amc2023/plan.json": "68f28cc2cbe4d51d3494bc77ec903c2be4b9551373ee1d366e9b87b4e1f74c9c",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/amc2023/test-prompts.jsonl": "bafe7edf67fb38178c06160ee46cf2957ab1911f4de27c00e2e75e82ef0b0b85",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/nonoverlap/math500/summary.json": "58625582a8faeb7533adf0db51dd00dc74273eb7cc9b6a436ef346a34b0f9500",
+    "results/qwen35-4b-v4-scalemax-20261205/evaluation-dual-track/nonoverlap/math500/native32/audit.jsonl": "91649ad3e8169054467879bf348b68dcae5fd86da95c0e2c7fa4d4b9f306120d",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/nonoverlap/math500/plan.json": "bbe99a332cc2f68b2af52d02d2a71ac8a2992b0dd6e9810bee71bcdace2640bb",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/nonoverlap/math500/test-prompts.jsonl": "85cf643738188d311e83d5c261a0139c02d01fac1a6dc9841f5bf49704ce5bb0",
+    "results/qwen35-4b-v4-scalemax-20261205/panels-v4-final/hendrycks-map.json": "7a0bd219a2c7f68dac02d4cbbd433e261709876cebaab65e350d32d49b134e31",
+    "results/qwen35-4b-v4-post-eval-companion/v4-competition-and-truncation-report.json": "513d9a7a2e627ae97c0f5b00eec68b8e6e66333f10d901851a7ddc7a072ec9b3",
+    "docs/report/evidence/v4-competition.json": "22402d81666cb8c257f11eb41f5b7df16ace8226ff6ea98b56938e2e1c6a255c"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "seed": 3417,
+  "p1": {
+    "code": 64,
+    "zh_math": 64,
+    "en_math": 64,
+    "science": 64
+  },
+  "p1_rule": "Unlabeled full-depth greedy generations, equal token weight per domain, sequential conditional weighted quantiles at fixed joint quotas 0.48, 0.30 and 0.12. Report realized depth. Original math-only lock retained separately.",
+  "p4_candidates": {
+    "zh_math": 5000,
+    "science_mcq": 2913
+  },
+  "p4_additive_target": {
+    "science_mcq": 1949,
+    "zh_math": 2598
+  },
+  "merged": false,
+  "protected": [
+    "AMC-2023",
+    "MATH-500",
+    "Minerva Math (MATH test)",
+    "OlympiadBench (text only)",
+    "registered-v1/pilot",
+    "registered-v2/pilot",
+    "registered-v2/test",
+    "sft-subval-300",
+    "sub-val-gsm8k-134",
+    "AIME-2024",
+    "AIME-2025",
+    "GPQA-Diamond",
+    "SciBench",
+    "original 9B train and subval",
+    "EvalPlus",
+    "public publisher question fingerprints",
+    "quarantine"
+  ],
+  "policy": "public-math-template-aware-v2",
+  "source_sha256": {
+    "train-sft-top2.jsonl": "9d6f92226c9b6ae07ee341704e41621bcb0c461c3417b43eb74f78a1b2382c4b",
+    "subval-300.jsonl": "f20e472c529b78f7a8d34397386594c4007acde7ce71f80be61131f9aac95e55",
+    "webinstruct": "e55a8e985e18e378e4cee9059442e94ed3e8d0f6280c4b3c6e0b2231982fc975",
+    "quarantine": {
+      "/data/zhuoxu/hipfire/skipllm/results/qwen35-4b-onpolicy-rollout/missing-for-27b/quarantined-consensus-wrong.jsonl": {
+        "questions": 234,
+        "sha256": "a719556c9dbd2180a46383dc818435fce23d42be05ba7e3e6f3eba0097933557"
+      },
+      "/data/zhuoxu/hipfire/skipllm/tmp/mathqa-reference-conflicts-31/preliminary.jsonl": {
+        "questions": 31,
+        "sha256": "d6c81150a8537a6653b1a0f70f14d71d80cc125c02f97cb724cca068178e1077"
+      }
+    },
+    "public_fingerprint_source": "bf7b848f2badbdcb138d6fbc1f246a1902337ce4c00cc079e4f35baf8ed10764",
+    "code_registry": "59d7c71801b452c439a9ca394192ff457379f57ac27c0dada329f5575bf0fcd3",
+    "kodcode": "4f572ead849ffed59012afa9a4aabf67add1538792bf49a268c486a75de68724",
+    "ape_original_train": "09f4fb7a2f86b1eb28750f7c61dbdac739aa21b07550278dae3fa087a687ca5b"
+  },
+  "exclusions": {
+    "training_and_holdouts/anchored_8gram_sim60": 58,
+    "within_new/canonical_exact": 21,
+    "training_and_holdouts/template_stripped_13gram": 325,
+    "within_new/exact_stem": 111,
+    "within_new/template_stripped_13gram": 1080,
+    "within_new/anchored_8gram_sim60": 406,
+    "public/anchored_8gram_sim60": 3,
+    "public/template_stripped_13gram": 18,
+    "science/anchored_8gram_sim60": 5,
+    "science/template_stripped_13gram": 6,
+    "training_and_holdouts/exact_stem": 8
+  },
+  "sha256": {
+    "mcq-candidates.jsonl": "bf29b7eef3116f2ea0f37bb3e66b5b805418fb61c7619d481449f7c5879f6bf4",
+    "zh-candidates.jsonl": "95671d9c8ac299b748ae171ce6a2b22c04f9163c403f8c950c7f08b89ae9943b",
+    "p1-prompts.jsonl": "74680859ae4f4dd16e0288e5e831d3d632ff3e4185f70f81ff5e85442880faa7",
+    "chinese.py": "3689146ac15478df24984d0678241d2b439ea4ae92945c795499281104cd2a41",
+    "prepare.py": "1239637a3f776a9de20d1bc619f1d6bfc5b397a6b48a643453410a315cf61fd1"
+  }
+}

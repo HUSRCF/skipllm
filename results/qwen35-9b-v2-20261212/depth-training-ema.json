@@ -1,0 +1,92 @@
+{
+  "run": "DiamondHill:/media/P4501/skipllm-runs/qwen35-9b-v2-20261212/registered-optimized/dynamic/curve.jsonl",
+  "source_sha256": "798bdb92e1e45a883e157eb0f3d83fb900b6e50d13f32116835daa5fe8fc2d6c",
+  "source_bytes": 301501,
+  "terminal": {
+    "step": 3916,
+    "total_steps": 3916,
+    "wall_sec": 65113.05,
+    "lr": 1.5e-06,
+    "group_lrs": [
+      1.5e-06,
+      1.5e-06,
+      3.5000000000000004e-06,
+      3.5000000000000004e-06
+    ],
+    "grad_norm": 0.8779,
+    "math_supervised_tokens": 50882250,
+    "fineweb_supervised_tokens": 64159744,
+    "memory_gib": 54.53,
+    "fineweb_4096_ce": 1.80737,
+    "math_deep_ce": 0.15408,
+    "route_loss": 0.1512,
+    "online_mask_probability": 0.9,
+    "route_ema": {
+      "updates": {
+        "oracle": 62656,
+        "router": 62656
+      },
+      "boundaries": {
+        "oracle": [
+          0.0022004414349794388,
+          0.005987150128930807,
+          0.01569550111889839
+        ],
+        "router": [
+          3.0142970085144043,
+          2.997194766998291,
+          1.3714321851730347
+        ]
+      }
+    },
+    "math_inter_ce": 0.17163,
+    "math_short_ce": 0.27213,
+    "math_short_kl": 0.12282,
+    "math_inter_kl_tokens": 9818,
+    "math_inter_kl": 0.01355
+  },
+  "official_lock": {
+    "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-v2-20261212/evaluation-v2/checkpoint/final.pt",
+    "checkpoint_sha256": "73adf1e72f5e5afa028b18abe8c51053fa6ac8f3770cc9f18d5695be3bae7387",
+    "checkpoint_step": 3916,
+    "thresholds": [
+      2.921875,
+      2.765625,
+      1.15625
+    ],
+    "subval_sha256": "f20e472c529b78f7a8d34397386594c4007acde7ce71f80be61131f9aac95e55",
+    "subval_tokenized_sha256": "ebd394a93b31d0d5c0d98969095ed14bd1d04b1fb03590868d03838b3bb7823b",
+    "subval_report_sha256": "4df57b421786c48236be3d8e32ce7a04956033bd621af42a74cd7761af524ad9",
+    "target_exceedances": [
+      0.48,
+      0.3,
+      0.12
+    ],
+    "subval_exceedances": [
+      0.48048624440179144,
+      0.3002772446150565,
+      0.1198549797398166
+    ],
+    "subval_mean_decode_layers": 23.602473875026657,
+    "executor": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-v2-20261212/ops-probes/code-formal/qwen_native_multiskip.py",
+    "executor_sha256": "394a141f75a30726937f050e2af64a52f8b644f453247ec5e2616d4783890285"
+  },
+  "note": "Diagnostic only. The training EMA smooths microbatch conditional quantiles and includes exploration noise on router-selected batches. No additional decoding or change to the original deployment thresholds.",
+  "last_100_recorded_router_bounds": [
+    {
+      "min": 2.860753059387207,
+      "max": 3.3619179725646973,
+      "mean": 3.0951007556915284
+    },
+    {
+      "min": 2.9227218627929688,
+      "max": 3.1751058101654053,
+      "mean": 3.046897015571594
+    },
+    {
+      "min": 1.357480764389038,
+      "max": 1.5925788879394531,
+      "mean": 1.4852683186531066
+    }
+  ]
+}

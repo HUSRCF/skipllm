@@ -22,6 +22,8 @@ NINE = "results/qwen35-9b-stage2-eval-20261209"
 SEAM = "results/qwen35-9b-seam-pair-20261207"
 PAIR = "results/qwen35-9b-stage2-pair-20261208"
 DATA = "results/qwen35-9b-sft-ready-code-final-20261208"
+MULTI_9B = "results/qwen35-9b-multiskip-20261210"
+NINE_V2 = "results/qwen35-9b-v2-20261212"
 
 SOURCES = {
     "web250m-fineweb": f"{WEB}/fineweb-heldout.json",
@@ -109,6 +111,33 @@ PUBLISHED_9B = {
     "cap1024-followup": "results/qwen35-math-cap1024-20261210/complete.json",
     "v4-native32-cap1024": "results/qwen35-4b-native32-cap1024-20261210/complete.json",
     "cap1024-paired-seven-arms": "results/qwen35-math-cap1024-20261210/paired-seven-arms.json",
+    "9b-multigear-complete": f"{MULTI_9B}/complete.json",
+    "9b-multigear-parity": f"{MULTI_9B}/cache-parity.json",
+    "9b-multigear-design": f"{MULTI_9B}/four-gear/design.json",
+    "9b-multigear-done": f"{MULTI_9B}/four-gear/done.json",
+    "9b-multigear-lock": f"{MULTI_9B}/evaluation/locked-tau-star-9b-four-gear.json",
+    "9b-multigear-timing": f"{MULTI_9B}/evaluation/timing-4090-batch1.json",
+    "multigear-public-supplement": f"{NINE_V2}/supplement-summary.json",
+    "9b-frontier-timings": f"{NINE_V2}/timing/timings.json",
+    "9b-v2-preflight-smoke": f"{NINE_V2}/preflight/paired-smoke-summary.json",
+    "9b-v2-gsm1k-seal": f"{NINE_V2}/gsm1k/plan.json",
+    "9b-v2-design": f"{NINE_V2}/evaluation-v2/checkpoint/design.json",
+    "9b-v2-done": f"{NINE_V2}/evaluation-v2/checkpoint/done.json",
+    "9b-v2-data-manifest": f"{NINE_V2}/evaluation-v2/checkpoint/sft-data-manifest.json",
+    "9b-v2-native32-done": f"{NINE_V2}/evaluation-v2-controls/checkpoints/native32/done.json",
+    "9b-v2-native32-primary": f"{NINE_V2}/evaluation-v2-controls/native32-primary-complete.json",
+    "9b-v2-depth-comparison": f"{NINE_V2}/depth-comparison.json",
+    "9b-v2-depth-paired-4337": f"{NINE_V2}/depth-observed-paired-4337.json",
+    "9b-v2-training-ema": f"{NINE_V2}/depth-training-ema.json",
+    "9b-v2-gpqa-diagnosis": f"{NINE_V2}/gpqa-diagnosis/summary.json",
+    "9b-v2-gpqa-cap1024-letter": f"{NINE_V2}/gpqa-diagnosis/cap-format-20261214/summary.json",
+    "9b-v2-recipe-audit-paired": f"{NINE_V2}/recipe-audit-20261214/paired.json",
+    "9b-v2-middle-quota-paired": f"{NINE_V2}/ablation-20261214/middle-quota/paired.json",
+    "9b-v2-bell-quota-paired": f"{NINE_V2}/ablation-20261214/bell-quota/paired.json",
+    "9b-v2-epoch1-online-paired": f"{NINE_V2}/ablation-20261214/epoch-one/four-gear-online-paired.json",
+    "9b-v2-epoch1-full-paired": f"{NINE_V2}/ablation-20261214/epoch-one/four-gear-full-paired.json",
+    "9b-v2-p1-p4-plan": f"{NINE_V2}/ablation-20261214/development/plan.json",
+    "9b-v2-p4-screened-manifest": f"{NINE_V2}/ablation-20261214/development/p4-rocm-20261215/screened-manifest.json",
 }
 
 PANELS = {"evalplus": 542, "science": 778, "math-primary": 4337, "math-canonical-extra": 3376}
@@ -198,6 +227,17 @@ def refresh(remote_status):
             p = f"{NINE}/arms/{arm}/decode/{panel}/summary.json"
             if (ROOT / p).is_file():
                 sources[f"9b-{arm}-{panel}"] = p
+        for mode in ("online", "full"):
+            arm = f"four-gear-{mode}"
+            p1 = f"{MULTI_9B}/evaluation/arms/{arm}/decode/{panel}/summary.json"
+            if (ROOT / p1).is_file():
+                sources[f"9b-multigear-{mode}-{panel}"] = p1
+            p2 = f"{NINE_V2}/evaluation-v2/arms/{arm}/decode/{panel}/summary.json"
+            if (ROOT / p2).is_file():
+                sources[f"9b-v2-{mode}-{panel}"] = p2
+            p2_pair = f"{NINE_V2}/evaluation-v2/arms/{arm}/decode/{panel}/paired-vs-v1.json"
+            if (ROOT / p2_pair).is_file():
+                sources[f"9b-v2-{mode}-paired-{panel}"] = p2_pair
     missing = [path for path in sources.values() if not (ROOT / path).is_file()]
     if missing:
         raise FileNotFoundError("\n".join(missing))

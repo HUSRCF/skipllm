@@ -1,0 +1,131 @@
+{
+  "schedule": {
+    "source": "/data/zhuoxu/datasets/skipllm-math-cot/registered-v2/pilot-prompts.jsonl",
+    "source_sha256": "757bdae3dce62ba7f63abe1ad8d076147ca653ac054beb7d71c1381e4dfa2a8e",
+    "question_ids": [
+      "math:train:algebra:66",
+      "mathqa:dev:3439",
+      "mathqa:dev:55",
+      "mathqa:dev:988",
+      "mathqa:dev:1754",
+      "mathqa:dev:1150",
+      "math:train:algebra:25348",
+      "mathqa:dev:1267",
+      "math:train:algebra:1484",
+      "math:train:algebra:1565",
+      "mathqa:dev:452",
+      "math:train:algebra:1881",
+      "mathqa:dev:927",
+      "mathqa:dev:3161",
+      "mathqa:dev:461",
+      "math:train:algebra:420",
+      "mathqa:dev:3347",
+      "mathqa:dev:4199",
+      "math:train:algebra:191",
+      "math:train:algebra:553",
+      "mathqa:dev:2292",
+      "math:train:algebra:891",
+      "math:train:geometry:225",
+      "mathqa:dev:887",
+      "math:train:geometry:522",
+      "mathqa:dev:4110",
+      "math:train:algebra:1056",
+      "math:train:algebra:228",
+      "mathqa:dev:1524",
+      "mathqa:dev:372",
+      "math:train:algebra:2569",
+      "math:train:geometry:834",
+      "mathqa:dev:4147",
+      "math:train:algebra:806",
+      "mathqa:dev:3494",
+      "mathqa:dev:611",
+      "math:train:algebra:2350",
+      "math:train:algebra:53",
+      "mathqa:dev:99",
+      "math:train:geometry:427",
+      "math:train:algebra:1276",
+      "math:train:algebra:690",
+      "math:train:geometry:1095",
+      "mathqa:dev:3053",
+      "math:train:algebra:2172",
+      "math:train:geometry:52",
+      "mathqa:dev:3352",
+      "mathqa:dev:3857"
+    ],
+    "seed": 719,
+    "num_prompts": 48,
+    "max_new_tokens": 512,
+    "timing_block_size": 8,
+    "device_model": "RTX 4090",
+    "batch_size": 1,
+    "arms": [
+      "static24",
+      "dynamic-online",
+      "dynamic-full",
+      "native32"
+    ],
+    "evaluator": "qwen_native_skip_eval.py timing"
+  },
+  "model": "/data/zhuoxu/hipfire/skipllm/models/Qwen3.5-9B",
+  "arms": {
+    "four-gear-online": {
+      "mode": "four-gear-online",
+      "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-multiskip-20261210/four-gear/final.pt",
+      "checkpoint_sha256": "288340a0e3cd8507286e0e17d6c6a81c9ce1be8b4b4e26d34435876e96dc296c",
+      "checkpoint_step": 1958,
+      "checkpoint_revision": {
+        "checkpoint_bytes": 17924485541,
+        "checkpoint_mtime_ns": 1797012296157492652
+      },
+      "thresholds": [
+        3.5625,
+        3.265625,
+        1.7265625
+      ]
+    },
+    "four-gear-full": {
+      "mode": "four-gear-full",
+      "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-multiskip-20261210/four-gear/final.pt",
+      "checkpoint_sha256": "288340a0e3cd8507286e0e17d6c6a81c9ce1be8b4b4e26d34435876e96dc296c",
+      "checkpoint_step": 1958,
+      "checkpoint_revision": {
+        "checkpoint_bytes": 17924485541,
+        "checkpoint_mtime_ns": 1797012296157492652
+      },
+      "thresholds": null
+    },
+    "dynamic-online": {
+      "mode": "dynamic-online",
+      "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-stage2-eval-20261209/checkpoints/dynamic/final.pt",
+      "checkpoint_sha256": "43f4fe5ab791d300ada05e758bd4d5271c9cb8bba9e2106e4644ce761bbf47eb",
+      "threshold": 2.46875,
+      "checkpoint_revision": {
+        "checkpoint_bytes": 17924476957,
+        "checkpoint_mtime_ns": 1796837495223282035
+      }
+    },
+    "static24": {
+      "mode": "static24",
+      "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-stage2-eval-20261209/checkpoints/static24/final.pt",
+      "checkpoint_sha256": "f14e8fd1a49e8eb4ab8abab78bf8911294f2cd41045e2e99ce0bd815e82ac7a9",
+      "checkpoint_revision": {
+        "checkpoint_bytes": 14447889365,
+        "checkpoint_mtime_ns": 1796816631990538127
+      }
+    },
+    "native32": {
+      "mode": "native32",
+      "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-stage2-eval-20261209/checkpoints/native32/final.pt",
+      "checkpoint_sha256": "a9a3959e040362277c0c6da51d15f808d6158d750aff56cf4dee6ffe5c1a46b2",
+      "checkpoint_revision": {
+        "checkpoint_bytes": 17907691429,
+        "checkpoint_mtime_ns": 1796863353227722558
+      }
+    }
+  },
+  "executor": {
+    "path": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-multiskip-20261210/code/qwen_native_multiskip.py",
+    "sha256": "9c6f1089893905f27aec6486d2d45ac00ac786513c875149097d31d7ef22b52d"
+  },
+  "evaluator_sha256": "9913b5b09f453eb76c62e96ab9927085024f2b94aeaddd3ab606b9cbfa7320ce"
+}

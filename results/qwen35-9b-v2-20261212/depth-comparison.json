@@ -1,0 +1,665 @@
+{
+  "method": "Post-hoc expected v1 accuracy under random per-request choice between stored policies. Each slice matches v2 aggregate layer executions per decode step, allowing different lengths. A fixed threshold or equal latency would require separate measurement.",
+  "bootstrap": "10000 paired question resamples, seed 3417, percentile intervals for expected differences.",
+  "subset": "Both observed online answers differ by at most 0.5 layers per token. Selection depends on generated answers.",
+  "pending": [],
+  "groups": {
+    "evalplus": {
+      "registry": {
+        "questions": 542,
+        "cap": 1024,
+        "shards": 8,
+        "registry_sha256": "9abb1cc0d43b7b6b1c8aab8ba09eb18944aa417cd064b432ea21330dfdc8c9c4"
+      },
+      "audit_sha256": {
+        "v1_online": "316699b5db41901a9981ed7c821337966252cb7ce41f1ff6c46242d73b6d8be7",
+        "v2_online": "7548baa3f6cd6884ffbe60e91cf0c323d6d68065a26be8d56e6cd82e6712c8f6",
+        "v1_full": "45695b6d25f5ee10628e0610b370dc642d24a9bd187c18a792cc30a6037e938f",
+        "v2_full": "06f8a17ed85f8f0e8a635d670289c9f26478dc5e149675b1f6ad4244ad1728e5"
+      },
+      "full_ready": true,
+      "slices": {
+        "all": {
+          "questions": 542,
+          "observed": {
+            "v1_online": {
+              "correct": 355,
+              "mean_layers": 24.439708870298475,
+              "steps_per_question": 193.4188191881919,
+              "layers_per_question": 4727.09963099631
+            },
+            "v2_online": {
+              "correct": 368,
+              "mean_layers": 25.963040187369685,
+              "steps_per_question": 193.78782287822878,
+              "layers_per_question": 5031.321033210332
+            },
+            "v1_full": {
+              "correct": 384,
+              "mean_layers": 32.0,
+              "steps_per_question": 191.84870848708488,
+              "layers_per_question": 6139.158671586716
+            },
+            "v2_full": {
+              "correct": 382,
+              "mean_layers": 32.0,
+              "steps_per_question": 193.64022140221402,
+              "layers_per_question": 6196.487084870849
+            }
+          },
+          "within_half_layer": {
+            "questions": 114,
+            "v1_correct": 91,
+            "v2_correct": 90
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_full",
+            "probability_high": 0.2028056855687063,
+            "expected_correct": 360.88136488149246,
+            "v2_net_questions": 7.118635118507541,
+            "v2_delta_pp": 1.313401313377775,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -1.909784111579015,
+              4.501569705767451
+            ]
+          }
+        },
+        "humanevalplus": {
+          "questions": 164,
+          "observed": {
+            "v1_online": {
+              "correct": 116,
+              "mean_layers": 23.96993195125811,
+              "steps_per_question": 231.1829268292683,
+              "layers_per_question": 5541.4390243902435
+            },
+            "v2_online": {
+              "correct": 116,
+              "mean_layers": 25.611937252901416,
+              "steps_per_question": 239.0548780487805,
+              "layers_per_question": 6122.658536585366
+            },
+            "v1_full": {
+              "correct": 130,
+              "mean_layers": 32.0,
+              "steps_per_question": 231.390243902439,
+              "layers_per_question": 7404.487804878048
+            },
+            "v2_full": {
+              "correct": 123,
+              "mean_layers": 32.0,
+              "steps_per_question": 232.22560975609755,
+              "layers_per_question": 7431.219512195122
+            }
+          },
+          "within_half_layer": {
+            "questions": 26,
+            "v1_correct": 21,
+            "v2_correct": 19
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_full",
+            "probability_high": 0.20433634317240998,
+            "expected_correct": 118.86070880441373,
+            "v2_net_questions": -2.8607088044137328,
+            "v2_delta_pp": -1.744334636837642,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -7.809161778535052,
+              4.202679653835808
+            ]
+          }
+        },
+        "mbppplus": {
+          "questions": 378,
+          "observed": {
+            "v1_online": {
+              "correct": 239,
+              "mean_layers": 24.70586828852792,
+              "steps_per_question": 177.03439153439155,
+              "layers_per_question": 4373.78835978836
+            },
+            "v2_online": {
+              "correct": 252,
+              "mean_layers": 26.172145591541593,
+              "steps_per_question": 174.14814814814815,
+              "layers_per_question": 4557.830687830688
+            },
+            "v1_full": {
+              "correct": 254,
+              "mean_layers": 32.0,
+              "steps_per_question": 174.6931216931217,
+              "layers_per_question": 5590.179894179894
+            },
+            "v2_full": {
+              "correct": 259,
+              "mean_layers": 32.0,
+              "steps_per_question": 176.8994708994709,
+              "layers_per_question": 5660.783068783069
+            }
+          },
+          "within_half_layer": {
+            "questions": 88,
+            "v1_correct": 70,
+            "v2_correct": 71
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_full",
+            "probability_high": 0.20316826714833097,
+            "expected_correct": 242.04752400722495,
+            "v2_net_questions": 9.95247599277505,
+            "v2_delta_pp": 2.632930156818796,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -1.112221909246823,
+              6.3906280118688334
+            ]
+          }
+        }
+      }
+    },
+    "science": {
+      "registry": {
+        "questions": 778,
+        "cap": 512,
+        "shards": 8,
+        "registry_sha256": "5b14b0388ea54c1470431f19236cf72f4eb657f8ff912996117b4023894bdcb9"
+      },
+      "audit_sha256": {
+        "v1_online": "86d8324826e2a646574ba1bc7442d40cfe3736524fe43500e0a6d18c94d6dd6e",
+        "v2_online": "00012d0a5855cbc3783fa047af546bd494c6456c0b03d330b5bac4dcfae55f76",
+        "v1_full": "3de453f9fd1a2d4c849c569ba56930e95dc4340e4a5135d213819b77af0e914d",
+        "v2_full": "9bfa12fce5e5d1fb03a7921abe39ddc9da2572cae4e588843818ae6c60c47e30"
+      },
+      "full_ready": true,
+      "slices": {
+        "all": {
+          "questions": 778,
+          "observed": {
+            "v1_online": {
+              "correct": 292,
+              "mean_layers": 24.548575809451624,
+              "steps_per_question": 295.0758354755784,
+              "layers_per_question": 7243.691516709511
+            },
+            "v2_online": {
+              "correct": 314,
+              "mean_layers": 26.37868452892388,
+              "steps_per_question": 293.2082262210797,
+              "layers_per_question": 7734.447300771209
+            },
+            "v1_full": {
+              "correct": 410,
+              "mean_layers": 32.0,
+              "steps_per_question": 287.45244215938305,
+              "layers_per_question": 9198.478149100258
+            },
+            "v2_full": {
+              "correct": 370,
+              "mean_layers": 32.0,
+              "steps_per_question": 300.09897172236504,
+              "layers_per_question": 9603.167095115681
+            }
+          },
+          "within_half_layer": {
+            "questions": 93,
+            "v1_correct": 51,
+            "v2_correct": 53
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_full",
+            "probability_high": 0.2504872389195413,
+            "expected_correct": 321.5574941925059,
+            "v2_net_questions": -7.557494192505885,
+            "v2_delta_pp": -0.9714002818130958,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -3.968186129210492,
+              2.072139257961344
+            ]
+          }
+        },
+        "GPQA-Diamond": {
+          "questions": 198,
+          "observed": {
+            "v1_online": {
+              "correct": 70,
+              "mean_layers": 25.574367277375373,
+              "steps_per_question": 296.33838383838383,
+              "layers_per_question": 7578.666666666667
+            },
+            "v2_online": {
+              "correct": 71,
+              "mean_layers": 27.954078507551497,
+              "steps_per_question": 288.59090909090907,
+              "layers_per_question": 8067.292929292929
+            },
+            "v1_full": {
+              "correct": 110,
+              "mean_layers": 32.0,
+              "steps_per_question": 276.3939393939394,
+              "layers_per_question": 8844.60606060606
+            },
+            "v2_full": {
+              "correct": 76,
+              "mean_layers": 32.0,
+              "steps_per_question": 308.23737373737373,
+              "layers_per_question": 9863.59595959596
+            }
+          },
+          "within_half_layer": {
+            "questions": 10,
+            "v1_correct": 2,
+            "v2_correct": 3
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_full",
+            "probability_high": 0.38673549276801744,
+            "expected_correct": 85.4694197107207,
+            "v2_net_questions": -14.4694197107207,
+            "v2_delta_pp": -7.307787732687221,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -13.081148956714166,
+              -1.4619491780771707
+            ]
+          }
+        },
+        "SciBench": {
+          "questions": 580,
+          "observed": {
+            "v1_online": {
+              "correct": 222,
+              "mean_layers": 24.196379041979238,
+              "steps_per_question": 294.6448275862069,
+              "layers_per_question": 7129.337931034483
+            },
+            "v2_online": {
+              "correct": 243,
+              "mean_layers": 25.85217721889165,
+              "steps_per_question": 294.7844827586207,
+              "layers_per_question": 7620.820689655173
+            },
+            "v1_full": {
+              "correct": 300,
+              "mean_layers": 32.0,
+              "steps_per_question": 291.22758620689655,
+              "layers_per_question": 9319.28275862069
+            },
+            "v2_full": {
+              "correct": 294,
+              "mean_layers": 32.0,
+              "steps_per_question": 297.32068965517243,
+              "layers_per_question": 9514.262068965518
+            }
+          },
+          "within_half_layer": {
+            "questions": 83,
+            "v1_correct": 49,
+            "v2_correct": 50
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_full",
+            "probability_high": 0.21413990570664312,
+            "expected_correct": 238.70291264511818,
+            "v2_net_questions": 4.297087354881825,
+            "v2_delta_pp": 0.7408771301520387,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -2.778061981356623,
+              4.327920253908131
+            ]
+          }
+        }
+      }
+    },
+    "math-primary": {
+      "registry": {
+        "questions": 4337,
+        "cap": 512,
+        "shards": 24,
+        "registry_sha256": "1bf3ba466b07c244e19912689003de9602ba86b21249146343b89806e5758fa1"
+      },
+      "audit_sha256": {
+        "v1_online": "3f72cdeb8aa410cbbe98ec330ddb9d1bff562ce55a8fce8746e07d66530d4ff1",
+        "v2_online": "bedae2a120c9a4920269cc73a19a592dda57e4629db2ec8f885db22b80654e39",
+        "v1_full": "aa823835f1e5331b6c53b6142bff58cd57a90345b25c0be08334b577017f0bf1",
+        "v2_full": "9d958bb97f5f9b61ec3abc03d44a58eebb99cdc3d14b95bfa15f671e13c8c3e2"
+      },
+      "full_ready": true,
+      "slices": {
+        "all": {
+          "questions": 4337,
+          "observed": {
+            "v1_online": {
+              "correct": 1232,
+              "mean_layers": 23.847814993571415,
+              "steps_per_question": 323.52040581046805,
+              "layers_per_question": 7715.254784413189
+            },
+            "v2_online": {
+              "correct": 1409,
+              "mean_layers": 25.650893721784453,
+              "steps_per_question": 326.67097071708554,
+              "layers_per_question": 8379.402351856123
+            },
+            "v1_full": {
+              "correct": 1837,
+              "mean_layers": 32.0,
+              "steps_per_question": 319.7389900853124,
+              "layers_per_question": 10231.647682729998
+            },
+            "v2_full": {
+              "correct": 1783,
+              "mean_layers": 32.0,
+              "steps_per_question": 322.0412727691953,
+              "layers_per_question": 10305.32072861425
+            },
+            "v1_22.5": {
+              "correct": 874,
+              "mean_layers": 22.524911049565844,
+              "steps_per_question": 327.5199446622089,
+              "layers_per_question": 7377.3576204749825
+            },
+            "v1_25.2": {
+              "correct": 1555,
+              "mean_layers": 25.715834022058196,
+              "steps_per_question": 323.62462531703943,
+              "layers_per_question": 8322.277150103759
+            },
+            "v1_27.0": {
+              "correct": 1690,
+              "mean_layers": 27.60190169130304,
+              "steps_per_question": 320.67373760664054,
+              "layers_per_question": 8851.204980401199
+            }
+          },
+          "within_half_layer": {
+            "questions": 879,
+            "v1_correct": 428,
+            "v2_correct": 491
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_25.2",
+            "probability_high": 0.9652249298395023,
+            "expected_correct": 1543.7676523381592,
+            "v2_net_questions": -134.76765233815922,
+            "v2_delta_pp": -3.107393413376971,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -4.422946316661281,
+              -1.8102179049691485
+            ]
+          }
+        },
+        "amc2023": {
+          "questions": 40,
+          "observed": {
+            "v1_online": {
+              "correct": 11,
+              "mean_layers": 23.82179575051405,
+              "steps_per_question": 364.75,
+              "layers_per_question": 8689.0
+            },
+            "v2_online": {
+              "correct": 13,
+              "mean_layers": 25.417879713129306,
+              "steps_per_question": 352.075,
+              "layers_per_question": 8949.0
+            },
+            "v1_full": {
+              "correct": 19,
+              "mean_layers": 32.0,
+              "steps_per_question": 362.4,
+              "layers_per_question": 11596.8
+            },
+            "v2_full": {
+              "correct": 21,
+              "mean_layers": 32.0,
+              "steps_per_question": 354.475,
+              "layers_per_question": 11343.2
+            },
+            "v1_22.5": {
+              "correct": 7,
+              "mean_layers": 22.388809669314863,
+              "steps_per_question": 368.175,
+              "layers_per_question": 8243.0
+            },
+            "v1_25.2": {
+              "correct": 15,
+              "mean_layers": 25.595912940023794,
+              "steps_per_question": 357.225,
+              "layers_per_question": 9143.5
+            },
+            "v1_27.0": {
+              "correct": 16,
+              "mean_layers": 27.353612687128308,
+              "steps_per_question": 365.725,
+              "layers_per_question": 10003.9
+            }
+          },
+          "within_half_layer": {
+            "questions": 8,
+            "v1_correct": 5,
+            "v2_correct": 5
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_25.2",
+            "probability_high": 0.9015160749133598,
+            "expected_correct": 14.60606429965344,
+            "v2_net_questions": -1.6060642996534398,
+            "v2_delta_pp": -4.015160749133599,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -17.37265293779928,
+              10.0
+            ]
+          }
+        },
+        "minerva_math": {
+          "questions": 1624,
+          "observed": {
+            "v1_online": {
+              "correct": 582,
+              "mean_layers": 23.731808796009414,
+              "steps_per_question": 299.1028325123153,
+              "layers_per_question": 7098.251231527093
+            },
+            "v2_online": {
+              "correct": 670,
+              "mean_layers": 25.120362223808495,
+              "steps_per_question": 296.74384236453204,
+              "layers_per_question": 7454.312807881774
+            },
+            "v1_full": {
+              "correct": 842,
+              "mean_layers": 32.0,
+              "steps_per_question": 296.33128078817737,
+              "layers_per_question": 9482.600985221676
+            },
+            "v2_full": {
+              "correct": 803,
+              "mean_layers": 32.0,
+              "steps_per_question": 289.5665024630542,
+              "layers_per_question": 9266.128078817734
+            },
+            "v1_22.5": {
+              "correct": 432,
+              "mean_layers": 22.498966654091557,
+              "steps_per_question": 300.33004926108373,
+              "layers_per_question": 6757.115763546798
+            },
+            "v1_25.2": {
+              "correct": 709,
+              "mean_layers": 25.457378287044104,
+              "steps_per_question": 298.4642857142857,
+              "layers_per_question": 7598.1182266009855
+            },
+            "v1_27.0": {
+              "correct": 771,
+              "mean_layers": 27.302725498208794,
+              "steps_per_question": 296.8454433497537,
+              "layers_per_question": 8104.689655172414
+            }
+          },
+          "within_half_layer": {
+            "questions": 447,
+            "v1_correct": 225,
+            "v2_correct": 266
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_25.2",
+            "probability_high": 0.8050285093534817,
+            "expected_correct": 684.2386206878922,
+            "v2_net_questions": -14.238620687892194,
+            "v2_delta_pp": -0.8767623576288297,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -2.9852187782674156,
+              1.3004231400628878
+            ]
+          }
+        },
+        "olympiadbench": {
+          "questions": 2673,
+          "observed": {
+            "v1_online": {
+              "correct": 639,
+              "mean_layers": 23.910653263548504,
+              "steps_per_question": 337.7384960718294,
+              "layers_per_question": 8075.548073325851
+            },
+            "v2_online": {
+              "correct": 726,
+              "mean_layers": 25.93212471640799,
+              "steps_per_question": 344.4732510288066,
+              "layers_per_question": 8932.92330714553
+            },
+            "v1_full": {
+              "correct": 976,
+              "mean_layers": 32.0,
+              "steps_per_question": 333.3221099887767,
+              "layers_per_question": 10666.307519640854
+            },
+            "v2_full": {
+              "correct": 959,
+              "mean_layers": 32.0,
+              "steps_per_question": 341.28619528619527,
+              "layers_per_question": 10921.158249158249
+            },
+            "v1_22.5": {
+              "correct": 435,
+              "mean_layers": 22.540878941078944,
+              "steps_per_question": 343.43097643097644,
+              "layers_per_question": 7741.236064347176
+            },
+            "v1_25.2": {
+              "correct": 831,
+              "mean_layers": 25.856220393227684,
+              "steps_per_question": 338.40815563037785,
+              "layers_per_question": 8749.955854844744
+            },
+            "v1_27.0": {
+              "correct": 903,
+              "mean_layers": 27.767280796728617,
+              "steps_per_question": 334.4766180321736,
+              "layers_per_question": 9287.506172839507
+            }
+          },
+          "within_half_layer": {
+            "questions": 424,
+            "v1_correct": 198,
+            "v2_correct": 220
+          },
+          "matched_v1": {
+            "low": "v1_25.2",
+            "high": "v1_27.0",
+            "probability_high": 0.040166542276698115,
+            "expected_correct": 833.8919910439222,
+            "v2_net_questions": -107.89199104392219,
+            "v2_delta_pp": -4.036363301306479,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              -5.622676452209156,
+              -2.4447711638203695
+            ]
+          }
+        }
+      }
+    },
+    "math-canonical-extra": {
+      "registry": {
+        "questions": 3376,
+        "cap": 512,
+        "shards": 24,
+        "registry_sha256": "fa7db6e50293f9e74c6ec5ec4046ec9e344e3b165b5c938c4d2232b13f73db8e"
+      },
+      "audit_sha256": {
+        "v1_online": "b18a736d31dcd31a7e05deee0592a0d3e7bd57b26b3d7370f767e71c6a0d55a9",
+        "v2_online": "35f9fe92777361d931aef68e7dd8d104fb5a545ca300f19e7b66b23f8b29c9f6",
+        "v1_full": "0d30f3e86795bc3766a57df0ce66a0398a8c5686df56849fb3a4075416c085a3",
+        "v2_full": "4034d3d2c4fb8c19bf47f644f66cda035abc50510934b61574204172653c5437"
+      },
+      "full_ready": true,
+      "slices": {
+        "all": {
+          "questions": 3376,
+          "observed": {
+            "v1_online": {
+              "correct": 2363,
+              "mean_layers": 23.46748623637192,
+              "steps_per_question": 191.21504739336493,
+              "layers_per_question": 4487.336492890995
+            },
+            "v2_online": {
+              "correct": 2473,
+              "mean_layers": 23.98056958333269,
+              "steps_per_question": 192.4475710900474,
+              "layers_per_question": 4615.0023696682465
+            },
+            "v1_full": {
+              "correct": 2817,
+              "mean_layers": 32.0,
+              "steps_per_question": 186.6406990521327,
+              "layers_per_question": 5972.5023696682465
+            },
+            "v2_full": {
+              "correct": 2778,
+              "mean_layers": 32.0,
+              "steps_per_question": 187.96030805687204,
+              "layers_per_question": 6014.729857819905
+            }
+          },
+          "within_half_layer": {
+            "questions": 1320,
+            "v1_correct": 988,
+            "v2_correct": 1036
+          },
+          "matched_v1": {
+            "low": "v1_online",
+            "high": "v1_full",
+            "probability_high": 0.061515852879123874,
+            "expected_correct": 2390.928197207122,
+            "v2_net_questions": 82.07180279287786,
+            "v2_delta_pp": 2.4310368125852446,
+            "bootstrap_in_range": 10000,
+            "paired_ci95_pp": [
+              1.0309431296412253,
+              3.8553754416993664
+            ]
+          }
+        }
+      }
+    }
+  }
+}

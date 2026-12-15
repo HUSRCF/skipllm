@@ -1,0 +1,36 @@
+{
+  "provider": "AMD",
+  "model": "Qwen3.8-Flash-Next",
+  "endpoint": "https://developer.amd.com.cn/radeon/api/v1/chat/completions",
+  "cap": 512,
+  "temperature": 0.0,
+  "enable_thinking": false,
+  "workers": 5,
+  "rpm": 19,
+  "n": 4479,
+  "counts": {
+    "Ape": 2598,
+    "school_algebra": 1881
+  },
+  "targets": {
+    "Ape": 1299,
+    "school_algebra": 1299
+  },
+  "merged": false,
+  "requires_review": true,
+  "scope": "P4 Chinese only. First pass sees only training prompts. Extra expression-assisted pass only for unresolved Ape items.",
+  "selection": "Keep at most 1299 blind per source. Store additional qualifying outputs separately. Never substitute assisted in blind pool.",
+  "sha256": {
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/p4-zh-v2/plan.json": "1607f2a65c1a25fc862a4b3fd3c0ae193828073d361f7de3ae260ba6c8af6e26",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/p4-zh-v2/prompts.jsonl": "a8f55947bc485d029c7aefc448287a392b9fd95a311c2b99936b7cbbfe26fd22",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/p4-zh-v2/keys.jsonl": "11bd1aedb152d4cb19093e77d898e14b4d12721b0347a2cf1bdea0107e64d700",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-reuse/policy.json": "85bed30bb16d6f77c85ce313663c988b0de34ad25d07bbf0e92e3d501fe07bd7",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-reuse/reference-graphs.jsonl": "020f9558ee49b706cbec225496a60b2c819731fd9442e7fe62a26582652cbd24",
+    "qwen_math_cot_api_rollout.py": "9d4e24c337b7267c2736339481309ad4484b59667e789c4fb4e5143cc86a11bf",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/authorize.py": "de187b74fadadcb8c5c00f2a5e5ca5dda4d8afa5267a9fbf3f668307a3768192",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/sample.py": "7fb90594825f1881a6003fef415826f807abd1034242b7af3a003e61c51c37bb",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/p4-zh-v2/run_zh.py": "eb26b776a08dc3d13d651fe1be993900a500fc09f734dcf928070d196f6ba2f3",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/p4-zh-v2/verify_zh.py": "75063dddca4c1b284b598d35298643aeaca599f2943704536406e116976b4b93",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-reuse/recovery.py": "9a1872c4c6d4d20ade7708fe49ad8f9dee2b23f99e681e0a6f4588357e600129"
+  }
+}

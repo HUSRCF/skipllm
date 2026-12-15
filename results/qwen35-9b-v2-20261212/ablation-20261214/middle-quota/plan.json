@@ -1,0 +1,50 @@
+{
+  "scale": "9b",
+  "model": "/data/zhuoxu/hipfire/skipllm/models/Qwen3.5-9B",
+  "checkpoint": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-v2-20261212/evaluation-v2/checkpoint/final.pt",
+  "checkpoint_sha256": "73adf1e72f5e5afa028b18abe8c51053fa6ac8f3770cc9f18d5695be3bae7387",
+  "checkpoint_step": 3916,
+  "executor": {
+    "path": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-v2-20261212/ops-probes/code-formal/qwen_native_multiskip.py",
+    "sha256": "394a141f75a30726937f050e2af64a52f8b644f453247ec5e2616d4783890285"
+  },
+  "calibration": "/data/zhuoxu/hipfire/skipllm/results/qwen35-9b-v2-20261212/calibration/math-subval-300.pt",
+  "calibration_sha256": "ebd394a93b31d0d5c0d98969095ed14bd1d04b1fb03590868d03838b3bb7823b",
+  "baseline_thresholds": [
+    2.921875,
+    2.765625,
+    1.15625
+  ],
+  "baseline_plan": "8b286c3bed7ef080e7029964158f0395cca4c6fb5fb0f7286b531eaadba22955",
+  "panel_sha256": "1bf3ba466b07c244e19912689003de9602ba86b21249146343b89806e5758fa1",
+  "evaluator_sha256": "b2f7a83294d2bc3b25d39a1c5a6b6b1a0e61513debe4e7cb752642e979ba2e3d",
+  "scorer_sha256": "a97158c7e1158e5a1c8a792477121970f006116c4c6eab9f7a60de7110a2e10a",
+  "script_sha256": "692ebfb9ecc8d588e3d79747b2bf2b4c4c9da01d14e1e247a303642e19d13c1b",
+  "dtype": "bfloat16",
+  "cap": 512,
+  "setting": "middle-quota",
+  "shards": 24,
+  "quotas": [
+    0.56,
+    0.3,
+    0.04
+  ],
+  "expected_exit_shares": [
+    0.44,
+    0.26,
+    0.26,
+    0.04
+  ],
+  "note": "Post-hoc. Move 8 percentage points from each endpoint to its adjacent inner exit. Match 23.6L on teacher-forced development only. Report observed aggregate depth on all 4337, no adjustment.",
+  "thresholds": [
+    1.78125,
+    2.796875,
+    2.34375
+  ],
+  "calibration_counts": [
+    18373,
+    9846,
+    1322
+  ],
+  "calibration_layers": 23.600036559729457
+}

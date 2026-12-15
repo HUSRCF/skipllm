@@ -1,0 +1,128 @@
+{
+  "kind": "Post hoc comparison of observed online policies with similar aggregate depth, same question IDs, no new decoding. Positive differences favor v2.",
+  "panel_sha256": "1bf3ba466b07c244e19912689003de9602ba86b21249146343b89806e5758fa1",
+  "cap": 512,
+  "v1_plan_sha256": "04e545e16a4c9b057678325480fc722a6ae0daae97e0ca23836a55ffbb1f2510",
+  "v2_plan_sha256": "8b286c3bed7ef080e7029964158f0395cca4c6fb5fb0f7286b531eaadba22955",
+  "v1_audit_sha256": "66a9e8bb2c273d116f8d617d2390dd7b6d502d079c4ef5d2010e070b56eefc44",
+  "v2_audit_sha256": "bedae2a120c9a4920269cc73a19a592dda57e4629db2ec8f885db22b80654e39",
+  "bootstrap": "10000 paired question resamples with replacement, seed 3417, percentile intervals",
+  "slices": {
+    "all": {
+      "n": 4337,
+      "v1_25.2": {
+        "correct": 1555,
+        "mean_layers": 25.715834022058196,
+        "steps_per_question": 323.62462531703943,
+        "layers_per_question": 8322.277150103759
+      },
+      "v2_online": {
+        "correct": 1409,
+        "mean_layers": 25.650893721784453,
+        "steps_per_question": 326.67097071708554,
+        "layers_per_question": 8379.402351856123
+      },
+      "v2_wins": 357,
+      "v1_wins": 503,
+      "v2_minus_v1_pp": -3.3664,
+      "paired_ci95_pp": [
+        -4.6807,
+        -2.0521
+      ],
+      "mcnemar_two_sided_p": 7.202953025277049e-07,
+      "truncated_v1_v2": [
+        1091,
+        1102
+      ],
+      "v1_won_v2_truncated": 94,
+      "v2_won_v1_truncated": 75
+    },
+    "amc2023": {
+      "n": 40,
+      "v1_25.2": {
+        "correct": 15,
+        "mean_layers": 25.595912940023794,
+        "steps_per_question": 357.225,
+        "layers_per_question": 9143.5
+      },
+      "v2_online": {
+        "correct": 13,
+        "mean_layers": 25.417879713129306,
+        "steps_per_question": 352.075,
+        "layers_per_question": 8949.0
+      },
+      "v2_wins": 3,
+      "v1_wins": 5,
+      "v2_minus_v1_pp": -5.0,
+      "paired_ci95_pp": [
+        -20.0,
+        7.5
+      ],
+      "mcnemar_two_sided_p": 0.7265625,
+      "truncated_v1_v2": [
+        9,
+        11
+      ],
+      "v1_won_v2_truncated": 1,
+      "v2_won_v1_truncated": 1
+    },
+    "minerva_math": {
+      "n": 1624,
+      "v1_25.2": {
+        "correct": 709,
+        "mean_layers": 25.457378287044104,
+        "steps_per_question": 298.4642857142857,
+        "layers_per_question": 7598.1182266009855
+      },
+      "v2_online": {
+        "correct": 670,
+        "mean_layers": 25.120362223808495,
+        "steps_per_question": 296.74384236453204,
+        "layers_per_question": 7454.312807881774
+      },
+      "v2_wins": 162,
+      "v1_wins": 201,
+      "v2_minus_v1_pp": -2.4015,
+      "paired_ci95_pp": [
+        -4.6798,
+        -0.0616
+      ],
+      "mcnemar_two_sided_p": 0.04595020169739536,
+      "truncated_v1_v2": [
+        329,
+        311
+      ],
+      "v1_won_v2_truncated": 32,
+      "v2_won_v1_truncated": 29
+    },
+    "olympiadbench": {
+      "n": 2673,
+      "v1_25.2": {
+        "correct": 831,
+        "mean_layers": 25.856220393227684,
+        "steps_per_question": 338.40815563037785,
+        "layers_per_question": 8749.955854844744
+      },
+      "v2_online": {
+        "correct": 726,
+        "mean_layers": 25.93212471640799,
+        "steps_per_question": 344.4732510288066,
+        "layers_per_question": 8932.92330714553
+      },
+      "v2_wins": 192,
+      "v1_wins": 297,
+      "v2_minus_v1_pp": -3.9282,
+      "paired_ci95_pp": [
+        -5.5743,
+        -2.3195
+      ],
+      "mcnemar_two_sided_p": 2.3555301821092005e-06,
+      "truncated_v1_v2": [
+        753,
+        780
+      ],
+      "v1_won_v2_truncated": 61,
+      "v2_won_v1_truncated": 45
+    }
+  }
+}

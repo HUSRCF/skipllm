@@ -1,0 +1,218 @@
+{
+  "merged": false,
+  "training_eligible": false,
+  "requires_manual_review": true,
+  "scope": "Original then rotated, first failure per question. No check of scientific reasoning or automatic approval.",
+  "review_paths": [
+    "zh-amd/review-v2/zh-aligned.review.jsonl",
+    "p4-rocm-20261215/science-mcq.review.jsonl"
+  ],
+  "review_counts": {
+    "zh": 2598,
+    "science": 1949
+  },
+  "mcq_by_source": {
+    "ARC-Challenge": {
+      "candidates": 959,
+      "passed": 784,
+      "orig_body_length": 63,
+      "orig_format": 8,
+      "rot_body_filter": 2,
+      "orig_truncated": 18,
+      "orig_body_filter": 9,
+      "orig_wrong_letter": 32,
+      "rot_body_length": 28,
+      "rot_wrong_letter": 4,
+      "compactness": 5,
+      "rot_truncated": 5,
+      "rot_format": 1,
+      "selected": 784
+    },
+    "ARC-Easy": {
+      "candidates": 1845,
+      "passed": 1660,
+      "rot_body_length": 27,
+      "orig_wrong_letter": 31,
+      "orig_body_filter": 11,
+      "rot_wrong_letter": 6,
+      "rot_truncated": 6,
+      "orig_body_length": 65,
+      "orig_format": 15,
+      "rot_format": 2,
+      "rot_body_filter": 9,
+      "orig_truncated": 12,
+      "compactness": 1,
+      "selected": 968
+    },
+    "WebInstruct": {
+      "candidates": 992,
+      "orig_wrong_letter": 150,
+      "passed": 197,
+      "orig_body_length": 122,
+      "rot_wrong_letter": 33,
+      "orig_format": 31,
+      "orig_truncated": 393,
+      "orig_body_filter": 4,
+      "rot_body_length": 20,
+      "rot_truncated": 16,
+      "compactness": 20,
+      "rot_format": 6,
+      "selected": 197
+    }
+  },
+  "mcq_by_subject": {
+    "ARC-Challenge": {
+      "candidates": 959,
+      "passed": 784,
+      "orig_body_length": 63,
+      "orig_format": 8,
+      "rot_body_filter": 2,
+      "orig_truncated": 18,
+      "orig_body_filter": 9,
+      "orig_wrong_letter": 32,
+      "rot_body_length": 28,
+      "rot_wrong_letter": 4,
+      "compactness": 5,
+      "rot_truncated": 5,
+      "rot_format": 1,
+      "selected": 784
+    },
+    "ARC-Easy": {
+      "candidates": 1845,
+      "passed": 1660,
+      "rot_body_length": 27,
+      "orig_wrong_letter": 31,
+      "orig_body_filter": 11,
+      "rot_wrong_letter": 6,
+      "rot_truncated": 6,
+      "orig_body_length": 65,
+      "orig_format": 15,
+      "rot_format": 2,
+      "rot_body_filter": 9,
+      "orig_truncated": 12,
+      "compactness": 1,
+      "selected": 968
+    },
+    "Physics": {
+      "candidates": 575,
+      "orig_wrong_letter": 84,
+      "passed": 98,
+      "orig_format": 20,
+      "orig_truncated": 243,
+      "orig_body_length": 77,
+      "orig_body_filter": 2,
+      "rot_body_length": 12,
+      "rot_truncated": 9,
+      "rot_wrong_letter": 16,
+      "compactness": 9,
+      "rot_format": 5,
+      "selected": 98
+    },
+    "Other STEM": {
+      "candidates": 35,
+      "orig_body_length": 2,
+      "passed": 13,
+      "orig_wrong_letter": 15,
+      "orig_truncated": 2,
+      "rot_truncated": 1,
+      "orig_format": 1,
+      "rot_body_length": 1,
+      "selected": 13
+    },
+    "Chemistry": {
+      "candidates": 320,
+      "rot_wrong_letter": 7,
+      "orig_truncated": 142,
+      "orig_wrong_letter": 30,
+      "passed": 68,
+      "orig_body_length": 37,
+      "compactness": 11,
+      "orig_format": 10,
+      "rot_truncated": 6,
+      "rot_body_length": 7,
+      "rot_format": 1,
+      "orig_body_filter": 1,
+      "selected": 68
+    },
+    "Computer Science": {
+      "candidates": 48,
+      "orig_wrong_letter": 17,
+      "orig_truncated": 1,
+      "passed": 17,
+      "orig_body_length": 3,
+      "rot_wrong_letter": 9,
+      "orig_body_filter": 1,
+      "selected": 17
+    },
+    "Engineering": {
+      "candidates": 14,
+      "orig_body_length": 3,
+      "orig_truncated": 5,
+      "orig_wrong_letter": 4,
+      "rot_wrong_letter": 1,
+      "passed": 1,
+      "selected": 1
+    }
+  },
+  "mcq_review_ids_by_subject": {
+    "ARC-Challenge": [
+      "patch:train:mcq:2d7d38dc2b1ad701016f32a6",
+      "patch:train:mcq:b0b8993cbaa0172946486639",
+      "patch:train:mcq:70d7870ef0793643fddf1e9f",
+      "patch:train:mcq:3adecba119aa63891510817f"
+    ],
+    "Physics": [
+      "patch:train:mcq:ef4e6d5dc05b8929cfdc11cb",
+      "patch:train:mcq:7aaedc9e111d14f6ae133850",
+      "patch:train:mcq:d4f49422435864370d3d4858",
+      "patch:train:mcq:0c73590415f61b72e0a52b41"
+    ],
+    "Chemistry": [
+      "patch:train:mcq:dd36868a23015bf9bf73d3af",
+      "patch:train:mcq:66ef1c6da7b09ba8eb327322",
+      "patch:train:mcq:a66e16b56b840d466c32bd0e",
+      "patch:train:mcq:3b56d7d6608e6186d74a3078"
+    ],
+    "Other STEM": [
+      "patch:train:mcq:1ebd27eb04f47372284f8d3b",
+      "patch:train:mcq:bef3aa251bf2c2eca04520eb",
+      "patch:train:mcq:16ba204a49e1fc77e823441a",
+      "patch:train:mcq:9de9653343ff100326a83a80"
+    ],
+    "Computer Science": [
+      "patch:train:mcq:0480bddebf486631254b7199",
+      "patch:train:mcq:361ee489426150963f84ed40",
+      "patch:train:mcq:241207d4808366022c7f3a10",
+      "patch:train:mcq:438744557e23cdf850bb27f0"
+    ],
+    "Engineering": [
+      "patch:train:mcq:264925b986ef2d275d47161e"
+    ],
+    "ARC-Easy": [
+      "patch:train:mcq:844bc85ee9f317629578361e",
+      "patch:train:mcq:f5c929aa04ed1d95d751e45f",
+      "patch:train:mcq:706d02923a20be3d2cbf1253",
+      "patch:train:mcq:f964b43f95f20a1968d1631b"
+    ]
+  },
+  "excluded_ape": 52,
+  "p1_origin_hits": 0,
+  "duplicate_source_ids": 0,
+  "duplicate_stems": 0,
+  "files_sha256": {
+    "p4-rocm-20261215/science-mcq.review.jsonl": "9cf84045499d2c24d6274db0f4aa48fb7a3e5106b3f36e87134e0d6df58726cb",
+    "p4-rocm-20261215/done.json": "feb125556250208fb95e60b71e38959efa82bfb3adc505773442428e578c8e38",
+    "p4-rocm-20261215/collect.py": "c8634a5e62f4d383076254f978a87df2b07cd07fb478b89aef276ab5a9fec2e6",
+    "p4-rocm-20261215/prepare_rocm.py": "3dc9637d7742a5ac0c6f135358b315f382383855b3a93da665e568cecc1ef011",
+    "p4-rocm-20261215/bundle/BUNDLE.SHA256": "7b221ab242e26b2aee8a99b508a5740a48eedb6f6e6e482ac1ded1c09d808e74",
+    "p4-rocm-20261215/audit.py": "49cdd9772594511f155d854d51da54515592abefaf29c2013a818d1faf7dbb85",
+    "p4/completed.json": "b07ecd6e0c162cad172f46af89453b0920097303f23512359550397ecbaba0ac",
+    "p4/rocm-source.json": "9cda3a106671574e443019da88b3dbf53d1690c911313086600c987af4adda89",
+    "p4/plan.json": "bd6e60cf5f9602476266d6235ea95eeca8bd1a0b9e4af0321037a90bea23a23b",
+    "zh-amd/review-v2/zh-aligned.review.jsonl": "b77a06f314104503c91c61f8647154eab8e11f7d155f09a592d6f1016ad8265a",
+    "zh-amd/review-v2/verified.json": "9a4fc63b46089cc6fff81fb02345f4b48e2ef7bf02967f070a5351fea5846152",
+    "zh-amd/review-v2/ape-consensus-block.jsonl": "9e873857c4629d3d7bf802fa6081769e32323bf0284f325e309d46714fea6a2f",
+    "zh-amd/review-v2/manifest.json": "7b47bdfe74b7bdfd5442044f07f6cf4e7d4162d4dddd18d6e0fd7f628fe4934b",
+    "p1-prompts.jsonl": "74680859ae4f4dd16e0288e5e831d3d632ff3e4185f70f81ff5e85442880faa7"
+  }
+}

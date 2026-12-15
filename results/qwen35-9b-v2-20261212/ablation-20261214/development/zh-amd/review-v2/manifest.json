@@ -1,0 +1,60 @@
+{
+  "merged": false,
+  "training_eligible": false,
+  "requires_manual_review": true,
+  "teacher": "amd/Qwen3.8-Flash-Next",
+  "rows": 2598,
+  "unique_origins": 2598,
+  "by_category": {
+    "Ape": {
+      "sampling_instruction": 650,
+      "eval_instruction": 649
+    },
+    "school_algebra": {
+      "sampling_instruction": 649,
+      "eval_instruction": 650
+    }
+  },
+  "variants": {
+    "sampling_instruction": 1299,
+    "eval_instruction": 1299
+  },
+  "sampling_prefix": "请用中文给出简短、连贯的解答。解释关键步骤，写出必要的等式。最后单独一行写 #### 和精确的数值答案，分数写成 a/b，末行不要带单位。\n\n题目：",
+  "eval_prefix": "請簡要推導，最後另起一行，以 #### 開頭並寫出最終答案。\n\nQuestion: ",
+  "prompts_rewritten_after_generation": true,
+  "display_questions": 22,
+  "display_formulas": 103,
+  "tokens": {
+    "completion_tokens": {
+      "before": 265581,
+      "after": 265398
+    },
+    "prompt_tokens": {
+      "before": 236366,
+      "after": 212983
+    }
+  },
+  "max_tokens": 389,
+  "blocked_consensus": 52,
+  "blocked_hits": 0,
+  "manual_holds_checked": 4,
+  "inputs": {
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/compact/complete.json": "3a0b8c2316b2779e62d33a80dfeed1824b88353d5cdd5defa44a2436451c3769",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/glm-review/summary.json": "974c3ab40d2c30ddcbc5750b2b30ff345c71da741f237e188c218131e7b9cca2",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/glm-review/manual-flags.jsonl": "f683b12cd99e7eb8f0eeee168ed8d3b31606c857c66213b6d3023deec2e08ae9",
+    "results/qwen35-4b-v4-scalemax-20261205/olympiadbench_eval.py": "a92a5f424ce1707a2ff7454e9501e4036d0dd4dc01cda33d80ac2bf78144a6fc",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/review-v2/stage.py": "213064f1fd8bdb385810d2dfb4d9b863e067ddc2cc0ccd30a02d21a905720147",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/glm-review/source.py": "6f441653359338e5a764b1fa47c3b9b88a4de317c2d925f78f2852514449c7de",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/compact/blind.review.jsonl": "d24f23f74671334ea6ac0bca42930fd5533fb690cb9294534cad7f192d4a580d",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/glm-review/paired-review.jsonl": "7b7298a74cda90db44af737ba058c8ac6692b22d8ddce55df8542bd9ce6af72a",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/p4-zh-v2/plan.json": "1607f2a65c1a25fc862a4b3fd3c0ae193828073d361f7de3ae260ba6c8af6e26",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/ready.json": "adbe849d3bd656ac9dfead0a7a3dcc4a12f2c07ec798f83cfe3dff35d144cf3b",
+    "results/qwen35-9b-v2-20261212/ablation-20261214/development/zh-amd/compact/plan.json": "ea6325a76c4ee08b03c6ec3d1b97a6aa6a8f4509fd13dc91ef4952e319cd3dc0",
+    "qwen_math_cot_v2.py": "a404fa7ef6639803aa95cc62596a9f21c4e6bfba2900e14721fe88722271a0a8"
+  },
+  "sha256": {
+    "ape-consensus-block.jsonl": "9e873857c4629d3d7bf802fa6081769e32323bf0284f325e309d46714fea6a2f",
+    "zh-aligned.review.jsonl": "b77a06f314104503c91c61f8647154eab8e11f7d155f09a592d6f1016ad8265a",
+    "transform-audit.jsonl": "f41c1eb3e35ec65eb710b987c069d48546add4b380bba4f0df44ef9c63dd15af"
+  }
+}
