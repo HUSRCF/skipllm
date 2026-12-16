@@ -1,0 +1,73 @@
+{
+  "parent_pool_questions": 125369,
+  "added": 4921,
+  "final_questions": 130290,
+  "new_singletons_only": true,
+  "by_dataset": {
+    "zh_math": 2598,
+    "science_mcq": 2323
+  },
+  "by_category": {
+    "Ape": 1299,
+    "school_algebra": 1299,
+    "ARC-Challenge": 784,
+    "Physics": 319,
+    "Chemistry": 198,
+    "Other STEM": 18,
+    "Computer Science": 26,
+    "Engineering": 4,
+    "ARC-Easy": 974
+  },
+  "by_teacher": {
+    "amd/Qwen3.8-Flash-Next": 2598,
+    "models/Qwen3.5-9B": 1949,
+    "Qwen3.8-Flash-Next": 374
+  },
+  "added_response_tokens": 519433,
+  "review": "All Qwen sources rechecked for identity, final answer and leakage. MCQs passed both answer orders. Targeted human-readable review of flags and selected rows, not exhaustive reasoning verification.",
+  "excluded": [
+    "ape-original-train:ape210k__00336379",
+    "generated:3417:arithmetic_weighted:14",
+    "generated:3417:arithmetic_weighted:2",
+    "generated:3417:linear_ratio:60",
+    "webinstruct:106147",
+    "webinstruct:748746"
+  ],
+  "replacements": [
+    {
+      "replaced": "generated:3417:arithmetic_weighted:14",
+      "source": "generated:3417:square_root:77",
+      "phase": "independent",
+      "receipt": "0f060793241b52b80df7d62064b1932d0fae0cfe3ae36ae479b68d4a318b9cd0"
+    },
+    {
+      "replaced": "ape-original-train:ape210k__00336379",
+      "source": "ape-original-train:ape210k__01023431",
+      "phase": "independent",
+      "receipt": "39745f4c5f1b1ac44490ad559feac36f68fe3e074b37bf646fbcae2ed06f3d54"
+    },
+    {
+      "replaced": "generated:3417:linear_ratio:60",
+      "source": "generated:3417:logarithm:71",
+      "phase": "independent",
+      "receipt": "3696a6acfd561b5781e7c728109f45f74bb3b2297a19b4cf45b5f7238dc70553"
+    },
+    {
+      "replaced": "generated:3417:arithmetic_weighted:2",
+      "source": "generated:3417:equivalent:88",
+      "phase": "independent",
+      "receipt": "d6973b6efcb51a632118eda4656be002b8b43507c22221322de0e6552c23756e"
+    }
+  ],
+  "glm_training_rows": 0,
+  "sha256": {
+    "audit.json": "fcc7c64605fdc032c53059f4b5d8ab937e71eaa23b50dd995c014b2b4dd9ba93",
+    "second/audit.json": "50522c0b07cc591d52e1495939f608680ff44b8ac4fbe34c43d2b48f0f8ae306",
+    "manual-holds.json": "9983405cbd2a4d29971c154b11762668eaccf4ecb44ddada3d9b943202b1dbcf",
+    "replacements.json": "3d91735c2d70d79c29fcc58a7046f40e3d1ac286b95cfff32c0db6383deb38a3",
+    "replace.py": "a0d70f45fc6536fb5eb1003c70c08847f04a340c94463e55fe8b5cc9aec97e22",
+    "finalize.py": "ddcf43cc17b9bdac95f43031b304daf6657cff685eaaa03a14a12d952028bf24",
+    "patch-ledger.jsonl": "52b78b0e8a30c4bcb9c979732d90181d6ed19b03eb128ffefbc1eeaf67313f08",
+    "patch.pt": "f2d7c2afe8782942578c84f9c9f30154ee0d2c9f9d0729465c94ecb6ad7123d4"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "model": "Qwen3.8-Flash-Next",
+  "endpoint": "https://developer.amd.com.cn/radeon/api/v1/chat/completions",
+  "release": "review only",
+  "training_eligible": false,
+  "merged": false,
+  "system": "Give a concise solution in English. State the decisive concept or equation, use the given values, and justify the correct option in 2 to 4 sentences under 100 words. Do not list every option. No headings, blank lines or restatement. End with a separate line containing #### followed by one space and the correct capital letter.",
+  "prior": {
+    "wrong_letter": 183,
+    "passed": 197,
+    "body_length": 142,
+    "format": 37,
+    "truncated": 409,
+    "body_filter": 4,
+    "compactness": 20
+  },
+  "queue": {
+    "screened_out": 34,
+    "wrong_letter": 178,
+    "format_or_size": 195,
+    "truncated": 388
+  },
+  "worker_limit": 5,
+  "rpm": 19,
+  "cap": 384,
+  "thinking": false,
+  "rules": "Independent original then rotated if original passes. Original answer 18\u2013220 tokens. Never mix teachers.",
+  "queue_sha256": "0fc3edc960a157db55a816a0b4feccf17c332f4dfb5ede9ca6dc5409d918e169",
+  "input_sha256": "bd6e60cf5f9602476266d6235ea95eeca8bd1a0b9e4af0321037a90bea23a23b",
+  "controller_sha256": "2cdb1998264a45f3ac05fba21bd8a23f033cdb2e45fe4f4e327cfaad26775339",
+  "api_code_sha256": "7fb90594825f1881a6003fef415826f807abd1034242b7af3a003e61c51c37bb",
+  "review_sha256": "8c43183884ca37f04fea515b6acbedd794d64fbadcb41ec9f4d97550dc339954"
+}

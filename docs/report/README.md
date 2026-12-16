@@ -14,7 +14,7 @@ SkipLLM 研究在自回歸生成期間，能否依每個 token 分配解碼深�
 | 深度分成四檔有何變化？ | 同權重、近等平均層數的 534 題比較中，四檔比二元多答對 26 題（+4.87 pp）。在 4,337 題公開競賽面板上，4B 四檔（25.73L）較 4B 二元高 +3.87 pp，9B 四檔（23.85L）以更低層數較 9B 二元（24.01L）高 +3.39 pp，並支持單權重五點無級調速（22.52L–32.00L）。 |
 | 9B 跨領域是否可行？ | 二元與四檔四臂均已完成 9,033 道數學、程式碼與理科全集及 4090 獨占計時。4,337 題數學主面板上，二元線上（24.008L）勝 Static24 +7.91 pp，四檔線上（23.85L）進一步升至 28.41%（勝 Static24 +11.30 pp）；兩代四檔全深在 `GPQA 1024+限字母` 下與同配方 `Native32` 完全持平，在 2 輪 `9B-v2` 競賽數學上微超 `Native32 v2` +1.34 pp。 |
 
-[封存 v3 重判分](evidence/v3-test-unified.json) · [4B-v4 長題計時](evidence/v4-math500-timing.json) · [四檔同卡補測](evidence/multigear-forced24-repeat.json) · [跨尺度四檔公開面板](evidence/multigear-public-supplement.json) · [9B 進度快照](evidence/9b-progress-snapshot.json)
+[封存 v3 重判分](evidence/v3-test-unified.json) · [4B-v4 長題計時](evidence/v4-math500-timing.json) · [四檔同卡補測](evidence/multigear-forced24-repeat.json) · [跨尺度四檔公開面板](evidence/multigear-public-supplement.json) · [9B 跨輪次配對](evidence/9b-v2-cross-epoch-paired.json) · [L13–20 分段預熱](evidence/9b-v2-branch-l13-20-seam.json) · [9B 進度快照](evidence/9b-progress-snapshot.json)
 
 ## 報告資料
 

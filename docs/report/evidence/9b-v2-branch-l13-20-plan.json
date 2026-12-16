@@ -1,0 +1,191 @@
+{
+  "target": "2026-12-15T12:59:00-06:00",
+  "world": 8,
+  "layout": [
+    4,
+    4
+  ],
+  "probe": "L13-20",
+  "seam_updates": 600,
+  "transition": 400,
+  "full_parameter_updates": 800,
+  "full_lr_horizon": 3916,
+  "seam_implementation": "seam",
+  "align_implementation": "direct-dp8",
+  "align_resident_gib": 7.625,
+  "schedule_sha256": "95a5c316893e6c3ba2f3f2c39d4bad3ee5595ac016dfcf0354b9359f55ba15e9",
+  "resume_interval": 200,
+  "async_snapshot": "single in-flight, two writer lanes, SHA256 readback, synchronous drain at phase boundaries",
+  "paired_curve": {
+    "reference": "control100",
+    "trial": "candidate100",
+    "inputs": {
+      "total_steps": 100,
+      "world": 8,
+      "seed": 3417,
+      "benchmark_start_offset": 0,
+      "math_questions_per_step": 64,
+      "frozen_schedule_sha256": "95a5c316893e6c3ba2f3f2c39d4bad3ee5595ac016dfcf0354b9359f55ba15e9",
+      "batch_math": 1,
+      "math_micro_per_step": 16,
+      "math_pad_to_multiple": 16,
+      "fineweb_rows_per_step": 4,
+      "lr_max": 1.5e-05,
+      "lr_min": 1.5e-06,
+      "seam_lr_scale": 1.0,
+      "init_checkpoint": "$DIAMONDHILL_RUNS/qwen35-9b-v2-20261212/registered-optimized/dynamic-seam/final.pt"
+    },
+    "reference_pos_s": 3163.2725547909286,
+    "trial_pos_s": 3678.509954403395,
+    "reference_seconds": 12.304952448183698,
+    "trial_seconds": 10.581436192867358,
+    "reference_peak": 60.3984375,
+    "trial_peak": 60.1796875,
+    "comparison": {
+      "delta_pct": 16.28811272781774,
+      "full_weights_equal": false,
+      "sampled_equal": false,
+      "curves_equal": false,
+      "max_inter_diff": 0.006899999999999962,
+      "max_grad_norm_diff": 0.7609999999999997
+    },
+    "mean": {
+      "100": {
+        "math_deep_ce": {
+          "control": 0.1665769,
+          "candidate": 0.1664733,
+          "delta_pct": -0.0621934974177174,
+          "tolerance_pct": 2.0,
+          "mean_abs_paired_delta": 0.001102199999999999
+        },
+        "math_short_ce": {
+          "control": 0.4768109,
+          "candidate": 0.4756729,
+          "delta_pct": -0.23866904049382187,
+          "tolerance_pct": 2.0,
+          "mean_abs_paired_delta": 0.0015853999999999974
+        },
+        "math_inter_ce": {
+          "control": 0.23808,
+          "candidate": 0.2377961,
+          "delta_pct": -0.11924563172043268,
+          "tolerance_pct": 2.0,
+          "mean_abs_paired_delta": 0.001508499999999999
+        },
+        "math_short_kl": {
+          "control": 0.3261841,
+          "candidate": 0.325558,
+          "delta_pct": -0.19194681776333322,
+          "tolerance_pct": 4.0,
+          "mean_abs_paired_delta": 0.0012830999999999986
+        },
+        "math_inter_kl": {
+          "control": 0.0709721,
+          "candidate": 0.0710383,
+          "delta_pct": 0.09327609018192629,
+          "tolerance_pct": 4.0,
+          "mean_abs_paired_delta": 0.0010425999999999996
+        },
+        "route_loss": {
+          "control": 0.2090432,
+          "candidate": 0.2093055,
+          "delta_pct": 0.12547645654104045,
+          "tolerance_pct": 2.0,
+          "mean_abs_paired_delta": 0.0020010999999999996
+        },
+        "fineweb_4096_ce": {
+          "control": 1.5852844,
+          "candidate": 1.5855924,
+          "delta_pct": 0.019428690523914938,
+          "tolerance_pct": 2.0,
+          "mean_abs_paired_delta": 0.000889000000000012
+        },
+        "grad_norm": {
+          "control": 1.503337,
+          "candidate": 1.496608,
+          "delta_pct": -0.4476042297901217,
+          "tolerance_pct": 10.0,
+          "mean_abs_paired_delta": 0.05774299999999999
+        }
+      },
+      "25": {
+        "math_deep_ce": {
+          "control": 0.1604888,
+          "candidate": 0.1605204,
+          "delta_pct": 0.019689847515858006,
+          "tolerance_pct": 3.0,
+          "mean_abs_paired_delta": 0.0010324
+        },
+        "math_short_ce": {
+          "control": 0.4557432,
+          "candidate": 0.4547664,
+          "delta_pct": -0.21433122863928622,
+          "tolerance_pct": 3.0,
+          "mean_abs_paired_delta": 0.0014303999999999962
+        },
+        "math_inter_ce": {
+          "control": 0.2202156,
+          "candidate": 0.2203808,
+          "delta_pct": 0.07501739204669455,
+          "tolerance_pct": 3.0,
+          "mean_abs_paired_delta": 0.001524399999999998
+        },
+        "math_short_kl": {
+          "control": 0.308986,
+          "candidate": 0.3085072,
+          "delta_pct": -0.1549584770831003,
+          "tolerance_pct": 6.0,
+          "mean_abs_paired_delta": 0.0011780000000000056
+        },
+        "math_inter_kl": {
+          "control": 0.0616408,
+          "candidate": 0.0620372,
+          "delta_pct": 0.6430805570336595,
+          "tolerance_pct": 6.0,
+          "mean_abs_paired_delta": 0.0008715999999999998
+        },
+        "route_loss": {
+          "control": 0.190772,
+          "candidate": 0.1905356,
+          "delta_pct": -0.12391755603547994,
+          "tolerance_pct": 3.0,
+          "mean_abs_paired_delta": 0.001833999999999999
+        },
+        "fineweb_4096_ce": {
+          "control": 1.5167144,
+          "candidate": 1.5169896,
+          "delta_pct": 0.01814448389230172,
+          "tolerance_pct": 3.0,
+          "mean_abs_paired_delta": 0.0006248000000000165
+        },
+        "grad_norm": {
+          "control": 1.304188,
+          "candidate": 1.298016,
+          "delta_pct": -0.47324465491170864,
+          "tolerance_pct": 15.000000000000002,
+          "mean_abs_paired_delta": 0.025228
+        }
+      }
+    },
+    "failures": [],
+    "passed": true,
+    "long_window": {
+      "peak": 60.064453125,
+      "delta_pct": 42.44715868501985,
+      "full_weights_equal": false,
+      "sampled_equal": false,
+      "curves_equal": false,
+      "max_inter_diff": 0.012979999999999992,
+      "max_grad_norm_diff": 0.3097999999999992
+    }
+  },
+  "io_unchanged": {
+    "delta_pct": 0.20172803819900054,
+    "full_weights_equal": true,
+    "sampled_equal": true,
+    "curves_equal": true,
+    "max_inter_diff": 0.0,
+    "max_grad_norm_diff": 0.0
+  },
+  "deploy_fallback": false
+}

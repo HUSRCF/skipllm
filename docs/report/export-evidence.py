@@ -136,8 +136,23 @@ PUBLISHED_9B = {
     "9b-v2-bell-quota-paired": f"{NINE_V2}/ablation-20261214/bell-quota/paired.json",
     "9b-v2-epoch1-online-paired": f"{NINE_V2}/ablation-20261214/epoch-one/four-gear-online-paired.json",
     "9b-v2-epoch1-full-paired": f"{NINE_V2}/ablation-20261214/epoch-one/four-gear-full-paired.json",
+    "9b-v2-epoch2-online-paired": f"{NINE_V2}/ablation-20261214/epoch-final/four-gear-online-paired.json",
+    "9b-v2-epoch2-full-paired": f"{NINE_V2}/ablation-20261214/epoch-final/four-gear-full-paired.json",
+    "9b-v2-cross-epoch-paired": f"{NINE_V2}/ablation-20261214/p4-main-20261216/progress-20261216/paired.json",
+    "9b-v2-static24-done": f"{NINE_V2}/ablation-20261214/p4-main-20261216/progress-20261216/registered-optimized/static24/done.json",
+    "9b-v2-tail1-done": f"{NINE_V2}/ablation-20261214/p4-main-20261216/progress-20261216/ablation-20261214/train-dp4-tail1/done.json",
+    "9b-v2-short-done": f"{NINE_V2}/ablation-20261214/p4-main-20261216/progress-20261216/ablation-20261214/train-dp4-short/done.json",
+    "9b-v2-branch-l13-20-plan": f"{NINE_V2}/ablation-20261214/branch-l13-20-20261215/formal-plan.json",
+    "9b-v2-branch-l13-20-seam": f"{NINE_V2}/ablation-20261214/branch-l13-20-20261215/readings/seam-comparison.json",
+    "9b-v2-branch-l13-20-align800": f"{NINE_V2}/ablation-20261214/branch-l13-20-20261215/readings/align-comparison.json",
+    "9b-v2-branch-l13-20-complete": f"{NINE_V2}/ablation-20261214/branch-l13-20-20261215/readings/complete.json",
     "9b-v2-p1-p4-plan": f"{NINE_V2}/ablation-20261214/development/plan.json",
     "9b-v2-p4-screened-manifest": f"{NINE_V2}/ablation-20261214/development/p4-rocm-20261215/screened-manifest.json",
+    "9b-v2-p4-amd-qwen-done": f"{NINE_V2}/ablation-20261214/development/p4-amd-20261215/done.json",
+    "9b-v2-p4-glm-audit-done": f"{NINE_V2}/ablation-20261214/development/p4-glm-amd-20261216/done.json",
+    "9b-v2-p4-glm-consensus": f"{NINE_V2}/ablation-20261214/p4-main-20261216/glm-review/summary.json",
+    "9b-v2-p4-patch-manifest": f"{NINE_V2}/ablation-20261214/p4-main-20261216/patch.json",
+    "9b-v2-p4-schedule-check": f"{NINE_V2}/ablation-20261214/p4-main-20261216/receipts/schedule-check.json",
 }
 
 PANELS = {"evalplus": 542, "science": 778, "math-primary": 4337, "math-canonical-extra": 3376}

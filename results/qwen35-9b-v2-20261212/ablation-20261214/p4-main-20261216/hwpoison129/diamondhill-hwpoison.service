@@ -1,0 +1,23 @@
+[Unit]
+Description=Reapply and verify 129 DiamondHill pages (27 historical UE, 102 precautionary)
+DefaultDependencies=no
+After=systemd-sysctl.service systemd-modules-load.service
+Before=sysinit.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -S -B -u /usr/local/sbin/diamondhill-hwpoison --apply
+ExecStartPost=/usr/bin/python3 -I -S -B -u /usr/local/sbin/diamondhill-hwpoison --verify
+RemainAfterExit=yes
+TimeoutStartSec=90
+UMask=0077
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=full
+PrivateNetwork=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=sysinit.target
