@@ -165,6 +165,7 @@ RECENT = {
     **{f"v3-hardtrunc18-{name}": f"{EXTERNAL}/hardtrunc18-audit-1219/{name}.json"
        for name in ("paired", "training", "pilot", "sensitivity", "observed-depth", "sources")},
     "v3-randomdepth-recovery": f"{EXTERNAL}/router-restart-1219/verified.json",
+    "v3-randomdepth-test": f"{EXTERNAL}/08b/eval-test/randdepth15_24-random/summary.json",
     "v3-randomdepth-pilot": f"{EXTERNAL}/08b/eval-pilot/randdepth15_24-random/summary.json",
     "9b-p2-matched": f"{ABLATIONS}/p2-tail-control-20261216/readings/align-comparison.json",
     "9b-p4-depth": f"{ABLATIONS}/p4-main-20261216/eval-p4-20261216/followup/accuracy-depth.json",

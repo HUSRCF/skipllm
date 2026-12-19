@@ -1,0 +1,191 @@
+{
+  "scale": "08b",
+  "mode": "randdepth15_24",
+  "family": "randdepth",
+  "policy": "random",
+  "partition": "registered-v2/test",
+  "questions": 6101,
+  "correct": 1431,
+  "accuracy": 0.2346,
+  "decode_steps": 937749,
+  "mean_decode_layers": 17.6986,
+  "layer_histogram": {
+    "15": 656568,
+    "24": 281181
+  },
+  "status_counts": {
+    "answer_verified": 1431,
+    "wrong_answer": 4057,
+    "review_final_answer": 225,
+    "truncated": 388
+  },
+  "mean_emitted_tokens": 154.7,
+  "truncation_rate": 0.0636,
+  "checkpoint": "results/qwen35-v3-external-baselines-20261218/08b/sft/randdepth15_24/best.pt",
+  "checkpoint_sha256": "d9627bc77f219fc8096b470a85c42865bb36ff05f9ecb95e2df436ff03095e19",
+  "calibration_policy": {
+    "policy": "random",
+    "deep_prob": 0.3,
+    "expected_subval_layers": 17.7
+  },
+  "slices": {
+    "all": {
+      "count": 6101,
+      "correct": 1431,
+      "accuracy": 0.2346
+    },
+    "gsm8k": {
+      "count": 1319,
+      "correct": 405,
+      "accuracy": 0.3071
+    },
+    "qwen_reserved_263": {
+      "count": 263,
+      "correct": 76,
+      "accuracy": 0.289
+    },
+    "math": {
+      "count": 3376,
+      "correct": 797,
+      "accuracy": 0.2361
+    },
+    "mathqa": {
+      "count": 1406,
+      "correct": 229,
+      "accuracy": 0.1629
+    },
+    "math/Level 1": {
+      "count": 393,
+      "correct": 176,
+      "accuracy": 0.4478
+    },
+    "math/Level 2": {
+      "count": 826,
+      "correct": 267,
+      "accuracy": 0.3232
+    },
+    "math/Level 3": {
+      "count": 1051,
+      "correct": 208,
+      "accuracy": 0.1979
+    },
+    "math/Level 4": {
+      "count": 1106,
+      "correct": 146,
+      "accuracy": 0.132
+    },
+    "math/algebra": {
+      "count": 868,
+      "correct": 280,
+      "accuracy": 0.3226
+    },
+    "math/geometry": {
+      "count": 206,
+      "correct": 65,
+      "accuracy": 0.3155
+    },
+    "mathqa/geometry": {
+      "count": 47,
+      "correct": 10,
+      "accuracy": 0.2128
+    },
+    "mathqa/physics": {
+      "count": 299,
+      "correct": 49,
+      "accuracy": 0.1639
+    },
+    "mathqa/general": {
+      "count": 663,
+      "correct": 104,
+      "accuracy": 0.1569
+    },
+    "mathqa/gain": {
+      "count": 305,
+      "correct": 48,
+      "accuracy": 0.1574
+    },
+    "all_geometry": {
+      "count": 253,
+      "correct": 75,
+      "accuracy": 0.2964
+    },
+    "math/geometry/Level 1": {
+      "count": 17,
+      "correct": 11,
+      "accuracy": 0.6471
+    },
+    "math/geometry/Level 2": {
+      "count": 50,
+      "correct": 23,
+      "accuracy": 0.46
+    },
+    "math/geometry/Level 3": {
+      "count": 68,
+      "correct": 20,
+      "accuracy": 0.2941
+    },
+    "math/geometry/Level 4": {
+      "count": 71,
+      "correct": 11,
+      "accuracy": 0.1549
+    }
+  },
+  "paired_vs_v3": {
+    "candidate_minus_dynamic-online": {
+      "count": 6101,
+      "arm_a_acc": 0.3362,
+      "arm_b_acc": 0.2346,
+      "diff_b_minus_a": -0.1016,
+      "paired_ci95": [
+        -0.1138,
+        -0.0897
+      ],
+      "b_only_wins": 415,
+      "a_only_wins": 1035,
+      "mcnemar_exact_p": 2.657910409382013e-61,
+      "mcnemar_log10_p": -60.575459661981256
+    },
+    "candidate_minus_static18": {
+      "count": 6101,
+      "arm_a_acc": 0.2729,
+      "arm_b_acc": 0.2346,
+      "diff_b_minus_a": -0.0384,
+      "paired_ci95": [
+        -0.0499,
+        -0.0267
+      ],
+      "b_only_wins": 505,
+      "a_only_wins": 739,
+      "mcnemar_exact_p": 3.467271339096132e-11,
+      "mcnemar_log10_p": -10.46001217032483
+    },
+    "candidate_minus_dynamic-full": {
+      "count": 6101,
+      "arm_a_acc": 0.4675,
+      "arm_b_acc": 0.2346,
+      "diff_b_minus_a": -0.2329,
+      "paired_ci95": [
+        -0.2462,
+        -0.2201
+      ],
+      "b_only_wins": 252,
+      "a_only_wins": 1673,
+      "mcnemar_exact_p": 6.1253370249022936e-257,
+      "mcnemar_log10_p": -256.2128700107956
+    },
+    "candidate_minus_native24": {
+      "count": 6101,
+      "arm_a_acc": 0.476,
+      "arm_b_acc": 0.2346,
+      "diff_b_minus_a": -0.2414,
+      "paired_ci95": [
+        -0.2542,
+        -0.2285
+      ],
+      "b_only_wins": 257,
+      "a_only_wins": 1730,
+      "mcnemar_exact_p": 9.92284142932511e-268,
+      "mcnemar_log10_p": -267.00336394877553
+    }
+  }
+}

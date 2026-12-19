@@ -40,6 +40,19 @@ def check_hardtrunc():
             "Pilot HardTrunc18 pairing")
     require(load("v3-randomdepth-pilot")["checkpoint_sha256"] == load("v3-randomdepth-recovery")["best_sha256"],
             "RandomDepth recovery")
+    rnd = load("v3-randomdepth-test")
+    require(rnd["checkpoint_sha256"] == load("v3-randomdepth-pilot")["checkpoint_sha256"],
+            "RandomDepth pilot / test weights")
+    counts = rnd["layer_histogram"]
+    steps = sum(counts.values())
+    require(steps == rnd["decode_steps"] and set(counts) == {"15", "24"}, "RandomDepth routes")
+    require(round(sum(int(k) * n for k, n in counts.items()) / steps, 4) == rnd["mean_decode_layers"],
+            "RandomDepth mean depth")
+    stat = rnd["paired_vs_v3"]["candidate_minus_dynamic-online"]
+    a, b = stat["a_only_wins"], stat["b_only_wins"]
+    require(stat["count"] == rnd["questions"] == arms["dyn"]["n"] and
+            a - b == arms["dyn"]["correct"] - rnd["correct"] and
+            isclose(stat["mcnemar_exact_p"], exact(a, b)), "RandomDepth vs Online")
 
 
 def check_9b():

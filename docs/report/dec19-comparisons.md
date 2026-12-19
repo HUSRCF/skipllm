@@ -42,6 +42,10 @@ Pilot 由 MATH 和 MathQA 各 200 題組成。HardTrunc18 答對 164 題，原�
 
 **舊計時別名有歧義。** 原表的 `dynamic-online-d32` 實際記錄 d31 的門檻 2.0。真正 d32 的歷史 Pilot 留有逐詞決策，缺少當時的純量門檻。先核對原始生成和路由分數，再鎖定候選值。Test 補測標為事後敏感度分析，報告實測均深。0.8B 與 4B 的 HardTrunc 對 Dynamic 同卡計時另列，CPU 預檢沒有測量 GPU 延遲。[預檢程式與驗收方式](../../experiments/registered_v3/README.md)
 
+### RandomDepth 正式集
+
+[隨機策略正式結果](evidence/v3-randomdepth-test.json)為 **1,431 / 6,101（23.46%）**，截斷 388 題。逐片核對 32 個分片，937,749 個解碼步裡有 281,181 步使用 24 層，均深 17.699。Dynamic-online 以 17.547 層淨勝 620 題，配對獨贏 1,035 題、獨輸 415 題，差 +10.16 個百分點，95% 區間 [+8.97, +11.38]，雙側精確 McNemar p = 2.66 × 10⁻⁶¹。
+
 RandomDepth 的隨機策略在 Pilot 答對 101 / 400 題，均深 17.691，與原鎖點 Online 相差 −17.00 個百分點，p = 2.13 × 10⁻¹⁰。兩者的訓練法與權重也不同，無法單獨歸因於路由決策。這是本專案實作的策略對照。[路由器恢復驗收](evidence/v3-randomdepth-recovery.json) · [隨機策略 Pilot](evidence/v3-randomdepth-pilot.json)
 
 ## 9B 主模型與雙語資料消融
