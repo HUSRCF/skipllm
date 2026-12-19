@@ -1,5 +1,7 @@
 # SkipLLM 研究報告與結果索引
 
+**12 月 19 日補充**　[0.8B 固定前綴對照與 9B 主模型選擇](dec19-comparisons.md) · [補測與重判入口](../../experiments/registered_v3/README.md)。0.8B Online 超越中段剪枝 Static18，仍落後連續前綴 HardTrunc18 達 3.11 個百分點。以下課程報告保留原封存口徑。
+
 **State-Preserving Selective Layer Skipping for Hybrid Reasoning Models**
 
 HKUST(GZ) DSAA 2012 Deep Learning，Fall 2026

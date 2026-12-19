@@ -155,13 +155,37 @@ PUBLISHED_9B = {
     "9b-v2-p4-schedule-check": f"{NINE_V2}/ablation-20261214/p4-main-20261216/receipts/schedule-check.json",
 }
 
+ABLATIONS = f"{NINE_V2}/ablation-20261214"
+SCIMCQ = f"{ABLATIONS}/p4-scimcq-20261217"
+BILINGUAL = f"{ABLATIONS}/p4-bilingual-20261218"
+EXTERNAL = "results/qwen35-v3-external-baselines-20261218"
+
+# Publish completed comparisons separately from in-flight training and decode queues.
+RECENT = {
+    **{f"v3-hardtrunc18-{name}": f"{EXTERNAL}/hardtrunc18-audit-1219/{name}.json"
+       for name in ("paired", "training", "pilot", "sensitivity", "observed-depth", "sources")},
+    "v3-randomdepth-recovery": f"{EXTERNAL}/router-restart-1219/verified.json",
+    "v3-randomdepth-pilot": f"{EXTERNAL}/08b/eval-pilot/randdepth15_24-random/summary.json",
+    "9b-p2-matched": f"{ABLATIONS}/p2-tail-control-20261216/readings/align-comparison.json",
+    "9b-p4-depth": f"{ABLATIONS}/p4-main-20261216/eval-p4-20261216/followup/accuracy-depth.json",
+    "9b-scimcq-schedule": f"{SCIMCQ}/readings/schedule-check.json",
+    "9b-bilingual-schedule": f"{BILINGUAL}/readings/schedule-check.json",
+    **{f"9b-{project}-{stage}": f"{path}/evaluation/{stage}/paired.json"
+       for project, path in (("scimcq", SCIMCQ), ("bilingual", BILINGUAL))
+       for stage in ("1995", "3990", "bell")},
+    "9b-scimcq-selection": f"{ABLATIONS}/scimcq-controls-20261219/selection.json",
+    "9b-scimcq-graph": f"{BILINGUAL}/timing-a/complete.json",
+    "9b-scimcq-timing-ratios": f"{BILINGUAL}/timing-a/timing-ratios.json",
+    "9b-length-diagnostic": f"{ABLATIONS}/ac-cap1024-20261219/decomposition.json",
+}
+
 PANELS = {"evalplus": 542, "science": 778, "math-primary": 4337, "math-canonical-extra": 3376}
 ARMS = ("static24", "dynamic-online", "dynamic-full", "native32")
 
 # The archive retains per-panel aggregates and paired statistics. Individual
 # prompt IDs, token traces, device UUIDs, and raw trials stay in the run store.
 OMIT_FIELDS = {
-    "gpu_uuid", "pci_bdf", "ppin", "boot_id", "current_boot_id", "pid",
+    "uuid", "gpu_uuid", "pci_bdf", "ppin", "boot_id", "current_boot_id", "pid",
     "paired_cases", "per_problem_trials", "per_problem", "records", "raw_rows", "rows_by_id",
     "question_ids", "prompt_ids", "token_ids", "output_ids", "examples", "failure_examples",
     "items", "details", "long_tail_records", "threshold_trials", "active",
@@ -232,7 +256,7 @@ def local_progress():
 
 def refresh(remote_status):
     OUT.mkdir(parents=True, exist_ok=True)
-    sources = dict(SOURCES)
+    sources = {**SOURCES, **RECENT}
     for name, path in PUBLISHED_9B.items():
         if (ROOT / path).is_file():
             sources[name] = path

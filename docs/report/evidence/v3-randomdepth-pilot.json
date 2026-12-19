@@ -1,0 +1,156 @@
+{
+  "scale": "08b",
+  "mode": "randdepth15_24",
+  "family": "randdepth",
+  "policy": "random",
+  "partition": "registered-v2/pilot",
+  "questions": 400,
+  "correct": 101,
+  "accuracy": 0.2525,
+  "decode_steps": 57666,
+  "mean_decode_layers": 17.6905,
+  "layer_histogram": {
+    "15": 40427,
+    "24": 17239
+  },
+  "status_counts": {
+    "wrong_answer": 287,
+    "answer_verified": 101,
+    "truncated": 6,
+    "review_final_answer": 6
+  },
+  "mean_emitted_tokens": 145.16,
+  "truncation_rate": 0.015,
+  "checkpoint": "results/qwen35-v3-external-baselines-20261218/08b/sft/randdepth15_24/best.pt",
+  "checkpoint_sha256": "d9627bc77f219fc8096b470a85c42865bb36ff05f9ecb95e2df436ff03095e19",
+  "calibration_policy": {
+    "policy": "random",
+    "deep_prob": 0.3,
+    "expected_subval_layers": 17.7
+  },
+  "slices": {
+    "all": {
+      "count": 400,
+      "correct": 101,
+      "accuracy": 0.2525
+    },
+    "math": {
+      "count": 200,
+      "correct": 70,
+      "accuracy": 0.35
+    },
+    "mathqa": {
+      "count": 200,
+      "correct": 31,
+      "accuracy": 0.155
+    },
+    "math/Level 1": {
+      "count": 30,
+      "correct": 18,
+      "accuracy": 0.6
+    },
+    "math/Level 2": {
+      "count": 71,
+      "correct": 22,
+      "accuracy": 0.3099
+    },
+    "math/Level 3": {
+      "count": 99,
+      "correct": 30,
+      "accuracy": 0.303
+    },
+    "math/algebra": {
+      "count": 140,
+      "correct": 48,
+      "accuracy": 0.3429
+    },
+    "math/geometry": {
+      "count": 60,
+      "correct": 22,
+      "accuracy": 0.3667
+    },
+    "mathqa/geometry": {
+      "count": 81,
+      "correct": 18,
+      "accuracy": 0.2222
+    },
+    "mathqa/physics": {
+      "count": 21,
+      "correct": 3,
+      "accuracy": 0.1429
+    },
+    "mathqa/general": {
+      "count": 60,
+      "correct": 6,
+      "accuracy": 0.1
+    },
+    "mathqa/gain": {
+      "count": 30,
+      "correct": 2,
+      "accuracy": 0.0667
+    },
+    "all_geometry": {
+      "count": 141,
+      "correct": 40,
+      "accuracy": 0.2837
+    }
+  },
+  "paired_vs_v3": {
+    "candidate_minus_cot-warmup-online-subval": {
+      "count": 400,
+      "arm_a_acc": 0.4225,
+      "arm_b_acc": 0.2525,
+      "diff_b_minus_a": -0.17,
+      "paired_ci95": [
+        -0.2225,
+        -0.12
+      ],
+      "b_only_wins": 25,
+      "a_only_wins": 93,
+      "mcnemar_exact_p": 2.1273555960954932e-10,
+      "mcnemar_log10_p": -9.672159909949524
+    },
+    "candidate_minus_static18": {
+      "count": 400,
+      "arm_a_acc": 0.305,
+      "arm_b_acc": 0.2525,
+      "diff_b_minus_a": -0.0525,
+      "paired_ci95": [
+        -0.1,
+        -0.005
+      ],
+      "b_only_wins": 34,
+      "a_only_wins": 55,
+      "mcnemar_exact_p": 0.0334167216020976,
+      "mcnemar_log10_p": -1.4760361594682934
+    },
+    "candidate_minus_cot-warmup-full": {
+      "count": 400,
+      "arm_a_acc": 0.535,
+      "arm_b_acc": 0.2525,
+      "diff_b_minus_a": -0.2825,
+      "paired_ci95": [
+        -0.3325,
+        -0.23
+      ],
+      "b_only_wins": 13,
+      "a_only_wins": 126,
+      "mcnemar_exact_p": 2.0789800422873237e-24,
+      "mcnemar_log10_p": -23.68214967977199
+    },
+    "candidate_minus_native24": {
+      "count": 400,
+      "arm_a_acc": 0.535,
+      "arm_b_acc": 0.2525,
+      "diff_b_minus_a": -0.2825,
+      "paired_ci95": [
+        -0.335,
+        -0.23
+      ],
+      "b_only_wins": 16,
+      "a_only_wins": 129,
+      "mcnemar_exact_p": 3.948681361534525e-23,
+      "mcnemar_log10_p": -22.403547910201297
+    }
+  }
+}

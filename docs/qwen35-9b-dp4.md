@@ -229,6 +229,19 @@ sft_args=(launch --rocm --devices 0 1 2 3 --mode dyn20_32
 
 原版保存流程的復原點合計 **125.47 GB**。從第 3 步指標落盤到 P4501 上的復原索引發布約 **470 秒**，包含暫存、複製與讀回校驗。[接續驗證](../results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/ac/resume-verification.json) · [保存耗時](../results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/ac/checkpoint-timing.json) · [實際啟動參數](../results/diamondhill-perf/rocm/qwen35-9b-dp4/runs/ac/launch-script.log)
 
+### 全參長訓的復原間隔
+
+DiamondHill 新開的 9B 全參長訓建議明確傳入 `--resume-every 400`。這個選項控制含優化器、隨機狀態與模型的滾動復原點。`--eval-every` 及 `--archive-steps` 仍按實驗設計設定。3,990 步的兩輪實驗可保留第 1,995 步和終點 BF16 權重供評測。這兩份評測權重不足以恢復優化器。
+
+以 2026-12-19 的 SciMCQ 同資料流對照為例，從兩個 `train.log` 的 `checkpoint_save_seconds` 取中位數。Static24 取前 12 次，Native32 取前 11 次。兩者實跑間隔均為 200 步。以中位數線性外推，3,990 步改為每 400 步保存，完整復原點從 19 次減到 9 次。
+
+| DP4 臂 | 單次大小 | 單次耗時中位數 | 每臂預估節省 |
+|---|---:|---:|---:|
+| Static24 | 94.19 GiB | 244.7 秒 | 40.8 分鐘 |
+| Native32 | 116.74 GiB | 302.0 秒 | 50.3 分鐘 |
+
+兩臂平行時，整體時間取決於較晚完成的臂，兩組的節省量不能相加。估算假設同步寫入、儲存負載相近且沒有中斷。若中斷時機均勻分布，平均要重跑的步數約從 100 增至 200。若恰在新復原點發布前失敗，可能要回退整個間隔。頻繁中斷或短探針可縮短間隔。存檔間隔參與恢復簽章，既有作業及其續跑保留原設定。
+
 ### 復原點直接寫入與平行校驗
 
 模型及優化器分片依序寫入輸出磁碟的 `.incoming` 目錄，序列化時同步計算 SHA-256。各 rank 在檔案同步後平行讀回校驗。全數通過才將目錄改名並發布 `latest.json`，索引落盤後再清理舊世代。兩 rank 的故障注入測試驗證了讀回損毀時保留舊索引、重試成功後輪替，以及載入與恢復 RNG 的行為。[保存實作](../qwen_sft_resume.py)

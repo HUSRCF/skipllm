@@ -1,5 +1,7 @@
 # Gemma 4 動態深度實驗
 
+[12 月 19 日核查](docs/report/dec19-comparisons.md)收錄 0.8B HardTrunc18 的 6,101 題配對、9B SciMCQ 與雙語資料消融，以及分段 CUDA Graph 同卡計時。[兩項補測的 CPU 預檢](experiments/registered_v3/README.md)
+
 第一次使用 SkipLLM，可從模型結構、本機試跑與 DiamondHill 跑分入口開始。[SkipLLM 快速入門](docs/quickstart.md)
 
 課程要求、方法、封存結果、結果圖與 9B 進度集中於 [SkipLLM 研究報告與結果索引](docs/report/README.md)（[NeurIPS 四頁論文 PDF](docs/report/paper/SkipLLM_Report_Siming_HUANG.pdf) · [HKUST(GZ) 簡報 PPTX](docs/report/slides/SkipLLM_Slides_Siming_HUANG.pptx) · [簡報 PDF](docs/report/slides/SkipLLM_Slides_Siming_HUANG.pdf) · [口頭報告雙語演講稿](docs/report/slides/speaker-script.md)）。

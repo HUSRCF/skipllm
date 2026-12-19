@@ -1,5 +1,7 @@
 # Qwen3.5-9B 兩階段訓練與跨領域進度
 
+[12 月 19 日更新](dec19-comparisons.md)記錄 SciMCQ A 的 3,990 步終點、雙語 C 消融與 RTX 4090 分段計時。A 鐘形配額獲選作 9B 主模型，同流 Static24 和 Native32 的結果須另行驗收。
+
 ## 模型及資料
 
 Qwen3.5-9B 具有 32 層、4096 隱藏維度，沿用 4B 的四層週期與 L1–16／L17–28／L29–32 路由切分。9B 有獨立輸出頭。接縫階段明確凍結 embedding、獨立 lm_head 及前段。線上跳層減少運算，所有 32 層的權重仍常駐。 [模型卡](https://huggingface.co/Qwen/Qwen3.5-9B) · [Stage 1 配置](evidence/9b-stage1-plan.json)
